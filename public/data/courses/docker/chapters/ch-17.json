@@ -31,7 +31,7 @@
     },
     {
       "type": "code",
-      "code": "FROM node:20.18-alpine3.20\n\nWORKDIR /app\nENV NODE_ENV=production\n\n# নন-রুট ইউজারের মালিকানায় ফাইল কপি করো\nCOPY --chown=node:node package*.json ./\nRUN npm ci --omit=dev\n\nCOPY --chown=node:node . .\n\n# রুট ছেড়ে সাধারণ node ইউজারে সুইচ করো\nUSER node\n\nEXPOSE 3000\n\n# কন্টেইনার সুস্থ আছে কিনা Docker নিজেই চেক করবে\nHEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:3000/health || exit 1\n\nCMD [\"node\", \"server.js\"]",
+      "code": "FROM node:20.18-alpine3.20\n\nWORKDIR /app\nENV NODE_ENV=production\n\n# নন-রুট ইউজারের মালিকানায় ফাইল কপি করো\nCOPY --chown=node:node package*.json ./\nRUN npm ci --omit=dev\n\nCOPY --chown=node:node . .\n\n# রুট ছেড়ে সাধারণ node ইউজারে সুইচ করো\nUSER node\n\nEXPOSE 3000\n\n# কন্টেইনার সুস্থ আছে কিনা Docker নিজেই চেক করবে\nHEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\\n  CMD wget -qO- http://localhost:3000/health || exit 1\n\nCMD [\"node\", \"server.js\"]",
       "language": "text",
       "runtime": "terminal"
     },
@@ -88,7 +88,7 @@
     },
     {
       "type": "code",
-      "code": "# Docker Scout দিয়ে ইমেজের সিকিউরিটি ভালনারেবিলিটি দেখো\ndocker scout quickview myapp:1.0\n\n# মেমোরি ও CPU লিমিট এবং Read-Only ফাইলসিস্টেম দিয়ে নিরাপদে কন্টেইনার চালাও\ndocker run -d   --name prod-api   --memory=\"512m\"   --cpus=\"1.0\"   --read-only   --tmpfs /tmp   --restart unless-stopped   -p 3000:3000   myapp:1.0",
+      "code": "# Docker Scout দিয়ে ইমেজের সিকিউরিটি ভালনারেবিলিটি দেখো\ndocker scout quickview myapp:1.0\n\n# মেমোরি ও CPU লিমিট এবং Read-Only ফাইলসিস্টেম দিয়ে নিরাপদে কন্টেইনার চালাও\ndocker run -d \\\n  --name prod-api \\\n  --memory=\"512m\" \\\n  --cpus=\"1.0\" \\\n  --read-only \\\n  --tmpfs /tmp \\\n  --restart unless-stopped \\\n  -p 3000:3000 \\\n  myapp:1.0",
       "language": "bash",
       "runtime": "terminal"
     },

@@ -351,7 +351,7 @@ docker ps -a
 docker ps -aq
 
 # কাস্টম কলাম ফরম্যাটে পরিষ্কার তালিকা দেখো
-docker ps -a --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+docker ps -a --format "table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}"
 `),
 
           h2('৫.২ কন্টেইনার থামানো: `stop` বনাম `kill`'),
@@ -929,18 +929,18 @@ docker system prune
           bash(`
 # বর্তমান প্রজেক্ট ফোল্ডারকে কন্টেইনারের /app-এ Bind Mount করো
 # এবং কন্টেইনারের /app/node_modules-কে সুরক্ষিত রাখো
-docker run -d \
-  --name dev-api \
-  -p 3000:3000 \
-  -v "$(pwd):/app" \
-  -v /app/node_modules \
+docker run -d \\
+  --name dev-api \\
+  -p 3000:3000 \\
+  -v "$(pwd):/app" \\
+  -v /app/node_modules \\
   myapp:dev
 
 # শুধু পড়ার জন্য (Read-Only Bind Mount — NGINX স্ট্যাটিক ফাইলের জন্য দারুণ)
-docker run -d \
-  --name static-site \
-  -p 8080:80 \
-  -v "$(pwd)/public:/usr/share/nginx/html:ro" \
+docker run -d \\
+  --name static-site \\
+  -p 8080:80 \\
+  -v "$(pwd)/public:/usr/share/nginx/html:ro" \\
   nginx:1.27-alpine
 `),
 
@@ -948,10 +948,10 @@ docker run -d \
           p('`-v` ছোট ও জনপ্রিয় হলেও, নতুন এবং বড় প্রজেক্টে `--mount` ফ্ল্যাগটি বেশি স্পষ্ট ও সহজে পড়া যায় (এবং হোস্ট পাথ না থাকলে নীরবে খালি ফোল্ডার না বানিয়ে স্পষ্ট এরর দেয়):'),
           bash(`
 # --mount সিনট্যাক্স দিয়ে Bind Mount (Read-Only)
-docker run -d \
-  --name static-site-v2 \
-  -p 8081:80 \
-  --mount type=bind,source="$(pwd)/public",target=/usr/share/nginx/html,readonly \
+docker run -d \\
+  --name static-site-v2 \\
+  -p 8081:80 \\
+  --mount type=bind,source="$(pwd)/public",target=/usr/share/nginx/html,readonly \\
   nginx:1.27-alpine
 `),
 
@@ -1005,13 +1005,13 @@ docker volume prune
           p('চলো একটি PostgreSQL কন্টেইনারে `pg_data` নামে Named Volume যুক্ত করি, তারপর কন্টেইনারটি ডিলিট করে নতুন কন্টেইনারে আবার ওই একই ভলিউম জুড়ে দিই—দেখবে তোমার সব টেবিল আর ডেটা অক্ষত রয়ে গেছে!'),
           bash(`
 # ১. Named Volume (pg_data) সহ PostgreSQL 16 চালাও
-docker run -d \
-  --name my-postgres \
-  -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=secretpass \
-  -e POSTGRES_DB=shopdb \
-  -v pg_data:/var/lib/postgresql/data \
-  -p 5432:5432 \
+docker run -d \\
+  --name my-postgres \\
+  -e POSTGRES_USER=admin \\
+  -e POSTGRES_PASSWORD=secretpass \\
+  -e POSTGRES_DB=shopdb \\
+  -v pg_data:/var/lib/postgresql/data \\
+  -p 5432:5432 \\
   postgres:16-alpine
 
 # ২. কন্টেইনারের ভেতরে psql দিয়ে একটি টেবিল ও ডেটা ইনসার্ট করো
@@ -1021,12 +1021,12 @@ docker exec my-postgres psql -U admin -d shopdb -c "CREATE TABLE users (id SERIA
 docker rm -f my-postgres
 
 # ৪. নতুন আরেকটি কন্টেইনার চালু করো একই pg_data ভলিউম দিয়ে
-docker run -d \
-  --name my-postgres-v2 \
-  -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=secretpass \
-  -e POSTGRES_DB=shopdb \
-  -v pg_data:/var/lib/postgresql/data \
+docker run -d \\
+  --name my-postgres-v2 \\
+  -e POSTGRES_USER=admin \\
+  -e POSTGRES_PASSWORD=secretpass \\
+  -e POSTGRES_DB=shopdb \\
+  -v pg_data:/var/lib/postgresql/data \\
   postgres:16-alpine
 
 # ৫. যাচাই করো—আগের ডেটা এখনো অক্ষত আছে!
@@ -1082,10 +1082,10 @@ docker network create app-net
 docker network ls
 
 # ৩. ডাটাবেস কন্টেইনারটিকে app-net-এ চালাও (বাইরে কোনো -p পোর্ট এক্সপোজ না করেই!)
-docker run -d \
-  --name app-db \
-  --network app-net \
-  -e POSTGRES_PASSWORD=secretpass \
+docker run -d \\
+  --name app-db \\
+  --network app-net \\
+  -e POSTGRES_PASSWORD=secretpass \\
   postgres:16-alpine
 
 # ৪. একই app-net নেটওয়ার্কে আরেকটি কন্টেইনার চালিয়ে নাম দিয়ে পিং করে দেখো!
@@ -1099,8 +1099,8 @@ docker network inspect app-net
           p('মাঝে মাঝে এমন হতে পারে যে তোমার কন্টেইনারের ভেতর থেকে তোমার ল্যাপটপে (হোস্টে) সরাসরি চলা কোনো সার্ভিসে (যেমন লোকাল পোর্ট `8000`) রিকোয়েস্ট পাঠাতে হবে। তখন `localhost`-এর বদলে বিশেষ হোস্টনেম `host.docker.internal` ব্যবহার করো:'),
           bash(`
 # Linux-এ host.docker.internal এনাবল করতে --add-host যোগ করতে হয়
-docker run --rm \
-  --add-host=host.docker.internal:host-gateway \
+docker run --rm \\
+  --add-host=host.docker.internal:host-gateway \\
   alpine wget -qO- http://host.docker.internal:8000/health || true
 `),
 
@@ -1340,7 +1340,7 @@ USER node
 EXPOSE 3000
 
 # কন্টেইনার সুস্থ আছে কিনা Docker নিজেই চেক করবে
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\
   CMD wget -qO- http://localhost:3000/health || exit 1
 
 CMD ["node", "server.js"]
@@ -1365,14 +1365,14 @@ CMD ["node", "server.js"]
 docker scout quickview myapp:1.0
 
 # মেমোরি ও CPU লিমিট এবং Read-Only ফাইলসিস্টেম দিয়ে নিরাপদে কন্টেইনার চালাও
-docker run -d \
-  --name prod-api \
-  --memory="512m" \
-  --cpus="1.0" \
-  --read-only \
-  --tmpfs /tmp \
-  --restart unless-stopped \
-  -p 3000:3000 \
+docker run -d \\
+  --name prod-api \\
+  --memory="512m" \\
+  --cpus="1.0" \\
+  --read-only \\
+  --tmpfs /tmp \\
+  --restart unless-stopped \\
+  -p 3000:3000 \\
   myapp:1.0
 `),
 
@@ -1460,9 +1460,9 @@ volumes:
           p('**সমস্যা:** তোমার `pg_data` নামের একটি Named Volume আছে। হোস্টের বর্তমান ফোল্ডারে `pg_data_backup.tar.gz` নামে সেটির একটি ব্যাকআপ তৈরি করার এক লাইনের Docker কমান্ড লেখো (একটি অস্থায়ী `alpine` কন্টেইনার ব্যবহার করে)।'),
           bash(`
 # সমাধান ৪: অস্থায়ী Alpine কন্টেইনার দিয়ে Named Volume ব্যাকআপ
-docker run --rm \
-  -v pg_data:/source:ro \
-  -v "$(pwd):/backup" \
+docker run --rm \\
+  -v pg_data:/source:ro \\
+  -v "$(pwd):/backup" \\
   alpine tar -czf /backup/pg_data_backup.tar.gz -C /source .
 `),
 

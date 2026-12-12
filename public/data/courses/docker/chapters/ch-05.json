@@ -27,7 +27,7 @@
     },
     {
       "type": "code",
-      "code": "# শুধু চলমান কন্টেইনারগুলো দেখো\ndocker ps\n\n# চালু ও বন্ধ—সব কন্টেইনার দেখো\ndocker ps -a\n\n# শুধু কন্টেইনার ID গুলো দেখো (স্ক্রিপ্টে খুব কাজে লাগে)\ndocker ps -aq\n\n# কাস্টম কলাম ফরম্যাটে পরিষ্কার তালিকা দেখো\ndocker ps -a --format \"table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\"",
+      "code": "# শুধু চলমান কন্টেইনারগুলো দেখো\ndocker ps\n\n# চালু ও বন্ধ—সব কন্টেইনার দেখো\ndocker ps -a\n\n# শুধু কন্টেইনার ID গুলো দেখো (স্ক্রিপ্টে খুব কাজে লাগে)\ndocker ps -aq\n\n# কাস্টম কলাম ফরম্যাটে পরিষ্কার তালিকা দেখো\ndocker ps -a --format \"table {{.Names}}\\t{{.Image}}\\t{{.Status}}\\t{{.Ports}}\"",
       "language": "bash",
       "runtime": "terminal"
     },

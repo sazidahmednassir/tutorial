@@ -51,7 +51,7 @@
     },
     {
       "type": "code",
-      "code": "# বর্তমান প্রজেক্ট ফোল্ডারকে কন্টেইনারের /app-এ Bind Mount করো\n# এবং কন্টেইনারের /app/node_modules-কে সুরক্ষিত রাখো\ndocker run -d   --name dev-api   -p 3000:3000   -v \"$(pwd):/app\"   -v /app/node_modules   myapp:dev\n\n# শুধু পড়ার জন্য (Read-Only Bind Mount — NGINX স্ট্যাটিক ফাইলের জন্য দারুণ)\ndocker run -d   --name static-site   -p 8080:80   -v \"$(pwd)/public:/usr/share/nginx/html:ro\"   nginx:1.27-alpine",
+      "code": "# বর্তমান প্রজেক্ট ফোল্ডারকে কন্টেইনারের /app-এ Bind Mount করো\n# এবং কন্টেইনারের /app/node_modules-কে সুরক্ষিত রাখো\ndocker run -d \\\n  --name dev-api \\\n  -p 3000:3000 \\\n  -v \"$(pwd):/app\" \\\n  -v /app/node_modules \\\n  myapp:dev\n\n# শুধু পড়ার জন্য (Read-Only Bind Mount — NGINX স্ট্যাটিক ফাইলের জন্য দারুণ)\ndocker run -d \\\n  --name static-site \\\n  -p 8080:80 \\\n  -v \"$(pwd)/public:/usr/share/nginx/html:ro\" \\\n  nginx:1.27-alpine",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -67,7 +67,7 @@
     },
     {
       "type": "code",
-      "code": "# --mount সিনট্যাক্স দিয়ে Bind Mount (Read-Only)\ndocker run -d   --name static-site-v2   -p 8081:80   --mount type=bind,source=\"$(pwd)/public\",target=/usr/share/nginx/html,readonly   nginx:1.27-alpine",
+      "code": "# --mount সিনট্যাক্স দিয়ে Bind Mount (Read-Only)\ndocker run -d \\\n  --name static-site-v2 \\\n  -p 8081:80 \\\n  --mount type=bind,source=\"$(pwd)/public\",target=/usr/share/nginx/html,readonly \\\n  nginx:1.27-alpine",
       "language": "bash",
       "runtime": "terminal"
     },

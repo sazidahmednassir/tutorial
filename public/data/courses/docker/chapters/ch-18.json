@@ -79,7 +79,7 @@
     },
     {
       "type": "code",
-      "code": "# সমাধান ৪: অস্থায়ী Alpine কন্টেইনার দিয়ে Named Volume ব্যাকআপ\ndocker run --rm   -v pg_data:/source:ro   -v \"$(pwd):/backup\"   alpine tar -czf /backup/pg_data_backup.tar.gz -C /source .",
+      "code": "# সমাধান ৪: অস্থায়ী Alpine কন্টেইনার দিয়ে Named Volume ব্যাকআপ\ndocker run --rm \\\n  -v pg_data:/source:ro \\\n  -v \"$(pwd):/backup\" \\\n  alpine tar -czf /backup/pg_data_backup.tar.gz -C /source .",
       "language": "bash",
       "runtime": "terminal"
     },

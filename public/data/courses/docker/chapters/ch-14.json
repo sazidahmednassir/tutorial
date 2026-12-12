@@ -78,7 +78,7 @@
     },
     {
       "type": "code",
-      "code": "# ১. একটি কাস্টম bridge নেটওয়ার্ক তৈরি করো\ndocker network create app-net\n\n# ২. সব নেটওয়ার্কের তালিকা দেখো\ndocker network ls\n\n# ৩. ডাটাবেস কন্টেইনারটিকে app-net-এ চালাও (বাইরে কোনো -p পোর্ট এক্সপোজ না করেই!)\ndocker run -d   --name app-db   --network app-net   -e POSTGRES_PASSWORD=secretpass   postgres:16-alpine\n\n# ৪. একই app-net নেটওয়ার্কে আরেকটি কন্টেইনার চালিয়ে নাম দিয়ে পিং করে দেখো!\ndocker run --rm --network app-net alpine ping -c 3 app-db\n\n# ৫. নেটওয়ার্কের ভেতরে কোন কোন কন্টেইনার যুক্ত আছে ও তাদের IP দেখো\ndocker network inspect app-net",
+      "code": "# ১. একটি কাস্টম bridge নেটওয়ার্ক তৈরি করো\ndocker network create app-net\n\n# ২. সব নেটওয়ার্কের তালিকা দেখো\ndocker network ls\n\n# ৩. ডাটাবেস কন্টেইনারটিকে app-net-এ চালাও (বাইরে কোনো -p পোর্ট এক্সপোজ না করেই!)\ndocker run -d \\\n  --name app-db \\\n  --network app-net \\\n  -e POSTGRES_PASSWORD=secretpass \\\n  postgres:16-alpine\n\n# ৪. একই app-net নেটওয়ার্কে আরেকটি কন্টেইনার চালিয়ে নাম দিয়ে পিং করে দেখো!\ndocker run --rm --network app-net alpine ping -c 3 app-db\n\n# ৫. নেটওয়ার্কের ভেতরে কোন কোন কন্টেইনার যুক্ত আছে ও তাদের IP দেখো\ndocker network inspect app-net",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -94,7 +94,7 @@
     },
     {
       "type": "code",
-      "code": "# Linux-এ host.docker.internal এনাবল করতে --add-host যোগ করতে হয়\ndocker run --rm   --add-host=host.docker.internal:host-gateway   alpine wget -qO- http://host.docker.internal:8000/health || true",
+      "code": "# Linux-এ host.docker.internal এনাবল করতে --add-host যোগ করতে হয়\ndocker run --rm \\\n  --add-host=host.docker.internal:host-gateway \\\n  alpine wget -qO- http://host.docker.internal:8000/health || true",
       "language": "bash",
       "runtime": "terminal"
     },
