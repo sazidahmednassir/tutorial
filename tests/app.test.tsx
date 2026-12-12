@@ -378,4 +378,21 @@ describe('App multi-course integration', () => {
       await screen.findByRole('heading', { level: 1, name: /৪০৪ — পেজটি পাওয়া যায়নি/ })
     ).toBeInTheDocument();
   });
+
+  it('collapses and expands the desktop sidebar when clicking the hamburger button', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppContent />
+      </MemoryRouter>
+    );
+
+    const sidebar = await screen.findByLabelText('অধ্যায় তালিকা');
+    const toggleBtn = screen.getByRole('button', { name: 'মেনু টগল করো' });
+
+    expect(sidebar).not.toHaveClass('sidebar-collapsed');
+    fireEvent.click(toggleBtn);
+    expect(sidebar).toHaveClass('sidebar-collapsed');
+    fireEvent.click(toggleBtn);
+    expect(sidebar).not.toHaveClass('sidebar-collapsed');
+  });
 });

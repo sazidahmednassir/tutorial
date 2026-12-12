@@ -9,6 +9,7 @@ export interface SidebarProps {
   currentSlug?: string;
   isCompleted: (slug: string) => boolean;
   open: boolean;
+  collapsed?: boolean;
   onClose: () => void;
 }
 
@@ -23,6 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   currentSlug,
   isCompleted,
   open,
+  collapsed = false,
   onClose,
 }) => {
   const [filter, setFilter] = useState('');
@@ -61,7 +63,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
       <aside
-        className={`sidebar${open ? ' sidebar-open' : ''}`}
+        className={`sidebar${open ? ' sidebar-open' : ''}${collapsed ? ' sidebar-collapsed' : ''}`}
         aria-label="অধ্যায় তালিকা"
       >
         {activeCourseTitle && (

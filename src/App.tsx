@@ -56,7 +56,16 @@ export const AppContent: React.FC = () => {
   const [retryCount, setRetryCount] = useState(0);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [tryItPayload, setTryItPayload] = useState<TryItPayload | null>(null);
+
+  const handleToggleSidebar = useCallback(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setSidebarOpen((open) => !open);
+    } else {
+      setSidebarCollapsed((collapsed) => !collapsed);
+    }
+  }, []);
 
   const { theme, toggleTheme } = useTheme();
   const {
@@ -166,8 +175,12 @@ export const AppContent: React.FC = () => {
         totalChapters={totalChapters}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onToggleSidebar={() => setSidebarOpen((open) => !open)}
-        sidebarOpen={sidebarOpen}
+        onToggleSidebar={handleToggleSidebar}
+        sidebarOpen={
+          typeof window !== 'undefined' && window.innerWidth <= 900
+            ? sidebarOpen
+            : !sidebarCollapsed
+        }
       />
 
       <SubjectBar
@@ -185,6 +198,7 @@ export const AppContent: React.FC = () => {
           currentSlug={routeSlug}
           isCompleted={(slug) => isCompleted(sidebarCourseId, slug)}
           open={sidebarOpen}
+          collapsed={sidebarCollapsed}
           onClose={() => setSidebarOpen(false)}
         />
 
