@@ -1,0 +1,135 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-3",
+  "label": "অধ্যায় ৭",
+  "title": "প্রথম Dockerfile ও ইমেজ বিল্ড",
+  "pageStart": 31,
+  "pageEnd": 35,
+  "codeCount": 2,
+  "partTitle": "Docker Image ও Dockerfile",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এতক্ষণ আমরা অন্যদের বানানো রেডিমেড ইমেজ (`nginx`, `redis`, `ubuntu`) চালিয়েছি। কিন্তু আসল মজা তখনই শুরু হয়, যখন তুমি **নিজের লেখা অ্যাপকে** একটা Docker Image-এ পরিণত করবে! আর এর জন্যই আমাদের লিখতে হয় একটি **Dockerfile**।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`Dockerfile` হলো কোনো এক্সটেনশন ছাড়া সাধারণ একটি টেক্সট ফাইল, যেখানে ধাপে ধাপে নির্দেশ দেওয়া থাকে—কীভাবে একটি বেস ইমেজের ওপর তোমার কোড ও ডিপেন্ডেন্সি সাজিয়ে চূড়ান্ত ইমেজ তৈরি করতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭১-dockerfile-এর-৬টি-মৌলিক-নির্দেশনা-instruction",
+      "level": 2,
+      "text": "৭.১ Dockerfile-এর ৬টি মৌলিক নির্দেশনা (Instructions)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নির্দেশনা",
+        "কাজ কী?",
+        "উদাহরণ"
+      ],
+      "rows": [
+        [
+          "`FROM`",
+          "কোন বেস ইমেজের ওপর ভিত্তি করে বিল্ড শুরু হবে (সবসময় প্রথম লাইন)",
+          "`FROM node:20-alpine`"
+        ],
+        [
+          "`WORKDIR`",
+          "কন্টেইনারের ভেতর ওয়ার্কিং ডিরেক্টরি সেট করে (না থাকলে বানিয়ে নেয়)",
+          "`WORKDIR /app`"
+        ],
+        [
+          "`COPY`",
+          "হোস্ট মেশিন থেকে ফাইল/ফোল্ডার ইমেজের ভেতর কপি করে",
+          "`COPY package*.json ./`"
+        ],
+        [
+          "`RUN`",
+          "ইমেজ **বিল্ড হওয়ার সময়** শেল কমান্ড চালায় (যেমন প্যাকেজ ইনস্টল)",
+          "`RUN npm ci`"
+        ],
+        [
+          "`EXPOSE`",
+          "অ্যাপটি কোন পোর্টে শুনবে তার ডকুমেন্টেশন (অটো পাবলিশ করে না)",
+          "`EXPOSE 3000`"
+        ],
+        [
+          "`CMD`",
+          "ইমেজ থেকে **কন্টেইনার চালু হলে** কোন ডিফল্ট কমান্ড চলবে",
+          "`CMD [\"node\", \"server.js\"]`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৭২-একটি-nodejs-অ্যাপের-পূর্ণাঙ্গ-dockerfile",
+      "level": 2,
+      "text": "৭.২ একটি Node.js অ্যাপের পূর্ণাঙ্গ `Dockerfile`"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো তোমার প্রজেক্ট ফোল্ডারে `package.json`, `package-lock.json` এবং `server.js` আছে (যা পোর্ট `3000`-এ একটা Express বা HTTP সার্ভার চালায়)। এবার প্রজেক্টের রুটে `Dockerfile` নামে ফাইল বানিয়ে নিচের মতো লেখো:"
+    },
+    {
+      "type": "code",
+      "code": "# ১. হালকা Node.js 20 বেস ইমেজ নাও\nFROM node:20-alpine\n\n# ২. কন্টেইনারের ভেতর /app ফোল্ডারকে ওয়ার্কিং ডিরেক্টরি বানাও\nWORKDIR /app\n\n# ৩. প্রথমে শুধু প্যাকেজ ফাইলগুলো কপি করে ডিপেন্ডেন্সি ইনস্টল করো\nCOPY package*.json ./\nRUN npm ci --omit=dev\n\n# ৪. এবার বাকি সোর্স কোড কপি করো\nCOPY . .\n\n# ৫. অ্যাপটি পোর্ট 3000-এ চলে তা জানিয়ে রাখো\nEXPOSE 3000\n\n# ৬. কন্টেইনার চালু হলে সার্ভার স্টার্ট করার কমান্ড (exec form)\nCMD [\"node\", \"server.js\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭৩-ইমেজ-বিল্ড-ও-রান-করা-docker-build",
+      "level": 2,
+      "text": "৭.৩ ইমেজ বিল্ড ও রান করা (`docker build`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার টার্মিনালে প্রজেক্ট ফোল্ডারের ভেতর থেকে `docker build` চালিয়ে তোমার প্রথম কাস্টম ইমেজ তৈরি করো:"
+    },
+    {
+      "type": "code",
+      "code": "# ইমেজ বিল্ড করো (-t দিয়ে নাম:ট্যাগ দাও, শেষের ডট . হলো build context)\ndocker build -t myapp:1.0 .\n\n# নতুন তৈরি হওয়া ইমেজটি তালিকায় দেখো\ndocker images myapp\n\n# নিজের বানানো ইমেজ থেকে কন্টেইনার চালাও!\ndocker run -d --name my-node-app -p 3000:3000 myapp:1.0\n\n# লগ দেখে নিশ্চিত হও সার্ভার চলছে\ndocker logs my-node-app",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৭৪-run-বনাম-cmd-পার্থক্য-কী",
+      "level": 2,
+      "text": "৭.৪ `RUN` বনাম `CMD` পার্থক্য কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুনদের সবচেয়ে বেশি যে জায়গায় খটকা লাগে তা হলো `RUN` আর `CMD`-এর পার্থক্য। খুব সহজে মনে রাখো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**`RUN` চলে Build-Time-এ:** অর্থাৎ `docker build` করার সময়। যেমন `npm install`, `apt-get install`, বা কোড কম্পাইল করা। এর ফলাফল ইমেজের ভেতর স্থায়ীভাবে সেভ হয়ে যায়।",
+        "**`CMD` চলে Run-Time-এ:** অর্থাৎ `docker run` করে কন্টেইনার চালু করার সময়। যেমন `node server.js`। একটি Dockerfile-এ একাধিক `RUN` থাকতে পারে, কিন্তু কার্যকর `CMD` থাকে কেবল শেষেরটি।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `docker build`-এর শেষে ডট (`.`) দিতে ভুলে যেও না!",
+      "content": [
+        "`docker build -t myapp:1.0 .`-এর শেষের `.` (ডট) হলো **Build Context**—অর্থাৎ বর্তমান ফোল্ডারের ফাইলগুলো Docker Daemon-এর কাছে পাঠাতে হবে। ডট না দিলে `docker build requires exactly 1 argument` এরর আসবে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: সবসময় `CMD`-এ JSON Array (Exec Form) ব্যবহার করো",
+      "content": [
+        "`CMD node server.js`-এর বদলে `CMD [\"node\", \"server.js\"]` লেখো। এতে `node` সরাসরি PID 1 হিসেবে চলে এবং `docker stop`-এর `SIGTERM` সিগন্যাল সঠিকভাবে পেয়ে দ্রুত ও নিরাপদে বন্ধ হয়।"
+      ]
+    }
+  ]
+}

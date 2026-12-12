@@ -1,0 +1,137 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-3",
+  "label": "অধ্যায় ৯",
+  "title": "Alpine Linux, CMD vs ENTRYPOINT ও অপটিমাইজেশন",
+  "pageStart": 41,
+  "pageEnd": 45,
+  "codeCount": 3,
+  "partTitle": "Docker Image ও Dockerfile",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি যদি `FROM node:20` দিয়ে একটা ছোট্ট Hello World API বানাও, তবে দেখবে ইমেজটার সাইজ হয়ে গেছে প্রায় **১.১ গিগাবাইট**! একটা ৫০ লাইনের কোডের জন্য ১ GB ইমেজ কি মানায়? এই অধ্যায়ে আমরা সঠিক বেস ইমেজ বাছাই করা এবং `CMD` বনাম `ENTRYPOINT`-এর সূক্ষ্ম পার্থক্য শিখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯১-বেস-ইমেজ-নির্বাচন-default-বনাম-slim-বনাম-alpi",
+      "level": 2,
+      "text": "৯.১ বেস ইমেজ নির্বাচন: Default বনাম Slim বনাম Alpine"
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker Hub-এ প্রায় প্রতিটি অফিসিয়াল ইমেজের (Node, Python, NGINX, Postgres) একাধিক ভ্যারিয়েন্ট থাকে। এদের সাইজ ও সুবিধার পার্থক্য দেখে নাও:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ইমেজ ট্যাগ",
+        "ভিত্তি (Base OS)",
+        "আনুমানিক সাইজ (Node 20)",
+        "কখন ব্যবহার করবে?"
+      ],
+      "rows": [
+        [
+          "`node:20`",
+          "পূর্ণাঙ্গ Debian (ব্যাপক সিস্টেম টুলসহ)",
+          "~1,100 MB (1.1 GB)",
+          "যখন অনেক নেটিভ C/C++ কম্পাইল টুল দরকার (সাধারণত শুধু বিল্ডার স্টেজে)"
+        ],
+        [
+          "`node:20-slim`",
+          "মিনিমাল Debian (`glibc` আছে)",
+          "~210 MB",
+          "সর্বোত্তম ব্যালেন্স! `glibc` লাগে এমন প্যাকেজ (যেমন Prisma, Python wheels) নির্বিঘ্নে চলে"
+        ],
+        [
+          "`node:20-alpine`",
+          "Alpine Linux (`musl libc`, BusyBox)",
+          "~130 MB (বেস Alpine মাত্র ~7 MB!)",
+          "সবচেয়ে ছোট সাইজ ও কম সিকিউরিটি ভালনারেবিলিটি—বেশিরভাগ Node/Go অ্যাপের জন্য সেরা"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "# সাইজের পার্থক্য নিজেই চোখে দেখে নাও\ndocker pull node:20-alpine\ndocker pull node:20-slim\ndocker images node",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯২-cmd-বনাম-entrypoint",
+      "level": 2,
+      "text": "৯.২ `CMD` বনাম `ENTRYPOINT`"
+    },
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনার চালু হলে কোন প্রোগ্রাম চলবে তা নির্ধারণ করার দুটি নির্দেশনা আছে: `CMD` এবং `ENTRYPOINT`। অনেক ডেভেলপার এই দুটোর মধ্যে গুলিয়ে ফেলেন। নিচের ছকটি দেখলে আর কখনো ভুল হবে না:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "দিক",
+        "`CMD`",
+        "`ENTRYPOINT`"
+      ],
+      "rows": [
+        [
+          "মূল ভূমিকা",
+          "ডিফল্ট কমান্ড বা আর্গুমেন্ট সেট করে",
+          "কন্টেইনারের স্থায়ী মূল এক্সিকিউটেবল নির্ধারণ করে"
+        ],
+        [
+          "`docker run` থেকে ওভাররাইড",
+          "খুব সহজেই ওভাররাইড হয় (`docker run img ls`)",
+          "সহজে ওভাররাইড হয় না; `docker run`-এর আর্গুমেন্ট এর **শেষে যোগ** হয়"
+        ],
+        [
+          "একসাথে ব্যবহার",
+          "`ENTRYPOINT`-এর ডিফল্ট আর্গুমেন্ট হিসেবে কাজ করে",
+          "মূল প্রোগ্রাম হিসেবে কাজ করে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৯৩-entrypoint-cmd-একসাথে-executable-image-প্যাটা",
+      "level": 2,
+      "text": "৯.৩ `ENTRYPOINT` + `CMD` একসাথে (Executable Image প্যাটার্ন)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো তুমি এমন একটা কন্টেইনার বানাতে চাও যেটা একটা `ping` টুলের মতো কাজ করবে—কোনো আর্গুমেন্ট না দিলে ডিফল্টভাবে `google.com`-এ পিং করবে, আর আর্গুমেন্ট দিলে সেই ডোমেইনে পিং করবে!"
+    },
+    {
+      "type": "code",
+      "code": "FROM alpine:3.20\n\n# স্থায়ী মূল কমান্ড\nENTRYPOINT [\"ping\", \"-c\", \"3\"]\n\n# ডিফল্ট আর্গুমেন্ট (ইউজার চাইলে বদলাতে পারবে)\nCMD [\"google.com\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "# ইমেজ বিল্ড করো\ndocker build -t my-pinger .\n\n# ডিফল্ট আর্গুমেন্টে চলবে: ping -c 3 google.com\ndocker run --rm my-pinger\n\n# ইউজার নতুন আর্গুমেন্ট দিলে CMD ওভাররাইড হয়ে চলবে: ping -c 3 cloudflare.com\ndocker run --rm my-pinger cloudflare.com",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Alpine-এ `musl` বনাম `glibc` ফাঁদ!",
+      "content": [
+        "Alpine Linux `glibc`-এর বদলে `musl libc` ব্যবহার করে। কিছু Python প্যাকেজ বা প্রি-কম্পাইল্ড বাইনারি Alpine-এ ইনস্টল হতে অনেক সময় নেয় বা ক্র্যাশ করে। এমনটা হলে নির্দ্বিধায় `-slim` (যেমন `python:3.12-slim` বা `node:20-slim`) ব্যবহার করো!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ইমেজের ভেতর অপ্রয়োজনীয় টুল কম থাকা মানে বেশি নিরাপত্তা",
+      "content": [
+        "Alpine বা Slim ইমেজে `curl`, `wget`, `gcc`-এর মতো বাড়তি টুল কম থাকায় হ্যাকারদের আক্রমণের ক্ষেত্র (Attack Surface) অনেক কমে যায় এবং ক্লাউডে পুশ-পুলও হয় বিদ্যুতের গতিতে!"
+      ]
+    }
+  ]
+}

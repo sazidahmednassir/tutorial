@@ -1,0 +1,87 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "ইমেজ ট্যাগিং ও Docker Hub-এ শেয়ার",
+  "pageStart": 51,
+  "pageEnd": 55,
+  "codeCount": 3,
+  "partTitle": "Docker Image ও Dockerfile",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি দারুণ অপটিমাইজড একটা ইমেজ তৈরি করে ফেলেছো। এখন সেটা টিমমেটদের সাথে শেয়ার করবে বা ক্লাউড সার্ভারে ডিপ্লয় করবে কীভাবে? ঠিক যেমন আমরা কোড GitHub-এ পুশ করি, তেমনি Docker ইমেজ আমরা পুশ করি **Docker Hub** (বা অন্য কোনো Container Registry)-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১১-ইমেজের-নামের-গঠন-ও-semantic-versioning",
+      "level": 2,
+      "text": "১১.১ ইমেজের নামের গঠন ও Semantic Versioning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker Hub-এ ইমেজ পুশ করতে হলে ইমেজের নাম একটি নির্দিষ্ট ফরম্যাটে ট্যাগ (`tag`) করতে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "[registry-host/]username/repository:tag\n\n  উদাহরণ:\n  rafi123/todo-api:1.2.0\n  │       │        └── ট্যাগ বা ভার্সন (Semantic Version: MAJOR.MINOR.PATCH)\n  │       └─────────── রিপোজিটরি বা অ্যাপের নাম\n  └─────────────────── তোমার Docker Hub ইউজারনেম",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো ট্যাগ না দিলে Docker নিজে থেকে `:latest` ধরে নেয়। কিন্তু প্রোডাকশনে কখনোই শুধু `:latest`-এর ওপর ভরসা করা উচিত নয়!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১১২-ইমেজ-ট্যাগ-লগইন-পুশ-ও-পুল",
+      "level": 2,
+      "text": "১১.২ ইমেজ ট্যাগ, লগইন, পুশ ও পুল"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো তোমার Docker Hub ইউজারনেম `rafi123`। প্রথমে লোকাল ইমেজটিকে নতুন নামে ট্যাগ করে তারপর পুশ করতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "# ১. লোকাল ইমেজগুলো দেখো\ndocker images\n\n# ২. বিদ্যমান ইমেজকে Docker Hub ফরম্যাটে ট্যাগ দাও\ndocker tag myapp:1.0 rafi123/myapp:1.0.0\ndocker tag myapp:1.0 rafi123/myapp:latest\n\n# ৩. Docker Hub অ্যাকাউন্টে লগইন করো\ndocker login\n\n# ৪. ইমেজ Docker Hub-এ আপলোড (push) করো\ndocker push rafi123/myapp:1.0.0\ndocker push rafi123/myapp:latest\n\n# ৫. অন্য যেকোনো সার্ভার থেকে ইমেজ ডাউনলোড (pull) করো\ndocker pull rafi123/myapp:1.0.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১১৩-পুরনো-ও-অপ্রয়োজনীয়-ইমেজ-পরিষ্কার-করা-rmi-p",
+      "level": 2,
+      "text": "১১.৩ পুরনো ও অপ্রয়োজনীয় ইমেজ পরিষ্কার করা (`rmi`, `prune`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "বারবার বিল্ড করতে থাকলে তোমার ডিস্কে অনেক অব্যবহৃত ও `<none>` (dangling) ইমেজ জমে যাবে। নিচের কমান্ডগুলো দিয়ে সহজেই ডিস্ক খালি রাখতে পারবে:"
+    },
+    {
+      "type": "code",
+      "code": "# নির্দিষ্ট ইমেজ ডিলিট করো\ndocker rmi myapp:1.0\n\n# কোনো ট্যাগ নেই এমন অব্যবহৃত (dangling) ইমেজগুলো মুছো\ndocker image prune -f\n\n# পুরো সিস্টেমে Docker কতটুকু ডিস্ক স্পেস নিয়েছে দেখো\ndocker system df\n\n# সব বন্ধ কন্টেইনার, অব্যবহৃত নেটওয়ার্ক ও dangling ইমেজ একসাথে পরিষ্কার করো\ndocker system prune",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `:latest` ট্যাগের ফাঁদ!",
+      "content": [
+        "অনেকে ভাবেন `:latest` মানে স্বয়ংক্রিয়ভাবে সবসময় নতুন ভার্সন—আসলে তা নয়! এটি শুধু একটি সাধারণ লেবেল। প্রোডাকশনে `:latest` ব্যবহার করলে আজ এক ভার্সন আর কাল অন্য ভার্সন চলতে পারে, ফলে রোলব্যাক করা অসম্ভব হয়ে পড়ে। সবসময় নির্দিষ্ট ভার্সন (`1.2.0`) বা Git Commit SHA (`sha-a1b2c3d`) ট্যাগ ব্যবহার করো!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: পাসওয়ার্ডের বদলে Personal Access Token ব্যবহার করো",
+      "content": [
+        "Docker Hub-এ `docker login` করার সময় মূল অ্যাকাউন্ট পাসওয়ার্ডের বদলে Docker Hub Settings থেকে একটি **Personal Access Token (PAT)** তৈরি করে সেটি ব্যবহার করা অনেক বেশি নিরাপদ (বিশেষ করে CI/CD-তে)।"
+      ]
+    }
+  ]
+}

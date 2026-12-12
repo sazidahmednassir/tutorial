@@ -1,0 +1,112 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৭",
+  "title": "প্রোডাকশন সিকিউরিটি ও Best Practices",
+  "pageStart": 81,
+  "pageEnd": 85,
+  "codeCount": 2,
+  "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার অ্যাপ এখন কন্টেইনারে দারুণ চলছে! কিন্তু লোকাল মেশিনে চলা আর **প্রোডাকশন সার্ভারে নিরাপদে চলা** এক কথা নয়। ছোট একটি অসাবধানতা—যেমন `root` ইউজার দিয়ে কন্টেইনার চালানো বা ইমেজের ভেতর `.env` ঢুকিয়ে ফেলা—বড় ধরনের সিকিউরিটি বিপর্যয় ঘটাতে পারে। চলো প্রোডাকশন-রেডি Docker চেকলিস্টটা আয়ত্ত করি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭১-কখনোই-root-ইউজার-হিসেবে-অ্যাপ-চালিও-না-user",
+      "level": 2,
+      "text": "১৭.১ কখনোই `root` ইউজার হিসেবে অ্যাপ চালিও না (`USER`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডিফল্টভাবে Docker কন্টেইনারের ভেতর প্রসেসগুলো `root` (UID 0) হিসেবে চলে। কোনো হ্যাকার যদি তোমার অ্যাপের দুর্বলতা কাজে লাগিয়ে কন্টেইনারের ভেতর শেল অ্যাক্সেস পায়, তবে সে `root` অধিকার পেয়ে যাবে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান খুবই সহজ: অফিসিয়াল `node` ইমেজে আগে থেকেই একটি নন-রুট `node` ইউজার তৈরি করা থাকে। ফাইল কপি করার সময় `--chown=node:node` দিয়ে শেষে `USER node` সেট করে দাও:"
+    },
+    {
+      "type": "code",
+      "code": "FROM node:20.18-alpine3.20\n\nWORKDIR /app\nENV NODE_ENV=production\n\n# নন-রুট ইউজারের মালিকানায় ফাইল কপি করো\nCOPY --chown=node:node package*.json ./\nRUN npm ci --omit=dev\n\nCOPY --chown=node:node . .\n\n# রুট ছেড়ে সাধারণ node ইউজারে সুইচ করো\nUSER node\n\nEXPOSE 3000\n\n# কন্টেইনার সুস্থ আছে কিনা Docker নিজেই চেক করবে\nHEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3   CMD wget -qO- http://localhost:3000/health || exit 1\n\nCMD [\"node\", \"server.js\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৭২-প্রোডাকশন-সিকিউরিটি-ও-অপটিমাইজেশন-চেকলিস্ট",
+      "level": 2,
+      "text": "১৭.২ প্রোডাকশন সিকিউরিটি ও অপটিমাইজেশন চেকলিস্ট"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নিয়ম",
+        "খারাপ অভ্যাস",
+        "প্রোডাকশন Best Practice"
+      ],
+      "rows": [
+        [
+          "বেস ইমেজ ভার্সন পিন করা",
+          "`FROM node:latest`",
+          "`FROM node:20.18-alpine3.20` (নির্দিষ্ট ভার্সন বা SHA256 ডাইজেস্ট)"
+        ],
+        [
+          "নন-রুট ইউজার",
+          "ডিফল্ট `root` ইউজার ব্যবহার",
+          "`USER node` বা নিজস্ব `adduser -S appuser` তৈরি করে ব্যবহার"
+        ],
+        [
+          "সিক্রেট ও `.env`",
+          "`COPY .env .` বা `ENV API_KEY=xyz`",
+          "রানটাইমে এনভায়রনমেন্ট বা Docker Secrets দিয়ে ইনজেক্ট করা; `.dockerignore`-এ `.env` রাখা"
+        ],
+        [
+          "ইমেজ সাইজ ও টুল",
+          "পুরো Debian + devDependencies",
+          "Multi-Stage Build + Alpine/Slim বা Distroless ইমেজ"
+        ],
+        [
+          "হেলথ চেক ও রিসোর্স লিমিট",
+          "কোনো লিমিট বা হেলথচেক নেই",
+          "`HEALTHCHECK` + Compose/Run-এ `--memory` ও `--cpus` লিমিট সেট করা"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭৩-ভালনারেবিলিটি-স্ক্যানিং-ও-রিসোর্স-লিমিট",
+      "level": 2,
+      "text": "১৭.৩ ভালনারেবিলিটি স্ক্যানিং ও রিসোর্স লিমিট"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রোডাকশনে কোনো ইমেজ ডিপ্লয় করার আগে তার ভেতর পরিচিত কোনো সিকিউরিটি বাগ (CVE) আছে কিনা **Docker Scout** (বা Trivy) দিয়ে স্ক্যান করে নেওয়া দারুণ অভ্যাস:"
+    },
+    {
+      "type": "code",
+      "code": "# Docker Scout দিয়ে ইমেজের সিকিউরিটি ভালনারেবিলিটি দেখো\ndocker scout quickview myapp:1.0\n\n# মেমোরি ও CPU লিমিট এবং Read-Only ফাইলসিস্টেম দিয়ে নিরাপদে কন্টেইনার চালাও\ndocker run -d   --name prod-api   --memory=\"512m\"   --cpus=\"1.0\"   --read-only   --tmpfs /tmp   --restart unless-stopped   -p 3000:3000   myapp:1.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: একবার ইমেজে সিক্রেট ঢুকলে পরের লেয়ারে `rm` করলেও মুছে যায় না!",
+      "content": [
+        "তুমি যদি কোনো লেয়ারে `.env` বা SSH Key কপি করে পরের `RUN rm .env` দিয়ে মুছে দাও, তবুও আগের ইমেজ লেয়ারে সেই ফাইলটা থেকেই যায় এবং যে কেউ `docker save` বা `docker history` দিয়ে তা বের করে ফেলতে পারবে! তাই সিক্রেট কখনোই `Dockerfile`-এ কপি কোরো না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ক্লাউডে `--read-only` ফ্ল্যাগ দারুণ সুরক্ষা দেয়",
+      "content": [
+        "`--read-only` দিয়ে কন্টেইনার চালালে হ্যাকার ভেতরে ঢুকলেও কোনো ম্যালওয়্যার ফাইল রাইট করতে পারবে না! শুধু অস্থায়ী ফাইলের জন্য `--tmpfs /tmp` খোলা রাখলেই বেশিরভাগ ওয়েব অ্যাপ নির্বিঘ্নে চলে।"
+      ]
+    }
+  ]
+}

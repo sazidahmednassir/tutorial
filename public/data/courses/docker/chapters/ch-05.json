@@ -1,0 +1,115 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-2",
+  "label": "অধ্যায় ৫",
+  "title": "কন্টেইনার তালিকা, স্টপ, রিস্টার্ট ও রিমুভ",
+  "pageStart": 21,
+  "pageEnd": 25,
+  "codeCount": 4,
+  "partTitle": "কন্টেইনার ম্যানেজমেন্ট",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনার চালু করতে তো শিখলে, কিন্তু সেগুলো থামানো, আবার চালু করা আর অপ্রয়োজনীয় কন্টেইনার পরিষ্কার না করলে কিছুদিন পর তোমার ডিস্ক ভরে যাবে! এই অধ্যায়ে আমরা কন্টেইনারের সম্পূর্ণ **লাইফসাইকেল (Lifecycle)** নিয়ন্ত্রণ করা শিখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৫১-কন্টেইনারের-তালিকা-দেখা-docker-ps",
+      "level": 2,
+      "text": "৫.১ কন্টেইনারের তালিকা দেখা (`docker ps`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`docker ps` (Process Status) দিয়ে বর্তমানে কোন কোন কন্টেইনার চলছে তা দেখা যায়। তবে বন্ধ হয়ে যাওয়া কন্টেইনারগুলো দেখতে `-a` (`--all`) ফ্ল্যাগ যোগ করতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "# শুধু চলমান কন্টেইনারগুলো দেখো\ndocker ps\n\n# চালু ও বন্ধ—সব কন্টেইনার দেখো\ndocker ps -a\n\n# শুধু কন্টেইনার ID গুলো দেখো (স্ক্রিপ্টে খুব কাজে লাগে)\ndocker ps -aq\n\n# কাস্টম কলাম ফরম্যাটে পরিষ্কার তালিকা দেখো\ndocker ps -a --format \"table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৫২-কন্টেইনার-থামানো-stop-বনাম-kill",
+      "level": 2,
+      "text": "৫.২ কন্টেইনার থামানো: `stop` বনাম `kill`"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা চলমান কন্টেইনার বন্ধ করার দুটি উপায় আছে—ভদ্রভাবে (`stop`) এবং জোর করে (`kill`)। Linux-এর সিগন্যাল সিস্টেমের ওপর ভিত্তি করে এরা কাজ করে:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "কমান্ড",
+        "কোন সিগন্যাল পাঠায়?",
+        "ভেতরে কী ঘটে?"
+      ],
+      "rows": [
+        [
+          "`docker stop my-web`",
+          "`SIGTERM` → (১০ সেকেন্ড পর) `SIGKILL`",
+          "অ্যাপকে গুছিয়ে বন্ধ হওয়ার (ডাটাবেস কানেকশন ক্লোজ, ফাইল সেভ) ১০ সেকেন্ড সময় দেয়; না থামলে জোর করে বন্ধ করে"
+        ],
+        [
+          "`docker kill my-web`",
+          "সরাসরি `SIGKILL`",
+          "কোনো সময় না দিয়ে মুহূর্তের মধ্যে প্রসেসটি মেরে ফেলে (ডেটা করাপ্ট হওয়ার ঝুঁকি থাকে)"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "# ভদ্রভাবে কন্টেইনার থামাও (প্রস্তাবিত)\ndocker stop my-web\n\n# কাস্টম টাইমআউট (যেমন ৫ সেকেন্ড) দিয়ে থামাও\ndocker stop -t 5 my-web\n\n# থামানো কন্টেইনার আবার চালু করো\ndocker start my-web\n\n# এক কমান্ডে রিস্টার্ট করো\ndocker restart my-web\n\n# কন্টেইনার হ্যাং হয়ে গেলে জোর করে বন্ধ করো\ndocker kill web-two",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৫৩-কন্টেইনার-রিমুভ-ও-ক্লিনআপ-rm-rm-prune",
+      "level": 2,
+      "text": "৫.৩ কন্টেইনার রিমুভ ও ক্লিনআপ (`rm`, `--rm`, `prune`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা কন্টেইনার `stop` করলে সেটি শুধু থেমে থাকে—ডিলিট হয় না! `docker ps -a` চালালে দেখবে সেটি `Exited` অবস্থায় পড়ে আছে এবং তার নামটি (`my-web`) এখনো দখল করে আছে।"
+    },
+    {
+      "type": "code",
+      "code": "# থামানো কন্টেইনার ডিলিট করো\ndocker rm my-web\n\n# চলমান কন্টেইনারকে এক কমান্ডে জোর করে (force) ডিলিট করো\ndocker rm -f web-two\n\n# সব বন্ধ (stopped) কন্টেইনার একসাথে পরিষ্কার করো\ndocker container prune -f\n\n# একবার চালানোর পর অটো-ডিলিট হবে এমন অস্থায়ী কন্টেইনার\ndocker run --rm alpine echo \"কাজ শেষেই আমি নিজে মুছে যাব!\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৫৪-কন্টেইনার-লাইফসাইকেল-ডায়াগ্রাম",
+      "level": 2,
+      "text": "৫.৪ কন্টেইনার লাইফসাইকেল ডায়াগ্রাম"
+    },
+    {
+      "type": "code",
+      "code": "docker create ──▶ [ Created ] ──▶ docker start ──▶ [ Running ]\n                                                        │   ▲\n                       docker run (একসাথে create+start)  │   │ docker unpause\n                                                        ▼   │\n                                                    [ Paused ]\n                                                        │\n                     docker stop / kill / exit ◀────────┘\n                                │\n                                ▼\n                           [ Exited ] ──▶ docker rm ──▶ (মুছে গেল)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একবার ব্যবহারের কন্টেইনারে সবসময় `--rm` দাও",
+      "content": [
+        "কোনো ছোট টেস্ট বা কমান্ড চালানোর জন্য কন্টেইনার চালালে `docker run --rm ...` ব্যবহার করার অভ্যাস করো। এতে `docker ps -a` কখনোই ডজনখানেক মৃত কন্টেইনারে ভরে উঠবে না!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: নাম ইতিমধ্যেই ব্যবহৃত (`Conflict. The container name is already in use`)",
+      "content": [
+        "তুমি যদি `my-web` থামিয়ে আবার `docker run --name my-web ...` চালাও, Docker এরর দেবে কারণ পুরনো বন্ধ কন্টেইনারটি এখনো আছে। আগে `docker rm my-web` দিয়ে মুছে ফেলো, অথবা পুরনোটিকেই `docker start my-web` দিয়ে চালু করো।"
+      ]
+    }
+  ]
+}

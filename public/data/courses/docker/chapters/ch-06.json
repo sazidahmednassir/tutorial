@@ -1,0 +1,107 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "ইন্টারঅ্যাক্টিভ মোড, exec ও লগস",
+  "pageStart": 26,
+  "pageEnd": 30,
+  "codeCount": 4,
+  "partTitle": "কন্টেইনার ম্যানেজমেন্ট",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনার চলছে, কিন্তু কোনো কারণে অ্যাপটা ঠিকমতো কাজ করছে না! তখন তোমার দরকার হবে কন্টেইনারের **ভেতরে ঢুকে দেখা**, তার **লগস পড়া**, আর সে কতটুকু **CPU/RAM** খাচ্ছে তা চেক করা। এই অধ্যায়ে আমরা Docker ডিবাগিংয়ের সবচেয়ে শক্তিশালী চারটি টুল শিখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৬১-ইন্টারঅ্যাক্টিভ-মোডে-কন্টেইনার-চালানো-it",
+      "level": 2,
+      "text": "৬.১ ইন্টারঅ্যাক্টিভ মোডে কন্টেইনার চালানো (`-it`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি যদি একটা ফ্রেশ Ubuntu বা Alpine Linux শেলের ভেতর ঢুকে কাজ করতে চাও, তবে `-i` (interactive — stdin খোলা রাখে) এবং `-t` (pseudo-TTY — টার্মিনাল ইন্টারফেস দেয়) একসাথে `-it` হিসেবে ব্যবহার করবে:"
+    },
+    {
+      "type": "code",
+      "code": "# ফ্রেশ Ubuntu কন্টেইনারের bash শেলে ঢোকো (বের হলেই কন্টেইনার মুছে যাবে)\ndocker run -it --rm ubuntu bash\n\n# হালকা Alpine Linux-এ (এখানে bash নেই, sh ব্যবহার করতে হয়)\ndocker run -it --rm alpine sh",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনারের ভেতরে ঢোকার পর তুমি যেকোনো Linux কমান্ড (`ls`, `cat /etc/os-release`, `apt update`) চালাতে পারবে। বের হয়ে আসতে শুধু `exit` লিখো বা `Ctrl+D` চাপো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৬২-চলমান-কন্টেইনারের-ভেতর-ঢোকা-docker-exec-it",
+      "level": 2,
+      "text": "৬.২ চলমান কন্টেইনারের ভেতর ঢোকা (`docker exec -it`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো তোমার `my-web` (NGINX) কন্টেইনারটা ব্যাকগ্রাউন্ডে আগে থেকেই চলছে। তুমি নতুন কন্টেইনার না বানিয়ে ওই চলমান কন্টেইনারের ভেতর ঢুকে ফাইল বা কনফিগ দেখতে চাও। এর জন্য `docker exec` হলো সুপারপাওয়ার!"
+    },
+    {
+      "type": "code",
+      "code": "# প্রথমে একটি NGINX কন্টেইনার চালু করি\ndocker run -d --name my-web -p 8080:80 nginx\n\n# চলমান কন্টেইনারের ভেতরে নতুন একটি bash শেল চালু করো\ndocker exec -it my-web bash\n\n# শেল না খুলেও সরাসরি ভেতরে একটি কমান্ড চালানো যায়\ndocker exec my-web ls -la /usr/share/nginx/html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল রাখো: `docker exec` দিয়ে ঢুকে `exit` করলে শুধু তোমার শেল বন্ধ হবে—মূল NGINX কন্টেইনারটি আগের মতোই ব্যাকগ্রাউন্ডে চলতে থাকবে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৬৩-কন্টেইনারের-লগস-দেখা-docker-logs",
+      "level": 2,
+      "text": "৬.৩ কন্টেইনারের লগস দেখা (`docker logs`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো কন্টেইনার ক্র্যাশ করলে বা API এরর দিলে প্রথম কাজ হলো তার লগস (`stdout` এবং `stderr`) চেক করা।"
+    },
+    {
+      "type": "code",
+      "code": "# কন্টেইনারের সব লগ দেখো\ndocker logs my-web\n\n# রিয়েল-টাইমে (live) নতুন লগ দেখতে থাকো (বের হতে Ctrl+C)\ndocker logs -f my-web\n\n# শেষ ২০ লাইনের লগ টাইমস্ট্যাম্পসহ দেখো\ndocker logs --tail 20 -t my-web\n\n# শেষ ১০ মিনিটের লগ দেখো\ndocker logs --since 10m my-web",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৬৪-গভীর-তদন্ত-ও-রিসোর্স-মনিটরিং-inspect-stats-to",
+      "level": 2,
+      "text": "৬.৪ গভীর তদন্ত ও রিসোর্স মনিটরিং (`inspect`, `stats`, `top`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনারের IP অ্যাড্রেস, এনভায়রনমেন্ট ভেরিয়েবল, মাউন্ট করা ভলিউম কিংবা রিয়েল-টাইম RAM/CPU খরচ জানতে নিচের কমান্ডগুলো অসাধারণ কাজের:"
+    },
+    {
+      "type": "code",
+      "code": "# কন্টেইনারের সম্পূর্ণ JSON মেটাডেটা দেখো\ndocker inspect my-web\n\n# শুধু কন্টেইনারের IP অ্যাড্রেস বের করে আনো\ndocker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' my-web\n\n# সব চলমান কন্টেইনারের লাইভ CPU, RAM ও Network ব্যবহার দেখো\ndocker stats --no-stream\n\n# কন্টেইনারের ভেতর কোন কোন প্রসেস চলছে দেখো\ndocker top my-web",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: Alpine ইমেজে `bash` না পেলে `sh` ব্যবহার করো",
+      "content": [
+        "অনেক মিনিমাল ইমেজে (বিশেষ করে `alpine`-ভিত্তিক ইমেজে) সাইজ কমানোর জন্য `bash` ইনস্টল করা থাকে না। তখন `docker exec -it my-app bash` এরর দিলে ঘাবড়ে যেও না—স্রেফ `docker exec -it my-app sh` চালাও!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: কন্টেইনার চালু করার সাথে সাথেই `Exited (0)` হয়ে যাচ্ছে কেন?",
+      "content": [
+        "একটি কন্টেইনার ততক্ষণই জীবিত থাকে যতক্ষণ তার মূল প্রসেস (PID 1) চালু থাকে। `docker run ubuntu` চালালে কোনো কমান্ড না থাকায় `bash` কোনো ইনপুট না পেয়েই সাথে সাথে বন্ধ হয়ে যায়! এজন্যই শেল ধরে রাখতে `-it` দিতে হয়, আর ওয়েব সার্ভারে `nginx -g \"daemon off;\"`-এর মতো ফোরগ্রাউন্ড প্রসেস চলে।"
+      ]
+    }
+  ]
+}

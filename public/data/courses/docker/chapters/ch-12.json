@@ -1,0 +1,91 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-4",
+  "label": "অধ্যায় ১২",
+  "title": "Bind Mounts ও লাইভ-রিলোড ডেভেলপমেন্ট",
+  "pageStart": 56,
+  "pageEnd": 60,
+  "codeCount": 3,
+  "partTitle": "ডেটা পার্সিস্টেন্স ও নেটওয়ার্কিং",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কন্টেইনার নিয়ে কাজ করতে গিয়ে তুমি খুব দ্রুতই একটা বাস্তব সমস্যার মুখোমুখি হবে: কোডে একটা ছোট্ট পরিবর্তন করলে কি প্রতিবার `docker build` আর `docker run` আবার চালাতে হবে? আর তার চেয়েও বড় কথা—একটা কন্টেইনার `docker rm` করে ডিলিট করলে তার ভেতরে তৈরি হওয়া **সব ডেটাও চিরতরে মুছে যায়**!"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ কন্টেইনারের নিজস্ব ফাইল সিস্টেম **ক্ষণস্থায়ী (Ephemeral)**। এই সমস্যার প্রথম সমাধান হলো **Bind Mounts**, যা ডেভেলপমেন্টের সময় তোমার লোকাল ফোল্ডারকে সরাসরি কন্টেইনারের ভেতর যুক্ত করে দেয়!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১২১-bind-mount-কী-এবং-কীভাবে-কাজ-করে",
+      "level": 2,
+      "text": "১২.১ Bind Mount কী এবং কীভাবে কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bind Mount হলো তোমার হোস্ট মেশিনের একটি নির্দিষ্ট ফোল্ডার (যেমন তোমার প্রজেক্ট কোড) এবং কন্টেইনারের একটি ফোল্ডারের মধ্যে **সরাসরি দ্বিমুখী সংযোগ**। তুমি VS Code-এ কোড সেভ করলে সেটি সাথে সাথে কন্টেইনারের ভেতরেও আপডেট হয়ে যায়—কোনো রিবিল্ড ছাড়াই!"
+    },
+    {
+      "type": "code",
+      "code": "হোস্ট মেশিন (তোমার ল্যাপটপ)                 Docker কন্টেইনার\n  /home/rafi/my-app/               <=====>    /app/\n   ├── server.js (এডিট করলেই!)                 ├── server.js (সাথে সাথে আপডেট!)\n   └── package.json                           └── package.json",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১২২-v-ফ্ল্যাগ-দিয়ে-bind-mount-ও-node_modules-ট্",
+      "level": 2,
+      "text": "১২.২ `-v` ফ্ল্যাগ দিয়ে Bind Mount ও `node_modules` ট্রিক"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node.js বা React ডেভেলপমেন্টে Bind Mount ব্যবহার করার সময় একটি বিখ্যাত ট্রিক মনে রাখতে হয়—**Anonymous Volume দিয়ে `node_modules` বাঁচানো**।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি যদি `-v \"$(pwd):/app\"` চালাও, তবে হোস্টের ফোল্ডার কন্টেইনারের পুরো `/app`-কে ঢেকে দেবে। হোস্টে যদি `node_modules` না থাকে (বা অন্য OS-এর থাকে), তবে কন্টেইনারের ভেতরে বিল্ডের সময় ইনস্টল করা `node_modules` হারিয়ে যাবে! সমাধান হলো সাথে `-v /app/node_modules` যোগ করা:"
+    },
+    {
+      "type": "code",
+      "code": "# বর্তমান প্রজেক্ট ফোল্ডারকে কন্টেইনারের /app-এ Bind Mount করো\n# এবং কন্টেইনারের /app/node_modules-কে সুরক্ষিত রাখো\ndocker run -d   --name dev-api   -p 3000:3000   -v \"$(pwd):/app\"   -v /app/node_modules   myapp:dev\n\n# শুধু পড়ার জন্য (Read-Only Bind Mount — NGINX স্ট্যাটিক ফাইলের জন্য দারুণ)\ndocker run -d   --name static-site   -p 8080:80   -v \"$(pwd)/public:/usr/share/nginx/html:ro\"   nginx:1.27-alpine",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১২৩-আধুনিক-ও-স্পষ্ট-mount-সিনট্যাক্স",
+      "level": 2,
+      "text": "১২.৩ আধুনিক ও স্পষ্ট `--mount` সিনট্যাক্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "`-v` ছোট ও জনপ্রিয় হলেও, নতুন এবং বড় প্রজেক্টে `--mount` ফ্ল্যাগটি বেশি স্পষ্ট ও সহজে পড়া যায় (এবং হোস্ট পাথ না থাকলে নীরবে খালি ফোল্ডার না বানিয়ে স্পষ্ট এরর দেয়):"
+    },
+    {
+      "type": "code",
+      "code": "# --mount সিনট্যাক্স দিয়ে Bind Mount (Read-Only)\ndocker run -d   --name static-site-v2   -p 8081:80   --mount type=bind,source=\"$(pwd)/public\",target=/usr/share/nginx/html,readonly   nginx:1.27-alpine",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: লাইভ-রিলোডের জন্য `nodemon` বা `node --watch` ব্যবহার করো",
+      "content": [
+        "Bind Mount শুধু ফাইল আপডেট করে; Node সার্ভার রিস্টার্ট করতে ডেভ ইমেজে `CMD [\"node\", \"--watch\", \"server.js\"]` বা `nodemon` ব্যবহার করো। তাহলে কোড সেভ করলেই ১ সেকেন্ডে সার্ভার অটো রিস্টার্ট হবে!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: প্রোডাকশনে কখনোই সোর্স কোডের জন্য Bind Mount ব্যবহার কোরো না",
+      "content": [
+        "Bind Mount ডেভেলপমেন্টের জন্য অসাধারণ, কিন্তু প্রোডাকশনে কোড সবসময় ইমেজের ভেতরেই (`COPY`) প্যাক করা থাকা উচিত, যাতে ইমেজটি সম্পূর্ণ স্বয়ংসম্পূর্ণ (self-contained) ও পোর্টেবল হয়।"
+      ]
+    }
+  ]
+}

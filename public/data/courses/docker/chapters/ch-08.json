@@ -1,0 +1,118 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-3",
+  "label": "অধ্যায় ৮",
+  "title": "ইমেজ লেয়ার, ক্যাশিং ও .dockerignore",
+  "pageStart": 36,
+  "pageEnd": 40,
+  "codeCount": 3,
+  "partTitle": "Docker Image ও Dockerfile",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি হয়তো খেয়াল করেছো—আগের অধ্যায়ে আমরা একসাথে `COPY . .` না লিখে, আগে `COPY package*.json ./` আর `RUN npm ci` লিখেছি, তারপর `COPY . .` লিখেছি! কেন এই বাড়তি কষ্ট? এর পেছনে লুকিয়ে আছে Docker-এর **Layer Caching** জাদু, যা তোমার বিল্ড টাইম ২ মিনিট থেকে কমিয়ে ২ সেকেন্ডে নামিয়ে আনতে পারে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৮১-docker-image-কীভাবে-লেয়ার-union-fs-দিয়ে-তৈর",
+      "level": 2,
+      "text": "৮.১ Docker Image কীভাবে লেয়ার (Union FS) দিয়ে তৈরি হয়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি Docker Image কোনো একটিমাত্র বিশাল ফাইল নয়—এটি পেঁয়াজের খোসার মতো একাধিক **Read-Only Layer**-এর স্তূপ (Union File System)। Dockerfile-এর প্রতিটি `FROM`, `COPY`, `RUN` নির্দেশনা একটি করে নতুন লেয়ার তৈরি করে।"
+    },
+    {
+      "type": "code",
+      "code": "┌─────────────────────────────────────────┐\n  │ Container Writable Layer (R/W)          │ ◀── কন্টেইনার চালু হলে যোগ হয়\n  ├─────────────────────────────────────────┤\n  │ Layer 4: COPY . .                       │ ◀── কোড বদলালে শুধু এটাই রিবিল্ড হয়!\n  ├─────────────────────────────────────────┤\n  │ Layer 3: RUN npm ci --omit=dev          │ ◀── ক্যাশ থেকে মুহূর্তেই পাওয়া যায়!\n  ├─────────────────────────────────────────┤\n  │ Layer 2: COPY package*.json ./          │ ◀── package.json না বদলালে CACHED\n  ├─────────────────────────────────────────┤\n  │ Layer 1: FROM node:20-alpine            │ ◀── বেস ইমেজ লেয়ার (CACHED)\n  └─────────────────────────────────────────┘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৮২-layer-caching-এর-সোনালি-নিয়ম",
+      "level": 2,
+      "text": "৮.২ Layer Caching-এর সোনালি নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker বিল্ড করার সময় উপর থেকে নিচে প্রতিটি লাইন চেক করে। যদি কোনো লেয়ারে কোনো পরিবর্তন না থাকে, তবে Docker সেটা আবার রান না করে **Cache** থেকে বসিয়ে দেয়। কিন্তু **যেকোনো একটি লেয়ার বদলে গেলে, তার নিচের সব লেয়ারের ক্যাশ বাতিল হয়ে নতুন করে বিল্ড হয়!**"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই সোনালি নিয়ম হলো: **কম পরিবর্তন হয় এমন জিনিস (যেমন `package.json` ও ডিপেন্ডেন্সি) উপরে রাখো, আর ঘনঘন পরিবর্তন হয় এমন জিনিস (যেমন সোর্স কোড) নিচে রাখো।**"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অপটিমাইজড নয় (ধীর বিল্ড)",
+        "অপটিমাইজড (দ্রুত বিল্ড)"
+      ],
+      "rows": [
+        [
+          "`COPY . .` আগে, তারপর `RUN npm ci`",
+          "`COPY package*.json ./` আগে, তারপর `RUN npm ci`, শেষে `COPY . .`"
+        ],
+        [
+          "সোর্স কোডে একটা কমা বদলালেও প্রতিবার পুরো `npm ci` নতুন করে চলবে!",
+          "সোর্স কোড বদলালেও `npm ci` লেয়ার ক্যাশড থাকবে—১ সেকেন্ডেই বিল্ড শেষ!"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৮৩-ইমেজের-লেয়ার-ইতিহাস-দেখা-docker-history",
+      "level": 2,
+      "text": "৮.৩ ইমেজের লেয়ার ইতিহাস দেখা (`docker history`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন লেয়ার কতটুকু জায়গা দখল করেছে তা দেখতে `docker history` খুবই কাজের:"
+    },
+    {
+      "type": "code",
+      "code": "# ইমেজের প্রতিটি লেয়ার ও তার সাইজ দেখো\ndocker history myapp:1.0\n\n# ক্যাশ ছাড়াই একদম শুরু থেকে ফ্রেশ বিল্ড করতে চাইলে\ndocker build --no-cache -t myapp:1.0 .",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৮৪-dockerignore-ফাইল-কেন-অপরিহার্য",
+      "level": 2,
+      "text": "৮.৪ `.dockerignore` ফাইল কেন অপরিহার্য?"
+    },
+    {
+      "type": "paragraph",
+      "text": "`docker build .` চালালে Docker প্রথমে তোমার প্রজেক্ট ফোল্ডারের সবকিছু (Build Context) Daemon-এ পাঠায়। তোমার ফোল্ডারে যদি ৫০০ MB-র `node_modules`, `.git` ফোল্ডার, কিংবা গোপন `.env` ফাইল থাকে, তবে সেগুলোও ইমেজের ভেতর ঢুকে পড়বে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিক `.gitignore`-এর মতোই প্রজেক্টের রুটে একটি `.dockerignore` ফাইল বানাও:"
+    },
+    {
+      "type": "code",
+      "code": "# ডিপেন্ডেন্সি ও বিল্ড আউটপুট (ইমেজের ভেতর ফ্রেশ ইনস্টল হবে)\nnode_modules\nnpm-debug.log\ndist\nbuild\ncoverage\n\n# ভার্সন কন্ট্রোল ও এডিটর ফাইল\n.git\n.gitignore\n.vscode\n.idea\n\n# গোপন কনফিগারেশন ও লোকাল এনভায়রনমেন্ট (কখনোই ইমেজে দিও না!)\n.env\n.env.*\n*.pem\n\n# ডকার ফাইল নিজেই\nDockerfile\ncompose.yaml\n.dockerignore",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `node_modules` কপি হয়ে গেলে OS ক্র্যাশ করতে পারে!",
+      "content": [
+        "তোমার macOS বা Windows-এ ইনস্টল করা `node_modules`-এ থাকা নেটিভ বাইনারিগুলো (যেমন `bcrypt`, `sharp`) Linux কন্টেইনারের ভেতর কাজ করবে না। তাই `.dockerignore`-এ `node_modules` বাদ দেওয়া বাধ্যতামূলক!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই `RUN`-এ ইনস্টল ও ক্লিনআপ করো",
+      "content": [
+        "যদি `apt-get install` চালাও, তবে আলাদা `RUN` লাইনে ক্যাশ ডিলিট করলে সাইজ কমবে না—কারণ আগের লেয়ারে ফাইলটা থেকেই যায়! এক লাইনে লেখো: `RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*`।"
+      ]
+    }
+  ]
+}

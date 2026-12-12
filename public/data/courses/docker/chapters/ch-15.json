@@ -1,0 +1,94 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৫",
+  "title": "Docker Compose পরিচিতি (Multi-Container অ্যাপ)",
+  "pageStart": 71,
+  "pageEnd": 75,
+  "codeCount": 2,
+  "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়গুলোতে আমরা দেখেছি—একটা অ্যাপের জন্য নেটওয়ার্ক বানাও, ভলিউম বানাও, লম্বা `docker run` কমান্ড দিয়ে ডাটাবেস চালাও, তারপর আবার আরেকটা লম্বা কমান্ড দিয়ে API চালাও! অ্যাপে যদি ৪-৫টা সার্ভিস থাকে (Frontend, Backend, Postgres, Redis, Worker), তবে প্রতিদিন এসব কমান্ড হাতে লেখা রীতিমতো দুঃস্বপ্ন!"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সমস্যার চূড়ান্ত জাদুকরী সমাধান হলো **Docker Compose**! একটিমাত্র `compose.yaml` ফাইলে তোমার পুরো অ্যাপ্লিকেশন স্ট্যাকের সব সার্ভিস, নেটওয়ার্ক আর ভলিউম সুন্দর করে লিখে রাখো—এরপর স্রেফ `docker compose up -d` এক কমান্ডেই পুরো শহর জেগে উঠবে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫১-composeyaml-এর-মূল-কাঠামো",
+      "level": 2,
+      "text": "১৫.১ `compose.yaml`-এর মূল কাঠামো"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের রুটে `compose.yaml` (আগে `docker-compose.yml` লেখা হতো, এখন অফিসিয়াল স্ট্যান্ডার্ড হলো `compose.yaml`) তৈরি করো। নিচে একটি Node API + Redis + PostgreSQL স্ট্যাকের পরিষ্কার উদাহরণ দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "services:\n  api:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      NODE_ENV: development\n      DATABASE_URL: postgres://admin:secretpass@db:5432/appdb\n      REDIS_URL: redis://cache:6379\n    depends_on:\n      - db\n      - cache\n    restart: unless-stopped\n\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_USER: admin\n      POSTGRES_PASSWORD: secretpass\n      POSTGRES_DB: appdb\n    volumes:\n      - pg_data:/var/lib/postgresql/data\n\n  cache:\n    image: redis:7-alpine\n\nvolumes:\n  pg_data:",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজার ব্যাপার লক্ষ্য করেছো? আমরা কোনো `networks:` সেকশন না লিখলেও Docker Compose নিজে থেকেই পুরো প্রজেক্টের জন্য একটি **ডিফল্ট User-Defined Bridge Network** বানিয়ে দেয়! ফলে `api` সার্ভিস সরাসরি `db` এবং `cache` নামে অন্য সার্ভিসগুলোর সাথে কথা বলতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৫২-প্রতিদিনের-জরুরি-docker-compose-কমান্ডসমূহ",
+      "level": 2,
+      "text": "১৫.২ প্রতিদিনের জরুরি Docker Compose কমান্ডসমূহ"
+    },
+    {
+      "type": "code",
+      "code": "# সব সার্ভিস বিল্ড ও ব্যাকগ্রাউন্ডে চালু করো\ndocker compose up -d --build\n\n# এই প্রজেক্টের সব কন্টেইনারের বর্তমান অবস্থা দেখো\ndocker compose ps\n\n# সব সার্ভিসের লাইভ লগ একসাথে দেখো (বা নির্দিষ্ট সার্ভিস: docker compose logs -f api)\ndocker compose logs -f\n\n# কোনো সার্ভিসের ভেতরে কমান্ড চালাও\ndocker compose exec api sh\n\n# সব কন্টেইনার থামিয়ে ও নেটওয়ার্ক রিমুভ করে বন্ধ করো (ভলিউম নিরাপদ থাকবে!)\ndocker compose down\n\n# সতর্কতা: ভলিউমসহ (ডাটাবেস ডেটাসহ) সবকিছু মুছে ফেলতে চাইলে\ndocker compose down -v",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৫৩-docker-compose-v1-বনাম-docker-compose-v2",
+      "level": 2,
+      "text": "১৫.৩ `docker-compose` (V1) বনাম `docker compose` (V2)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "পুরনো V1 (`docker-compose`)",
+        "আধুনিক V2 (`docker compose`)"
+      ],
+      "rows": [
+        [
+          "কমান্ড ফরম্যাট",
+          "হাইফেনযুক্ত আলাদা Python বাইনারি",
+          "Docker CLI-এর বিল্ট-ইন Go প্লাগইন (স্পেস দিয়ে)"
+        ],
+        [
+          "ফাইলের নাম",
+          "`docker-compose.yml` + `version: \"3.8\"` লাগত",
+          "`compose.yaml` (শীর্ষে `version:` লেখার দরকার নেই!)"
+        ],
+        [
+          "স্ট্যাটাস",
+          "Deprecated (সাপোর্ট বন্ধ)",
+          "বর্তমান অফিসিয়াল স্ট্যান্ডার্ড"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `depends_on` মানেই ডাটাবেস \"রেডি\" হয়ে গেছে তা নয়!",
+      "content": [
+        "সাধারণ `depends_on: [db]` শুধু নিশ্চিত করে যে `db` কন্টেইনার **চালু হয়েছে**, কিন্তু Postgres ভেতরে কানেকশন নেওয়ার জন্য পুরোপুরি প্রস্তুত (`ready`) হতে আরও ২-৩ সেকেন্ড লাগতে পারে। এজন্য পরের অধ্যায়ে আমরা `healthcheck` + `condition: service_healthy` ব্যবহার করা শিখব!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-3",
+  "label": "অধ্যায় ১০",
+  "title": "Multi-Stage Builds (প্রোডাকশন ইমেজ অপটিমাইজেশন)",
+  "pageStart": 46,
+  "pageEnd": 50,
+  "codeCount": 4,
+  "partTitle": "Docker Image ও Dockerfile",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো তুমি একটা React (Vite) বা TypeScript অ্যাপ বানাচ্ছো। অ্যাপটা বিল্ড (`npm run build`) করার জন্য তোমার দরকার Node.js, TypeScript কম্পাইলার, Vite, ESLint আর শত শত `devDependencies`। কিন্তু বিল্ড হয়ে যাওয়ার পর প্রোডাকশনে চালানোর জন্য কি ওইসব ভারী টুলের কোনো দরকার আছে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একদমই না! React-এর ক্ষেত্রে দরকার শুধু `dist/` ফোল্ডারের স্ট্যাটিক HTML/CSS/JS ফাইল আর একটা হালকা NGINX সার্ভার। **Multi-Stage Builds** দিয়ে তুমি একই `Dockerfile`-এর ভেতর প্রথম ধাপে বিল্ড করে, দ্বিতীয় ধাপে শুধু তৈরি হওয়া আউটপুট ফাইলগুলো কপি করে নিতে পারো!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১০১-multi-stage-build-কীভাবে-কাজ-করে",
+      "level": 2,
+      "text": "১০.১ Multi-Stage Build কীভাবে কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই `Dockerfile`-এ একাধিক `FROM` লাইন লেখা যায়। প্রতিটি `FROM` একটি নতুন স্টেজ শুরু করে। প্রথম স্টেজকে `AS builder` নাম দিয়ে, পরের স্টেজে `COPY --from=builder` দিয়ে শুধু প্রয়োজনীয় ফাইলগুলো নিয়ে আসা হয়—বাকি ভারী সোর্স কোড আর `devDependencies` চূড়ান্ত ইমেজে যায়ই না!"
+    },
+    {
+      "type": "code",
+      "code": "Stage 1: builder (node:20-alpine)           Stage 2: production (nginx:alpine)\n  ┌─────────────────────────────────┐         ┌─────────────────────────────────┐\n  │ npm ci (devDeps সহ ~350 MB)     │         │ শুধু NGINX (~40 MB)             │\n  │ npm run build ──▶ /app/dist     │ ──────▶ │ COPY --from=builder /app/dist   │\n  └─────────────────────────────────┘         └─────────────────────────────────┘\n         (বিল্ড শেষে ফেলে দেওয়া হয়!)                   চূড়ান্ত ইমেজ: মাত্র ~45 MB!",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১০২-উদাহরণ-১-react-vite-nginx-multi-stage-docker",
+      "level": 2,
+      "text": "১০.২ উদাহরণ ১: React / Vite + NGINX Multi-Stage Dockerfile"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রোডাকশনে ফ্রন্টএন্ড অ্যাপ ডিপ্লয় করার জন্য এটি ইন্ডাস্ট্রির সবচেয়ে জনপ্রিয় ও কার্যকর প্যাটার্ন:"
+    },
+    {
+      "type": "code",
+      "code": "# -------- Stage 1: Build Stage --------\nFROM node:20-alpine AS builder\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci\n\nCOPY . .\nRUN npm run build\n\n# -------- Stage 2: Production Stage --------\nFROM nginx:1.27-alpine AS production\n\n# আগের স্টেজ থেকে শুধু বিল্ড করা dist ফোল্ডার কপি করো\nCOPY --from=builder /app/dist /usr/share/nginx/html\n\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১০৩-উদাহরণ-২-typescript-nodejs-api-multi-stage-d",
+      "level": 2,
+      "text": "১০.৩ উদাহরণ ২: TypeScript + Node.js API Multi-Stage Dockerfile"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যাকএন্ড TypeScript অ্যাপের ক্ষেত্রেও একই জাদু খাটে—প্রথম স্টেজে `tsc` চালিয়ে JavaScript বানাও, দ্বিতীয় স্টেজে শুধু প্রোডাকশন ডিপেন্ডেন্সি আর `dist/` রাখো:"
+    },
+    {
+      "type": "code",
+      "code": "# -------- Stage 1: Compile TypeScript --------\nFROM node:20-alpine AS builder\nWORKDIR /app\n\nCOPY package*.json ./\nRUN npm ci\n\nCOPY tsconfig.json ./\nCOPY src ./src\nRUN npm run build\n\n# -------- Stage 2: Minimal Production Runtime --------\nFROM node:20-alpine AS production\nWORKDIR /app\nENV NODE_ENV=production\n\nCOPY package*.json ./\nRUN npm ci --omit=dev\n\n# কম্পাইল করা JavaScript কোড নিয়ে আসো\nCOPY --from=builder /app/dist ./dist\n\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"dist/index.js\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১০৪-সাইজ-তুলনা-single-stage-বনাম-multi-stage",
+      "level": 2,
+      "text": "১০.৪ সাইজ তুলনা: Single-Stage বনাম Multi-Stage"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অ্যাপের ধরন",
+        "Single-Stage ইমেজ",
+        "Multi-Stage ইমেজ",
+        "সাশ্রয়"
+      ],
+      "rows": [
+        [
+          "React / Vite ফ্রন্টএন্ড",
+          "~600 MB – 1.1 GB",
+          "~45 MB (NGINX Alpine)",
+          "প্রায় ৯৫% ছোট!"
+        ],
+        [
+          "TypeScript + Express API",
+          "~450 MB",
+          "~160 MB",
+          "প্রায় ৬৫% ছোট!"
+        ],
+        [
+          "Go / Rust সার্ভার অ্যাপ",
+          "~900 MB",
+          "~15 MB (Alpine বা Scratch)",
+          "প্রায় ৯৮% ছোট!"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "# নির্দিষ্ট কোনো স্টেজ পর্যন্ত বিল্ড করতে চাইলে (--target)\ndocker build --target builder -t myapp:dev-builder .\n\n# পূর্ণাঙ্গ প্রোডাকশন ইমেজ বিল্ড করো\ndocker build -t myapp:prod .",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই Dockerfile দিয়ে Dev আর Prod উভয়ই!",
+      "content": [
+        "`--target builder` ফ্ল্যাগ দিয়ে তুমি লোকাল ডেভেলপমেন্টের সময় শুধু প্রথম স্টেজটি বিল্ড করতে পারো, আর CI/CD পাইপলাইনে পুরো ফাইল বিল্ড করে একদম মিনিমাল প্রোডাকশন ইমেজ তৈরি করতে পারো।"
+      ]
+    }
+  ]
+}
