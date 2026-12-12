@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       const first = visibleResults[0];
       setQuery('');
       setDropdownOpen(false);
-      navigate(`/chapter/${first.slug}`);
+      navigate(`/course/${first.courseId}/${first.slug}`);
     }
   };
 
@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
         <Link to="/" className="navbar-brand">
           <span>জাদুর শহর</span>
-          <span className="brand-badge">JS</span>
+          <span className="brand-badge">DOCS</span>
         </Link>
       </div>
 
@@ -101,16 +101,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             ) : (
               visibleResults.map((entry) => (
                 <Link
-                  key={entry.slug}
-                  to={`/chapter/${entry.slug}`}
+                  key={`${entry.courseId}/${entry.slug}`}
+                  to={`/course/${entry.courseId}/${entry.slug}`}
                   className="search-result-item"
                   onClick={handleSelectResult}
                 >
-                  <span className="search-result-title">
-                    {entry.label === entry.title
-                      ? entry.title
-                      : `${entry.label}: ${entry.title}`}
-                  </span>
+                  <div className="search-result-top">
+                    <span className="search-result-title">
+                      {entry.label === entry.title
+                        ? entry.title
+                        : `${entry.label}: ${entry.title}`}
+                    </span>
+                    <span className="search-course-badge">{entry.courseShortLabel}</span>
+                  </div>
                   <span className="search-result-part">{entry.partTitle}</span>
                 </Link>
               ))

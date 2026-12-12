@@ -3,6 +3,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-markup';
 import 'prismjs/components/prism-css';
 import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-bash';
 import type { CodeLanguage, RuntimeKind } from '../types/content';
 
 export interface TryItPayload {
@@ -23,8 +24,14 @@ const RUNTIME_BADGES: Record<RuntimeKind, { label: string; className: string }> 
   browser: { label: '🌐 Browser', className: 'runtime-browser' },
   node: { label: '🟢 Node', className: 'runtime-node' },
   both: { label: '⚡ Both', className: 'runtime-both' },
-  terminal: { label: '💻 Terminal', className: 'runtime-terminal' },
+  terminal: { label: '💻 Terminal', className: 'runtime-terminal runtime-badge--terminal' },
 };
+
+const RUNNABLE_LANGUAGES: ReadonlySet<CodeLanguage> = new Set([
+  'javascript',
+  'html',
+  'css',
+]);
 
 function escapeHtml(raw: string): string {
   return raw
@@ -37,6 +44,7 @@ function getPrismLanguage(language: CodeLanguage): string {
   if (language === 'html') return 'markup';
   if (language === 'css') return 'css';
   if (language === 'javascript') return 'javascript';
+  if (language === 'bash') return 'bash';
   return 'text';
 }
 
@@ -71,7 +79,9 @@ export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
     return Prism.highlight(code, grammar, prismLang);
   }, [code, prismLang]);
 
-  const badge = RUNTIME_BADGES[runtime];
+  const isTerminal = runtime === 'terminal' || language === 'bash';
+  const badge = isTerminal ? RUNTIME_BADGES.terminal : RUNTIME_BADGES[runtime];
+  const isRunnable = runtime !== 'terminal' && RUNNABLE_LANGUAGES.has(language);
 
   const handleCopy = async () => {
     try {
@@ -113,15 +123,17 @@ export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
         </pre>
       </div>
 
-      <div className="code-card-footer">
-        <button
-          type="button"
-          className="w3-btn try-it-btn"
-          onClick={() => onTryIt({ code, language, runtime })}
-        >
-          নিজে চালিয়ে দেখো (Try it Yourself) »
-        </button>
-      </div>
+      {isRunnable && (
+        <div className="code-card-footer">
+          <button
+            type="button"
+            className="w3-btn try-it-btn"
+            onClick={() => onTryIt({ code, language, runtime })}
+          >
+            নিজে চালিয়ে দেখো (Try it Yourself) »
+          </button>
+        </div>
+      )}
     </section>
   );
 };
