@@ -1,0 +1,137 @@
+{
+  "id": "ch-01",
+  "slug": "ch-01",
+  "partId": "part-1",
+  "label": "অধ্যায় ১",
+  "title": "TypeScript পরিচিতি (Introduction)",
+  "pageStart": 1,
+  "pageEnd": 5,
+  "codeCount": 1,
+  "partTitle": "শুরু করা",
+  "prevSlug": null,
+  "nextSlug": "ch-02",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি যদি আগে JavaScript শিখে থাকো, তবে জানো JavaScript কতটা স্বাধীন আর মজার ভাষা। কিন্তু প্রজেক্ট যখন বড় হতে শুরু করে, তখন সেই স্বাধীনতাই অনেক সময় বড় বিপদ ডেকে আনে। একটা ভ্যারিয়েবলে `number` রাখার কথা ছিল, ভুলে `string` ঢুকে গেল—অথবা কোনো অবজেক্টের নামের বানান ভুল হলো (`user.nmae`)—JavaScript কোড লেখার সময় কিচ্ছু বলবে না, সরাসরি ব্রাউজারে গিয়ে ক্র্যাশ করবে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিক এই সমস্যার সমাধান নিয়ে এসেছে TypeScript। একে বলতে পারো JavaScript-এর ওপর পরানো এক অদৃশ্য টাইপের বর্ম (Type Armor), যে কোড চালানোর আগেই তোমার সব ভুল ধরে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১-typescript-আসলে-কী",
+      "level": 2,
+      "text": "১.১ TypeScript আসলে কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript হলো Microsoft-এর তৈরি একটি ওপেন-সোর্স প্রোগ্রামিং ভাষা, যা JavaScript-এর একটি সিনট্যাক্টিক সুপারসেট (Syntactic Superset)। সহজ ভাষায়, যেকোনো বৈধ JavaScript কোডই বৈধ TypeScript কোড—শুধু এর সাথে যোগ হয়েছে স্ট্যাটিক টাইপিং (Static Typing)।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "TypeScript-এ আমরা ভ্যারিয়েবল, ফাংশন প্যারামিটার, রিটার্ন ভ্যালু এবং অবজেক্টের নির্দিষ্ট টাইপ বলে দিতে পারি।",
+        "ব্রাউজার বা Node.js সরাসরি TypeScript বোঝে না; তাই TypeScript কম্পাইলার (`tsc`) আমাদের `.ts` ফাইলকে সাধারণ `.js` ফাইলে রূপান্তর (transpile) করে দেয়।",
+        "রানটাইমে কোনো অতিরিক্ত ওজন থাকে না—কম্পাইল হওয়ার পর সব টাইপ অ্যানোটেশন মুছে গিয়ে ঝকঝকে JavaScript তৈরি হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১২-javascript-থাকতে-typescript-কেন-শিখবে",
+      "level": 2,
+      "text": "১.২ JavaScript থাকতে TypeScript কেন শিখবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট স্ক্রিপ্টে JavaScript দারুণ, কিন্তু মাঝারি বা বড় ওয়েব অ্যাপে (React, Next.js, Angular, Node.js ব্যাকএন্ড) TypeScript এখন ইন্ডাস্ট্রি স্ট্যান্ডার্ড। নিচের টেবিলটি দেখলে পার্থক্যটা পরিষ্কার হবে:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "rows": [
+        [
+          "টাইপ চেকিং",
+          "ডায়নামিক (রানটাইমে ধরা পড়ে)",
+          "স্ট্যাটিক (কোড লেখার সময়েই ধরা পড়ে)"
+        ],
+        [
+          "এডিটর অটোকমপ্লিট",
+          "সীমিত",
+          "অসাধারণ IntelliSense ও অটো-সাজেশন"
+        ],
+        [
+          "রিফ্যাক্টরিং",
+          "বড় কোডবেসে ঝুঁকিপূর্ণ",
+          "নিরাপদ—নাম বা টাইপ বদলালে সব জায়গায় সতর্ক করে"
+        ],
+        [
+          "কম্পাইলেশন",
+          "দরকার নেই, সরাসরি চলে",
+          "`tsc` বা বান্ডলার দিয়ে JS-এ কম্পাইল হয়"
+        ],
+        [
+          "টিমওয়ার্ক",
+          "ডকুমেন্টেশন ছাড়া বোঝা কঠিন",
+          "টাইপ নিজেই জীবন্ত ডকুমেন্টেশন হিসেবে কাজ করে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৩-প্রথম-typescript-কোড",
+      "level": 2,
+      "text": "১.৩ প্রথম TypeScript কোড"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের উদাহরণটি দেখো। এখানে আমরা `name` কে `string` এবং `age` কে `number` হিসেবে নির্ধারণ করে দিয়েছি। নিচের \"নিজে চালিয়ে দেখো\" বাটনে ক্লিক করে এখনই রান করে দেখো!"
+    },
+    {
+      "type": "code",
+      "code": "const studentName: string = \"রাফি\";\nconst age: number = 22;\nconst isEnrolled: boolean = true;\n\nfunction greet(name: string, years: number): string {\n  return `স্বাগতম ${name}! তোমার বয়স ${years} বছর।`;\n}\n\nconsole.log(greet(studentName, age));\nconsole.log(\"কোর্সে ভর্তি:\", isEnrolled);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৪-typescript-কীভাবে-javascript-এ-কম্পাইল-হয়",
+      "level": 2,
+      "text": "১.৪ TypeScript কীভাবে JavaScript-এ কম্পাইল হয়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "যখন তুমি `.ts` ফাইলে কোড লেখো, TypeScript কম্পাইলার (`tsc`) দুটি কাজ করে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রথমে সে পুরো কোডের টাইপ চেক করে দেখে কোথাও ভুল টাইপের মান বসানো হয়েছে কিনা।",
+        "সব ঠিক থাকলে, সব `: string`, `: number`, `interface` ইত্যাদি মুছে দিয়ে নিখুঁত JavaScript তৈরি করে, যা যেকোনো ব্রাউজার বা Node.js-এ চলে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ধীরে ধীরে শেখা যায়",
+      "content": [
+        "TypeScript-এ একদিনেই সব জটিল টাইপ শিখতে হয় না। তুমি সাধারণ JavaScript দিয়ে শুরু করে ধীরে ধীরে ভ্যারিয়েবল ও ফাংশনে টাইপ যোগ করতে পারো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: রানটাইমে টাইপ থাকে না",
+      "content": [
+        "মনে রেখো, TypeScript-এর টাইপ চেকিং শুধু কম্পাইল টাইমে কাজ করে। API থেকে আসা অজানা JSON ডেটা রানটাইমে ভুল ফরম্যাটে এলে TypeScript একা তা আটকাতে পারবে না—সেজন্য রানটাইম ভ্যালিডেশনও জানতে হবে।"
+      ]
+    }
+  ]
+}

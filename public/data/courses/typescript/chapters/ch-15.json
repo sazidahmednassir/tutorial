@@ -1,0 +1,102 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৫",
+  "title": "ইউটিলিটি টাইপস (Utility Types)",
+  "pageStart": 71,
+  "pageEnd": 75,
+  "codeCount": 2,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব প্রজেক্টে একই অবজেক্ট টাইপের নানা সংস্করণ লাগে—কখনো সব প্রপার্টি ঐচ্ছিক করতে হয় (Update ফর্মের জন্য), কখনো দু-একটি প্রপার্টি বাদ দিতে হয় (যেমন `password` বাদ দেওয়া), আবার কখনো সব `readonly` করতে হয়। TypeScript-এর বিল্ট-ইন Utility Types এগুলো এক লাইনেই করে দেয়!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫১-সবচেয়ে-জরুরি-utility-types-এর-তালিকা",
+      "level": 2,
+      "text": "১৫.১ সবচেয়ে জরুরি Utility Types-এর তালিকা"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Utility Type",
+        "কাজ কী?"
+      ],
+      "rows": [
+        [
+          "`Partial<T>`",
+          "অবজেক্টের সব প্রপার্টিকে ঐচ্ছিক (`?`) বানায়"
+        ],
+        [
+          "`Required<T>`",
+          "সব ঐচ্ছিক প্রপার্টিকে বাধ্যতামূলক বানায়"
+        ],
+        [
+          "`Readonly<T>`",
+          "সব প্রপার্টিকে অপরিবর্তনীয় (`readonly`) করে"
+        ],
+        [
+          "`Record<K, V>`",
+          "নির্দিষ্ট কী `K` ও মান `V` দিয়ে অবজেক্ট টাইপ বানায়"
+        ],
+        [
+          "`Pick<T, K>`",
+          "শুধু বেছে নেওয়া প্রপার্টিগুলো রেখে নতুন টাইপ বানায়"
+        ],
+        [
+          "`Omit<T, K>`",
+          "নির্দিষ্ট প্রপার্টিগুলো বাদ দিয়ে নতুন টাইপ বানায়"
+        ],
+        [
+          "`Exclude<U, T>`",
+          "ইউনিয়ন টাইপ `U` থেকে `T` বাদ দেয়"
+        ],
+        [
+          "`ReturnType<F>`",
+          "একটি ফাংশন টাইপের রিটার্ন টাইপ বের করে আনে"
+        ],
+        [
+          "`Parameters<F>`",
+          "একটি ফাংশন টাইপের প্যারামিটারগুলোকে টাপল হিসেবে দেয়"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৫২-partial-required-readonly-ও-record",
+      "level": 2,
+      "text": "১৫.২ `Partial`, `Required`, `Readonly` ও `Record`"
+    },
+    {
+      "type": "code",
+      "code": "interface Point {\n  x: number;\n  y?: number;\n}\n\n// Partial: সব প্রপার্টি optional\nconst partPoint: Partial<Point> = { x: 10 };\n\n// Required: y-ও এখন বাধ্যতামূলক\nconst fullPoint: Required<Point> = { x: 10, y: 20 };\n\n// Readonly: পরে পরিবর্তন করা যাবে না\nconst lockedPoint: Readonly<Point> = { x: 5, y: 8 };\n\n// Record: কী এবং ভ্যালুর ম্যাপ\nconst nameAgeMap: Record<string, number> = {\n  রাকিব: 24,\n  সাদিয়া: 22,\n};\n\nconsole.log(\"Partial:\", partPoint);\nconsole.log(\"Required:\", fullPoint);\nconsole.log(\"Readonly:\", lockedPoint);\nconsole.log(\"Record:\", nameAgeMap);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৫৩-pick-omit-exclude-returntype-ও-parameters",
+      "level": 2,
+      "text": "১৫.৩ `Pick`, `Omit`, `Exclude`, `ReturnType` ও `Parameters`"
+    },
+    {
+      "type": "code",
+      "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  password: string;\n}\n\n// শুধু name ও email বেছে নেওয়া\ntype UserPreview = Pick<User, \"name\" | \"email\">;\n\n// password বাদ দিয়ে পাবলিক প্রোফাইল\ntype PublicUser = Omit<User, \"password\">;\n\nconst preview: UserPreview = { name: \"আরিফা\", email: \"arifa@example.com\" };\nconst publicProfile: PublicUser = { id: 1, name: \"আরিফা\", email: \"arifa@example.com\" };\n\n// Exclude: ইউনিয়ন থেকে boolean বাদ\ntype Primitive = string | number | boolean;\nconst valueOnly: Exclude<Primitive, boolean> = \"হ্যালো\";\n\n// ReturnType ও Parameters\ntype PointGenerator = (x: number, y: number) => { x: number; y: number };\nconst generated: ReturnType<PointGenerator> = { x: 15, y: 30 };\nconst params: Parameters<PointGenerator> = [15, 30];\n\nconsole.log(\"Preview:\", preview);\nconsole.log(\"Public:\", publicProfile);\nconsole.log(\"Exclude মান:\", valueOnly);\nconsole.log(\"ReturnType:\", generated, \"| Parameters:\", params);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই টাইপ দুবার লিখবে না (DRY)",
+      "content": [
+        "মূল মডেল (`User`) একবার লিখে বাকি সব ফর্ম, API পেলোড বা রেসপন্স টাইপ `Pick`, `Omit`, `Partial` দিয়ে তৈরি করো—এতে ভবিষ্যতে মূল মডেলে পরিবর্তন আনলে সব জায়গা স্বয়ংক্রিয়ভাবে আপডেট থাকবে।"
+      ]
+    }
+  ]
+}

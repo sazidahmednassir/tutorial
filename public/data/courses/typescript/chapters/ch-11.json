@@ -1,0 +1,75 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "ফাংশন (Functions)",
+  "pageStart": 51,
+  "pageEnd": 55,
+  "codeCount": 3,
+  "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "TypeScript-এ ফাংশনের প্যারামিটার এবং রিটার্ন ভ্যালুর নির্দিষ্ট টাইপ বলে দেওয়া যায়। এতে ফাংশন কল করার সময় ভুল আর্গুমেন্ট পাস করলে বা ভুল টাইপ রিটার্ন করলে সাথে সাথেই ধরা পড়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১১-প্যারামিটার-টাইপ-রিটার্ন-টাইপ-এবং-void",
+      "level": 2,
+      "text": "১১.১ প্যারামিটার টাইপ, রিটার্ন টাইপ এবং `void`"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্যারামিটারের পাশে `: type` এবং ফাংশনের প্রথম বন্ধনী `)`-এর পর `: ReturnType` লিখতে হয়। কোনো ফাংশন যদি কিছুই রিটার্ন না করে, তবে তার রিটার্ন টাইপ হয় `void`।"
+    },
+    {
+      "type": "code",
+      "code": "function multiply(a: number, b: number): number {\n  return a * b;\n}\n\nfunction logGreeting(name: string): void {\n  console.log(`শুভ সকাল, ${name}!`);\n}\n\nconsole.log(\"গুণফল:\", multiply(7, 8));\nlogGreeting(\"ফাহিম\");",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১১২-optional-default-ও-named-প্যারামিটার",
+      "level": 2,
+      "text": "১১.২ Optional (`?`), Default ও Named প্যারামিটার"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো প্যারামিটার ঐচ্ছিক করতে `?` চিহ্ন, ডিফল্ট মান দিতে `=` চিহ্ন এবং অবজেক্ট ডিস্ট্রাকচারিং দিয়ে Named প্যারামিটার লেখা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "// Optional প্যারামিটার (c?: number)\nfunction add(a: number, b: number, c?: number): number {\n  return a + b + (c || 0);\n}\n\n// Default প্যারামিটার (exponent: number = 2)\nfunction pow(base: number, exponent: number = 2): number {\n  return base ** exponent;\n}\n\n// Named Object প্যারামিটার\nfunction divide({ dividend, divisor }: { dividend: number; divisor: number }): number {\n  return dividend / divisor;\n}\n\nconsole.log(\"যোগ (২টি):\", add(5, 10), \"| যোগ (৩টি):\", add(5, 10, 15));\nconsole.log(\"বর্গ:\", pow(4), \"| ঘন:\", pow(4, 3));\nconsole.log(\"ভাগফল:\", divide({ dividend: 50, divisor: 5 }));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১১৩-rest-প্যারামিটার-rest-ও-function-type-alias",
+      "level": 2,
+      "text": "১১.৩ Rest প্যারামিটার (`...rest`) ও Function Type Alias"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনির্দিষ্ট সংখ্যক আর্গুমেন্ট নিতে Rest প্যারামিটারের টাইপ সবসময় একটি অ্যারে হয় (যেমন `...rest: number[]`)। আর ফাংশনের সম্পূর্ণ সিগনেচারকেও `type` অ্যালিয়াস হিসেবে সংরক্ষণ করা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "function sumAll(first: number, ...rest: number[]): number {\n  return first + rest.reduce((acc, n) => acc + n, 0);\n}\n\nconsole.log(\"মোট যোগফল:\", sumAll(10, 20, 30, 40));\n\n// Function Type Alias\ntype MathOperation = (x: number, y: number) => number;\n\nconst subtract: MathOperation = (x, y) => x - y;\nconst average: MathOperation = (x, y) => (x + y) / 2;\n\nconsole.log(\"বিয়োগ:\", subtract(50, 18));\nconsole.log(\"গড়:\", average(80, 90));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: Optional প্যারামিটার সবসময় শেষে রাখো",
+      "content": [
+        "আবশ্যিক (required) প্যারামিটারের আগে কখনো Optional প্যারামিটার রাখা যায় না। যেমন `(a?: number, b: number)` ভুল—লিখতে হবে `(b: number, a?: number)`।"
+      ]
+    }
+  ]
+}

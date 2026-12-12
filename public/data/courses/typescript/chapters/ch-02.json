@@ -1,0 +1,134 @@
+{
+  "id": "ch-02",
+  "slug": "ch-02",
+  "partId": "part-1",
+  "label": "অধ্যায় ২",
+  "title": "শুরু করো ও সেটআপ (Get Started & tsconfig.json)",
+  "pageStart": 6,
+  "pageEnd": 10,
+  "codeCount": 5,
+  "partTitle": "শুরু করা",
+  "prevSlug": "ch-01",
+  "nextSlug": "ch-03",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এই ওয়েবসাইটে তুমি ব্রাউজারেই সরাসরি TypeScript কোড চালিয়ে দেখতে পারবে। তবে নিজের কম্পিউটারে আসল প্রজেক্ট বানাতে হলে TypeScript কম্পাইলার (`tsc`) ইনস্টল এবং কনফিগার করা জানতে হবে। চলো ধাপে ধাপে সেটআপ শিখে নিই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২১-typescript-ইনস্টল-করা",
+      "level": 2,
+      "text": "২.১ TypeScript ইনস্টল করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript ইনস্টল করার আগে তোমার কম্পিউটারে Node.js ও `npm` থাকতে হবে। এরপর টার্মিনালে নিচের কমান্ড দিয়ে গ্লোবালি অথবা প্রজেক্টের ভেতরে লোকালি TypeScript ইনস্টল করতে পারো:"
+    },
+    {
+      "type": "code",
+      "code": "# গ্লোবালি ইনস্টল করতে (যেকোনো ফোল্ডার থেকে tsc চালানো যাবে)\nnpm install -g typescript\n\n# ইনস্টল হয়েছে কিনা এবং ভার্সন চেক করতে\ntsc --version\n\n# অথবা নির্দিষ্ট প্রজেক্টে devDependency হিসেবে ইনস্টল করতে\nnpm init -y\nnpm install typescript --save-dev",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২২-tsconfigjson-তৈরি-ও-গুরুত্বপূর্ণ-অপশন",
+      "level": 2,
+      "text": "২.২ tsconfig.json তৈরি ও গুরুত্বপূর্ণ অপশন"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটি TypeScript প্রজেক্টের মূল কনফিগারেশন ফাইল হলো `tsconfig.json`। এই ফাইলটি কম্পাইলারকে বলে দেয় কোন ফাইলগুলো কম্পাইল হবে, কোন JavaScript ভার্সন তৈরি হবে এবং কতটা কড়াভাবে (strict) টাইপ চেক করা হবে।"
+    },
+    {
+      "type": "code",
+      "code": "# ডিফল্ট tsconfig.json তৈরি করতে\nnpx tsc --init",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি আধুনিক ও পরিচ্ছন্ন `tsconfig.json` দেখতে সাধারণত এরকম হয়:"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"rootDir\": \"./src\",\n    \"outDir\": \"./dist\",\n    \"strict\": true,\n    \"noImplicitAny\": true,\n    \"strictNullChecks\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src/**/*\"]\n}",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অপশন",
+        "কাজ কী?"
+      ],
+      "rows": [
+        [
+          "`target`",
+          "কম্পাইল হয়ে কোন ভার্সনের JavaScript (`ES6`, `ES2020`, `ES2022`) তৈরি হবে তা নির্ধারণ করে।"
+        ],
+        [
+          "`rootDir` ও `outDir`",
+          "কোথায় `.ts` ফাইল থাকবে (`./src`) এবং কম্পাইলড `.js` ফাইল কোথায় জমা হবে (`./dist`)।"
+        ],
+        [
+          "`strict`",
+          "`true` রাখলে TypeScript-এর সব কঠোর টাইপ চেকিং নিয়ম চালু হয়—সবসময় এটি অন রাখা ভালো!"
+        ],
+        [
+          "`noEmitOnError`",
+          "`true` করলে কোডে কোনো টাইপ এরর থাকলে `.js` ফাইল তৈরি হবে না।"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৩-প্রথম-ফাইল-কম্পাইল-ও-রান-করার-ওয়ার্কফ্লো",
+      "level": 2,
+      "text": "২.৩ প্রথম ফাইল কম্পাইল ও রান করার ওয়ার্কফ্লো"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো `src/app.ts` ফাইলে তুমি কিছু TypeScript কোড লিখলে। এখন টার্মিনালে `npx tsc` চালালেই `dist/app.js` তৈরি হয়ে যাবে, আর `node dist/app.js` দিয়ে সেটি রান করতে পারবে।"
+    },
+    {
+      "type": "code",
+      "code": "# পুরো প্রজেক্ট কম্পাইল করতে\nnpx tsc\n\n# ফাইল সেভ করলেই অটো-কম্পাইল (Watch Mode)\nnpx tsc --watch\n\n# কম্পাইল করা JavaScript ফাইল চালাতে\nnode dist/app.js",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৪-একটা-কাজের-উদাহরণ-চালিয়ে-দেখো",
+      "level": 2,
+      "text": "২.৪ একটা কাজের উদাহরণ চালিয়ে দেখো"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের TypeScript কোডটি একটি সিম্পল বিল ক্যালকুলেটর। `strict` মোডে প্রতিটি প্যারামিটার ও রিটার্ন টাইপ স্পষ্ট করে দেওয়া হয়েছে:"
+    },
+    {
+      "type": "code",
+      "code": "function calculateTotal(price: number, quantity: number, vatRate: number): number {\n  const subtotal: number = price * quantity;\n  const vat: number = subtotal * vatRate;\n  return subtotal + vat;\n}\n\nconst totalBill: number = calculateTotal(250, 3, 0.15);\nconsole.log(\"মোট বিল (ভ্যাটসহ):\", totalBill, \"টাকা\");",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: VS Code-এ বিল্ট-ইন সাপোর্ট",
+      "content": [
+        "VS Code নিজেই TypeScript দিয়ে তৈরি! তাই কোনো এক্সটেনশন ছাড়াই `.ts` ফাইল খুললে লাল দাগ, সাজেশন এবং হোভার টাইপ ইনফো পেয়ে যাবে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `strict: false` রাখলে আসল সুবিধা হারাবে",
+      "content": [
+        "শুরুতে অনেকেই এরর এড়াতে `tsconfig.json`-এ `strict: false` করে দেয়। এতে TypeScript-এর অর্ধেক শক্তিই নষ্ট হয়ে যায়। প্রথম দিন থেকেই `strict: true` অভ্যাস করো।"
+      ]
+    }
+  ]
+}

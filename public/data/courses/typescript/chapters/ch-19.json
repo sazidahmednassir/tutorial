@@ -1,0 +1,91 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৯",
+  "title": "TypeScript 5.x আপডেট",
+  "pageStart": 91,
+  "pageEnd": 95,
+  "codeCount": 4,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "TypeScript প্রতিনিয়ত আরও স্মার্ট ও দ্রুত হচ্ছে। TypeScript 5.x (এবং আধুনিক 4.9+) সংস্করণে এমন কিছু চমৎকার ফিচার এসেছে যা টাইপ কোডকে আগের চেয়ে অনেক বেশি শক্তিশালী ও পরিচ্ছন্ন করেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৯১-template-literal-types",
+      "level": 2,
+      "text": "১৯.১ Template Literal Types"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript-এর টেমপ্লেট স্ট্রিং (`` `hello ${name}` ``)-এর মতোই TypeScript-এ টাইপ লেভেলেও স্ট্রিং জোড়া লাগিয়ে নতুন ইউনিয়ন টাইপ বানানো যায়!"
+    },
+    {
+      "type": "code",
+      "code": "type Color = \"red\" | \"green\" | \"blue\";\ntype HexColor<T extends string> = `#${T}`;\ntype EventName = `on${Capitalize<\"click\" | \"hover\" | \"focus\">}`;\n\nconst primaryHex: HexColor<string> = \"#04AA6D\";\nconst buttonEvent: EventName = \"onClick\";\nconst badgeColor: `bg-${Color}` = \"bg-green\";\n\nconsole.log(\"Hex:\", primaryHex, \"| ইভেন্ট:\", buttonEvent, \"| ক্লাস:\", badgeColor);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৯২-satisfies-অপারেটর",
+      "level": 2,
+      "text": "১৯.২ `satisfies` অপারেটর"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে `: Record<string, string | number[]>` লিখলে TypeScript ভুলে যেত নির্দিষ্ট কোনো কী স্ট্রিং নাকি অ্যারে। `satisfies` অপারেটর ভ্যালিডেশনও করে, আবার প্রতিটি প্রপার্টির আসল নির্দিষ্ট টাইপও মনে রাখে!"
+    },
+    {
+      "type": "code",
+      "code": "type ColorValue = string | [number, number, number];\n\nconst palette = {\n  red: [255, 0, 0],\n  green: \"#00ff00\",\n  blue: [0, 0, 255],\n} satisfies Record<string, ColorValue>;\n\n// TypeScript জানে palette.green হলো string, আর palette.red হলো number[]!\nconsole.log(\"সবুজ বড় হাতের:\", palette.green.toUpperCase());\nconsole.log(\"লাল মানের যোগফল:\", palette.red.reduce((a, b) => a + b, 0));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৯৩-const-টাইপ-প্যারামিটার-const-t",
+      "level": 2,
+      "text": "১৯.৩ `const` টাইপ প্যারামিটার (`<const T>`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript 5.0-এ জেনেরিক ফাংশনের প্যারামিটারে `const` যোগ করলে (`<const T>`) কল করার সময় `as const` না লিখলেও কম্পাইলার হুবহু লিটারাল টাইপ ও `readonly` টাপল ধরে রাখে।"
+    },
+    {
+      "type": "code",
+      "code": "function getRoutes<const T extends readonly string[]>(routes: T): T {\n  return routes;\n}\n\n// inferred type: readonly [\"/home\", \"/courses\", \"/about\"]\nconst appRoutes = getRoutes([\"/home\", \"/courses\", \"/about\"]);\nconsole.log(\"অ্যাপের রুটসমূহ:\", appRoutes.join(\" -> \"));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৯৪-index-signature-labels-ও-উন্নত-টাইপ-নিরাপত্ত",
+      "level": 2,
+      "text": "১৯.৪ Index Signature Labels ও উন্নত টাইপ নিরাপত্তা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডায়নামিক অবজেক্টে পরিষ্কার অর্থবহ নাম দিয়ে ইনডেক্স সিগনেচার লেখা যায় (যেমন `[cityName: string]: number`), যা কোড রিডেবিলিটি ও এডিটর হিন্টস দারুণভাবে বাড়িয়ে দেয়।"
+    },
+    {
+      "type": "code",
+      "code": "type TemperatureByCity = {\n  [cityName: string]: number;\n};\n\nconst todayTemp: TemperatureByCity = {\n  ঢাকা: 31,\n  চট্টগ্রাম: 29,\n  সিলেট: 27,\n};\n\nfor (const [city, temp] of Object.entries(todayTemp)) {\n  console.log(`${city}: ${temp}°C`);\n}",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: `as` বনাম `satisfies`",
+      "content": [
+        "যখন তুমি টাইপ চেক করতে চাও কিন্তু ভ্যারিয়েবলের সুনির্দিষ্ট টাইপ হারাতে চাও না, তখন `: Type` বা `as Type`-এর বদলে `satisfies Type` ব্যবহার করো।"
+      ]
+    }
+  ]
+}

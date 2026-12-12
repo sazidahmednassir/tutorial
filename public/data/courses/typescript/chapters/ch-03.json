@@ -1,0 +1,106 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-2",
+  "label": "অধ্যায় ৩",
+  "title": "সহজ টাইপসমূহ (Simple Types)",
+  "pageStart": 11,
+  "pageEnd": 15,
+  "codeCount": 2,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "JavaScript-এর মূল তিনটি প্রিমিটিভ ডেটা টাইপই TypeScript-এর সবচেয়ে বেশি ব্যবহৃত সহজ টাইপ: `boolean`, `number` এবং `string`। এগুলো ছাড়াও আধুনিক JS-এ `bigint` ও `symbol` আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩১-প্রধান-তিনটি-সহজ-টাইপ",
+      "level": 2,
+      "text": "৩.১ প্রধান তিনটি সহজ টাইপ"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "টাইপ",
+        "কী ধরনের মান রাখে",
+        "উদাহরণ"
+      ],
+      "rows": [
+        [
+          "`string`",
+          "টেক্সট বা অক্ষরের সমষ্টি",
+          "`\"ঢাকা\"`, `'বাংলা'`, `\\`হ্যালো\\`"
+        ],
+        [
+          "`number`",
+          "পূর্ণসংখ্যা ও দশমিক উভয়ই",
+          "`42`, `3.14`, `-10`, `0xff`"
+        ],
+        [
+          "`boolean`",
+          "সত্য বা মিথ্যা মান",
+          "`true`, `false`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩২-explicit-type-বনাম-implicit-type-type-inferen",
+      "level": 2,
+      "text": "৩.২ Explicit Type বনাম Implicit Type (Type Inference)"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript-এ ভ্যারিয়েবলে টাইপ দেওয়ার দুটি উপায় আছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Explicit (স্পষ্টভাবে লেখা): কোলন (`:`) দিয়ে তুমি নিজেই টাইপ লিখে দেবে, যেমন `let city: string = \"চট্টগ্রাম\";`।",
+        "Implicit (অনুমান বা Type Inference): তুমি টাইপ না লিখলেও, প্রথম মানটি দেখেই TypeScript নিজেই টাইপ বুঝে নেবে, যেমন `let city = \"চট্টগ্রাম\";`—এখানে TypeScript বুঝে নিয়েছে `city` একটি `string`।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "// Explicit টাইপ অ্যানোটেশন\nlet firstName: string = \"তানভীর\";\nlet score: number = 95.5;\nlet isPassed: boolean = true;\n\n// Implicit টাইপ (TypeScript নিজেই অনুমান করে)\nlet courseName = \"TypeScript\"; // string হিসেবে ধরে নেবে\nlet totalLessons = 20;         // number হিসেবে ধরে নেবে\nlet isFree = true;             // boolean হিসেবে ধরে নেবে\n\nconsole.log(firstName, \"পেয়েছে:\", score, \"| পাস:\", isPassed);\nconsole.log(courseName, \"কোর্সে অধ্যায়:\", totalLessons, \"| ফ্রি:\", isFree);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৩-টাইপ-না-মিললে-কী-হয়",
+      "level": 2,
+      "text": "৩.৩ টাইপ না মিললে কী হয়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একবার কোনো ভ্যারিয়েবলের টাইপ `string` হয়ে গেলে (Explicit হোক বা Implicit), পরে তাতে `number` বা `boolean` বসাতে গেলে TypeScript সাথে সাথে কম্পাইল এরর দেবে!"
+    },
+    {
+      "type": "code",
+      "code": "let username: string = \"নাদিয়া\";\nusername = \"নাদিয়া ইসলাম\"; // ঠিক আছে, কারণ এটিও string\n\n// নিচের লাইনটি আনকমেন্ট করলে tsc এরর দেবে:\n// Type 'number' is not assignable to type 'string'.\n// username = 12345;\n\nlet points = 100;\npoints = points + 50; // ঠিক আছে, number\n// points = \"একশো\"; // এরর!\n\nconsole.log(\"ইউজার:\", username, \"| পয়েন্ট:\", points);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কখন Explicit লিখবে আর কখন Inference?",
+      "content": [
+        "ভ্যারিয়েবল ডিক্লেয়ার করার সাথে সাথেই মান বসিয়ে দিলে TypeScript-এর Inference-এর ওপর ভরসা করো—কোড পরিষ্কার থাকে। আর যখন মান পরে বসাবে (`let result: number;`) বা ফাংশনের প্যারামিটার লিখবে, তখন অবশ্যই Explicit টাইপ দাও।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `String` নয়, `string` লেখো!",
+      "content": [
+        "TypeScript-এ প্রিমিটিভ টাইপ সবসময় ছোট হাতের অক্ষরে লিখতে হয়: `string`, `number`, `boolean`। বড় হাতের `String`, `Number`, `Boolean` হলো JavaScript-এর অবজেক্ট র‍্যাপার, যেগুলো টাইপ হিসেবে ব্যবহার করা উচিত নয়।"
+      ]
+    }
+  ]
+}

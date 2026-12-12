@@ -1,0 +1,83 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "টাপল (Tuples ও Named Tuples)",
+  "pageStart": 26,
+  "pageEnd": 30,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সাধারণ অ্যারেতে যত খুশি উপাদান রাখা যায়। কিন্তু কখনো কখনো আমাদের এমন অ্যারে দরকার হয় যার দৈর্ঘ্য (length) নির্দিষ্ট এবং প্রতিটি পজিশনে কোন টাইপ থাকবে তা আগে থেকেই ঠিক করা। TypeScript-এ এর নাম টাপল (Tuple)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৬১-টাপল-কীভাবে-তৈরি-করে",
+      "level": 2,
+      "text": "৬.১ টাপল কীভাবে তৈরি করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "টাপল লিখতে হয় স্কয়ার ব্র্যাকেটের ভেতর প্রতিটি ইনডেক্সের টাইপ ক্রমানুসারে বসিয়ে। ক্রম (order) না মিললে TypeScript এরর দেয়।"
+    },
+    {
+      "type": "code",
+      "code": "// ঠিক ৩টি উপাদান: প্রথমটি number, দ্বিতীয়টি boolean, তৃতীয়টি string\nlet userRecord: [number, boolean, string];\nuserRecord = [101, true, \"সাব্বির\"];\n\n// ভুল ক্রমে বসালে এরর হবে:\n// userRecord = [true, 101, \"সাব্বির\"];\n\nconsole.log(\"আইডি:\", userRecord[0]);\nconsole.log(\"সক্রিয়:\", userRecord[1]);\nconsole.log(\"নাম:\", userRecord[2]);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৬২-readonly-টাপল-—-গোপন-push-ফাঁদ-আটকানো",
+      "level": 2,
+      "text": "৬.২ `readonly` টাপল — গোপন `.push()` ফাঁদ আটকানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "টাপলের একটা অদ্ভুত দিক হলো: সাধারণ টাপলে শুরুতে দৈর্ঘ্য চেক করলেও, পরে `.push()` দিয়ে নতুন মান ঢোকালে TypeScript বাধা দেয় না! তাই বাস্তব প্রজেক্টে টাপলের সাথে `readonly` ব্যবহার করা সবচেয়ে ভালো অভ্যাস।"
+    },
+    {
+      "type": "code",
+      "code": "const rgbColor: readonly [number, number, number] = [255, 128, 0];\n// rgbColor.push(100); // এরর! readonly টাপলে push করা যায় না\n\nconsole.log(`RGB রং: rgb(${rgbColor[0]}, ${rgbColor[1]}, ${rgbColor[2]})`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৬৩-named-tuples-ও-destructuring",
+      "level": 2,
+      "text": "৬.৩ Named Tuples ও Destructuring"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু `[number, number]` দেখলে বোঝা যায় না কোনটা X আর কোনটা Y। তাই TypeScript-এ টাপলের প্রতিটি উপাদানের নাম দেওয়া যায়—একে Named Tuple বলে। আর সাধারণ অ্যারের মতোই টাপল Destructure করা যায়!"
+    },
+    {
+      "type": "code",
+      "code": "// Named Tuple: কোড পড়লেই বোঝা যায় কোন মান কী বোঝাচ্ছে\nconst point: readonly [x: number, y: number] = [55.2, 41.3];\n\n// Destructuring\nconst [posX, posY] = point;\nconsole.log(`স্থানাঙ্ক -> X: ${posX}, Y: ${posY}`);\n\n// ফাংশন থেকে একাধিক মান রিটার্ন করতে টাপল দারুণ কাজের\nfunction getMinMax(nums: number[]): [min: number, max: number] {\n  return [Math.min(...nums), Math.max(...nums)];\n}\n\nconst [lowest, highest] = getMinMax([12, 45, 7, 89, 23]);\nconsole.log(`সর্বনিম্ন: ${lowest}, সর্বোচ্চ: ${highest}`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: React-এর `useState` কিন্তু টাপল!",
+      "content": [
+        "React-এ `const [count, setCount] = useState(0)` লেখার সময় যে `[value, setter]` পাও, সেটিই বাস্তব জীবনে টাপলের সবচেয়ে বিখ্যাত উদাহরণ।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: টাপলে `readonly` না দিলে `.push()` ঢুকে যেতে পারে",
+      "content": [
+        "টাপলের দৈর্ঘ্য সত্যিই স্থির রাখতে চাইলে সবসময় `readonly [string, number]` এভাবে `readonly` জুড়ে দাও।"
+      ]
+    }
+  ]
+}

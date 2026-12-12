@@ -1,0 +1,75 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৭",
+  "title": "Null ও Undefined",
+  "pageStart": 81,
+  "pageEnd": 85,
+  "codeCount": 3,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "JavaScript-এর ইতিহাসে সবচেয়ে কুখ্যাত রানটাইম এরর হলো: `Cannot read properties of undefined`। TypeScript-এর `strictNullChecks` চালু থাকলে কম্পাইলারই আগে থেকে সতর্ক করে দেয় কোথায় মান `null` বা `undefined` হতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭১-strictnullchecks-ও-nullable-ইউনিয়ন",
+      "level": 2,
+      "text": "১৭.১ `strictNullChecks` ও Nullable ইউনিয়ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "`strictNullChecks: true` থাকলে কোনো `string` ভ্যারিয়েবলে `null` বা `undefined` রাখা যায় না—যতক্ষণ না তুমি স্পষ্টভাবে `string | null | undefined` ইউনিয়ন টাইপ দিচ্ছো।"
+    },
+    {
+      "type": "code",
+      "code": "let nickname: string | null | undefined = null;\nconsole.log(\"শুরুতে:\", nickname);\n\nnickname = \"জাদুকর\";\nconsole.log(\"পরে:\", nickname);\n\nnickname = undefined;\nconsole.log(\"শেষে:\", nickname);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৭২-optional-chaining-ও-nullish-coalescing",
+      "level": 2,
+      "text": "১৭.২ Optional Chaining (`?.`) ও Nullish Coalescing (`??`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নেস্টেড অবজেক্টের কোনো প্রপার্টি না থাকলেও ক্র্যাশ এড়াতে Optional Chaining (`?.`) এবং `null`/`undefined` হলে ডিফল্ট মান বসাতে Nullish Coalescing (`??`) ব্যবহার করো।"
+    },
+    {
+      "type": "code",
+      "code": "interface House {\n  sqft: number;\n  yard?: {\n    sqft: number;\n  };\n}\n\nfunction printYardSize(house: House): void {\n  const yardSize = house.yard?.sqft;\n  console.log(\"উঠানের মাপ:\", yardSize ?? \"উঠান নেই\");\n}\n\nprintYardSize({ sqft: 1200 });\nprintYardSize({ sqft: 1800, yard: { sqft: 400 } });",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭৩-non-null-assertion-ও-অ্যারে-বাউন্ডস",
+      "level": 2,
+      "text": "১৭.৩ Non-Null Assertion (`!`) ও অ্যারে বাউন্ডস"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো ভ্যারিয়েবলের শেষে `!` (Non-Null Assertion) বসালে তুমি কম্পাইলারকে জোর করে বলো—\"আমি নিশ্চিত এটি `null` বা `undefined` নয়\"। তবে এটি খুব সাবধানে ব্যবহার করতে হয়! আর অ্যারের বাইরে ইনডেক্স অ্যাক্সেস করলে রানটাইমে `undefined` আসতে পারে, তাই সবসময় চেক করা ভালো।"
+    },
+    {
+      "type": "code",
+      "code": "function getFirstItem(items: string[]): string {\n  // অ্যারে খালি থাকলে items[0] হবে undefined\n  return items[0] ?? \"তালিকা খালি\";\n}\n\nconsole.log(\"ফল ১:\", getFirstItem([\"আম\", \"লিচু\"]));\nconsole.log(\"ফল ২:\", getFirstItem([]));\n\n// Non-null assertion (!) শুধু তখনই ব্যবহার করো যখন ১০০% নিশ্চিত\nconst maybeName: string | undefined = \"সাকিব\";\nconst guaranteedLength: number = maybeName!.length;\nconsole.log(\"নিশ্চিত দৈর্ঘ্য:\", guaranteedLength);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: অকারণে `!` (Non-Null Assertion) ব্যবহার কোরো না",
+      "content": [
+        "ভ্যারিয়েবল আসলেই `undefined` হলে `value!.toUpperCase()` রানটাইমে ক্র্যাশ করবে। `!`-এর বদলে `if (value)` চেক, `?.` অথবা `??` ব্যবহার করাই পেশাদার অভ্যাস।"
+      ]
+    }
+  ]
+}

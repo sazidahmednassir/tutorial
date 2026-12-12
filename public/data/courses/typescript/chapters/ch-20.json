@@ -1,0 +1,123 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-4",
+  "label": "অধ্যায় ২০",
+  "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (Exercises)",
+  "pageStart": 96,
+  "pageEnd": 100,
+  "codeCount": 5,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-19",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অভিনন্দন! তুমি TypeScript-এর একদম শুরু থেকে অ্যাডভান্সড পর্যন্ত সব গুরুত্বপূর্ণ বিষয় শিখে ফেলেছ। এখন সময় নিজের হাত পাকানোর। নিচে ৫টি বাস্তবধর্মী চ্যালেঞ্জ দেওয়া হলো—প্রতিটি নিজে চেষ্টা করো, তারপর সমাধানটি চালিয়ে মিলিয়ে নাও!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-চ্যালেঞ্জ-১-শিক্ষার্থীর-রেজাল্ট-কার্ড-interface-",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ১: শিক্ষার্থীর রেজাল্ট কার্ড (Interface ও Optional Property)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি `Student` ইন্টারফেস বানাও যেখানে `name: string`, `marks: number[]` এবং ঐচ্ছিক `bonus?: number` থাকবে। একটি ফাংশন লেখো যা গড় নম্বর (বোনাসসহ) হিসাব করে রিটার্ন করবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: ইঙ্গিত (Hint)",
+      "content": [
+        "`bonus?: number` এর মান না থাকলে `student.bonus ?? 0` ব্যবহার করো যাতে `undefined` যোগ হয়ে `NaN` না হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "interface Student {\n  name: string;\n  marks: number[];\n  bonus?: number;\n}\n\nfunction getFinalScore(student: Student): number {\n  const total = student.marks.reduce((sum, m) => sum + m, 0);\n  const avg = total / student.marks.length;\n  return Number((avg + (student.bonus ?? 0)).toFixed(2));\n}\n\nconsole.log(\"তাসনিম:\", getFinalScore({ name: \"তাসনিম\", marks: [80, 90, 85], bonus: 3 }));\nconsole.log(\"রাহাত:\", getFinalScore({ name: \"রাহাত\", marks: [75, 82, 79] }));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-চ্যালেঞ্জ-২-পেমেন্ট-হ্যান্ডলার-discriminated-uni",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ২: পেমেন্ট হ্যান্ডলার (Discriminated Union)"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিকাশ (`bkash`) এবং কার্ড (`card`)—এই দুটি পেমেন্ট মেথডের জন্য একটি Discriminated Union `Payment` তৈরি করো এবং `processPayment` ফাংশনে প্রতিটি মেথডের আলাদা মেসেজ প্রিন্ট করো।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: ইঙ্গিত (Hint)",
+      "content": [
+        "দুটি টাইপেই `method: \"bkash\"` এবং `method: \"card\"` লিটারাল প্রপার্টি রাখো, তারপর `switch (payment.method)` ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "type Payment =\n  | { method: \"bkash\"; phone: string; amount: number }\n  | { method: \"card\"; last4: string; amount: number };\n\nfunction processPayment(payment: Payment): string {\n  switch (payment.method) {\n    case \"bkash\":\n      return `বিকাশ (${payment.phone}) থেকে ৳${payment.amount} পরিশোধ সফল।`;\n    case \"card\":\n      return `কার্ড (****${payment.last4}) থেকে ৳${payment.amount} পরিশোধ সফল।`;\n  }\n}\n\nconsole.log(processPayment({ method: \"bkash\", phone: \"01711-000000\", amount: 500 }));\nconsole.log(processPayment({ method: \"card\", last4: \"4242\", amount: 1200 }));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-চ্যালেঞ্জ-৩-জেনেরিক-স্ট্যাক-ক্লাস-stackt",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৩: জেনেরিক স্ট্যাক ক্লাস (`Stack<T>`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো টাইপের ডেটা রাখার জন্য একটি জেনেরিক `Stack<T>` ক্লাস তৈরি করো, যার মধ্যে `push(item: T)`, `pop(): T | undefined` এবং `size(): number` মেথড থাকবে।"
+    },
+    {
+      "type": "code",
+      "code": "class Stack<T> {\n  private items: T[] = [];\n\n  public push(item: T): void {\n    this.items.push(item);\n  }\n\n  public pop(): T | undefined {\n    return this.items.pop();\n  }\n\n  public size(): number {\n    return this.items.length;\n  }\n}\n\nconst taskStack = new Stack<string>();\ntaskStack.push(\"অধ্যায় ১৯ পড়া\");\ntaskStack.push(\"অনুশীলন শেষ করা\");\nconsole.log(\"পপ করা কাজ:\", taskStack.pop());\nconsole.log(\"বাকি কাজ:\", taskStack.size());",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-চ্যালেঞ্জ-৪-নিরাপদ-ইউজার-আপডেট-partial-ও-omit",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৪: নিরাপদ ইউজার আপডেট (`Partial` ও `Omit`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি `Account` ইন্টারফেস থেকে `id` বাদ দিয়ে বাকি প্রপার্টিগুলো ঐচ্ছিক করে `AccountUpdate` টাইপ বানাও (`Partial<Omit<Account, \"id\">>`) এবং একটি আপডেট ফাংশন লেখো।"
+    },
+    {
+      "type": "code",
+      "code": "interface Account {\n  id: number;\n  username: string;\n  email: string;\n  active: boolean;\n}\n\ntype AccountUpdate = Partial<Omit<Account, \"id\">>;\n\nfunction updateAccount(acc: Account, patch: AccountUpdate): Account {\n  return { ...acc, ...patch };\n}\n\nconst initial: Account = { id: 7, username: \"mahmud\", email: \"m@example.com\", active: true };\nconst updated = updateAccount(initial, { email: \"mahmud.dev@example.com\" });\nconsole.log(\"আপডেট হওয়া অ্যাকাউন্ট:\", updated);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-চ্যালেঞ্জ-৫-জেনেরিক-পিকার-keyof-ও-generics",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৫: জেনেরিক পিকার (`keyof` ও Generics)"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন একটি জেনেরিক ফাংশন `pluck<T, K extends keyof T>(list: T[], key: K): T[K][]` লেখো যা অবজেক্টের অ্যারে থেকে নির্দিষ্ট একটি প্রপার্টির মানগুলো আলাদা অ্যারে হিসেবে বের করে আনে।"
+    },
+    {
+      "type": "code",
+      "code": "function pluck<T, K extends keyof T>(list: T[], key: K): T[K][] {\n  return list.map((item) => item[key]);\n}\n\nconst courses = [\n  { id: 1, title: \"JavaScript\", lessons: 48 },\n  { id: 2, title: \"TypeScript\", lessons: 20 },\n  { id: 3, title: \"Algorithm\", lessons: 14 },\n];\n\nconsole.log(\"কোর্সের নাম:\", pluck(courses, \"title\"));\nconsole.log(\"অধ্যায় সংখ্যা:\", pluck(courses, \"lessons\"));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এরপর কী করবে?",
+      "content": [
+        "তোমার পরবর্তী React, Next.js বা Node.js প্রজেক্টে `npx tsc --init` দিয়ে TypeScript চালু করে ফেলো। প্রতিদিন একটু করে টাইপ লিখলেই TypeScript তোমার সেরা সুপারপাওয়ার হয়ে উঠবে!"
+      ]
+    }
+  ]
+}

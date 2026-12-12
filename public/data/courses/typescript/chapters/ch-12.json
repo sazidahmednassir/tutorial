@@ -1,0 +1,75 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-3",
+  "label": "অধ্যায় ১২",
+  "title": "টাইপ কাস্টিং (Casting)",
+  "pageStart": 56,
+  "pageEnd": 60,
+  "codeCount": 3,
+  "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কখনো কখনো ডেভেলপার হিসেবে তুমি TypeScript কম্পাইলারের চেয়ে বেশি ভালো জানো কোনো ভ্যারিয়েবলের আসল টাইপ কী (যেমন DOM এলিমেন্ট বা `unknown` মান)। তখন কম্পাইলারকে জোর করে নির্দিষ্ট টাইপ জানিয়ে দেওয়ার প্রক্রিয়াকে Type Casting বা Type Assertion বলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১২১-as-কীওয়ার্ড-দিয়ে-কাস্টিং",
+      "level": 2,
+      "text": "১২.১ `as` কীওয়ার্ড দিয়ে কাস্টিং"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript-এ কাস্টিং করার সবচেয়ে আধুনিক ও নিরাপদ উপায় হলো `as` কীওয়ার্ড। এটি TSX (React)-এর ভেতরেও নির্বিঘ্নে কাজ করে।"
+    },
+    {
+      "type": "code",
+      "code": "let value: unknown = \"বাংলাদেশ\";\nlet textLength: number = (value as string).length;\n\nconsole.log(\"টেক্সট:\", value, \"| দৈর্ঘ্য:\", textLength);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১২২-angle-bracket-সিনট্যাক্স",
+      "level": 2,
+      "text": "১২.২ Angle-Bracket (`<>`) সিনট্যাক্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "`as`-এর বিকল্প হিসেবে `<type>` সিনট্যাক্সও ব্যবহার করা যায়। দুটোর কাজ একই, তবে `.tsx` ফাইলে এটি JSX ট্যাগের সাথে কনফ্লিক্ট করে বলে `as` বেশি জনপ্রিয়।"
+    },
+    {
+      "type": "code",
+      "code": "let message: unknown = \"টাইপস্ক্রিপ্ট শেখা সহজ\";\nlet upper: string = (<string>message).toUpperCase();\n\nconsole.log(\"ফলাফল:\", upper);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১২৩-force-casting-as-unknown-as",
+      "level": 2,
+      "text": "১২.৩ Force Casting (`as unknown as ...`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি `string`-কে সরাসরি `number` হিসেবে কাস্ট করতে গেলে TypeScript বাধা দেয়, কারণ দুটি টাইপ সম্পূর্ণ আলাদা। একান্ত বাধ্য হলে প্রথমে `unknown`-এ কাস্ট করে তারপর লক্ষ্য টাইপে কাস্ট করা যায়—একে Force Casting বলে।"
+    },
+    {
+      "type": "code",
+      "code": "let rawInput: string = \"123\";\n// সরাসরি (rawInput as number) দিলে TypeScript এরর দেয়।\n// Force Casting শুধু কম্পাইলারকে শান্ত করে, মান কিন্তু বদলায় না!\nlet forced = (rawInput as unknown) as number;\nconsole.log(\"forced মান:\", forced, \"| আসল typeof:\", typeof forced);\n\n// সঠিক উপায়ে সত্যিই number বানাতে চাইলে Number() ব্যবহার করো:\nlet realNumber: number = Number(rawInput);\nconsole.log(\"আসল সংখ্যা:\", realNumber + 7, \"| typeof:\", typeof realNumber);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: কাস্টিং রানটাইমে ডেটা বদলায় না!",
+      "content": [
+        "মনে রেখো, `as number` লিখলে কোনো স্ট্রিং ম্যাজিকের মতো সংখ্যায় রূপান্তর হয়ে যায় না। এটি শুধু কম্পাইলারকে বলে \"আমার ওপর ভরসা রাখো\"। তুমি ভুল করলে রানটাইমে প্রোগ্রাম ক্র্যাশ করবে। তাই কাস্টিংয়ের চেয়ে `typeof` বা কনভার্সন ফাংশন (`Number()`, `String()`) বেশি নিরাপদ।"
+      ]
+    }
+  ]
+}

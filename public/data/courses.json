@@ -12,6 +12,17 @@
       "totalParts": 11
     },
     {
+      "id": "typescript",
+      "shortLabel": "TypeScript",
+      "title": "জাদুর শহর TypeScript",
+      "subtitle": "JavaScript-এর ওপর টাইপের বর্ম — W3Schools গাইড বাংলায়",
+      "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
+      "icon": "🔷",
+      "hasRunnableJs": true,
+      "totalChapters": 20,
+      "totalParts": 4
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

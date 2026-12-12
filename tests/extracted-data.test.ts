@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { transform } from 'sucrase';
 import type {
   CoursesManifest,
   CourseId,
@@ -10,10 +11,16 @@ import type {
 } from '../src/types/content';
 
 const DATA_DIR = path.resolve(process.cwd(), 'public/data');
-const EXPECTED_COURSES: CourseId[] = ['js', 'algorithm', 'git-github', 'git-cheat-sheet'];
+const EXPECTED_COURSES: CourseId[] = [
+  'js',
+  'typescript',
+  'algorithm',
+  'git-github',
+  'git-cheat-sheet',
+];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 4 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 5 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -152,7 +159,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 4 courses with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 5 courses (117 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -161,6 +168,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
+    expect(expectedTotal).toBe(117);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -168,5 +176,53 @@ describe('extracted multi-course JSON integrity', () => {
       expect(courseEntries.length).toBe(course.totalChapters);
       expect(courseEntries.every((e) => e.courseShortLabel === course.shortLabel)).toBe(true);
     }
+  });
+
+  it('validates typescript course structure (4 parts, 20 chapters, hasRunnableJs) and transpiles all TS blocks cleanly with sucrase', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const tsCourse = manifest.courses.find((c) => c.id === 'typescript');
+    expect(tsCourse).toBeDefined();
+    expect(tsCourse?.hasRunnableJs).toBe(true);
+    expect(tsCourse?.totalParts).toBe(4);
+    expect(tsCourse?.totalChapters).toBe(20);
+
+    const tsToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'typescript', 'toc.json'), 'utf8')
+    );
+    expect(tsToc.parts.length).toBe(4);
+    expect(tsToc.totalChapters).toBe(20);
+
+    const allChapters = tsToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(20);
+
+    let tsBlockCount = 0;
+    const transpileErrors: string[] = [];
+
+    for (const ch of allChapters) {
+      const parsed: ChapterData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', 'typescript', 'chapters', `${ch.slug}.json`), 'utf8')
+      );
+      const headingIds = new Set<string>();
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'code' && block.language === 'typescript') {
+          tsBlockCount++;
+          try {
+            const out = transform(block.code, { transforms: ['typescript'] });
+            expect(out.code.length).toBeGreaterThan(0);
+          } catch (err) {
+            transpileErrors.push(`${ch.slug}: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+      }
+    }
+
+    expect(tsBlockCount).toBeGreaterThanOrEqual(40);
+    expect(transpileErrors).toEqual([]);
   });
 });

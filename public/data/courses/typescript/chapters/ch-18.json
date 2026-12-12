@@ -1,0 +1,75 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৮",
+  "title": "Definitely Typed (@types/*)",
+  "pageStart": 86,
+  "pageEnd": 90,
+  "codeCount": 3,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "npm-এ লাখ লাখ JavaScript লাইব্রেরি আছে যেগুলো অনেক আগে শুধু JavaScript-এ লেখা হয়েছিল। তাহলে TypeScript প্রজেক্টে `lodash`, `express` বা `node`-এর মতো প্যাকেজ ব্যবহার করলে টাইপ সাজেশন পাই কীভাবে? উত্তর হলো: Definitely Typed!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৮১-definitely-typed-ও-types-কী",
+      "level": 2,
+      "text": "১৮.১ Definitely Typed ও `@types/*` কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Definitely Typed হলো গিটহাবে কমিউনিটি-পরিচালিত বিশাল একটি রিপোজিটরি, যেখানে হাজার হাজার জনপ্রিয় JavaScript লাইব্রেরির জন্য TypeScript টাইপ ডেফিনিশন (`.d.ts`) ফাইল রাখা আছে। এগুলো npm-এ `@types/প্যাকেজের-নাম` হিসেবে পাওয়া যায়।"
+    },
+    {
+      "type": "code",
+      "code": "# Node.js-এর বিল্ট-ইন মডিউল (fs, path, http) এর টাইপ পেতে\nnpm install --save-dev @types/node\n\n# lodash বা express-এর মতো লাইব্রেরির টাইপ পেতে\nnpm install lodash\nnpm install --save-dev @types/lodash",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৮২-dts-ডিক্লেয়ারেশন-ফাইল-কীভাবে-কাজ-করে",
+      "level": 2,
+      "text": "১৮.২ `.d.ts` ডিক্লেয়ারেশন ফাইল কীভাবে কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডিক্লেয়ারেশন ফাইল (`.d.ts`) কোনো আসল কোড রান করে না—এতে শুধু ফাংশন, ভ্যারিয়েবল বা মডিউলের টাইপ সিগনেচার (`declare`) লেখা থাকে। অনেক আধুনিক প্যাকেজ (যেমন Vite, Prisma, Zod) এখন নিজের ভেতরেই `.d.ts` ফাইল দিয়ে দেয়, তাই আলাদা `@types/*` লাগে না।"
+    },
+    {
+      "type": "code",
+      "code": "// উদাহরণ: custom-math.d.ts (একটি JavaScript লাইব্রেরির টাইপ বর্ণনা)\ndeclare module \"custom-math\" {\n  export function add(a: number, b: number): number;\n  export const PI: number;\n}",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৮৩-টাইপ-সেফ-র‍্যাপার-দিয়ে-বাইরের-ডেটা-ব্যবহার",
+      "level": 2,
+      "text": "১৮.৩ টাইপ-সেফ র‍্যাপার দিয়ে বাইরের ডেটা ব্যবহার"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচে একটি উদাহরণ দেখো—যেন কোনো বাইরের JS ইউটিলিটি ফাংশনের জন্য আমরা পরিষ্কার টাইপ ইন্টারফেস বানিয়ে সেটি নিরাপদে ব্যবহার করছি:"
+    },
+    {
+      "type": "code",
+      "code": "interface FormatterOptions {\n  currency: \"BDT\" | \"USD\";\n  decimals?: number;\n}\n\nfunction formatPrice(amount: number, options: FormatterOptions): string {\n  const fixed = amount.toFixed(options.decimals ?? 2);\n  const symbol = options.currency === \"BDT\" ? \"৳\" : \"$\";\n  return `${symbol}${fixed}`;\n}\n\nconsole.log(formatPrice(1499.5, { currency: \"BDT\" }));\nconsole.log(formatPrice(29.99, { currency: \"USD\", decimals: 0 }));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কীভাবে বুঝবে `@types/*` লাগবে কিনা?",
+      "content": [
+        "কোনো প্যাকেজ ইম্পোর্ট করলে VS Code যদি এরর দেয় `Could not find a declaration file for module \"...\"`, তাহলে মেসেজের নিচেই লেখা থাকে `Try npm i --save-dev @types/...`—ওই কমান্ডটি চালালেই সমাধান!"
+      ]
+    }
+  ]
+}
