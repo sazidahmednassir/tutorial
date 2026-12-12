@@ -496,7 +496,7 @@
     },
     {
       "type": "code",
-      "code": " jsx <button onClick={() => cartEJog(p.id)}>কিনুন</button> <form onSubmit={(e) =>\n { e.preventDefault(); ... }}>",
+      "code": "<button onClick={() => cartEJog(p.id)}>কিনুন</button> <form onSubmit={(e) =>\n { e.preventDefault(); ... }}>",
       "language": "javascript",
       "runtime": "both"
     },
@@ -510,7 +510,7 @@
     },
     {
       "type": "code",
-      "code": " html <form @submit.prevent=\"orderKoro\"> <input @keyup.enter=\"khojo\">",
+      "code": "<form @submit.prevent=\"orderKoro\"> <input @keyup.enter=\"khojo\">",
       "language": "html",
       "runtime": "both"
     },
@@ -528,7 +528,7 @@
     },
     {
       "type": "code",
-      "code": " html <input name=\"q\" hx-get=\"/search\" hx-trigger=\"keyup changed delay:300ms\" hx-\n target=\"#fol\">",
+      "code": "<input name=\"q\" hx-get=\"/search\" hx-trigger=\"keyup changed delay:300ms\" hx-\n target=\"#fol\">",
       "language": "html",
       "runtime": "both"
     },
@@ -607,34 +607,16 @@
         "•Cart এর মোট দাম সবসময় আপডেট থাকবে।",
         "•Cart এ যোগ করলে পণ্যের stock কমবে, আর stock শেষ হলে grid এ \"কিনুন\" button disabled আর \"স্টক শেষ\" badge। Cart থেকে সরালে stock আবার ফিরবে।",
         "নিয়ম: DOM কে কখনো সরাসরি বদলাবে না। প্রতিটা button এর কাজ হলো state ( products আর cart ) বদলানো, তারপর render() ডাকা। Grid আর cart দুটোর জন্যই আলাদা render function রাখতে পারো, অথবা একটা render যা দুটোই আঁকে।",
-        "খ. খোঁজা আর সাজানো"
+        "খ. খোঁজা আর সাজানো",
+        "•একটা search box, debounce দিয়ে, যা নাম দিয়ে পণ্য খোঁজে",
+        "•একটা <select> dropdown দিয়ে সাজানোর ক্রম (দাম কম থেকে বেশি, বেশি থেকে কম, নাম)",
+        "•একটা checkbox: \"শুধু stock এ আছে এমন\"",
+        "• / চাপলে search box এ focus",
+        "তিনটাই state এর অংশ, আর যেকোনোটা বদলালে render() ।",
+        "গ. পরীক্ষা",
+        "Cart এ কয়েকটা পণ্য যোগ করো। তারপর search box এ কিছু লিখে grid থেকে কিছু পণ্য লুকিয়ে ফেলো। Cart কি ঠিকঠাক আছে? এখন page reload করো।",
+        "কী হলো? Cart খালি, stock আগের মতো। কাস্টমারের সব বাছাই হারিয়ে গেছে। এটা ঠিক করাই পরের অধ্যায়ের কাজ।"
       ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "একটা search box, debounce দিয়ে, যা নাম দিয়ে পণ্য খোঁজে",
-        "একটা <select> dropdown দিয়ে সাজানোর ক্রম (দাম কম থেকে বেশি, বেশি থেকে কম, নাম)",
-        "একটা checkbox: \"শুধু stock এ আছে এমন\"",
-        "/ চাপলে search box এ focus"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তিনটাই state এর অংশ, আর যেকোনোটা বদলালে render() ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "গ. পরীক্ষা"
-    },
-    {
-      "type": "paragraph",
-      "text": "Cart এ কয়েকটা পণ্য যোগ করো। তারপর search box এ কিছু লিখে grid থেকে কিছু পণ্য লুকিয়ে ফেলো। Cart কি ঠিকঠাক আছে? এখন page reload করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "কী হলো? Cart খালি, stock আগের মতো। কাস্টমারের সব বাছাই হারিয়ে গেছে। এটা ঠিক করাই পরের অধ্যায়ের কাজ।"
     }
   ]
 }

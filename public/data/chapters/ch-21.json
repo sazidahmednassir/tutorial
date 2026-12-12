@@ -278,7 +278,7 @@
     },
     {
       "type": "code",
-      "code": " js \"use strict\"; const vul = Pondo(\"টুপি\", 250); // → TypeError: Cannot set\n properties of undefined (setting 'naam')",
+      "code": "\"use strict\"; const vul = Pondo(\"টুপি\", 250); // → TypeError: Cannot set\n properties of undefined (setting 'naam')",
       "language": "javascript",
       "runtime": "both"
     },

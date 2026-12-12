@@ -461,7 +461,7 @@
     },
     {
       "type": "code",
-      "code": " jsx const { data, isPending, error } = useQuery({ queryKey: [\"pondo\", id], queryFn:\n () => fetch(`/api/pondo/${id}`).then((r) => r.json()), });",
+      "code": "const { data, isPending, error } = useQuery({ queryKey: [\"pondo\", id], queryFn:\n () => fetch(`/api/pondo/${id}`).then((r) => r.json()), });",
       "language": "javascript",
       "runtime": "both"
     },

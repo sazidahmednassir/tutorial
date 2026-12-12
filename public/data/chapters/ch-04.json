@@ -415,7 +415,7 @@
     },
     {
       "type": "code",
-      "code": " jsx const [count, setCount] = useState(0);",
+      "code": "const [count, setCount] = useState(0);",
       "language": "javascript",
       "runtime": "both"
     },
@@ -429,7 +429,7 @@
     },
     {
       "type": "code",
-      "code": " js const count = ref(0); count.value++;",
+      "code": "const count = ref(0); count.value++;",
       "language": "javascript",
       "runtime": "both"
     },

@@ -121,7 +121,7 @@
     },
     {
       "type": "code",
-      "code": " js console.log(Number(\"১২\")); // → NaN console.log(\"৫\" * 2); // → NaN",
+      "code": "console.log(Number(\"১২\")); // → NaN console.log(\"৫\" * 2); // → NaN",
       "language": "javascript",
       "runtime": "both"
     },
@@ -499,7 +499,7 @@
     },
     {
       "type": "code",
-      "code": " jsx {cartItems.length && <CartList />}",
+      "code": "{cartItems.length && <CartList />}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -513,7 +513,7 @@
     },
     {
       "type": "code",
-      "code": " jsx {cartItems.length > 0 && <CartList />}",
+      "code": "{cartItems.length > 0 && <CartList />}",
       "language": "javascript",
       "runtime": "both"
     },

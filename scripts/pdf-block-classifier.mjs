@@ -12,7 +12,11 @@ export function detectRuntime(code) {
 
 export function detectCodeLanguage(code) {
   const trimmed = code.trim();
-  if (/^(?:html\s+)?(?:<!doctype\s+html|<!--|<html|<div|<button|<script|<p[\s>]|<span|<h[1-6]|<ul|<li|<form|<input|<section)/i.test(trimmed)) {
+  const badge = trimmed.match(/^(js|ts|jsx|html)\s+/i);
+  if (badge) {
+    return badge[1].toLowerCase() === 'html' ? 'html' : 'javascript';
+  }
+  if (/^(?:<!doctype\s+html|<!--|<html|<div|<button|<script|<p[\s>]|<span|<h[1-6]|<ul|<li|<form|<input|<section)/i.test(trimmed)) {
     return 'html';
   }
   if (/^[.#a-z][\w-]*\s*\{[^}]*:[^}]*\}/im.test(trimmed) && !/\b(const|let|var|function)\b/.test(trimmed)) {
@@ -78,8 +82,8 @@ export function classifyLinesToBlocks(lines) {
       const rawCode = codeLines.join('\n').trimEnd();
       if (rawCode.trim()) {
         const language = detectCodeLanguage(rawCode);
-        // Strip leading inline language-badge prefix ("js ", "ts ", "jsx ", "html ") if present
-        const cleanedCode = rawCode.replace(/^(?:js|ts|jsx|html)\s+(?=\S)/i, '');
+        // Strip leading (possibly indented) inline language-badge prefix ("js ", "ts ", "jsx ", "html ")
+        const cleanedCode = rawCode.replace(/^\s*(?:js|ts|jsx|html)\s+(?=\S)/i, '');
         blocks.push({
           type: 'code',
           code: cleanedCode,
@@ -145,7 +149,6 @@ export function classifyLinesToBlocks(lines) {
 
         currentPara.push(nextNorm);
         i++;
-        if (content.length >= 8) break;
       }
 
       if (currentPara.length) {

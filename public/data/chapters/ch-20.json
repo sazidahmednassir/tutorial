@@ -370,7 +370,7 @@
     },
     {
       "type": "code",
-      "code": " jsx constructor(props) { super(props); this.handleClick =\n this.handleClick.bind(this); }",
+      "code": "constructor(props) { super(props); this.handleClick =\n this.handleClick.bind(this); }",
       "language": "javascript",
       "runtime": "both"
     },

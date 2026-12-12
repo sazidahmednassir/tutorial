@@ -281,7 +281,7 @@
     },
     {
       "type": "code",
-      "code": " js class Vul extends Pondo { constructor(naam, dam) { this.x = 1; // ❌ super(naam,\n dam); } } new Vul(\"ক\", 1); // → ReferenceError: Must call super constructor in\n derived class // before accessing 'this' or returning from derived constructor",
+      "code": "class Vul extends Pondo { constructor(naam, dam) { this.x = 1; // ❌ super(naam,\n dam); } } new Vul(\"ক\", 1); // → ReferenceError: Must call super constructor in\n derived class // before accessing 'this' or returning from derived constructor",
       "language": "javascript",
       "runtime": "both"
     },

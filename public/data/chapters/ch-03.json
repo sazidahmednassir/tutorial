@@ -577,7 +577,7 @@
     },
     {
       "type": "code",
-      "code": " jsx const button = <button className=\"boro\">চাপো</button>;",
+      "code": "const button = <button className=\"boro\">চাপো</button>;",
       "language": "javascript",
       "runtime": "both"
     },

@@ -489,12 +489,9 @@
         "4.Strict Mode এ effect দুবার চললেও শুধু একটা request এর ফল দেখাবে, আর Network tab এ প্রথমটা \"(canceled)\" দেখাবে",
         "5. Opekkha , Bortho , Fol , DinerSari আলাদা component",
         "অধ্যায় ৩৪ এর app.js আর তোমার React সংস্করণের তুলনা করো: কোন অংশ ছোট হলো, কোন অংশ একই রইল, আর কোন নতুন জটিলতা এলো?",
-        "খ. নিজের useState"
+        "খ. নিজের useState",
+        "React এর hook এর ক্রমের নিয়ম কেন এত কড়া, নিজে বানিয়ে বোঝো। একটা খুব ছোট \"React\" লেখো:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "React এর hook এর ক্রমের নিয়ম কেন এত কড়া, নিজে বানিয়ে বোঝো। একটা খুব ছোট \"React\" লেখো:"
     },
     {
       "type": "code",

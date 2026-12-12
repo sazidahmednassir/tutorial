@@ -105,7 +105,7 @@
     },
     {
       "type": "code",
-      "code": " js swagotom; // কিছুই হলো না console.log(typeof swagotom); // → function",
+      "code": "swagotom; // কিছুই হলো না console.log(typeof swagotom); // → function",
       "language": "javascript",
       "runtime": "both"
     },
@@ -706,23 +706,11 @@
         "• getDelivery(mot, shohor, din, isMember)",
         "• calculateInvoice(mot, shohor, din, isMember, couponCode) , যা বাকিগুলো ডেকে শেষ invoice এর লেখা ফেরত দেবে",
         "শর্ত:",
-        "1.প্রথম তিনটা function হবে pure: কোনো console.log না, বাইরের কোনো বাক্স না, শুধু return ।"
+        "1.প্রথম তিনটা function হবে pure: কোনো console.log না, বাইরের কোনো বাক্স না, শুধু return ।",
+        "2.প্রতিটা function এর উপরে JSDoc comment।",
+        "3.২৫% সীমার নিয়মটা কোন function এ রাখবে, কেন? উত্তর লিখে যুক্তি দাও।",
+        "শেষে অধ্যায় ৯ এর সেই পাঁচটা অবস্থা আবার চালাও। উত্তর আগের মতোই আসছে কি? তারপর নতুন নিয়ম যোগ করো: \"রাজশাহীতে delivery ১০০ টাকা।\" কয়টা জায়গায় কোড বদলাতে হলো? অধ্যায় ৯ এর সমাধানে কয়টা জায়গায় বদলাতে হতো?"
       ]
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "প্রতিটা function এর উপরে JSDoc comment।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.২৫% সীমার নিয়মটা কোন function এ রাখবে, কেন? উত্তর লিখে যুক্তি দাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "শেষে অধ্যায় ৯ এর সেই পাঁচটা অবস্থা আবার চালাও। উত্তর আগের মতোই আসছে কি? তারপর নতুন নিয়ম যোগ করো: \"রাজশাহীতে delivery ১০০ টাকা।\" কয়টা জায়গায় কোড বদলাতে হলো? অধ্যায় ৯ এর সমাধানে কয়টা জায়গায় বদলাতে হতো?"
     }
   ]
 }

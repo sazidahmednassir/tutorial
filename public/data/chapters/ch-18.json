@@ -621,7 +621,7 @@
     },
     {
       "type": "code",
-      "code": " jsx function ProductCard({ naam, dam, chhar = 0, onBuy }) { return ( <div>\n <h3>{naam}</h3> <p>{dam - chhar} টাকা</p> <button onClick={() => onBuy(naam)}>কিনুন</\n button> </div> ); }",
+      "code": "function ProductCard({ naam, dam, chhar = 0, onBuy }) { return ( <div>\n <h3>{naam}</h3> <p>{dam - chhar} টাকা</p> <button onClick={() => onBuy(naam)}>কিনুন</\n button> </div> ); }",
       "language": "javascript",
       "runtime": "both"
     },
@@ -631,7 +631,7 @@
     },
     {
       "type": "code",
-      "code": " jsx setUser({ ...user, thikana: { ...user.thikana, shohor: \"খুলনা\" } });",
+      "code": "setUser({ ...user, thikana: { ...user.thikana, shohor: \"খুলনা\" } });",
       "language": "javascript",
       "runtime": "both"
     },

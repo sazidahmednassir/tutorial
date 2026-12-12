@@ -431,7 +431,7 @@
     },
     {
       "type": "code",
-      "code": " ts let boyosh: number = 25; boyosh = \"পঁচিশ\"; // ❌ TypeScript লেখার সময়ই ধরিয়ে দেবে",
+      "code": "let boyosh: number = 25; boyosh = \"পঁচিশ\"; // ❌ TypeScript লেখার সময়ই ধরিয়ে দেবে",
       "language": "javascript",
       "runtime": "both"
     },

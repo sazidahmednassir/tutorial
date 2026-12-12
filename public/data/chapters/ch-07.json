@@ -285,7 +285,7 @@
     },
     {
       "type": "code",
-      "code": " js const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });\n console.log([...segmenter.segment(\"জাদু\")].length); // → 2\n console.log([...segmenter.segment(\"ক্ষমা\")].length); // → 2",
+      "code": "const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });\n console.log([...segmenter.segment(\"জাদু\")].length); // → 2\n console.log([...segmenter.segment(\"ক্ষমা\")].length); // → 2",
       "language": "javascript",
       "runtime": "both"
     },
@@ -533,7 +533,7 @@
     },
     {
       "type": "code",
-      "code": " jsx // React (JSX) <p>প্রিয় {naam}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>\n\n html <!-- Vue আর Angular --> <p>প্রিয় {{ naam }}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>",
+      "code": "// React (JSX) <p>প্রিয় {naam}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>\n\n html <!-- Vue আর Angular --> <p>প্রিয় {{ naam }}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>",
       "language": "javascript",
       "runtime": "both"
     },

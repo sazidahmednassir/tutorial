@@ -295,7 +295,7 @@
     },
     {
       "type": "code",
-      "code": " js $.ajax({ url: \"/api/customer\", success: function (customer) { $.ajax({ url: \"/\n api/orders/\" + customer.id, success: function (orders) { // আরো ভেতরে... }, error:\n function () { /* ... */ }, }); }, error: function () { /* ... */ }, });",
+      "code": "$.ajax({ url: \"/api/customer\", success: function (customer) { $.ajax({ url: \"/\n api/orders/\" + customer.id, success: function (orders) { // আরো ভেতরে... }, error:\n function () { /* ... */ }, }); }, error: function () { /* ... */ }, });",
       "language": "javascript",
       "runtime": "both"
     },

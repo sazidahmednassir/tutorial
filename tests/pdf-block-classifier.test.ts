@@ -121,4 +121,40 @@ describe('classifyLinesToBlocks', () => {
       text: '3.14 হলো পাই এর মান।',
     });
   });
+
+  it('strips indented language badges and preserves badge-indicated language', () => {
+    const lines = [
+      { text: '  html @if (isPaid) { <p>OK</p> }', rawText: '  html @if (isPaid) { <p>OK</p> }', isHeading: false, fontSize: 8.6, isCode: true },
+      { text: '  jsx { color: red }', rawText: '  jsx { color: red }', isHeading: false, fontSize: 8.6, isCode: true },
+    ];
+    const htmlBlocks = classifyLinesToBlocks([lines[0]]);
+    expect(htmlBlocks[0]).toMatchObject({
+      type: 'code',
+      language: 'html',
+      code: '@if (isPaid) { <p>OK</p> }',
+    });
+    const jsxBlocks = classifyLinesToBlocks([lines[1]]);
+    expect(jsxBlocks[0]).toMatchObject({
+      type: 'code',
+      language: 'javascript',
+      code: '{ color: red }',
+    });
+  });
+
+  it('does not truncate long multi-paragraph puzzle callouts mid-sentence', () => {
+    const lines = [
+      { text: '🔥 কঠিন ধাঁধা', isHeading: false, fontSize: 16, isCode: false, minX: 57 },
+      ...Array.from({ length: 10 }, (_, idx) => ([
+        { text: `অনুচ্ছেদ ${idx + 1} প্রথম অংশ`, isHeading: false, fontSize: 11, isCode: false, minX: 57, paragraphBreakAfterPrevious: true },
+        { text: `দ্বিতীয় অংশ।`, isHeading: false, fontSize: 11, isCode: false, minX: 57, paragraphBreakAfterPrevious: false },
+      ])).flat(),
+    ];
+    const blocks = classifyLinesToBlocks(lines);
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]).toMatchObject({ type: 'callout', variant: 'puzzle' });
+    if (blocks[0].type === 'callout' && blocks[0].content) {
+      expect(blocks[0].content).toHaveLength(10);
+      expect(blocks[0].content[9]).toBe('অনুচ্ছেদ 10 প্রথম অংশ দ্বিতীয় অংশ।');
+    }
+  });
 });

@@ -365,7 +365,7 @@
     },
     {
       "type": "code",
-      "code": " jsx setCount(c => c + 1); // ✅",
+      "code": "setCount(c => c + 1); // ✅",
       "language": "javascript",
       "runtime": "both"
     },

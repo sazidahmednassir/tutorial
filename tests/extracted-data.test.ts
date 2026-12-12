@@ -39,6 +39,7 @@ describe('extracted book JSON integrity', () => {
     let undecodedFreeSerif = 0;
     let uKarSplits = 0;
     let htmlCommentMisclassified = 0;
+    let leftoverCodeBadges = 0;
 
     for (const ch of all) {
       const raw = fs.readFileSync(path.join(DATA_DIR, 'chapters', `${ch.slug}.json`), 'utf8');
@@ -56,6 +57,9 @@ describe('extracted book JSON integrity', () => {
         if (b.type === 'code' && b.code.trim().startsWith('<!--') && b.language !== 'html') {
           htmlCommentMisclassified++;
         }
+        if (b.type === 'code' && /^\s*(?:js|ts|jsx|html)\s+/i.test(b.code)) {
+          leftoverCodeBadges++;
+        }
       }
     }
 
@@ -64,6 +68,7 @@ describe('extracted book JSON integrity', () => {
     expect(undecodedFreeSerif).toBe(0);
     expect(uKarSplits).toBe(0);
     expect(htmlCommentMisclassified).toBe(0);
+    expect(leftoverCodeBadges).toBe(0);
   });
 
   it('generates search-index.json matching toc chapters', () => {

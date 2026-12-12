@@ -427,7 +427,7 @@
     },
     {
       "type": "code",
-      "code": " jsx <button onClick={orderKoro}>অর্ডার করুন</button> // ✅ <button onClick={orderKoro()}\n >অর্ডার করুন</button> // ❌ <button onClick={() => orderKoro(pondo.id)}>অর্ডার করুন</\n button> // ✅",
+      "code": "<button onClick={orderKoro}>অর্ডার করুন</button> // ✅ <button onClick={orderKoro()}\n >অর্ডার করুন</button> // ❌ <button onClick={() => orderKoro(pondo.id)}>অর্ডার করুন</\n button> // ✅",
       "language": "javascript",
       "runtime": "both"
     },

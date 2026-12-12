@@ -222,7 +222,7 @@
     },
     {
       "type": "code",
-      "code": " js function hisab() { mot = 960; // let ভুলে গেছ! } hisab(); console.log(mot); // →\n 960 (ময়দানে ফাঁস হয়ে গেছে)",
+      "code": "function hisab() { mot = 960; // let ভুলে গেছ! } hisab(); console.log(mot); // →\n 960 (ময়দানে ফাঁস হয়ে গেছে)",
       "language": "javascript",
       "runtime": "both"
     },

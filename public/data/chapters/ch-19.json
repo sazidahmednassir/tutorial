@@ -201,7 +201,7 @@
     },
     {
       "type": "code",
-      "code": " js const s = new Set([{ a: 1 }, { a: 1 }]); console.log(s.size); // → 2",
+      "code": "const s = new Set([{ a: 1 }, { a: 1 }]); console.log(s.size); // → 2",
       "language": "javascript",
       "runtime": "both"
     },

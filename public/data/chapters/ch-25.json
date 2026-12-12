@@ -387,7 +387,7 @@
     },
     {
       "type": "code",
-      "code": " jsx function ProductList({ products }) { return ( <ul> {products.map(p => ( <li\n key={p.naam} className={p.stock === 0 ? \"sesh\" : \"\"}> {p.naam}: {p.dam} টাকা </\n li> ))} </ul> ); }",
+      "code": "function ProductList({ products }) { return ( <ul> {products.map(p => ( <li\n key={p.naam} className={p.stock === 0 ? \"sesh\" : \"\"}> {p.naam}: {p.dam} টাকা </\n li> ))} </ul> ); }",
       "language": "javascript",
       "runtime": "both"
     },

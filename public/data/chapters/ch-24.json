@@ -198,7 +198,7 @@
     },
     {
       "type": "code",
-      "code": " js pondogulo.map(li => li.textContent); // → TypeError: pondogulo.map is not a\n function",
+      "code": "pondogulo.map(li => li.textContent); // → TypeError: pondogulo.map is not a\n function",
       "language": "javascript",
       "runtime": "both"
     },
@@ -208,7 +208,7 @@
     },
     {
       "type": "code",
-      "code": " js const idGulo = [...pondogulo].map(li => li.dataset.id); console.log(idGulo); //\n → [ '101', '102', '103' ]",
+      "code": "const idGulo = [...pondogulo].map(li => li.dataset.id); console.log(idGulo); //\n → [ '101', '102', '103' ]",
       "language": "javascript",
       "runtime": "both"
     },
@@ -428,7 +428,7 @@
     },
     {
       "type": "code",
-      "code": " html <button hx-get=\"/pondo/102\" hx-target=\"#talika\">টুপি দেখাও</button>",
+      "code": "<button hx-get=\"/pondo/102\" hx-target=\"#talika\">টুপি দেখাও</button>",
       "language": "html",
       "runtime": "both"
     },

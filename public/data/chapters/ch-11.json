@@ -253,7 +253,7 @@
     },
     {
       "type": "code",
-      "code": " js throw \"শুধু লেখা\";",
+      "code": "throw \"শুধু লেখা\";",
       "language": "javascript",
       "runtime": "both"
     },
@@ -344,7 +344,7 @@
     },
     {
       "type": "code",
-      "code": " js const mot = 960; console.log({ mot }); // → { mot: 960 }",
+      "code": "const mot = 960; console.log({ mot }); // → { mot: 960 }",
       "language": "javascript",
       "runtime": "both"
     },
