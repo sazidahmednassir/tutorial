@@ -1,0 +1,91 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-2",
+  "label": "অধ্যায় ৯",
+  "title": "প্রসেস, নেটওয়ার্ক ও আর্কাইভ (System & Network)",
+  "pageStart": 41,
+  "pageEnd": 45,
+  "codeCount": 4,
+  "partTitle": "পারমিশন, পাইপ ও টেক্সট প্রসেসিং",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একজন ডেভেলপার বা সিস্টেম অ্যাডমিন হিসেবে তোমাকে প্রায়ই দেখতে হবে সার্ভারে কোন প্রোগ্রাম বেশি CPU বা RAM খাচ্ছে, ডিস্ক ভরে গেল কিনা, কোনো API ঠিকমতো রেসপন্স দিচ্ছে কিনা, কিংবা প্রজেক্ট ফোল্ডার কীভাবে জিপ/আর্কাইভ করে সার্ভারে পাঠাতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯১-প্রসেস-ম্যানেজমেন্ট-ps-top-kill",
+      "level": 2,
+      "text": "৯.১ প্রসেস ম্যানেজমেন্ট (`ps`, `top`, `kill`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux-এ চলমান প্রতিটি প্রোগ্রামকে বলে **Process**, আর প্রতিটির একটি ইউনিক নম্বর থাকে—যাকে বলে **PID** (Process ID)।"
+    },
+    {
+      "type": "code",
+      "code": "# সিস্টেমে চলমান সব প্রসেস দেখতে\nps aux\n\n# নির্দিষ্ট কোনো প্রসেস (যেমন node বা nginx) খুঁজে বের করতে\nps aux | grep node\n\n# রিয়েল-টাইমে CPU ও RAM ব্যবহার দেখতে (বের হতে 'q' চাপো)\ntop\n\n# কোনো প্রসেসকে ভদ্রভাবে বন্ধ করতে (SIGTERM - সিগন্যাল 15)\nkill 12345\n\n# আটকে যাওয়া প্রসেসকে জোর করে বন্ধ করতে (SIGKILL - সিগন্যাল 9)\nkill -9 12345",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯২-ডিস্ক-ও-মেমরি-চেক-df-du-free",
+      "level": 2,
+      "text": "৯.২ ডিস্ক ও মেমরি চেক (`df`, `du`, `free`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "সার্ভারে জায়গা ফুরিয়ে গেলে অ্যাপ ক্র্যাশ করে! নিচের কমান্ডগুলো দিয়ে এক সেকেন্ডেই ডিস্ক ও RAM-এর অবস্থা জানা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "# সব ডিস্ক পার্টিশনের খালি ও ব্যবহৃত জায়গা দেখতে (-h = human readable)\ndf -h\n\n# বর্তমান ফোল্ডারের মোট সাইজ দেখতে (-s = summary, -h = human readable)\ndu -sh .\n\n# বর্তমান ফোল্ডারের ভেতরের প্রতিটি সাব-ফোল্ডারের সাইজ বড় থেকে ছোট সাজিয়ে দেখতে\ndu -sh * | sort -rh\n\n# RAM ও Swap মেমরির অবস্থা দেখতে\nfree -h",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৯৩-নেটওয়ার্কিং-ও-রিমোট-কানেকশন-curl-ping-ssh",
+      "level": 2,
+      "text": "৯.৩ নেটওয়ার্কিং ও রিমোট কানেকশন (`curl`, `ping`, `ssh`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "টার্মিনাল থেকেই ওয়েবসাইট চেক করা, API টেস্ট করা এবং রিমোট সার্ভারে লগইন করার কমান্ডগুলো দেখে নাও:"
+    },
+    {
+      "type": "code",
+      "code": "# কোনো সার্ভার অনলাইন আছে কিনা ৪টি প্যাকেট পাঠিয়ে চেক করতে\nping -c 4 google.com\n\n# API থেকে ডেটা আনা বা HTTP হেডার চেক করা (-I = শুধু হেডার)\ncurl -I https://example.com\n\n# JSON API-তে GET রিকোয়েস্ট পাঠানো\ncurl -s https://api.github.com/zen\n\n# SSH দিয়ে রিমোট Linux সার্ভারে লগইন করা\nssh user@192.168.1.50",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৯৪-আর্কাইভ-ও-কম্প্রেশন-tar",
+      "level": 2,
+      "text": "৯.৪ আর্কাইভ ও কম্প্রেশন (`tar`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux-এ অনেকগুলো ফাইলকে একসাথে প্যাক ও কম্প্রেস করে `.tar.gz` বানানোর জন্য `tar` হলো সবচেয়ে স্ট্যান্ডার্ড টুল।"
+    },
+    {
+      "type": "code",
+      "code": "# ফোল্ডারকে .tar.gz ফাইলে কম্প্রেস করা (c=create, z=gzip, v=verbose, f=file)\ntar -czvf project-backup.tar.gz ./my-project\n\n# .tar.gz ফাইল না খুলেই ভেতরে কী আছে দেখা (t=list)\ntar -tzvf project-backup.tar.gz\n\n# .tar.gz ফাইল আনপ্যাক/এক্সট্র্যাক্ট করা (x=extract)\ntar -xzvf project-backup.tar.gz\n\n# নির্দিষ্ট ফোল্ডারে এক্সট্র্যাক্ট করা (-C)\ntar -xzvf project-backup.tar.gz -C ./restored-files",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: `tar` ফ্ল্যাগ মনে রাখার সহজ কৌশল",
+      "content": [
+        "প্যাক করতে `czf` (**C**reate **Z**ipped **F**ile), আর খুলতে `xzf` (**X**tract **Z**ipped **F**ile)। ব্যস, এই দুটো মনে রাখলেই ৯৯% কাজ হয়ে যাবে!"
+      ]
+    }
+  ]
+}

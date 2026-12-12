@@ -1,0 +1,240 @@
+{
+  "bookTitle": "জাদুর শহর Linux & Bash",
+  "subtitle": "Linux টার্মিনাল ও Bash স্ক্রিপ্টিং — W3Schools গাইড বাংলায়",
+  "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
+  "totalChapters": 20,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "Linux ও Bash পরিচিতি",
+      "summary": "Linux টার্মিনাল, শেল পরিচিতি, ফাইল সিস্টেম নেভিগেশন ও ফাইল-ফোল্ডার ম্যানেজমেন্ট",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "Linux ও Bash পরিচিতি (Introduction & Shells)",
+          "pageStart": 1,
+          "pageEnd": 5,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "টার্মিনাল ও প্রথম কমান্ড (Getting Started)",
+          "pageStart": 6,
+          "pageEnd": 10,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "ফাইল সিস্টেম ও নেভিগেশন (Navigation)",
+          "pageStart": 11,
+          "pageEnd": 15,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-1",
+          "label": "অধ্যায় ৪",
+          "title": "ফাইল ও ফোল্ডার ম্যানেজমেন্ট (Files & Folders)",
+          "pageStart": 16,
+          "pageEnd": 20,
+          "codeCount": 4
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "পারমিশন, পাইপ ও টেক্সট প্রসেসিং",
+      "summary": "ফাইল পারমিশন, I/O রিডাইরেকশন, পাইপ, grep/find/sed/awk এবং প্রসেস ও নেটওয়ার্ক টুলস",
+      "chapters": [
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "ফাইল পারমিশন ও মালিকানা (Permissions)",
+          "pageStart": 21,
+          "pageEnd": 25,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "রিডাইরেকশন ও পাইপ (Pipes & Redirection)",
+          "pageStart": 26,
+          "pageEnd": 30,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "সার্চ ও ফিল্টারিং (grep, find & Text Tools)",
+          "pageStart": 31,
+          "pageEnd": 35,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "অ্যাডভান্সড টেক্সট টুলস (sed ও awk)",
+          "pageStart": 36,
+          "pageEnd": 40,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "অধ্যায় ৯",
+          "title": "প্রসেস, নেটওয়ার্ক ও আর্কাইভ (System & Network)",
+          "pageStart": 41,
+          "pageEnd": 45,
+          "codeCount": 4
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "Bash স্ক্রিপ্টিং বেসিকস",
+      "summary": "প্রথম Bash স্ক্রিপ্ট, ভ্যারিয়েবল, ইউজার ইনপুট, অপারেটর, কন্ডিশনাল এবং case স্টেটমেন্ট",
+      "chapters": [
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-3",
+          "label": "অধ্যায় ১০",
+          "title": "প্রথম Bash স্ক্রিপ্ট ও সিনট্যাক্স (Syntax & Comments)",
+          "pageStart": 46,
+          "pageEnd": 50,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "ভ্যারিয়েবল ও এনভায়রনমেন্ট (Variables)",
+          "pageStart": 51,
+          "pageEnd": 55,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "ইউজার ইনপুট ও আর্গুমেন্ট (Input & Arguments)",
+          "pageStart": 56,
+          "pageEnd": 60,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৩",
+          "title": "অপারেটর ও গাণিতিক হিসাব (Operators & Math)",
+          "pageStart": 61,
+          "pageEnd": 65,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৪",
+          "title": "কন্ডিশনাল স্টেটমেন্ট (if / elif / else ও File Tests)",
+          "pageStart": 66,
+          "pageEnd": 70,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৫",
+          "title": "Case স্টেটমেন্ট (case ... esac)",
+          "pageStart": 71,
+          "pageEnd": 75,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "লুপ, ফাংশন, অ্যারে ও অটোমেশন",
+      "summary": "for/while/until লুপ, ফাংশন ও local ভ্যারিয়েবল, অ্যারে ও স্ট্রিং, ডিবাগিং/Cron এবং ৫টি বাস্তব প্রজেক্ট",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৬",
+          "title": "লুপসমূহ (for, while, until)",
+          "pageStart": 76,
+          "pageEnd": 80,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৭",
+          "title": "ফাংশন (Functions ও local)",
+          "pageStart": 81,
+          "pageEnd": 85,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৮",
+          "title": "অ্যারে ও স্ট্রিং ম্যানিপুলেশন (Arrays & Strings)",
+          "pageStart": 86,
+          "pageEnd": 90,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৯",
+          "title": "ডিবাগিং, Error Handling ও Cron",
+          "pageStart": 91,
+          "pageEnd": 95,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-4",
+          "label": "অধ্যায় ২০",
+          "title": "অনুশীলন ও ৫টি বাস্তব Bash প্রজেক্ট (Exercises & Projects)",
+          "pageStart": 96,
+          "pageEnd": 100,
+          "codeCount": 5
+        }
+      ]
+    }
+  ]
+}

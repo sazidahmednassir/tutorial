@@ -1,0 +1,75 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৬",
+  "title": "লুপসমূহ (for, while, until)",
+  "pageStart": 76,
+  "pageEnd": 80,
+  "codeCount": 3,
+  "partTitle": "লুপ, ফাংশন, অ্যারে ও অটোমেশন",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটারের সবচেয়ে বড় শক্তি হলো ক্লান্তি ছাড়াই একই কাজ হাজার বার নিখুঁতভাবে করা। ১০০টি ফাইল রিনেম করা, লগ ফাইলের প্রতিটি লাইন পড়া, কিংবা ৫টি সার্ভার একসাথে পিং করা—সবই সম্ভব Bash লুপ দিয়ে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬১-for-লুপ-তালিকা-রেঞ্জ-15-এবং-c-স্টাইল",
+      "level": 2,
+      "text": "১৬.১ `for` লুপ (তালিকা, রেঞ্জ `{1..5}`, এবং C-স্টাইল)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash-এ `for` লুপ তিনভাবে খুব জনপ্রিয়: নির্দিষ্ট আইটেমের তালিকা ধরে, ব্রেস রেঞ্জ (`{1..5}`) দিয়ে, অথবা C/JS-এর মতো `for ((i=0; i<5; i++))` স্টাইলে।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\n# ১. তালিকার প্রতিটি আইটেমের ওপর লুপ\nfor fruit in \"আম\" \"জাম\" \"কাঁঠাল\" \"লিচু\"; do\n  echo \"ফল: $fruit\"\ndone\n\n# ২. সংখ্যার রেঞ্জ (Brace Expansion)\nfor n in {1..5}; do\n  echo \"ধাপ নম্বর: $n\"\ndone\n\n# ৩. C-স্টাইল for লুপ (২ করে বাড়িয়ে)\nfor ((i = 0; i <= 10; i += 2)); do\n  echo \"জোড় সংখ্যা: $i\"\ndone",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬২-while-ও-until-লুপ-এবং-লাইন-বাই-লাইন-ফাইল-পড়",
+      "level": 2,
+      "text": "১৬.২ `while` ও `until` লুপ এবং লাইন বাই লাইন ফাইল পড়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "শর্ত সত্য থাকা পর্যন্ত চলে `while` লুপ, আর শর্ত সত্য **না হওয়া** পর্যন্ত চলে `until` লুপ। ফাইল লাইন বাই লাইন পড়ার সবচেয়ে নিরাপদ প্যাটার্ন হলো `while IFS= read -r line`।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\n# while লুপ দিয়ে কাউন্টডাউন\ncount=3\nwhile [[ $count -gt 0 ]]; do\n  echo \"কাউন্টডাউন: $count\"\n  ((count--))\ndone\n\n# until লুপ (সংখ্যা ৩ না হওয়া পর্যন্ত চলবে)\nattempt=1\nuntil [[ $attempt -gt 3 ]]; do\n  echo \"সংযোগ চেষ্টা #$attempt\"\n  ((attempt++))\ndone\n\n# ফাইল লাইন বাই লাইন নিরাপদে পড়া (উদাহরণস্বরূপ /etc/hostname)\nwhile IFS= read -r line; do\n  echo \"লাইন: $line\"\ndone < /etc/hostname",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৬৩-break-ও-continue-দিয়ে-লুপ-নিয়ন্ত্রণ",
+      "level": 2,
+      "text": "১৬.৩ `break` ও `continue` দিয়ে লুপ নিয়ন্ত্রণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো নির্দিষ্ট শর্তে লুপের বর্তমান ধাপ এড়িয়ে পরের ধাপে যেতে `continue`, আর পুরো লুপ থামিয়ে বেরিয়ে আসতে `break` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nfor num in {1..10}; do\n  if [[ $num -eq 3 ]]; then\n    continue  # ৩ বাদ দিয়ে পরের সংখ্যায় যাও\n  fi\n  if [[ $num -eq 7 ]]; then\n    break     # ৭ এলেই লুপ পুরোপুরি থামাও\n  fi\n  echo \"সংখ্যা: $num\"\ndone",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: কখনোই `for f in $(ls)` লিখবে না!",
+      "content": [
+        "ফাইলের নামে স্পেস থাকলে (যেমন `my photo.jpg`) `for f in $(ls)` ভেঙে গিয়ে দুটি আলাদা শব্দে পরিণত হবে। ফাইল নিয়ে লুপ করার সঠিক ও নিরাপদ উপায় হলো গ্লব ব্যবহার করা: `for f in *.jpg; do echo \"$f\"; done`।"
+      ]
+    }
+  ]
+}

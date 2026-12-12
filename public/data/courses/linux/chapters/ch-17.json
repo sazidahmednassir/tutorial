@@ -1,0 +1,75 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৭",
+  "title": "ফাংশন (Functions ও local)",
+  "pageStart": 81,
+  "pageEnd": 85,
+  "codeCount": 3,
+  "partTitle": "লুপ, ফাংশন, অ্যারে ও অটোমেশন",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "স্ক্রিপ্ট বড় হলে একই লজিক বারবার কপি-পেস্ট না করে তাকে ছোট ছোট পুনর্ব্যবহারযোগ্য ব্লকে ভাগ করে নিতে হয়—এগুলোই হলো **ফাংশন**। এতে স্ক্রিপ্ট পরিষ্কার থাকে এবং বাগ খোঁজাও সহজ হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭১-ফাংশন-তৈরি-ও-আর্গুমেন্ট-পাঠানো",
+      "level": 2,
+      "text": "১৭.১ ফাংশন তৈরি ও আর্গুমেন্ট পাঠানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash ফাংশনের প্যারেন্থেসিস `()`-এর ভেতরে প্যারামিটারের নাম লিখতে হয় না! বরং স্ক্রিপ্টের মতোই ফাংশনের ভেতর আর্গুমেন্টগুলো `$1`, `$2`, `$@` হিসেবে পাওয়া যায়।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\ngreet_user() {\n  local name=\"$1\"\n  local city=\"${2:-ঢাকা}\"  # ২য় আর্গুমেন্ট না দিলে ডিফল্ট 'ঢাকা'\n  echo \"স্বাগতম $name! আপনার শহর: $city\"\n}\n\ngreet_user \"সাদিয়া\" \"চট্টগ্রাম\"\ngreet_user \"নাফিস\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৭২-local-ভ্যারিয়েবল-কেন-জরুরি",
+      "level": 2,
+      "text": "১৭.২ `local` ভ্যারিয়েবল কেন জরুরি?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash-এ ফাংশনের ভেতরে তৈরি করা যেকোনো ভ্যারিয়েবল ডিফল্টভাবে **গ্লোবাল** হয়! তাই ফাংশনের বাইরে অজান্তেই কোনো ভ্যারিয়েবল বদলে যাওয়া ঠেকাতে সবসময় `local` কিওয়ার্ড ব্যবহার করো।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nstatus=\"মূল স্ট্যাটাস\"\n\nupdate_local() {\n  local status=\"ভেতরের লোকাল স্ট্যাটাস\"\n  echo \"ফাংশনের ভেতরে: $status\"\n}\n\nupdate_local\necho \"ফাংশনের বাইরে (অক্ষত): $status\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭৩-return-exit-code-বনাম-echo-fn-মান-রিটার্ন",
+      "level": 2,
+      "text": "১৭.৩ `return` (Exit Code) বনাম `echo` + `$(fn)` (মান রিটার্ন)"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript বা Python-এর সাথে Bash-এর সবচেয়ে বড় পার্থক্য এখানে: Bash-এ `return` শুধু `0` থেকে `255`-এর মধ্যে একটি **Exit Status কোড** ফেরত দিতে পারে—কোনো স্ট্রিং বা বড় সংখ্যা নয়! কোনো মান রিটার্ন করতে চাইলে `echo` করে `$(...)` দিয়ে ধরতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\n# ১. স্ট্রিং বা গণনার ফলাফল রিটার্ন করতে echo + $(...)\ncalculate_total() {\n  local price=\"$1\"\n  local qty=\"$2\"\n  echo $((price * qty))\n}\n\ntotal=$(calculate_total 250 4)\necho \"মোট বিল: $total টাকা\"\n\n# ২. হ্যাঁ/না (সত্য/মিথ্যা) চেকের জন্য return 0 (সত্য) বা return 1 (মিথ্যা)\nis_even() {\n  local num=\"$1\"\n  if (( num % 2 == 0 )); then\n    return 0\n  else\n    return 1\n  fi\n}\n\nif is_even 14; then\n  echo \"১৪ একটি জোড় সংখ্যা।\"\nfi",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কোটেশন ও ডিফল্ট ভ্যালু `${1:-default}`",
+      "content": [
+        "ফাংশনে আর্গুমেন্ট না পাঠালেও যেন স্ক্রিপ্ট ক্র্যাশ না করে, সেজন্য `local port=\"${1:-8080}\"` প্যাটার্নটি ব্যবহার করো—এতে আর্গুমেন্ট না দিলে স্বয়ংক্রিয়ভাবে `8080` বসে যাবে।"
+      ]
+    }
+  ]
+}
