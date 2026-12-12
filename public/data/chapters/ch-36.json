@@ -1,0 +1,613 @@
+{
+  "id": "ch-36",
+  "slug": "ch-36",
+  "partId": "part-9",
+  "label": "অধ্যায় ৩৬",
+  "title": "শহরের গতি",
+  "pageStart": 373,
+  "pageEnd": 384,
+  "codeCount": 17,
+  "partTitle": "শহরের গোপন কৌশল",
+  "prevSlug": "ch-35",
+  "nextSlug": "ch-37",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকান বড় হয়েছে। এখন ২০,০০০ পণ্য। আর কাস্টমাররা অভিযোগ করছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "\"Search box এ লিখলে অক্ষর দেরিতে আসে, মনে হয় কিবোর্ড খারাপ।\"",
+        "\"পুরনো ফোনে page খুলতে দশ সেকেন্ড লাগে।\"",
+        "\"দোকানের page এক ঘণ্টা খোলা রাখলে ফোন গরম হয়ে যায়, তারপর browser নিজে থেকে বন্ধ হয়ে যায়।\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম দুটো গতির সমস্যা: কোড যতটা দ্রুত চলা উচিত ততটা চলছে না। তৃতীয়টা memory এর সমস্যা: কোড এমন জিনিস ধরে রাখছে যা আর দরকার নেই, আর সময়ের সাথে সেটা জমতে জমতে ফোনের সব memory খেয়ে ফেলছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে দুটো নিয়েই কথা বলব। কিন্তু প্রথমে, একটা সতর্কবাণী।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩৬-১-আগে-মাপো-তারপর-সারাও",
+      "level": 2,
+      "text": "৩৬.১ আগে মাপো, তারপর সারাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটার বিজ্ঞানের একজন কিংবদন্তি, Donald Knuth, একবার বলেছিলেন (সংক্ষেপে): সময়ের আগে optimization করাই সব অনিষ্টের মূল। কথাটা অনেক উদ্ধৃত হয়, আর এর পেছনে গভীর অভিজ্ঞতা আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন programmer রা প্রায়ই ভাবে, \" for loop কি forEach এর চেয়ে দ্রুত? তাহলে সব জায়গায় for লিখি।\" তারপর পড়তে কঠিন, জটিল কোড লেখে, যা হয়তো ০.০০১ millisecond বাঁচায়। অথচ আসল ধীরগতি ছিল একদম অন্য জায়গায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই নিয়ম: অনুমান করো না, মাপো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-সময়-মাপা",
+      "level": 3,
+      "text": "সময় মাপা"
+    },
+    {
+      "type": "code",
+      "code": "console.time(\"khoja\");\n// ...  যে কাজ মাপতে চাও\nconsole.timeEnd(\"khoja\");\n// → khoja: 724.3ms",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অথবা আরো নিখুঁতভাবে:"
+    },
+    {
+      "type": "code",
+      "code": "const shuru = performance.now();\n// ... কাজ\nconst shesh = performance.now();\nconsole.log(`লাগল ${(shesh - shuru).toFixed(2)} ms`);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "performance.now() Date.now() এর মতো, কিন্তু millisecond এর ভগ্নাংশ পর্যন্ত নিখুঁত, আর কম্পিউটারের ঘড়ি বদলালেও প্রভাবিত হয় না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-devtools-এর-গোয়েন্দা",
+      "level": 3,
+      "text": "DevTools এর গোয়েন্দা"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Performance tab (অধ্যায় ২৯ এর অনুশীলনে দেখেছ): record চালু করো, ধীর কাজটা করো, থামাও। একটা সময়রেখা দেখাবে, প্রতিটা function কতক্ষণ কেরানিকে আটকে রেখেছে। লাল দাগ মানে long task। সবচেয়ে চওড়া অংশটা খুঁজে বের করো, সেটাই সমস্যা।",
+        "Lighthouse tab: পুরো page এর একটা রিপোর্ট কার্ড, গতি সহ, আর কী কী উন্নত করা যায় তার তালিকা।",
+        "Network tab এর throttling: \"Slow 3G\" বেছে নিয়ে দেখো তোমার দোকান গ্রামের একজন কাস্টমারের ফোনে কেমন লাগে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর মনে রাখো, তোমার ল্যাপটপ দ্রুত। তোমার কাস্টমারের পাঁচ বছর পুরনো ৮ হাজার টাকার ফোন সম্ভবত পাঁচ থেকে দশ গুণ ধীর। DevTools এর Performance tab এ CPU throttling দিয়ে সেটা নকল করা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩৬-২-আসল-শত্রু-কাজের-পরিমাণ",
+      "level": 2,
+      "text": "৩৬.২ আসল শত্রু: কাজের পরিমাণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ গুরুতর ধীরগতির কারণ কোনো ছোট কৌশলের অভাব না। কারণ হলো দরকারের চেয়ে অনেক বেশি কাজ করা। আর সেটা সবচেয়ে বেশি লুকিয়ে থাকে loop এর ভেতরে loop এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৯ এর শুরুর সমস্যাটা মনে আছে? পুনরাবৃত্তি সরাতে includes দিয়ে। এবার মেপে দেখো, ২০,০০০ phone number এ:"
+    },
+    {
+      "type": "code",
+      "code": "// পদ্ধতি ১: includes\nconst ononno1 = [];\nfor (const phone of shobNombor) {\n  if (!ononno1.includes(phone)) ononno1.push(phone);\n}\n// → প্রায় 700ms\n\n// পদ্ধতি ২: Set\nconst ononno2 = [...new Set(shobNombor)];\n// → প্রায় 3ms",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুইশো গুণেরও বেশি পার্থক্য! (তোমার কম্পিউটারে সংখ্যা আলাদা হবে, কিন্তু অনুপাত মোটামুটি এমনই।) আর তালিকা দ্বিগুণ হলে পার্থক্য আরো বাড়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন? প্রতিটা নম্বরের জন্য includes পুরো ononno1 তালিকা শুরু থেকে খোঁজে। প্রথম নম্বরে ০টা দেখে, দ্বিতীয়তে ১টা, শেষের দিকে প্রায় ২০,০০০টা। মোট প্রায় ২০ কোটি তুলনা। Set এর has সরাসরি জানে আছে কিনা, প্রায় এক ধাপে (অধ্যায় ১৯.১)। মোট ২০,০০০ ধাপ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটার বিজ্ঞানে এর একটা ভাষা আছে, Big-O। বিস্তারিত গণিতে যাব না, শুধু মূল ধারণাটা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরন মানে ১০০ জিনিসে ১০,০০০ জিনিসে"
+    },
+    {
+      "type": "paragraph",
+      "text": "O(1) জিনিস যতই হোক, একই সময় ১ ধাপ ১ ধাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "O(n) জিনিসের সমানুপাতিক ১০০ ধাপ ১০,০০০ ধাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "O(n²) জিনিসের বর্গ ১০,০০০ ধাপ ১০ কোটি ধাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set.has আর Map.get হলো O(1)। একটা loop হলো O(n)। Loop এর ভেতরে includes , indexOf , find বা আরেকটা loop হলো O(n²)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: loop এর ভেতরে খোঁজাখুঁজি দেখলেই সতর্ক হও। আগে থেকে একটা Set বা Map বানিয়ে নাও, তারপর loop এ সেটা থেকে খোঁজো:"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ প্রতিটা অর্ডারের জন্য পুরো পণ্যের তালিকা খোঁজা: O(n²)\nfor (const order of orders) {\n  const pondo = products.find((p) => p.id === order.pondoId);\n}\n\n// ✅ একবার Map বানাও, তারপর প্রতিবার সরাসরি: O(n)\nconst pondoMap = new Map(products.map((p) => [p.id, p]));\nfor (const order of orders) {\n  const pondo = pondoMap.get(order.pondoId);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "১০ হাজার অর্ডার আর ২০ হাজার পণ্যে প্রথমটা ২০ কোটি তুলনা, দ্বিতীয়টা ৩০ হাজার ধাপ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩৬-৩-ঘনঘন-ঘটনা-debounce-আর-throttle",
+      "level": 2,
+      "text": "৩৬.৩ ঘনঘন ঘটনা: debounce আর throttle"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু event খুব ঘনঘন ঘটে: প্রতিটা অক্ষরে input , প্রতি pixel এ scroll , mousemove , window এর আকার বদলালে resize । এক সেকেন্ডে শতবার। প্রতিবার ভারী কাজ করলে page ধুঁকতে থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৬ এ debounce দেখেছিলে: ঘটনা থামার পরে একবার কাজ। Search এর জন্য দারুণ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু scroll এর বেলায় debounce ঠিক না। কাস্টমার একটানা scroll করছে, তুমি চাও উপরের \"কতদূর পড়া হলো\" এর bar টা scroll এর সময়ই বদলাক, থামার পরে না। কিন্তু প্রতি pixel এ না, ধরো প্রতি ১০০ millisecond এ একবার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর নাম throttle, গলা চেপে ধরা:"
+    },
+    {
+      "type": "code",
+      "code": "function throttle(kaj, ms) {\n  let shesherSomoy = 0;\n\n  return (...args) => {\n    const ekhon = Date.now();\n    if (ekhon - shesherSomoy >= ms) {\n      shesherSomoy = ekhon;\n      kaj(...args);\n    }\n  };\n}\n\nwindow.addEventListener(\n  \"scroll\",\n  throttle(() => {\n    progressBarBodlao();\n  }, 100)\n);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিবার ডাকা হলে দেখে শেষবার কখন চলেছিল। ms পার না হলে উপেক্ষা করে। অধ্যায় ১৪ এর closure আবার, shesherSomoy ব্যাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোর পার্থক্য এক নজরে, ধরো কাস্টমার দুই সেকেন্ড একটানা scroll করল, ৩০০ms এর সীমা দিয়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "debounce: দুই সেকেন্ড কিছুই না, থামার ৩০০ms পরে একবার",
+        "throttle: প্রতি ৩০০ms এ একবার, মোট প্রায় সাতবার, scroll চলাকালীনই"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লিফটের দরজা (debounce, অধ্যায় ২৬) আর র্নিদিষ্ট সময় পরপর ছেড়ে যাওয়া বাস (throttle)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-screen-আঁকার-সাথে-তাল-মেলানো-requestanimationfra",
+      "level": 3,
+      "text": "screen আঁকার সাথে তাল মেলানো: requestAnimationFrame"
+    },
+    {
+      "type": "paragraph",
+      "text": "Animation বা screen এর চেহারা বদলানোর কাজের জন্য একটা বিশেষ মন্ত্র আছে:"
+    },
+    {
+      "type": "code",
+      "code": "function ghoro() {\n  box.style.transform = `rotate(${kon}deg)`;\n  kon += 2;\n  requestAnimationFrame(ghoro);\n}\n\nrequestAnimationFrame(ghoro);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৯ এ দেখেছিলে, browser প্রতি ১৬ms এর মতো সময়ে screen আঁকে। requestAnimationFrame(fn) বলে, \"ঠিক পরের বার আঁকার আগে এটা চালাও।\" setTimeout(fn, 16) এর চেয়ে অনেক ভালো, কারণ আঁকার সাথে একদম তাল মিলিয়ে চলে (ঝাঁকুনি ছাড়া), আর tab লুকানো থাকলে browser নিজে থেকে থামিয়ে দেয় (battery বাঁচে)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৩৬-৪-দালানে-হাত-দেওয়ার-খরচ",
+      "level": 2,
+      "text": "৩৬.৪ দালানে হাত দেওয়ার খরচ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫ এ বলেছিলাম, loop এ প্রতিবার append না করে সব একবারে। এর পেছনের কারণটা এবার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "DOM এর কিছু কাজ দামি। বিশেষ করে একটা জিনিস: layout, মানে প্রতিটা element কোথায় বসবে, কত বড় হবে, সেই হিসাব। একটা element এর আকার বদলালে তার আশেপাশের সব কিছুর অবস্থান হয়তো বদলাতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser চালাক। তুমি DOM বদলালে সে সাথে সাথে layout হিসাব করে না, অপেক্ষা করে। দশটা বদল জমিয়ে পরের বার আঁকার আগে একবারে হিসাব করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু তুমি যদি বদলানোর পরে সাথে সাথে কোনো আকার বা অবস্থান পড়ো ( offsetHeight , getBoundingClientRect() ), browser কে তখনই হিসাব করতে হয়, কারণ সঠিক উত্তর দিতে হবে। আর loop এর ভেতরে পড়া আর লেখা পালা করে করলে:"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ প্রতিটা চক্করে পুরো layout নতুন করে হিসাব\nfor (const card of cardGulo) {\n  const uchchota = card.offsetHeight; // পড়ো (হিসাব করতে বাধ্য)\n  card.style.height = `${uchchota + 10}px`; //  লেখো (হিসাব অবৈধ হলো)\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "হাজারটা card এ হাজারবার পুরো page এর layout। এর নাম layout thrashing, আর এটা page ধীর করার সবচেয়ে সাধারণ কারণগুলোর একটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: আগে সব পড়ো, তারপর সব লেখো।"
+    },
+    {
+      "type": "code",
+      "code": "// ✅ একবার হিসাব\nconst uchchotaGulo = cardGulo.map((card) => card.offsetHeight); // সব পড়া\ncardGulo.forEach((card, i) => {\n  card.style.height = `${uchchotaGulo[i] + 10}px`; // সব লেখা\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-হাজারো-জিনিস-দেখানো-virtualization",
+      "level": 3,
+      "text": "হাজারো জিনিস দেখানো: virtualization"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০,০০০ পণ্যের card একসাথে DOM এ বসালে? প্রতিটা card এ ধরো ১০টা element, মোট ২ লাখ। অধ্যায় ২৪ এর কঠিন ধাঁধায় দেখেছিলে বড় website এর element গোনা। ২ লাখ element এ browser খুবই ধীর হয়ে যায়, আর memory ও প্রচুর লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অথচ screen এ একবারে দেখা যায় হয়তো ২০টা card। বাকি ১৯,৯৮০ টা বানিয়ে রাখার দরকার কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো উপায়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পাতা বা \"আরো দেখুন\": প্রথমে ৫০টা দেখাও, নিচে একটা বোতাম, বা scroll করে নিচে পৌঁছালে আরো ৫০টা।",
+        "Virtualization: শুধু দেখা যাচ্ছে এমন card গুলো DOM এ রাখো। Scroll করলে উপরের যেগুলো দৃষ্টির বাইরে গেল সেগুলো সরিয়ে নিচে নতুন বসাও। দেখতে মনে হয় ২০,০০০টা আছে, আসলে DOM এ সবসময় ৩০টার মতো। নিজে বানানো বেশ জটিল, সাধারণত library ব্যবহার হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৩৬-৫-লোড-হওয়ার-গতি",
+      "level": 2,
+      "text": "৩৬.৫ লোড হওয়ার গতি"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত কোড চলার গতি নিয়ে বললাম। কিন্তু \"পুরনো ফোনে page খুলতে দশ সেকেন্ড\" সমস্যাটা প্রায়ই লোড এর: কত জিনিস internet দিয়ে আনতে হচ্ছে, আর browser কে কত JavaScript পড়তে আর বুঝতে হচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা মৌলিক নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কম JavaScript পাঠাও। প্রতিটা KB JavaScript শুধু download হয় না, browser কে সেটা পড়তে (parse) আর চালাতে হয়, যা ধীর ফোনে অনেক সময় নেয়। একটা ছোট কাজের জন্য বিশাল library আনার আগে দুবার ভাবো।",
+        "যা এখনই লাগবে না, পরে আনো। অধ্যায় ২৩.৬ এর dynamic import() : invoice PDF এর module শুধু কাস্টমার বোতাম চাপলে।",
+        "ছবি অলসভাবে: <img src=\"...\" loading=\"lazy\"> । Screen এর নিচের দিকের ছবি কাস্টমার scroll করে কাছে এলে তবেই আসবে। এক শব্দে বিশাল লাভ।",
+        "Script কে আটকাতে দিও না: defer বা type=\"module\" (অধ্যায় ২, ২৩), যাতে HTML পড়া আটকে না থাকে।",
+        "ছবি ছোট করো: ৪ MB এর ছবি একটা ছোট thumbnail হিসেবে দেখানো সবচেয়ে সাধারণ অপচয়। WebP বা AVIF এর মতো আধুনিক ধারা অনেক ছোট।",
+        "Cache: যা বারবার লাগে তা বারবার আনো না (অধ্যায় ৩৪)।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৩৬-৬-memory-শহরের-পরিচ্ছন্নতাকর্মী",
+      "level": 2,
+      "text": "৩৬.৬ Memory: শহরের পরিচ্ছন্নতাকর্মী"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার তৃতীয় অভিযোগ: page অনেকক্ষণ খোলা রাখলে ফোন গরম, তারপর crash।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪ এ বলেছিলাম, বাক্সগুলো থাকে শহরের গুদামে, মানে memory তে। কিন্তু সেই বাক্সগুলো মুছে ফেলে কে? তুমি কখনো delete বা free লেখোনি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর একজন অদৃশ্য পরিচ্ছন্নতাকর্মী আছে, নাম garbage collector (GC)। সে মাঝে মাঝে পুরো গুদাম ঘুরে দেখে, আর যে জিনিসের কাছে আর পৌঁছানোর কোনো পথ নেই , সেটা ফেলে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"পৌঁছানোর পথ\" মানে: global বাক্স থেকে, বা এখন চলা কোনো function এর বাক্স থেকে, ঠিকানার চিরকুট (অধ্যায় ৫) ধরে ধরে সেখানে যাওয়া যায় কিনা।"
+    },
+    {
+      "type": "code",
+      "code": "function kaj() {\n  const bishal = new Array(1_000_000).fill(\"জাদু\");\n  return bishal.length;\n}\n\nkaj(); // function  শেষ, bishal এ আর কেউ পৌঁছাতে পারে না → GC পরিষ্কার করবে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এজন্যই সাধারণত memory নিয়ে ভাবতে হয় না। কিন্তু পরিচ্ছন্নতাকর্মী শুধু পরিত্যক্ত জিনিস ফেলে। যদি তুমি ভুলেও কোথাও একটা চিরকুট রেখে দাও, সে ভাববে জিনিসটা এখনো দরকার, ফেলবে না। একেই বলে memory leak: আর দরকার নেই, অথচ কেউ একজন ধরে রেখেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-লিকের-চারটা-সাধারণ-উৎস",
+      "level": 3,
+      "text": "লিকের চারটা সাধারণ উৎস"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ভুলে যাওয়া timer"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function ghoriShuru() {\n  const bishalData = anoBishalKichhu();\n  setInterval(() => {\n    update(bishalData);\n  }, 1000);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setInterval চিরকাল চলতে থাকে, আর তার callback এর ব্যাগে bishalData (অধ্যায় ১৪.৭)। Page এর সেই অংশ বন্ধ হয়ে গেলেও timer চলছে, data আটকে আছে। প্রতিবার ghoriShuru ডাকলে আরেকটা timer, আরেকটা data। এক ঘণ্টায় শতটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: timer এর id রাখো আর কাজ শেষে clearInterval(id) ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ভুলে যাওয়া event listener"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function popupKholo() {\n  const popup = popupBanao();\n  window.addEventListener(\"resize\", () => popupSajao(popup));\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Popup বন্ধ করে DOM থেকে সরালে কী হয়? window এর listener এখনো আছে, তার ব্যাগে popup । DOM থেকে সরানো popup memory তে জীবিত থাকে (একে বলে detached DOM)। প্রতিবার popup খুললে আরেকটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: অধ্যায় ২৬.৭ এর removeEventListener । কিন্তু সেটা ঝামেলার (হুবহু একই function লাগে)। আধুনিক আর সহজ উপায় AbortController (অধ্যায় ৩৩ এর বন্ধু), এবার listener এর জন্য:"
+    },
+    {
+      "type": "code",
+      "code": "function popupKholo() {\n  const popup = popupBanao();\n  const niyontrok = new AbortController();\n\n  window.addEventListener(\"resize\", () => popupSajao(popup), {\n    signal: niyontrok.signal,\n  });\n  document.addEventListener(\"keydown\", escapeDhoro, {\n    signal: niyontrok.signal,\n  });\n\n  popup.bondhoKoro = () => {\n    niyontrok.abort(); // একবারে সব listener সরে গেল\n    popup.remove();\n  };\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা abort() , আর সেই signal দিয়ে লাগানো সব listener একসাথে বিদায়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চিরকাল বাড়তে থাকা cache"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const cache = new Map();\n\nfunction pondoAno(id) {\n  if (!cache.has(id)) {\n    cache.set(id, fetchPondo(id));\n  }\n  return cache.get(id);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৫ আর ৩৪ এর memoization আর cache। কিন্তু কোনো সীমা নেই। কাস্টমার দশ হাজার পণ্য ঘুরলে দশ হাজারটা cache এ, চিরকাল। Cache এ সবসময় একটা সীমা বসাও (এই অধ্যায়ের কঠিন ধাঁধায়)।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "DOM element কে সাধারণ Map বা array তে রাখা"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const dekhaCard = [];\ncard.addEventListener(\"click\", () => dekhaCard.push(card));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরে render() (অধ্যায় ২৫) পুরনো card গুলো সরিয়ে নতুন বানালেও, পুরনোগুলো dekhaCard এ আটকে থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা DOM element বা object এর সাথে কিছু বাড়তি তথ্য জুড়ে রাখতে চাইলে WeakMap (অধ্যায় ১৯.৩):"
+    },
+    {
+      "type": "code",
+      "code": "const cardTothyo = new WeakMap();\ncardTothyo.set(card, { dekhaHoyeche: true });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "WeakMap এর key \"দুর্বলভাবে\" ধরা থাকে। Card টা আর কোথাও ব্যবহার না হলে, WeakMap তাকে আটকে রাখে না, GC ফেলে দেয়, আর WeakMap থেকেও তথ্যটা নিজে থেকে মুছে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-লিক-খোঁজা",
+      "level": 3,
+      "text": "লিক খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "DevTools এর Memory tab এ Heap snapshot নাও, সন্দেহের কাজটা কয়েকবার করো (popup খোলো আর বন্ধ করো, দশবার), আবার snapshot নাও, তুলনা করো। কোন জিনিস সংখ্যায় বাড়তে থাকছে? \"Detached\" লিখে খুঁজলে DOM থেকে সরানো কিন্তু memory তে আটকে থাকা element গুলো দেখা যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "React এ ধীরগতির সবচেয়ে সাধারণ কারণ হলো অকারণে আবার আঁকা। একটা component এর state বদলালে তার সব সন্তান component ও আবার চলে, তাদের কিছু না বদলালেও। এর জন্য তিনটা হাতিয়ার:",
+        "• React.memo(Component) : props না বদলালে আবার এঁকো না",
+        "• useMemo(() => bhariHisab(data), [data]) : data না বদলালে হিসাব আবার করো না (অধ্যায় ১৫ এর memoization) • useCallback(fn, [...]) : প্রতিবার নতুন function না বানিয়ে আগেরটাই রাখো, যাতে React.memo কাজ করে (অধ্যায় ২৬.৭ এ দেখেছ, দুটো arrow দেখতে একই হলেও আলাদা function)",
+        "নতুন React Compiler এগুলো নিজে থেকে বসিয়ে দেওয়ার চেষ্টা করে। আর memory leak এর বিরুদ্ধে useEffect এর পরিষ্কারের function (অধ্যায় ৩২ এর জানালা): component সরে গেলে timer বন্ধ, listener সরাও।",
+        "Vue এর computed নিজে থেকেই memoize করে, নির্ভরতা না বদলালে আবার হিসাব করে না। Angular এ ChangeDetectionStrategy.OnPush আর signal দিয়ে একই কাজ।",
+        "লম্বা তালিকার জন্য তিন framework এরই virtualization library আছে: React এ TanStack Virtual বা react-window, Vue তে vue-virtual-scroller, Angular এর নিজস্ব CDK Virtual Scroll।",
+        "HTMX এর গতির গল্পটা অন্যরকম। একটা React app এ শুধু React নিজেই কয়েক ডজন KB JavaScript, তার উপর তোমার কোড। HTMX ছোট একটা library, আর বাকি সব HTML। পুরনো ফোনে প্রথমবার খোলার সময় এই পার্থক্য সত্যিই টের পাওয়া যায়। আর throttle? hx-trigger=\"scroll throttle:200ms\" ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "না মেপে optimization। আগে DevTools দিয়ে খুঁজে বের করো আসল ধীর অংশ কোনটা।",
+        "শুধু নিজের দ্রুত কম্পিউটারে পরীক্ষা। CPU আর network throttling দিয়ে দেখো।",
+        "Loop এর ভেতরে includes , find , indexOf । আগে Set বা Map বানাও।",
+        "Scroll, resize, mousemove এ প্রতিবার ভারী কাজ। Throttle করো।",
+        "Animation এ setTimeout । requestAnimationFrame ব্যবহার করো।",
+        "Loop এ DOM এর আকার পড়া আর লেখা পালা করে। আগে সব পড়ো, পরে সব লেখো।",
+        "হাজারো element একসাথে DOM এ। পাতা বা virtualization।",
+        "বিশাল ছবি, loading=\"lazy\" ছাড়া।",
+        "setInterval বন্ধ না করা, listener না সরানো। clearInterval , আর AbortController এর signal ।",
+        "সীমাহীন cache।",
+        "সরানো DOM element সাধারণ array বা Map এ রেখে দেওয়া। দরকারে WeakMap ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অনুমান করো না, মাপো: console.time , performance.now() , DevTools এর Performance, Memory আর Lighthouse।",
+        "বেশিরভাগ গুরুতর ধীরগতির কারণ বেশি কাজ, বিশেষ করে loop এর ভেতরে খোঁজা (O(n²))। Set আর Map দিয়ে O(1) খোঁজা।",
+        "Debounce: থামার পরে একবার। Throttle: র্নিদিষ্ট সময় পরপর একবার।",
+        "requestAnimationFrame দিয়ে screen আঁকার সাথে তাল মিলিয়ে animation।",
+        "Layout thrashing এড়াতে DOM এর মাপ আগে পড়ো, পরে লেখো।",
+        "লম্বা তালিকায় পাতা বা virtualization।",
+        "লোডের গতি: কম JavaScript, পরে আনা, অলস ছবি, cache।",
+        "Garbage collector পৌঁছানো যায় না এমন জিনিস ফেলে দেয়। Leak মানে অদরকারি জিনিসে কেউ এখনো চিরকুট ধরে রেখেছে।",
+        "লিকের উৎস: timer, listener, সীমাহীন cache, সরানো DOM এর চিরকুট। প্রতিকার: clearInterval , AbortController , সীমা, WeakMap ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "২০,০০০ এলোমেলো phone number এর একটা array বানাও (অধ্যায় ৮ এর Math.random )। তারপর তিন পদ্ধতিতে পুনরাবৃত্তি সরাও আর প্রতিটার সময় মাপো: includes দিয়ে loop, filter আর indexOf দিয়ে ( arr.filter((x, i) => arr.indexOf(x) === i) ), আর Set দিয়ে। তারপর ২ লাখ দিয়ে আবার (প্রথম দুটোর জন্য অপেক্ষা করতে প্রস্তুত থাকো!)। সংখ্যা দশগুণ বাড়লে সময় কতগুণ বাড়ল?",
+        "একটা লম্বা page বানাও (অনেকগুলো অনুচ্ছেদ), আর উপরে একটা পাতলা progress bar, যা দেখায় কতটা scroll করা হয়েছে। প্রথমে throttle ছাড়া, তারপর throttle দিয়ে। Scroll event কতবার ঘটছে আর তোমার কাজ কতবার চলছে, দুটো গুনে দেখাও।",
+        "অধ্যায় ২৬ এর debounce আর এই অধ্যায়ের throttle, দুটোকে একটা utils/timing.js module এ রাখো। তারপর একটা পরীক্ষা লেখো: একটা function কে প্রতি ১০ms এ ৫০ বার ডাকো, আর দেখাও debounce আর throttle (দুটোতেই ১০০ms) করা সংস্করণ মোট কতবার চলল।",
+        "একটা \"memory খেকো\" page বানাও: একটা বোতাম যা চাপলে একটা popup খোলে, আর popup এ window এর উপর একটা resize listener লাগায় (সরায় না), সাথে popup এ একটা বড় array রাখে। বিশবার খোলো আর বন্ধ করো, তারপর DevTools এর Memory tab এ heap snapshot দিয়ে লিকটা খুঁজে বের করো। তারপর AbortController দিয়ে ঠিক করে আবার মাপো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. সীমিত cache: LRU",
+        "৩৬.৬ এর সীমাহীন cache এর সমাধান হলো একটা সীমা বসানো। কিন্তু সীমা পূর্ণ হলে কোনটা ফেলবে? সবচেয়ে বুদ্ধিমান নিয়মগুলোর একটা: যেটা সবচেয়ে বেশিদিন কেউ ব্যবহার করেনি। একে বলে LRU (Least Recently Used)।",
+        "একটা LRUCache class বানাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const cache = new LRUCache(3); // সর্বোচ্চ ৩টা\n\ncache.set(\"ক\", 1);\ncache.set(\"খ\", 2);\ncache.set(\"গ\", 3);\ncache.get(\"ক\"); // \"ক\" এখন সবচেয়ে সম্প্রতি ব্যবহৃত\ncache.set(\"ঘ\", 4); // সীমা পার, সবচেয়ে পুরনো কে? \"খ\"!  সে বিদায়\n\nconsole.log(cache.keys()); // → [ 'গ', 'ক', 'ঘ' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: অধ্যায় ১৯ এ বলেছিলাম, Map যোগ করার ক্রম মনে রাখে। তাহলে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "get এ একটা key পেলে, সেটা মুছে আবার set করো। এখন সে তালিকার শেষে, সবচেয়ে \"নতুন\"।",
+        "set এর পরে সীমা পার হলে, Map এর প্রথম key টা সবচেয়ে পুরনো। map.keys().next().value দিয়ে পাওয়া যায় (অধ্যায় ৩৫ এর iterator!)।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Map টা private রাখো (অধ্যায় ২২)। প্রতিটা কাজ (get, set) কি O(1)? কেন এটা গুরুত্বপূর্ণ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর অধ্যায় ৩৪ এর আবহাওয়ার app এর cache এ এটা ব্যবহারের কথা ভাবো। সেখানে cache আছে localStorage এ, Map এ না। সেখানে সীমা বসাতে চাইলে কী কী বদলাতে হবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. লিকের গোয়েন্দা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ছোট \"live ঘড়ি\" component টা দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "function ghoriBanao(pattro) {\n  const shomoyLekha = document.createElement(\"p\");\n  pattro.append(shomoyLekha);\n\n  const itihas = [];\n\n  setInterval(() => {\n    const ekhon = new Date();\n    itihas.push(ekhon);\n    shomoyLekha.textContent = ekhon.toLocaleTimeString(\"bn-BD\");\n  }, 1000);\n\n  window.addEventListener(\"resize\", () => {\n    shomoyLekha.style.fontSize = `${window.innerWidth / 30}px`;\n  });\n\n  return {\n    muchho() {\n      shomoyLekha.remove();\n    },\n  };\n}",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা page এ ঘড়ি বানাও, মুছে ফেলো, আবার বানাও, মুছে ফেলো, একশোবার। এই কোডে তিনটা আলাদা memory সমস্যা আছে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রতিটা খুঁজে বের করো, আর ব্যাখ্যা করো কোন চিরকুট কোন জিনিসকে আটকে রেখেছে (৩৬.৬ এর ভাষায়)।",
+        "একটা সমস্যা এমন, যা একবার ঘড়ি বানালেও (একবারও না মুছলেও) সময়ের সাথে বাড়তেই থাকে। কোনটা?",
+        "তিনটাই ঠিক করো, যেন muchho() ডাকার পরে ঘড়ির সাথে সর্ম্পিকত কোনো কিছু memory তে না থাকে।",
+        "DevTools এর Memory tab দিয়ে আগে আর পরে মেপে প্রমাণ করো।"
+      ]
+    }
+  ]
+}

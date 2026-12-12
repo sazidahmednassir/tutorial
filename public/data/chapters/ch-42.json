@@ -1,0 +1,589 @@
+{
+  "id": "ch-42",
+  "slug": "ch-42",
+  "partId": "part-10",
+  "label": "অধ্যায় ৪২",
+  "title": "HTMX: HTML এর ভেতরেই জাদু",
+  "pageStart": 439,
+  "pageEnd": 448,
+  "codeCount": 18,
+  "partTitle": "পাশের শহরগুলো",
+  "prevSlug": "ch-41",
+  "nextSlug": "ch-43",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে এখন পর্যন্ত যত app বানিয়েছ, সবগুলোর ধারা এক: browser এ JavaScript থাকে, সেখানে state থাকে, server থেকে আসে শুধু data (JSON), আর JavaScript সেই data থেকে HTML বানায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার একটা সম্পূর্ণ উল্টো প্রশ্ন: server নিজেই যদি HTML পাঠায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা আসলে কোনো নতুন ধারণা না। Web এর শুরু থেকেই এভাবেই চলত। একটা link এ click করলে server একটা HTML page পাঠায়, browser দেখায়। একটা form submit করলে server আরেকটা HTML page পাঠায়। অধ্যায় ৩৩.১ এর AJAX এর আগের যুগ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা ছিল একটাই: প্রতিবার পুরো page নতুন করে আসত। Cart এ একটা পণ্য যোগ করলে পুরো page সাদা, তারপর নতুন করে আঁকা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু যদি link আর form শুধু page এর একটা অংশ বদলাতে পারত? আর যদি শুধু click না, যেকোনো ঘটনা (লেখা, scroll, সময়) দিয়ে request পাঠানো যেত? আর যদি GET আর POST ছাড়াও বাকি method গুলো ব্যবহার করা যেত?"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০১৩ সালে Carson Gross নামে একজন developer ঠিক এই প্রশ্নগুলো নিয়ে intercooler.js নামে একটা library বানালেন। ২০২০ সালে তার নতুন রূপ এলো, নাম HTMX। আর গত কয়েক বছরে, বিশেষ করে Django, Laravel, Rails এর মতো backend developer দের মধ্যে, এটা হঠাৎ দারুণ জনপ্রিয় হয়ে উঠেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪২-১-প্রথম-জাদু",
+      "level": 2,
+      "text": "৪২.১ প্রথম জাদু"
+    },
+    {
+      "type": "code",
+      "code": "<script src=\"/htmx.min.js\"></script>\n\n<button hx-get=\"/cart\" hx-target=\"#cart-box\">cart  দেখুন </button>\n<div id=\"cart-box\"></div>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই button এ click করলে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "HTMX /cart ঠিকানায় একটা GET request পাঠায় (ভেতরে ভেতরে অধ্যায় ৩৩ এর AJAX)",
+        "Server একটা HTML এর টুকরো ফেরত দেয়, যেমন <p>cart এ ২ টা, মোট ১,১০০ টাকা</p>",
+        "HTMX সেই HTML টা #cart-box এর ভেতরে বসিয়ে দেয় (অধ্যায় ২৫ এর innerHTML )"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা লাইনও JavaScript লেখোনি। কোনো fetch নেই, await নেই, response.json() নেই, createElement নেই, render() নেই। শুধু HTML এর কয়েকটা attribute।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এর দর্শন: HTML ই যথেষ্ট শক্তিশালী ভাষা, শুধু তাকে কয়েকটা নতুন ক্ষমতা দরকার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪২-২-চারটা-মূল-প্রশ্ন",
+      "level": 2,
+      "text": "৪২.২ চারটা মূল প্রশ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা HTMX attribute চারটা প্রশ্নের কোনো একটার উত্তর দেয়:"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১-কোথায়-request-পাঠাব-কোন-method-এ",
+      "level": 3,
+      "text": "১. কোথায় request পাঠাব, কোন method এ?"
+    },
+    {
+      "type": "code",
+      "code": "<button hx-get=\"/pondo/1\"> দেখুন </button>\n<button hx-post=\"/cart/1\">কিনুন</button>\n<button hx-put=\"/thikana\">ঠিকানা বদলান</button>\n<button hx-delete=\"/cart/1\">সরান</button>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩৩.২ এর সব method, সরাসরি HTML এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২-উত্তরটা-কোথায়-বসাব",
+      "level": 3,
+      "text": "২. উত্তরটা কোথায় বসাব?"
+    },
+    {
+      "type": "code",
+      "code": "<button hx-post=\"/cart/1\" hx-target=\"#cart\">কিনুন</button>\n<button hx-delete=\"/cart/1\" hx-target=\"closest li\">সরান</button>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "hx-target এ CSS selector (অধ্যায় ২৪)। না দিলে যে element এর request, উত্তর তার নিজের ভেতরেই বসে। আর বিশেষ কিছু শব্দ: closest li (অধ্যায় ২৪.৪ এর closest !), this , next , previous , find .x ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩-কীভাবে-বসাব",
+      "level": 3,
+      "text": "৩. কীভাবে বসাব?"
+    },
+    {
+      "type": "code",
+      "code": "<form hx-post=\"/review\" hx-target=\"#reviews\" hx-swap=\"beforeend\">",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "hx-swap বলে পুরনো জিনিসের সাথে নতুন কীভাবে মিশবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "hx-swap মানে অধ্যায় ২৫ এর সমতুল্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "innerHTML (ডিফল্ট)ভেতরের সব বদলে দাও innerHTML = ..."
+    },
+    {
+      "type": "paragraph",
+      "text": "outerHTML element টা নিজেই বদলে দাও replaceWith"
+    },
+    {
+      "type": "paragraph",
+      "text": "beforeend ভেতরে শেষে যোগ করো append"
+    },
+    {
+      "type": "paragraph",
+      "text": "afterbegin ভেতরে শুরুতে যোগ করো prepend"
+    },
+    {
+      "type": "paragraph",
+      "text": "beforebegin , afterend বাইরে আগে/পরে before , after"
+    },
+    {
+      "type": "paragraph",
+      "text": "delete element টা মুছে ফেলো remove"
+    },
+    {
+      "type": "paragraph",
+      "text": "none কিছুই বসিও না"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন review তালিকার শেষে যোগ করতে beforeend । একটা card কে আপডেট করা সংস্করণ দিয়ে বদলাতে outerHTML ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৪-কখন-পাঠাব",
+      "level": 3,
+      "text": "৪. কখন পাঠাব?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডিফল্ট হলো স্বাভাবিক ঘটনা: button এ click, form এ submit, input এ change। বদলাতে hx-trigger :"
+    },
+    {
+      "type": "code",
+      "code": "<!--  লেখা থামার ৩০০ms পরে, আর লেখা সত্যিই বদলালে তবেই -->\n<input name=\"q\" hx-get=\"/search\" hx-trigger=\"input changed delay:300ms\" hx-\ntarget=\"#fol\">\n\n<!-- page  লোড হলেই -->\n<div hx-get=\"/notun-offer\" hx-trigger=\"load\"></div>\n\n<!-- screen এ দেখা দিলে (নিচে scroll করলে আরো লোড) -->\n<div hx-get=\"/aro-pondo?page=2\" hx-trigger=\"revealed\" hx-swap=\"outerHTML\"></div>\n\n<!-- প্রতি ১০ সেকেন্ডে -->\n<span hx-get=\"/stock/1\" hx-trigger=\"every 10s\"></span>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "delay:300ms হলো অধ্যায় ২৬.৮ এর debounce। throttle:300ms ও আছে (অধ্যায় ৩৬.৩)। changed মানে \"শুধু মান সত্যিই বদলালে\", তাই arrow key চাপলে অকারণ request যায় না। revealed দিয়ে অধ্যায় ৩৬.৪ এর অসীম scroll, এক লাইনে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৪২-৩-জাদুর-তালিকা-htmx-এ",
+      "level": 2,
+      "text": "৪২.৩ জাদুর তালিকা, HTMX এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার আমাদের app। HTMX এর app এ অর্ধেক কোড থাকে browser এ (HTML), অর্ধেক server এ। Server টা অধ্যায় ৩৮.৩ এর ধারায় Node এর http দিয়ে বানানো, কিন্তু এবার JSON না, HTML পাঠায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-browser-এর-অংশ-শুধু-html",
+      "level": 3,
+      "text": "Browser এর অংশ: শুধু HTML"
+    },
+    {
+      "type": "code",
+      "code": "<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>জাদুর তালিকা: HTMX</title>\n  <script src=\"/htmx.min.js\"></script>\n</head>\n<body>\n  <h1>জাদুর তালিকা</h1>\n\n  <input\n    type=\"search\"\n    name=\"q\"\n    placeholder=\"পণ্য খুঁজুন...\"\n    hx-get=\"/talika\"\n    hx-trigger=\"input changed delay:300ms, search\"\n    hx-target=\"#talika\"\n  >\n\n  <ul id=\"talika\">{{talika}}</ul>\n  <div id=\"cart\">{{cart}}</div>\n</body>\n</html>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{{talika}} আর {{cart}} এর জায়গায় server প্রথমবার page পাঠানোর সময়ই আসল HTML বসিয়ে দেয়। তাই page খোলার সাথে সাথে তালিকা আর cart দেখা যায়, কোনো loading ছাড়া, JavaScript চালু হওয়ার অপেক্ষা ছাড়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Search box এর name=\"q\" খেয়াল করো। HTMX request পাঠানোর সময় element এর মানটা নিজে থেকে ?q=... হিসেবে জুড়ে দেয়। আর search trigger হলো type=\"search\" box এর ✕ চিহ্নে click করলে ঘটা ঘটনা, যেন খালি করলেও তালিকা ফিরে আসে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-server-এর-অংশ-html-এর-টুকরো-বানানো",
+      "level": 3,
+      "text": "Server এর অংশ: HTML এর টুকরো বানানো"
+    },
+    {
+      "type": "code",
+      "code": "function talikaHtml(khoj) {\n  const dekhano = PRODUCTS.filter((p) => p.naam.includes(khoj));\n  if (dekhano.length === 0) return `<li>‘${e(khoj)}’ নামে কিছু নেই</li>` ;\n  return dekhano\n    .map(\n      (p) => `<li>${e(p.naam)}: ${taka(p.dam)}\n        <button hx-post=\"/cart/${p.id}\" hx-target=\"#cart\">কিনুন</button></li>`\n    )\n    .join(\"\");\n}\n\nfunction cartHtml(cart) {\n  if (cart.length === 0) return `<p>cart খালি</p>`;\n  const mot = cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0);\n  return `<p>cart এ ${bangla(cart.length)} টা,  মোট ${taka(mot)}</p>\n    <button hx-post=\"/cart/khali\" hx-target=\"#cart\">cart খালি করুন</button>` ;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই দুটো function হলো HTMX app এর \"render\"। অধ্যায় ৪০ এর vanilla সংস্করণের render() browser এ DOM বানাত, এরা server এ HTML এর লেখা বানায়। আর দেখো, ফেরত দেওয়া HTML এর ভেতরেই আবার hx-post আছে। নতুন আসা \"কিনুন\" বোতামগুলোকে HTMX নিজে থেকে চিনে নেয় আর জীবন্ত করে তোলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "e() function টা খেয়াল করো , এটা এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ লাইন:"
+    },
+    {
+      "type": "code",
+      "code": "function e(lekha) {\n  return String(lekha)\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll(\">\", \"&gt;\")\n    .replaceAll('\"', \"&quot;\")\n    .replaceAll(\"'\", \"&#39;\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩৭ এর অনুশীলন ১। HTMX server এর HTML সরাসরি innerHTML দিয়ে বসায়। তাই ব্যবহারকারীর দেওয়া যেকোনো লেখা (এখানে search এর লেখা, যা ফেরত দেখানো হচ্ছে) HTML এ বসানোর আগে server কে নিরাপদ করতেই হবে। না করলে কেউ search এ <img src=x onerror=alert(1)> লিখলে সেটা চলবে। Django বা Laravel এর template এটা নিজে থেকেই করে, কিন্তু হাতে HTML এর লেখা বানালে তোমার দায়িত্ব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-server-এর-ঠিকানাগুলো",
+      "level": 3,
+      "text": "Server এর ঠিকানাগুলো"
+    },
+    {
+      "type": "code",
+      "code": "if (req.method === \"GET\" && url.pathname === \"/talika\") {\n  return pathao(res, 200, talikaHtml((url.searchParams.get(\"q\") ?? \"\").trim()));\n}\n\nif (req.method === \"POST\" && url.pathname === \"/cart/khali\") {\n  cart.length = 0;\n  return pathao(res, 200, cartHtml(cart));\n}\n\nconst mil = url.pathname.match(/^\\/cart\\/(\\d+)$/);\nif (req.method === \"POST\" && mil) {\n  const id = Number(mil[1]);\n  if (!PRODUCTS.some((p) => p.id === id)) return pathao(res, 404, \"<p>এমন পণ্য নেই</p>\" );\n  cart.push(id);\n  return pathao(res, 200, cartHtml(cart));\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর cart কোথায় থাকে? Server এর memory তে , প্রতিটা ব্যবহারকারীর জন্য আলাদা, একটা cookie দিয়ে চেনা (অধ্যায় ২৭.৮):"
+    },
+    {
+      "type": "code",
+      "code": "const cartGulo = new Map();\n\nlet sid = /(?:^|;\\s*)sid=([\\w-]+)/.exec(req.headers.cookie ?? \"\")?.[1];\nif (!sid || !cartGulo.has(sid)) {\n  sid = randomUUID();\n  cartGulo.set(sid, []);\n  header[\"Set-Cookie\"] = `sid=${sid}; HttpOnly; SameSite=Lax; Path=/`;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "HttpOnly (JavaScript পড়তে পারবে না) আর SameSite=Lax (অন্য site থেকে আসা request এ পাঠাবে না), অধ্যায় ২৭.৮ আর ৩৭.৩ এর দুটো শিক্ষা। আর randomUUID এসেছে node:crypto থেকে, অধ্যায় ৩৭.২ এর নিরাপদ এলোমেলো মান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(আসল app এ cart থাকত database এ বা Django এর session এ, server বন্ধ হলেও হারাত না। এখানে Map দিয়ে সহজ রাখা হয়েছে।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "চালাতে:"
+    },
+    {
+      "type": "code",
+      "code": "cd projects/pasher-shohor/htmx\nnpm install\nnpm start",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর browser এ http://localhost:3000 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-পাশাপাশি-তুলনা",
+      "level": 3,
+      "text": "পাশাপাশি তুলনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪০ এর vanilla সংস্করণের সাথে এর পার্থক্য খেয়াল করো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vanilla HTMX"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser এ তোমার লেখা JavaScript প্রায় ৫০ লাইন শূন্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "State কোথায় Browser এর memory Server"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page reload করলে cart হারিয়ে যায় (localStorage ছাড়া) থাকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেক device থেকে আলাদা cart Login থাকলে একই cart"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা click একোনো network না Server এ একটা request"
+    },
+    {
+      "type": "paragraph",
+      "text": "Internet না থাকলে কাজ করে কাজ করে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "দাম কে হিসাব করে Browser (বিশ্বাস করা যায় না, অধ্যায় ৩৭) Server"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ লাইনটা দেখো। অধ্যায় ৩৭ এর সবচেয়ে বড় নিরাপত্তার নিয়ম, \"দাম সবসময় server হিসাব করবে\", HTMX এ নিজে থেকেই মানা হয়, কারণ browser এ কোনো হিসাবই নেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-৪২-৪-আরো-কিছু-দরকারি-ক্ষমতা",
+      "level": 2,
+      "text": "৪২.৪ আরো কিছু দরকারি ক্ষমতা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অপেক্ষার সময়:"
+    },
+    {
+      "type": "code",
+      "code": "<button hx-post=\"/order\" hx-indicator=\"#spinner\">অর্ডার করুন </button>\n<span id=\"spinner\" class=\"htmx-indicator\">⏳</span>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX request চলার সময় htmx-indicator class ওয়ালা element দেখায়, শেষে লুকায় (অধ্যায় ৩৩.১০ এর অপেক্ষার অবস্থা)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোছার আগে জিজ্ঞেস:"
+    },
+    {
+      "type": "code",
+      "code": "<button hx-delete=\"/cart/1\" hx-confirm=\"সত্যিই সরাবেন?\">সরান</button>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "URL বদলানো: hx-push-url=\"true\" দিলে request এর পরে browser এর address bar এর URL ও বদলায়, আর back button কাজ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো site কে দ্রুত বানানো:"
+    },
+    {
+      "type": "code",
+      "code": "<body hx-boost=\"true\">",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক attribute এ, page এর সব সাধারণ link আর form কে HTMX দিয়ে চালাও। Click করলে পুরো page reload না হয়ে শুধু <body> এর ভেতর বদলায়। পুরনো server-rendered site এ একটা লাইন যোগ করেই অনেক দ্রুত অনুভূতি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসাথে কয়েক জায়গায় বদল: একটা \"কিনুন\" click এ cart এর অংশ আর উপরের menu এর cart icon এর সংখ্যা, দুটোই বদলাতে হলে? Server এর উত্তরে দ্বিতীয় অংশটা hx-swap-oob=\"true\" (out of band) দিয়ে পাঠাও:"
+    },
+    {
+      "type": "code",
+      "code": "<!-- server এর উত্তর -->\n<p>cart এ ৩ টা,  মোট ১,২২০ টাকা </p>\n<span id=\"cart-icon\" hx-swap-oob=\"true\">🛒 ৩</span>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম অংশ যায় hx-target এ, আর hx-swap-oob ওয়ালা অংশ নিজের id দেখে page এর সেই জায়গায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error: Server 4xx বা 5xx পাঠালে HTMX ডিফল্টভাবে কিছু বসায় না। ব্যবহারকারীকে জানাতে htmx:responseError event শোনো (অধ্যায় ১১ এর জানালায় এটা দেখেছিলে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "CSRF (অধ্যায় ৩৭.৩): Django এর সাথে সবচেয়ে প্রচলিত উপায়, <body> এ একবার:"
+    },
+    {
+      "type": "code",
+      "code": "<body hx-headers='{\"X-CSRFToken\": \"{{ csrf_token }}\"}'>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরপর প্রতিটা HTMX request এর সাথে token যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৪২-৫-htmx-এর-দর্শন-hypermedia",
+      "level": 2,
+      "text": "৪২.৫ HTMX এর দর্শন: hypermedia"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এর পেছনের চিন্তার নাম hypermedia। মূল কথা: server শুধু data পাঠায় না, পাঠায় data আর তার সাথে কী কী করা যায় সেই নিয়ন্ত্রণ (link, button, form)। Browser কে আগে থেকে জানতে হয় না যে একটা পণ্যের সাথে \"কিনুন\" করা যায়। Server যখন পণ্যটা পাঠায়, সাথে \"কিনুন\" বোতামটাও পাঠায়। কাল যদি stock শেষ হয়, server বোতাম ছাড়াই পাঠাবে, browser এর কোডে কোনো বদল ছাড়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON ভিত্তিক app এ এই জ্ঞান দুই জায়গায় থাকে: server জানে stock শেষ হলে কেনা যাবে না, আর browser এর React কোডও জানতে হয়, যাতে বোতাম লুকায়। দুই জায়গায় একই নিয়ম, দুই ভাষায়, দুই দলের হাতে। HTMX এ শুধু server এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(এই দর্শন নিয়ে Carson Gross আর তার সহ-লেখকরা একটা বই লিখেছেন, \"Hypermedia Systems\", যা অনলাইনে বিনামূল্যে পড়া যায়।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৪২-৬-কোথায়-ভালো-কোথায়-না",
+      "level": 2,
+      "text": "৪২.৬ কোথায় ভালো, কোথায় না"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX দারুণ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Admin panel, dashboard, অনেক form আর table ওয়ালা business app",
+        "Content site, blog, e-commerce এর তালিকা আর বিস্তারিত page",
+        "Backend টিম যেখানে শক্তিশালী (Django, Laravel, Rails, Go), আর আলাদা frontend টিম নেই",
+        "পুরনো server-rendered site কে ধীরে ধীরে আধুনিক বানানো",
+        "যেখানে প্রথমবার page খোলার গতি গুরুত্বপূর্ণ (ধীর ফোন, অধ্যায় ৩৬.৫)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX কষ্টকর:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "খুব বেশি browser-side interactivity: একটা ছবি সম্পাদনার app, Google Docs এর মতো লেখার editor, drag- and-drop এর board, খেলা",
+        "Offline এ চলতে হবে এমন app (অধ্যায় ৩৪ আর ৩৯ এর app গুলো)",
+        "প্রতিটা ছোট interaction এ server এ যাওয়া যেখানে ধীর বা ব্যয়বহুল (খুব ধীর internet, বা বিশাল সংখ্যক ব্যবহারকারী)",
+        "যেখানে একই API থেকে mobile app ও data নেবে (তখন JSON API তো লাগবেই)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর প্রায়ই সবচেয়ে ভালো উত্তর মিশ্র: বেশিরভাগ page HTMX দিয়ে, আর যে এক-দুটো অংশে সত্যিই অনেক browser- side কাজ লাগে, সেখানে একটু JavaScript বা একটা ছোট Vue/React component।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট browser-side কাজের জন্য (dropdown খোলা-বন্ধ, tab বদলানো, modal দেখানো, যেখানে server এ যাওয়ার দরকারই নেই) HTMX এর সাথে জনপ্রিয় জুটি Alpine.js, যেটাও HTML এর attribute দিয়ে কাজ করে:"
+    },
+    {
+      "type": "code",
+      "code": "<div x-data=\"{ khola: false }\">\n  <button @click=\"khola = !khola\">menu</button>\n  <nav x-show=\"khola\">...</nav>\n</div>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "HTMX নিজে backend নিরপেক্ষ, যেকোনো ভাষার server এর সাথে চলে। কিন্তু প্রতিটা জনপ্রিয় backend এর জন্য সাহায্যকারী package আছে। Django তে django-htmx , যা request টা HTMX থেকে এসেছে কিনা ( request.htmx ) জানায়, যাতে একই view কখনো পুরো page আর কখনো শুধু একটা টুকরো পাঠাতে পারে। Django এর template এর {% include %} দিয়ে একটা টুকরো (যেমন cart.html ) আলাদা রাখলে, পুরো page আর HTMX এর উত্তর দুটোতেই একই টুকরো ব্যবহার হয়। এই অধ্যায়ের cartHtml function টা ঠিক সেই কাজই করছে, প্রথম page এ আর প্রতিটা \"কিনুন\" এর উত্তরে।",
+        "আর React এর দুনিয়াও এখন অনেকটা এই দিকেই হাঁটছে। React এর নতুন Server Components আর Next.js এর Server Actions এর মূল কথা: কিছু component server এ চলবে আর তৈরি হওয়া ফলাফল পাঠাবে, browser এ অকারণ JavaScript না পাঠিয়ে। পদ্ধতি আলাদা, কিন্তু প্রশ্নটা একই যা HTMX তুলেছিল: কতটা browser এ থাকা সত্যিই দরকার?"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Server এ ব্যবহারকারীর লেখা escape না করে HTML এ বসানো। HTMX সেটা innerHTML দিয়ে বসায়, XSS।",
+        "Server থেকে JSON পাঠানো। HTMX HTML চায়।",
+        "hx-target ভুলে যাওয়া। উত্তর বোতামের নিজের ভেতরে বসে, বোতামটাই হারিয়ে যায়।",
+        "Search এ delay ছাড়া hx-trigger । প্রতিটা অক্ষরে request।",
+        "Error এর জন্য কোনো ব্যবস্থা না রাখা। Server ব্যর্থ হলে কিছুই ঘটে না, ব্যবহারকারী বোঝে না কী হলো।",
+        "Django এ CSRF token না পাঠানো। প্রতিটা POST 403 Forbidden ।",
+        "খুব বেশি browser-side interactivity এর app এ শুধু HTMX। প্রতিটা ছোট কাজে server এ যাওয়া ধীর আর জটিল।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "HTMX HTML কে নতুন ক্ষমতা দেয়: যেকোনো element, যেকোনো ঘটনায়, যেকোনো method এ request পাঠাতে পারে, আর উত্তরের HTML page এর যেকোনো জায়গায় বসাতে পারে।",
+        "চার প্রশ্ন: কোথায় আর কোন method ( hx-get , hx-post ...), কোথায় বসাবে ( hx-target ), কীভাবে বসাবে ( hx-swap ), কখন পাঠাবে ( hx-trigger )।",
+        "Server JSON না, HTML এর টুকরো পাঠায়। State আর নিয়ম server এ।",
+        "ব্যবহারকারীর লেখা HTML এ বসানোর আগে server কে escape করতেই হবে।",
+        "Hypermedia দর্শন: server data এর সাথে কী কী করা যায় তাও পাঠায়।",
+        "Business app, admin panel, content site এর জন্য দারুণ। খুব interactive বা offline app এর জন্য কষ্টকর।",
+        "ছোট browser-side কাজে Alpine.js এর সাথে জুটি।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "projects/pasher-shohor/htmx/ চালাও। DevTools এর Network tab খুলে প্রতিটা \"কিনুন\" click এ কী request যায় আর কী উত্তর আসে দেখো। Response এর body তে কী? JSON না HTML?",
+        "Cart এ প্রতিটা পণ্যের পাশে \"সরান\" বোতাম যোগ করো ( hx-delete )। Server এ একটা নতুন ঠিকানা লাগবে।",
+        "\"কিনুন\" এ click করলে cart এর পাশাপাশি পাতার উপরে একটা <span id=\"cart-icon\">🛒 ০</span> এর সংখ্যাও বদলাক, hx-swap-oob দিয়ে।",
+        "Search এ ইচ্ছা করে <b>মোটা</b> লেখো। তালিকায় কি মোটা হয়ে দেখাচ্ছে, নাকি লেখা হিসেবে? এবার server.js এ e() সরিয়ে দাও আর আবার চেষ্টা করো (শুধু নিজের কম্পিউটারে)। তারপর আবার ফিরিয়ে দিতে ভুলো না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. অসীম scroll",
+        "PRODUCTS কে ৫০টা পণ্যে বাড়াও (loop দিয়ে বানাতে পারো)। তারপর তালিকা প্রথমে ১০টা দেখাবে, আর শেষে একটা অদৃশ্য \"পাহারাদার\" element:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<li hx-get=\"/talika?page=2\" hx-trigger=\"revealed\" hx-swap=\"outerHTML\">⏳</li>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাস্টমার নিচে scroll করে এটা দেখলে পরের ১০টা আসবে, আর তার শেষে আবার পরের পাতার পাহারাদার। শেষ পাতায় পাহারাদার থাকবে না। Search চালু থাকলেও কাজ করতে হবে (ইঙ্গিত: পাহারাদারের URL এ q টাও রাখো, URLSearchParams দিয়ে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটাও লাইন browser এর JavaScript না লিখে অসীম scroll! অধ্যায় ৩৬.৪ এ এটা কত জটিল মনে হয়েছিল?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. একই নিয়ম, দুই রূপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই প্রজেক্টের সবচেয়ে গভীর প্রশ্ন। Stock এর নিয়ম যোগ করো: প্রতিটা পণ্যের একটা stock সংখ্যা, \"কিনুন\" এ কমে, আর শূন্য হলে \"কিনুন\" বোতামের বদলে \"স্টক শেষ\" লেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে HTMX সংস্করণে করো। নিয়মটা কয়টা file এ লাগল?"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর অধ্যায় ৪০ এর vanilla সংস্করণে একই নিয়ম যোগ করো, কিন্তু এবার ধরে নাও stock থাকে একটা আসল server এ (যেমন অধ্যায় ৩৮ এর কঠিন ধাঁধার server), আর browser JSON পায়। নিয়মটা কয়টা জায়গায় লিখতে হলো? Server কি browser এর হিসাব বিশ্বাস করতে পারে (অধ্যায় ৩৭)? তাহলে browser এও কেন লেখা লাগল?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোর উত্তর মিলিয়ে ৪২.৫ এর hypermedia এর যুক্তিটা নিজের ভাষায় লেখো। তারপর উল্টো যুক্তিটাও লেখো: কোন অবস্থায় browser এ নিয়মটা রাখা কাস্টমারের জন্য ভালো অভিজ্ঞতা দেয়?"
+    }
+  ]
+}

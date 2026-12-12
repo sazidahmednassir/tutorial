@@ -1,0 +1,598 @@
+{
+  "id": "ch-02",
+  "slug": "ch-02",
+  "partId": "part-1",
+  "label": "অধ্যায় ২",
+  "title": "প্রথম মন্ত্র",
+  "pageStart": 13,
+  "pageEnd": 21,
+  "codeCount": 25,
+  "partTitle": "শহরের দরজা",
+  "prevSlug": "ch-01",
+  "nextSlug": "ch-03",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি জাদু শিখতে চাও। বই কিনলে, মন্ত্র মুখস্থ করলে। কিন্তু মন্ত্রটা পড়বে কোথায়? কোন জায়গায় দাঁড়িয়ে বললে জাদু আসলে ঘটবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রোগ্রামিং শিখতে গিয়ে অনেকে প্রথম দিনেই এখানে আটকে যায়। কোন software লাগবে, কী install করতে হবে, কোথায় লিখতে হবে, কীভাবে চালাতে হবে। Setup করতে করতেই আগ্রহ শেষ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুখবর হলো, JavaScript এর জন্য তোমার কম্পিউটারে এই মুহূর্তে সব আছে। যে browser এ তুমি Facebook চালাও, তার ভেতরেই একটা মন্ত্রকক্ষ লুকিয়ে আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে আমরা তিনটা জায়গায় মন্ত্র পড়া শিখব: browser এর console, একটা HTML page, আর Node.js।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২-১-browser-এর-মন্ত্রকক্ষ-console",
+      "level": 2,
+      "text": "২.১ Browser এর মন্ত্রকক্ষ: Console"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chrome (বা Edge, Brave) খোলো। যেকোনো page এ থাকো, এমনকি ফাঁকা tab এও চলবে। তারপর:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Windows/Linux: Ctrl + Shift + J",
+        "Mac: Cmd + Option + J",
+        "অথবা F12 চেপে উপরের Console tab এ যাও"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা প্যানেল খুলবে, নিচে একটা > চিহ্ন দেখবে। এটাই console, জাদুর শহরের পরীক্ষাগার। এখানে যা লিখবে, Enter চাপলেই engine সেটা চালিয়ে ফলাফল দেখাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে একটা হিসাব করাও:"
+    },
+    {
+      "type": "code",
+      "code": "2 + 3\n// → 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার তোমার প্রথম মন্ত্র:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"স্বাগতম, জাদুর শহরে!\");\n// → স্বাগতম, জাদুর শহরে!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অভিনন্দন! তুমি তোমার প্রথম JavaScript লিখে ফেলেছ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log() হলো JavaScript এর সবচেয়ে বেশি ব্যবহৃত মন্ত্র। বন্ধনীর ভেতরে যা দেবে, console এ সেটা দেখাবে। লেখা (text) দিতে চাইলে সেটাকে উদ্ধৃতিচিহ্নের ভেতরে রাখতে হয়: \"এভাবে\" । সংখ্যা হলে উদ্ধৃতিচিহ্ন লাগে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসাথে কয়েকটা জিনিসও দেখানো যায়, কমা দিয়ে আলাদা করে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"দাম:\", 50, \"টাকা\");\n// → দাম: 50 টাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার একটা popup:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nalert(\"জাদু কাজ করছে!\");",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page এর উপরে একটা ছোট বক্স আসবে। OK চাপলে চলে যাবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Chrome এর console এ প্রথমবার কোনো কোড paste করতে গেলে Chrome একটা সতর্কবার্তা দেখাতে পারে, আর বলবে allow pasting লিখতে। এটা Chrome এর নিরাপত্তা ব্যবস্থা, কারণ প্রতারকরা মানুষকে দিয়ে console এ ক্ষতিকর কোড paste করায়। নিজের লেখা বা এই বইয়ের কোড হলে allow pasting লিখে Enter দিয়ে এগিয়ে যাও। কিন্তু অচেনা কেউ console এ কিছু paste করতে বললে কখনো করবে না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "Console এ উপরের তীর (↑) চাপলে আগের লেখা কোড আবার চলে আসে। একই কোড একটু বদলে বারবার চালাতে এটা খুব কাজের। আর Ctrl + L চাপলে console পরিষ্কার হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Console ছোট পরীক্ষার জন্য দারুণ, কিন্তু এখানে লেখা কোড সংরক্ষিত থাকে না। tab বন্ধ করলেই সব হারিয়ে যাবে। আসল কাজের জন্য আমাদের একটা ঠিকঠাক কর্মশালা লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২-২-কর্মশালা-বানানো-vs-code",
+      "level": 2,
+      "text": "২.২ কর্মশালা বানানো: VS Code"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোড লেখার জন্য আমরা Visual Studio Code (সংক্ষেপে VS Code) ব্যবহার করব। এটা ফ্রি, হালকা, আর প্রায় সব developer এটা ব্যবহার করে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "code.visualstudio.com থেকে তোমার operating system এর জন্য download করে install করো।",
+        "VS Code খোলো। বাম পাশের Extensions আইকনে (চারটা ছোট বর্গ) ক্লিক করো।",
+        "দুটো extension install করো: - Live Server: HTML page খুলে দেয়, আর file save করলেই page নিজে নিজে refresh হয় - Prettier: তোমার কোড সুন্দর করে সাজিয়ে দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার তোমার কম্পিউটারে একটা folder বানাও, নাম দাও jadur-shohor । এই বইয়ের সব কাজ এখানে হবে। VS Code এ File → Open Folder দিয়ে folder টা খোলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা অধ্যায়ের জন্য ভেতরে আলাদা folder রাখলে পরে খুঁজে পেতে সুবিধা হবে:"
+    },
+    {
+      "type": "code",
+      "code": "jadur-shohor/\n├── ch02/\n│ ├── index.html\n│ └── script.js\n├── ch03/\n└── ...",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২-৩-দালানে-জাদু-বসানো-html-এর-ভেতরে-javascript",
+      "level": 2,
+      "text": "২.৩ দালানে জাদু বসানো: HTML এর ভেতরে JavaScript"
+    },
+    {
+      "type": "paragraph",
+      "text": "ch02 folder এর ভেতরে index.html নামে একটা file বানাও, আর এটা লেখো:"
+    },
+    {
+      "type": "code",
+      "code": "<!-- 🌐 browser -->\n<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম মন্ত্র</title>\n</head>\n<body>\n  <h1>জাদুর শহর</h1>\n  <p id=\"barta\">এখনো কোনো জাদু হয়নি। </p>\n\n  <script>\n    console.log(\"page এর ভেতর থেকে বলছি!\" );\n    document.getElementById(\"barta\").textContent = \"জাদু হয়ে গেছে! ✨\" ;\n  </script>\n</body>\n</html>",
+      "language": "html",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "File টা save করো। তারপর file এর উপর right click করে Open with Live Server বেছে নাও। Browser এ page টা খুলবে, আর লেখা থাকবে \"জাদু হয়ে গেছে! ✨\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML এ লেখা ছিল \"এখনো কোনো জাদু হয়নি\", কিন্তু page দেখাচ্ছে অন্য কথা। <script> এর ভেতরের JavaScript page load হওয়ার সময় লেখাটা বদলে দিয়েছে। Console খুলে দেখো, সেখানে \"page এর ভেতর থেকে বলছি!\" লেখাটাও আছে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "<meta charset=\"UTF-8\"> লাইনটা বাদ দিও না। এটা না থাকলে অনেক সময় বাংলা লেখা ভেঙে অদ্ভুত চিহ্ন হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-মন্ত্র-আলাদা-খাতায়-external-script",
+      "level": 3,
+      "text": "মন্ত্র আলাদা খাতায়: external script"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML এর ভেতরে JavaScript লেখা যায়, কিন্তু কোড বড় হলে HTML আর JavaScript মিশে জগাখিচুড়ি হয়ে যায়। তাই সাধারণত JavaScript আলাদা file এ রাখা হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই folder এ script.js নামে একটা file বানাও:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser (script.js)\nconsole.log(\"আলাদা খাতা থেকে বলছি!\" );\ndocument.getElementById(\"barta\").textContent = \"আলাদা খাতার জাদু! 📖\";",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর index.html এর <script>...</script> অংশটা মুছে তার জায়গায় লেখো:"
+    },
+    {
+      "type": "code",
+      "code": "<script src=\"script.js\"></script>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Save করো। Page এ এবার লেখা আসবে \"আলাদা খাতার জাদু! 📖\"।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-script-কোথায়-বসাবে",
+      "level": 3,
+      "text": "Script কোথায় বসাবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে একটা গুরুত্বপূর্ণ ফাঁদ আছে। ধরো তুমি script tag টা <body> এর নিচে না রেখে <head> এর ভেতরে রাখলে:"
+    },
+    {
+      "type": "code",
+      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম মন্ত্র</title>\n  <script src=\"script.js\"></script>\n</head>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page খুললে লেখা বদলাবে না। Console এ লাল রঙে একটা error দেখবে:"
+    },
+    {
+      "type": "code",
+      "code": "Uncaught TypeError: Cannot read properties of null (reading 'textContent')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন? Browser HTML উপর থেকে নিচে পড়ে। <head> এ script পেয়েই সে সেটা চালিয়ে দেয়। কিন্তু তখনো <body> পড়াই হয়নি, মানে barta নামের <p> টা তখনো শহরে তৈরিই হয়নি। যে দালান এখনো বানানো হয়নি, তার দরজায় রং করতে গেলে তো ব্যর্থ হবেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান দুটো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Script tag কে </body> এর ঠিক আগে রাখো, যেমনটা আমরা আগে রেখেছিলাম।",
+        "<head> এ রাখতে চাইলে defer যোগ করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<script src=\"script.js\" defer></script>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "defer মানে \"পুরো HTML পড়া শেষ হলে তারপর এই script চালাও।\" আধুনিক প্রজেক্টে এটাই সবচেয়ে প্রচলিত পদ্ধতি। এই বইয়ে আমরা সাধারণত <head> এ defer দিয়ে script রাখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২-৪-শহরের-বাইরে-মন্ত্র-node-js",
+      "level": 2,
+      "text": "২.৪ শহরের বাইরে মন্ত্র: Node.js"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser ছাড়াও JavaScript চালানো যায়, অধ্যায় ১ এ Node.js এর কথা বলেছিলাম। এবার install করে ফেলি।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "nodejs.org এ যাও, আর LTS লেখা সংস্করণটা download করে install করো। LTS মানে Long Term Support, এটা স্থিতিশীল আর দীর্ঘদিন সাপোর্ট পায়।",
+        "Install শেষে VS Code এ Terminal → New Terminal খোলো।",
+        "লেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "node -v",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "v22.x.x বা এমন কোনো সংখ্যা দেখালে Node ঠিকঠাক install হয়েছে। (তোমার সংখ্যা আলাদা হতে পারে, সমস্যা নেই।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার ch02 folder এ hello.js নামে একটা file বানাও:"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node (hello.js)\nconsole.log(\"শহরের বাইরে থেকে বলছি!\" );\nconsole.log(\"২ আর ৩ মিলে হয়\", 2 + 3);",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal এ folder এর ভেতরে গিয়ে চালাও:"
+    },
+    {
+      "type": "code",
+      "code": "cd ch02\nnode hello.js",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Output:"
+    },
+    {
+      "type": "code",
+      "code": "শহরের বাইরে থেকে বলছি!\n২ আর ৩ মিলে হয় 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো browser লাগল না, কোনো HTML লাগল না। JavaScript সরাসরি তোমার কম্পিউটারে চলল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-browser-আর-node-এর-পার্থক্য",
+      "level": 3,
+      "text": "Browser আর Node এর পার্থক্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষা একই, কিন্তু দুই জায়গায় হাতের কাছে থাকা জিনিস আলাদা। Browser এ web page আছে, তাই document , alert এর মতো জিনিস আছে। Node এ কোনো page নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "hello.js এ একটা লাইন যোগ করে দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node\ndocument.getElementById(\"barta\");",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "চালালে:"
+    },
+    {
+      "type": "code",
+      "code": "ReferenceError: document is not defined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node বলছে, \" document ? এমন কিছু আমি চিনি না।\" উল্টোদিকে, Node এ file পড়া বা server চালানোর মতো ক্ষমতা আছে যা browser এ নেই (পর্ব ৯ এ দেখবে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে কোনটা কখন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজকোথায় চালাবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষার নিয়ম শেখা, হিসাব, logic (পর্ব ২ থেকে ৬) Node বা console, যেটা সুবিধা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Web page বদলানো, button, form (পর্ব ৭) Browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server, file, npm (পর্ব ৯) Node"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-node-এর-নিজস্ব-console-repl",
+      "level": 3,
+      "text": "Node এর নিজস্ব console: REPL"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal এ শুধু node লিখে Enter দিলে Node এর নিজস্ব একটা console খোলে, যাকে বলে REPL। Browser console এর মতোই এখানে লিখে লিখে পরীক্ষা করা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "> 10 * 5\n\n> console.log(\"REPL  থেকে হ্যালো\")\nREPL  থেকে হ্যালো",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বের হতে Ctrl + C দুবার চাপো, অথবা .exit লেখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২-৫-console-এর-আরো-মন্ত্র",
+      "level": 2,
+      "text": "২.৫ Console এর আরো মন্ত্র"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log ছাড়াও console এর আরো কিছু দরকারি মন্ত্র আছে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"সাধারণ বার্তা\");\nconsole.warn(\"সাবধান! এটা হলুদ রঙে দেখাবে\" );\nconsole.error(\"বিপদ! এটা লাল রঙে দেখাবে\" );",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser console এ warn হলুদ আর error লাল রঙে আসে। বড় প্রজেক্টে হাজারো বার্তার ভিড়ে জরুরি জিনিস আলাদা করতে এটা কাজে লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু data সুন্দর করে table আকারে দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "console.table({ dhaka: 1, khulna: 2 });\n┌─────────┬────────┐\n│ (index) │ Values │\n├─────────┼────────┤\n│ dhaka │ 1 │\n│ khulna │ 2 │\n└─────────┴────────┘",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ } এর ভেতরের জিনিসটার নাম object, অধ্যায় ১৮ তে বিস্তারিত দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২-৬-শহরবাসীর-সাথে-কথা-prompt-ও-confirm",
+      "level": 2,
+      "text": "২.৬ শহরবাসীর সাথে কথা: prompt ও confirm"
+    },
+    {
+      "type": "paragraph",
+      "text": "alert শুধু বার্তা দেখায়। কিন্তু browser এ আরো দুটো মন্ত্র আছে যা দিয়ে ব্যবহারকারীর কাছ থেকে উত্তর নেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst naam = prompt(\"তোমার নাম কী?\" );\nalert(\"জাদুর শহরে স্বাগতম, \" + naam + \"!\");\n\nconst raji = confirm(\"শহর ঘুরে দেখতে চাও?\" );\nconsole.log(raji);\n// OK চাপলে → true, Cancel চাপলে → false",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt একটা লেখার ঘর দেখায় আর ব্যবহারকারী যা লেখে তা ফেরত দেয়। confirm OK/Cancel দেখায় আর true বা false ফেরত দেয়। const naam = ... দিয়ে উত্তরটা একটা বাক্সে রাখা হচ্ছে, এই বাক্সের গল্প পরের পর্বেই।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "alert , prompt , confirm শেখার জন্য মজার, কিন্তু আসল website এ এগুলো প্রায় কেউ ব্যবহার করে না। এগুলো দেখতে সেকেলে, আর চলার সময় পুরো page আটকে রাখে। পর্ব ৭ এ আমরা সত্যিকারের form আর button দিয়ে এই কাজগুলো করব।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "যে Node.js এইমাত্র install করলে, React আর Vue তে কাজ শুরু করতে সেটাই লাগবে। আধুনিক React বা Vue প্রজেক্ট সাধারণত এভাবে তৈরি করা হয়:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " bash npm create vite@latest",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "npm আসে Node এর সাথেই। Vite একটা tool যা প্রজেক্টের কাঠামো বানিয়ে দেয় আর development server চালায়, অনেকটা Live Server এর বড় ভাইয়ের মতো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এর রাস্তা আবার একদম সহজ। কোনো install লাগে না, এই অধ্যায়ে যেভাবে <script src=\"...\"> দিয়ে file যোগ করলে, ঠিক সেভাবে একটা script tag দিলেই HTMX চালু। কোন পথ কখন ভালো, পর্ব ১০ এ দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "File save না করে page refresh করা। VS Code এ tab এর নামের পাশে সাদা গোল বিন্দু থাকলে বুঝবে file save হয়নি। Ctrl + S এর অভ্যাস করো।",
+        "Script এর নাম বা path ভুল। Web server এর চোখে Script.js আর script.js আলাদা file। Windows এ নিজের কম্পিউটারে হয়তো চলে যাবে, কারণ Windows ছোট-বড় হাতের পার্থক্য ধরে না, কিন্তু Linux server এ upload করলেই ভাঙবে। ভুল হলে console এ Failed to load resource বা 404 দেখাবে।",
+        "defer ছাড়া <head> এ script রাখা। ফলাফল: Cannot read properties of null ।",
+        "Node এ document বা alert ব্যবহার। ফলাফল: ReferenceError: ... is not defined ।",
+        "বাঁকা উদ্ধৃতিচিহ্ন। Facebook, Word বা Google Docs থেকে কোড copy করলে অনেক সময় সোজা \" এর বদলে বাঁকা “ ” চলে আসে। JavaScript এটা চেনে না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(“হ্যালো”); // → SyntaxError: Invalid or unexpected token",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোড সবসময় সরাসরি code editor এ লিখবে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বড় হাতের C। Console.log(...) লিখলে ReferenceError: Console is not defined । JavaScript ছোট-বড় হাতের অক্ষর আলাদা ধরে, পরের অধ্যায়ে এটা নিয়ে আরো কথা হবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Browser console ( Ctrl + Shift + J ) দ্রুত পরীক্ষার জন্য সবচেয়ে সহজ জায়গা।",
+        "console.log() দিয়ে যেকোনো কিছু দেখানো যায়। console.warn , console.error , console.table ও কাজের।",
+        "HTML এ <script> tag দিয়ে JavaScript যোগ করা হয়, সরাসরি ভেতরে লিখে অথবা src দিয়ে আলাদা file থেকে।",
+        "Script হয় </body> এর আগে রাখো, নয়তো <head> এ defer দিয়ে রাখো।",
+        "Node.js দিয়ে browser ছাড়াই node file.js লিখে JavaScript চালানো যায়।",
+        "Browser এ document , alert আছে। Node এ নেই।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Browser console এ তোমার নাম, বয়স আর শহরের নাম একটা console.log দিয়ে, কমা ব্যবহার করে দেখাও।",
+        "একটা index.html বানাও যেখানে একটা <h1> আছে যাতে লেখা \"অপেক্ষা করো...\"। আলাদা script.js file দিয়ে লেখাটা বদলে তোমার নাম বসাও। Script টা <head> এ defer দিয়ে রাখবে।",
+        "prompt দিয়ে ব্যবহারকারীর প্রিয় খাবারের নাম জিজ্ঞেস করো, তারপর alert দিয়ে দেখাও: \"ওহ, তুমি [খাবার] পছন্দ করো!\"",
+        "অনুশীলন ১ এর কোডটা একটা .js file এ রেখে Node দিয়ে চালাও। তারপর একই file এ একটা alert(\"হ্যালো\") যোগ করে আবার চালাও। কী error আসে, আর কেন, এক লাইনে লেখো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "তোমার বন্ধু এই page টা বানিয়ে একটা Linux server এ upload করেছে, কিন্তু বলছে \"কিছুই কাজ করছে না\":"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>বন্ধুর page</title>\n  <script src=\"Script.js\"></script>\n</head>\n<body>\n  <p id=\"lekha\">পুরনো লেখা </p>\n</body>\n</html>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "script.js (ছোট হাতের s) file এ আছে:"
+    },
+    {
+      "type": "code",
+      "code": "Console.log(“ শুরু ”);\ndocument.getElementById(\"lekha\").textContent = \"নতুন লেখা\" ;",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে অন্তত চারটা আলাদা সমস্যা আছে। সবগুলো খুঁজে বের করো, প্রতিটা কেন সমস্যা ব্যাখ্যা করো, আর ঠিক করা সংস্করণটা লেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাড়তি চ্যালেঞ্জ: সবগুলো ঠিক করার পর, বাংলা লেখা ঠিকমতো দেখানোর জন্য আর কী যোগ করা উচিত?"
+    }
+  ]
+}

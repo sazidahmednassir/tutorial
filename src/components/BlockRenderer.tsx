@@ -1,0 +1,133 @@
+import React from 'react';
+import type { CalloutVariant, ContentBlock } from '../types/content';
+import { CodeExampleCard, type TryItPayload } from './CodeExampleCard';
+
+export interface BlockRendererProps {
+  blocks: ContentBlock[];
+  onTryIt: (payload: TryItPayload) => void;
+}
+
+const CALLOUT_ICONS: Record<CalloutVariant, string> = {
+  tip: '💡',
+  trap: '⚠️',
+  framework: '🧩',
+  puzzle: '🧠',
+};
+
+/** Splits inline backtick code spans (`code`) into <code> elements. */
+function renderInlineText(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code key={idx} className="inline-code">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+/**
+ * Renders structured chapter ContentBlock arrays into semantic HTML and
+ * interactive CodeExampleCard instances.
+ */
+export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt }) => {
+  return (
+    <div className="chapter-blocks">
+      {blocks.map((block, index) => {
+        switch (block.type) {
+          case 'heading': {
+            if (block.level === 2) {
+              return (
+                <h2 key={`${block.id}-${index}`} id={block.id} className="content-h2">
+                  {block.text}
+                </h2>
+              );
+            }
+            return (
+              <h3 key={`${block.id}-${index}`} id={block.id} className="content-h3">
+                {block.text}
+              </h3>
+            );
+          }
+
+          case 'paragraph':
+            return (
+              <p key={index} className="content-p">
+                {renderInlineText(block.text)}
+              </p>
+            );
+
+          case 'code':
+            return (
+              <CodeExampleCard
+                key={index}
+                code={block.code}
+                language={block.language}
+                runtime={block.runtime}
+                onTryIt={onTryIt}
+              />
+            );
+
+          case 'callout':
+            return (
+              <aside key={index} className={`callout callout-${block.variant}`}>
+                <div className="callout-title">
+                  <span className="callout-icon" aria-hidden="true">
+                    {CALLOUT_ICONS[block.variant]}
+                  </span>
+                  <span>{block.title}</span>
+                </div>
+                <div className="callout-body">
+                  {block.content.map((line, lineIdx) => (
+                    <p key={lineIdx} className="callout-p">
+                      {renderInlineText(line)}
+                    </p>
+                  ))}
+                </div>
+              </aside>
+            );
+
+          case 'list': {
+            const ListTag = block.ordered ? 'ol' : 'ul';
+            return (
+              <ListTag key={index} className="content-list">
+                {block.items.map((item, itemIdx) => (
+                  <li key={itemIdx}>{renderInlineText(item)}</li>
+                ))}
+              </ListTag>
+            );
+          }
+
+          case 'table':
+            return (
+              <div key={index} className="table-wrap">
+                <table className="content-table">
+                  {block.headers.length > 0 && (
+                    <thead>
+                      <tr>
+                        {block.headers.map((header, hIdx) => (
+                          <th key={hIdx}>{renderInlineText(header)}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                  )}
+                  <tbody>
+                    {block.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx}>{renderInlineText(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+        }
+      })}
+    </div>
+  );
+};

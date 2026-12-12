@@ -1,0 +1,126 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-markup';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-javascript';
+import type { CodeLanguage, RuntimeKind } from '../types/content';
+
+export interface TryItPayload {
+  code: string;
+  language: CodeLanguage;
+  runtime: RuntimeKind;
+}
+
+export interface CodeExampleCardProps {
+  code: string;
+  language: CodeLanguage;
+  runtime: RuntimeKind;
+  title?: string;
+  onTryIt: (payload: TryItPayload) => void;
+}
+
+const RUNTIME_BADGES: Record<RuntimeKind, { label: string; className: string }> = {
+  browser: { label: '🌐 Browser', className: 'runtime-browser' },
+  node: { label: '🟢 Node', className: 'runtime-node' },
+  both: { label: '⚡ Both', className: 'runtime-both' },
+};
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function getPrismLanguage(language: CodeLanguage): string {
+  if (language === 'html') return 'markup';
+  if (language === 'css') return 'css';
+  if (language === 'javascript') return 'javascript';
+  return 'text';
+}
+
+/**
+ * Classic W3Schools-style example card with Prism syntax highlighting,
+ * runtime indicator badge, Copy button, and "Try it Yourself" action button.
+ */
+export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
+  code,
+  language,
+  runtime,
+  title = 'উদাহরণ (Example)',
+  onTryIt,
+}) => {
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const prismLang = getPrismLanguage(language);
+  const highlightedHtml = useMemo(() => {
+    const grammar = prismLang !== 'text' ? Prism.languages[prismLang] : undefined;
+    if (!grammar) {
+      return escapeHtml(code);
+    }
+    return Prism.highlight(code, grammar, prismLang);
+  }, [code, prismLang]);
+
+  const badge = RUNTIME_BADGES[runtime];
+
+  const handleCopy = async () => {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(code);
+      }
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section className="code-card">
+      <div className="code-card-header">
+        <h4 className="code-card-title">{title}</h4>
+        <div className="code-card-actions">
+          <span className={`runtime-badge ${badge.className}`}>{badge.label}</span>
+          <button
+            type="button"
+            className="copy-btn"
+            onClick={handleCopy}
+          >
+            {copied ? '✓ কপি হয়েছে' : '📋 কপি (Copy)'}
+          </button>
+        </div>
+      </div>
+
+      <div className="code-card-body">
+        <pre className={`code-pre language-${prismLang}`}>
+          <code
+            className={`language-${prismLang}`}
+            dangerouslySetInnerHTML={{ __html: highlightedHtml }}
+          />
+        </pre>
+      </div>
+
+      <div className="code-card-footer">
+        <button
+          type="button"
+          className="w3-btn try-it-btn"
+          onClick={() => onTryIt({ code, language, runtime })}
+        >
+          নিজে চালিয়ে দেখো (Try it Yourself) »
+        </button>
+      </div>
+    </section>
+  );
+};

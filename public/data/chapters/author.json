@@ -1,0 +1,33 @@
+{
+  "id": "author",
+  "slug": "author",
+  "partId": "part-10",
+  "label": "পরিশিষ্ট",
+  "title": "লেখক পরিচিতি",
+  "pageStart": 485,
+  "pageEnd": 485,
+  "codeCount": 0,
+  "partTitle": "পাশের শহরগুলো",
+  "prevSlug": "ch-46",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-ifte-samul-ohy-ইফতে-সামউল-ওহী",
+      "level": 2,
+      "text": "Ifte Samul Ohy (ইফতে সামউল ওহী)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Software engineer, শিক্ষক, আর digital product নির্মাতা। বাংলা ভাষায় programming শেখানোর বই আর course বানান, যেখানে প্রতিটা বিষয় একটা গল্প বা উপমার মধ্য দিয়ে বোঝানো হয়: Python কে ট্রেন যাত্রা, Linux কে একটা বিড়াল পোষ মানানো, Database কে ঘর গোছানো, C কে নদী, আর JavaScript কে একটা জাদুর শহর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ওয়েবসাইট: iftesamulohy.com Facebook: facebook.com/share/17yWYiGYis"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুভ কামনা, জাদুকর। 🪄"
+    }
+  ]
+}

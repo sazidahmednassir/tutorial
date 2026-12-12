@@ -1,0 +1,511 @@
+{
+  "id": "ch-44",
+  "slug": "ch-44",
+  "partId": "part-10",
+  "label": "অধ্যায় ৪৪",
+  "title": "React",
+  "pageStart": 458,
+  "pageEnd": 467,
+  "codeCount": 17,
+  "partTitle": "পাশের শহরগুলো",
+  "prevSlug": "ch-43",
+  "nextSlug": "ch-45",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "২০১১ সালে Facebook এর একটা সমস্যা ছিল। তাদের page গুলো দিন দিন জটিল হচ্ছিল: news feed, notification, chat, like এর সংখ্যা, সব এক page এ, আর সব সারাক্ষণ বদলাচ্ছে। একটা message এলে chat এর বাক্স, উপরের notification এর সংখ্যা, আর বন্ধুর নামের পাশের সবুজ বিন্দু, তিন জায়গায় বদলাতে হবে। কোথাও একটা ভুলে গেলে সংখ্যা মিলত না (অধ্যায় ৪০.২ এর সমস্যা ২)। কোডের দশজন লেখক, আর কেউ নিশ্চিত না কোন ঘটনায় DOM এর কোন অংশ বদলাচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Jordan Walke নামে একজন Facebook engineer একটা সাহসী প্রস্তাব দিলেন: DOM কে একটা একটা করে বদলানোর চেষ্টাই বাদ দাও। প্রতিবার state বদলালে পুরো UI টা নতুন করে বর্ণনা করো, যেন প্রথমবার আঁকছ। তারপর একটা চালাক ব্যবস্থা নতুন বর্ণনা আর পুরনোটা মিলিয়ে দেখবে, আর আসল DOM এ শুধু পার্থক্যটুকু বসাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫.৭ এর render() ! \"State থেকে পুরো ছবি\" এর ধারণা, কিন্তু ৪০.২ এর সমস্যা ১ (focus হারানো, ধীরগতি) ছাড়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে অনেকে হেসেছিল। \"প্রতিবার পুরোটা নতুন করে? এ তো পাগলামি!\" কিন্তু ২০১৩ সালে যখন Facebook এটা প্রকাশ করল, নাম React, কয়েক বছরের মধ্যে এটা হয়ে উঠল পৃথিবীর সবচেয়ে জনপ্রিয় frontend library। আজ চাকরির বাজারে frontend এর সবচেয়ে বেশি চাহিদা সম্ভবত React এর।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪৪-১-মূল-মন্ত্র-ui-f-state",
+      "level": 2,
+      "text": "৪৪.১ মূল মন্ত্র: UI = f(state)"
+    },
+    {
+      "type": "paragraph",
+      "text": "React এর পুরো দর্শন একটা ছোট সূত্রে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "UI = f(state)"
+    },
+    {
+      "type": "paragraph",
+      "text": "UI হলো state এর একটা function। একই state দিলে সবসময় একই UI। অধ্যায় ১২.৯ এর pure function, কিন্তু পুরো screen এর জন্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর React এ UI এর প্রতিটা টুকরো, মানে প্রতিটা component, আসলেই একটা সাধারণ JavaScript function। অধ্যায় ১২ এর জানালা থেকেই এটা বলে আসছি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪৪-২-জাদুর-তালিকা-react-এ",
+      "level": 2,
+      "text": "৪৪.২ জাদুর তালিকা, React এ"
+    },
+    {
+      "type": "code",
+      "code": "import { useState } from \"react\";\nimport { PRODUCTS, taka, bangla } from \"./products.js\";\n\nfunction PondoSari({ pondo, onKinun }) {\n  return (\n    <li>\n      {pondo.naam}: {taka(pondo.dam)}{\" \"}\n      <button onClick={() => onKinun(pondo.id)}>কিনুন</button>\n    </li>\n  );\n}\n\nfunction CartBox({ cart, onKhali }) {\n  if (cart.length === 0) return <p>cart খালি</p>;\n\n  const mot = cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0);\n  return (\n    <>\n      <p>cart এ {bangla(cart.length)} টা, মোট {taka(mot)}</p>\n      <button onClick={onKhali}>cart খালি করুন </button>\n    </>\n  );\n}\n\nexport default function App() {\n  const [khoj, setKhoj] = useState(\"\");\n  const [cart, setCart] = useState([]);\n\n  const dekhano = PRODUCTS.filter((p) => p.naam.includes(khoj));\n\n  return (\n    <>\n      <h1>জাদুর তালিকা</h1>\n      <input\n        value={khoj}\n        onChange={(e) => setKhoj(e.target.value.trim())}\n        placeholder=\"পণ্য খুঁজুন...\"\n      />\n      <ul>\n        {dekhano.map((p) => (\n          <PondoSari key={p.id} pondo={p} onKinun={(id) => setCart([...cart, id])} />\n        ))}\n      </ul>\n      <CartBox cart={cart} onKhali={() => setCart([])} />\n    </>\n  );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর সংস্করণের সাথে তুলনা করো। সবচেয়ে বড় পার্থক্য: এখানে কোনো v-for , v-if , @click এর মতো নতুন শব্দ নেই। তালিকার জন্য অধ্যায় ১৭ এর map , শর্তের জন্য অধ্যায় ৯ এর if আর guard clause ( CartBox এর প্রথম লাইন), হিসাবের জন্য filter আর reduce । সবই সাধারণ JavaScript, যা তুমি ইতিমধ্যে জানো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু একটা নতুন জিনিস: JavaScript এর ভেতরে HTML এর মতো দেখতে কিছু। সেটা দিয়েই শুরু।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৪৪-৩-jsx-javascript-এর-ভেতরে-html",
+      "level": 2,
+      "text": "৪৪.৩ JSX: JavaScript এর ভেতরে HTML"
+    },
+    {
+      "type": "code",
+      "code": "<li>\n  {pondo.naam}: {taka(pondo.dam)}\n</li>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩ এর জানালায় প্রথম দেখেছিলে: এটা সাধারণ JavaScript না, নাম JSX। Browser এটা বোঝে না। Build tool (Vite, অধ্যায় ৩৮.৬) এটাকে সাধারণ JavaScript এ রূপান্তর করে, মোটামুটি এমন:"
+    },
+    {
+      "type": "code",
+      "code": "jsx(\"li\", { children: [pondo.naam, \": \", taka(pondo.dam)] });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে প্রতিটা JSX tag আসলে একটা function call, যা একটা ছোট object ফেরত দেয়: \"এখানে একটা li থাকবে, ভেতরে এই জিনিসগুলো।\" এই object গুলোই React এর \"বর্ণনা\", যা সে পুরনো বর্ণনার সাথে মেলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেহেতু JSX শেষ পর্যন্ত একটা expression (function call), তাই:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "{ } এর ভেতরে শুধু expression , statement না (অধ্যায় ৩.১)। তাই if বা for সরাসরি বসানো যায় না, && , ternary আর map লাগে (অধ্যায় ৯ আর ১০ এর জানালা)।",
+        "JSX কে বাক্সে রাখা যায়, function থেকে ফেরত দেওয়া যায়, array তে রাখা যায় , অন্য যেকোনো মানের মতো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "JSX এর কয়েকটা নিয়ম, যা HTML থেকে আলাদা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "class না, className (অধ্যায় ৩ এর reserved word এর কারণে)",
+        "for না, htmlFor (একই কারণ)",
+        "সব tag বন্ধ করতে হয়: <input /> , <br />",
+        "Attribute এর নাম camelCase: onClick , tabIndex",
+        "একটা component একটাই মূল element ফেরত দিতে পারে। কয়েকটা হলে একটা ফাঁকা মোড়ক: <>...</> (নাম Fragment, DOM এ কিছু যোগ করে না)",
+        "{\" \"} দিয়ে সরাসরি একটা space, কারণ JSX লাইনের শেষের ফাঁকা বাদ দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর নিরাপত্তা: {pondo.naam} সবসময় textContent এর মতো নিরাপদে বসে (অধ্যায় ২৫ আর ৩৭ এর জানালা)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৪৪-৪-component-আর-props",
+      "level": 2,
+      "text": "৪৪.৪ Component আর props"
+    },
+    {
+      "type": "code",
+      "code": "function PondoSari({ pondo, onKinun }) {\n  return <li>...</li>;\n}\n<PondoSari key={p.id} pondo={p} onKinun={(id) => setCart([...cart, id])} />",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Component একটা function, নাম বড় হাতের অক্ষরে শুরু (PascalCase, অধ্যায় ৩.৬)। React এভাবেই চেনে এটা একটা component, সাধারণ HTML tag না ( <li> ছোট হাত, <PondoSari> বড় হাত)।",
+        "Props হলো সেই function এর একমাত্র parameter , একটা object। Destructuring দিয়ে খোলা (অধ্যায় ১৮.৬)।",
+        "Props শুধু পড়া যায়। Component কখনো নিজের props বদলাবে না।",
+        "Function ও prop হিসেবে যায় ( onKinun ), অধ্যায় ১৫ এর callback। সন্তান খবর দেয় বাবার দেওয়া function ডেকে। Vue তে এর জন্য আলাদা emit ছিল, React এ শুধু function।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর মতোই: data নিচে যায় props দিয়ে, খবর উপরে যায় callback দিয়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-callback-এর-পুরনো-ফাঁদ",
+      "level": 3,
+      "text": "Callback এর পুরনো ফাঁদ"
+    },
+    {
+      "type": "code",
+      "code": "<button onClick={() => onKinun(pondo.id)}>কিনুন</button> // ✅\n<button onClick={onKinun(pondo.id)}>কিনুন</button> // ❌",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৫.৪ আর তার জানালা। দ্বিতীয় লাইন render এর সময়ই onKinun ডেকে ফেলে, মানে page দেখানোর সাথে সাথে সব পণ্য cart এ! আর তার ফলাফল ( undefined ) যায় onClick এ। Vue এর template এটা নিজে সামলায় (আগের অধ্যায়), React এর JSX সাধারণ JavaScript, তাই সামলায় না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৪৪-৫-state-usestate",
+      "level": 2,
+      "text": "৪৪.৫ State: useState"
+    },
+    {
+      "type": "code",
+      "code": "const [khoj, setKhoj] = useState(\"\");\nconst [cart, setCart] = useState([]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "useState(shuruMan) দুটো জিনিস একটা array তে ফেরত দেয় (array destructuring, অধ্যায় ১৮.৬): এখনকার মান, আর সেটা বদলানোর function।"
+    },
+    {
+      "type": "paragraph",
+      "text": "State বদলাতে সবসময় সেই function:"
+    },
+    {
+      "type": "code",
+      "code": "setKhoj(\"শার্ট\");\nsetCart([...cart, 3]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর setCart ডাকলে কী হয়? React পুরো App function টা আবার চালায়। নতুন cart মান নিয়ে। Function নতুন JSX বর্ণনা ফেরত দেয়, React পুরনো বর্ণনার সাথে মেলায়, আর আসল DOM এ শুধু পার্থক্যটুকু বদলায় (নতুন cart এর লেখা)। Search box টা বদলায়নি, তাই সেটা ছোঁয়াও হয় না, focus ও থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই \"আবার চালানো\" কে বলে render (বা re-render)। আর অধ্যায় ১৩ আর ১৪ এর জানালায় যা বলেছিলাম, সেটা এখানে পুরো অর্থে: প্রতিটা render একটা নতুন function call, নতুন scope, নতুন সব বাক্স। const [cart] = ... এর cart প্রতিটা render এ একটা নতুন বাক্স, আর নিজের জীবনে কখনো বদলায় না। তাই const (অধ্যায় ৪ এর জানালা)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সরাসরি-বদলানো-যায়-না",
+      "level": 3,
+      "text": "⚠ সরাসরি বদলানো যায় না"
+    },
+    {
+      "type": "code",
+      "code": "cart.push(3); // ❌\nsetCart(cart); // React বুঝবে না কিছু বদলেছে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫, ১৬, ১৮ এর জানালায় তিনবার বলেছি। React পুরনো আর নতুন state === দিয়ে মেলায় (অধ্যায় ৫.৬)। একই array কে push করে দিলে ঠিকানা একই, React ভাবে কিছুই বদলায়নি, আর আবার আঁকেই না। সবসময় নতুন array বা object: [...cart, 3] , cart.filter(...) , { ...user, naam: \"নতুন\" } ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর Proxy এটা নিজে টের পেত। React এ কোনো Proxy নেই, তাই এই দায়িত্ব তোমার। অধ্যায় ৩৯ এর অপরিবর্তনীয় Khata কেন React এর জন্য মাপমতো, এখন পরিষ্কার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-state-সাথে-সাথে-বদলায়-না",
+      "level": 3,
+      "text": "⚠ State সাথে সাথে বদলায় না"
+    },
+    {
+      "type": "code",
+      "code": "function handleClick() {\n  setCount(count + 1);\n  console.log(count); // এখনো পুরনো মান!\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setCount state কে সাথে সাথে বদলায় না। সে React কে বলে \"পরের render এ নতুন মান দিও\"। এই render এর count বাক্সটা এই render এ চিরকাল একই। (অধ্যায় ২৯ এর জানালার batching: একটা click এ তিনবার set ডাকলেও React একবারই আবার আঁকে।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই আগের মানের উপর ভিত্তি করে বদলাতে হলে, অধ্যায় ১৪ এর জানালার function ধারা:"
+    },
+    {
+      "type": "code",
+      "code": "setCount((c) => c + 1);\nsetCart((c) => [...c, id]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "React তখন একদম সর্বশেষ মানটা দেয়। এক ঘটনায় কয়েকবার বদলালে, বা timer আর async কাজের ভেতরে, সবসময় এই ধারা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-হিসাব-করা-মান-state-এ-রেখো-না",
+      "level": 3,
+      "text": "হিসাব করা মান state এ রেখো না"
+    },
+    {
+      "type": "code",
+      "code": "const dekhano = PRODUCTS.filter((p) => p.naam.includes(khoj));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "dekhano কোনো useState না, সাধারণ একটা বাক্স, প্রতিটা render এ নতুন করে হিসাব। কারণ এটা khoj থেকে সবসময় বের করা যায়। Vue এর computed এর জায়গায় React এ সাধারণ JavaScript, কারণ প্রতিটা render এ পুরো function টাই আবার চলে। হিসাব খুব ভারী হলে তবেই useMemo (অধ্যায় ৩৬ এর জানালা)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুনদের সবচেয়ে সাধারণ ভুলগুলোর একটা হলো dekhano কে আলাদা state বানিয়ে প্রতিবার khoj বদলানোর সময় সেটাকেও হাতে আপডেট করা। দুই জায়গায় একই সত্য, আর একদিন তারা আলাদা কথা বলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-তালিকা-আর-key",
+      "level": 3,
+      "text": "তালিকা আর key"
+    },
+    {
+      "type": "code",
+      "code": "{dekhano.map((p) => (\n  <PondoSari key={p.id} pondo={p} ... />\n))}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১০ এর জানালা, অধ্যায় ৪০ এর কঠিন ধাঁধা। key না দিলে console এ সতর্কবার্তা আসে। আর array এর index কে key বানিও না ( key={i} )। Search এ তালিকার ক্রম বদলালে index এর মানে বদলে যায়, React ভুল component কে ভুল পণ্য দিয়ে ফেলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-৪৪-৬-বাইরের-জগতের-সাথে-useeffect",
+      "level": 2,
+      "text": "৪৪.৬ বাইরের জগতের সাথে: useEffect"
+    },
+    {
+      "type": "paragraph",
+      "text": "Component এর কাজ হলো state থেকে JSX বর্ণনা ফেরত দেওয়া, pure ভাবে। কিন্তু কিছু কাজ বাইরের জগতে হাত দেয়: server থেকে data আনা, localStorage এ রাখা, timer চালানো, document.title বদলানো। এদের বলে side effect, আর এদের জায়গা useEffect :"
+    },
+    {
+      "type": "code",
+      "code": "useEffect(() => {\n  document.title = `cart এ ${bangla(cart.length)} টা`;\n}, [cart]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো অংশ:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কী কাজ: একটা function, যা render শেষ হয়ে screen আঁকার পরে চলে (অধ্যায় ২৯ এর জানালা)",
+        "কখন আবার: শেষের array, যার নাম dependency array। এর ভেতরের কোনো মান আগের render থেকে বদলালে তবেই আবার চলে। খালি [] দিলে শুধু প্রথমবার।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর timer বা listener এর মতো কিছু চালু করলে, বন্ধ করার দায়িত্বও নিতে হয় (অধ্যায় ৩৬.৬ এর লিক):"
+    },
+    {
+      "type": "code",
+      "code": "useEffect(() => {\n  const id = setInterval(() => setSomoy(new Date()), 1000);\n  return () => clearInterval(id); // পরিষ্কারের function\n}, []);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Effect থেকে একটা function ফেরত দিলে React সেটা চালায় component সরে যাওয়ার সময়, বা effect টা আবার চলার আগে। অধ্যায় ৩২ এর জানালায় race condition আটকাতে এটাই দেখেছিলে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Development এ React এর Strict Mode চালু থাকলে প্রতিটা effect ইচ্ছা করে দুবার চলে (চালু, পরিষ্কার, আবার চালু)। অনেকে অবাক হয়, \"আমার fetch দুবার যাচ্ছে কেন?\" এটা React এর ইচ্ছাকৃত পরীক্ষা: তোমার পরিষ্কারের function ঠিকঠাক কাজ করে কিনা দেখানোর জন্য। আসল build এ একবারই চলে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: useEffect শুধু বাইরের জগতের সাথে তাল মেলানোর জন্য। State থেকে আরেকটা state বানাতে effect লাগে না (উপরের \"হিসাব করা মান\" নিয়ম)। React এর নিজের documentation এ \"You Might Not Need an Effect\" নামে একটা পুরো অংশ আছে, পড়ে দেখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-নিজের-hook",
+      "level": 3,
+      "text": "নিজের hook"
+    },
+    {
+      "type": "paragraph",
+      "text": "use দিয়ে শুরু হওয়া যেকোনো function যা ভেতরে অন্য hook ব্যবহার করে, সেটা একটা custom hook। অধ্যায় ২৭ এর জানালায় useLocalStorage দেখেছিলে। Component থেকে logic আলাদা করার উপায়, অধ্যায় ১৫ এর higher- order function এর ধারণা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hook এর দুটো কড়া নিয়ম: শুধু component বা custom hook এর উপরের স্তরে ডাকবে, কখনো if , loop বা ভেতরের function এর ভেতরে না। কারণ React hook গুলো চেনে তাদের ক্রম দিয়ে। প্রথম useState প্রথম বাক্স, দ্বিতীয়টা দ্বিতীয়। একটা if এর কারণে কোনো render এ একটা hook বাদ পড়লে, বাকিদের ক্রম সরে যায়, আর সব state ভুল বাক্সে চলে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৪৪-৭-চালানো",
+      "level": 2,
+      "text": "৪৪.৭ চালানো"
+    },
+    {
+      "type": "code",
+      "code": "npm create vite@latest jadur-talika -- --template react\ncd jadur-talika\nnpm install\nnpm run dev",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর src/App.jsx এর জায়গায় এই অধ্যায়ের কোড বসাও, আর src/products.js এ পণ্যের তালিকা। অথবা বইয়ের projects/pasher-shohor/react/ folder এ তৈরি প্রজেক্ট আছে: npm install , তারপর npm run dev ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৪৪-৮-react-এর-শহর",
+      "level": 2,
+      "text": "৪৪.৮ React এর শহর"
+    },
+    {
+      "type": "paragraph",
+      "text": "React নিজে শুধু UI এর library, বাকি সব অন্যদের কাছ থেকে। এটা স্বাধীনতাও, আবার বিভ্রান্তিও, কারণ প্রতিটা কাজের জন্য অনেক বিকল্প:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Next.js: React এর উপর সবচেয়ে জনপ্রিয় framework, routing, server rendering, Server Components সহ। আজকাল React এর অফিশিয়াল documentation ও নতুন প্রজেক্ট শুরুর জন্য এমন framework এর পরামর্শ দেয়।",
+        "React Router: routing, Next.js ছাড়া",
+        "TanStack Query: server এর data (অধ্যায় ৩১, ৩৪ এর জানালা)",
+        "Zustand, Redux Toolkit: অনেক component এর মধ্যে ভাগের state",
+        "React Hook Form: জটিল form",
+        "React Native: একই React জ্ঞান দিয়ে Android আর iPhone এর আসল app (অধ্যায় ১.২)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষেরটা React এর একটা বিশাল সুবিধা: web আর mobile, এক জ্ঞানে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "Vue আর React এর একটা মূল পার্থক্য, যা এই দুই অধ্যায় পাশাপাশি রাখলে স্পষ্ট হয়:",
+        "Vue জানে কোন state কোথায় ব্যবহার হয় (Proxy দিয়ে দেখে), তাই শুধু সেই component আবার আঁকে যে সেই state পড়েছে।",
+        "React জানে না। setCart ডাকলে যে component এ cart আছে, সেই component আর তার সব সন্তান আবার চলে, তারা cart ব্যবহার করুক বা না করুক। বেশিরভাগ সময় এটা দ্রুত, কারণ শুধু JavaScript এর function চলে আর বর্ণনা মেলানো হয়, আসল DOM বদলায় শুধু পার্থক্যে। কিন্তু বড় app এ এজন্যই React.memo , useMemo লাগে (অধ্যায় ৩৬ এর জানালা)।",
+        "React এর দর্শন: সরল একটা নিয়ম (সব আবার চালাও), আর দরকার হলে নিজে optimize করো। Vue এর দর্শন: একটু জটিল ভেতরের যন্ত্র (Proxy), কিন্তু নিজে থেকেই optimize। পরের অধ্যায়ের Angular সম্প্রতি Vue এর পথের কাছাকাছি এসেছে, signal দিয়ে। আর নতুন React Compiler React কে উল্টো দিক থেকে সেই লক্ষ্যে নিয়ে যাচ্ছে: কোড দেখে নিজে থেকে memo বসিয়ে দিয়ে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "State সরাসরি বদলানো ( push , obj.x = ... )। সবসময় নতুন array বা object।",
+        "set এর পরে সাথে সাথে নতুন মান আশা করা। পরের render এ আসে।",
+        "আগের মানের উপর ভিত্তি করে বদলাতে সরাসরি মান ব্যবহার। Function ধারা: setX((x) => ...) ।",
+        "হিসাব করা মান state এ রাখা। Render এর সময় হিসাব করো।",
+        "onClick={f()} । Render এর সময়ই চলে যায়।",
+        "key না দেওয়া, বা index কে key।",
+        "class আর for লেখা। className , htmlFor ।",
+        "Hook কে if বা loop এর ভেতরে।",
+        "useEffect এর dependency array ভুল রাখা। দরকারি মান বাদ পড়লে stale closure (অধ্যায় ১৪ এর জানালা), আর array না দিলে প্রতিটা render এ চলে।",
+        "Timer বা listener এর পরিষ্কারের function না রাখা। লিক।",
+        "সবকিছুর জন্য useEffect । শুধু বাইরের জগতের জন্য।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "React (২০১৩, Facebook) এর মূল মন্ত্র: UI = f(state)। প্রতিবার পুরো UI বর্ণনা করো, React শুধু পার্থক্যটুকু DOM এ বসায়।",
+        "JSX হলো JavaScript এর ভেতরে HTML এর মতো লেখা, যা function call এ রূপান্তরিত হয়। { } এ শুধু expression।",
+        "Component একটা function, props তার parameter (শুধু পড়া যায়)। Data নিচে props দিয়ে, খবর উপরে callback দিয়ে।",
+        "useState দেয় মান আর বদলানোর function। set ডাকলে component আবার চলে (render)।",
+        "State কখনো সরাসরি বদলাবে না, নতুন object দেবে। আগের মানের উপর ভিত্তি করলে function ধারা।",
+        "হিসাব করা মান state না, render এর সময় সাধারণ বাক্স।",
+        "useEffect বাইরের জগতের কাজের জন্য, dependency array আর পরিষ্কারের function সহ।",
+        "Hook শুধু উপরের স্তরে। Custom hook দিয়ে logic আলাদা করা যায়।",
+        "ইকোসিস্টেম: Next.js, React Router, TanStack Query, Zustand, React Native।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "projects/pasher-shohor/react/ চালাও। React DevTools extension install করো, আর Components tab এ প্রতিটা component এর props আর state দেখো। \"Highlight updates when components render\" চালু করে search box এ লেখো। কোন কোন component আবার আঁকা হচ্ছে?",
+        "৪০ এর অনুশীলন ২ এর feature (একই পণ্য কয়বার, \"−\" বোতাম) যোগ করো। CartBox এর ভেতরে Map দিয়ে গুনতে পারো (অধ্যায় ১৯)।",
+        "অধ্যায় ২৭ এর জানালার useLocalStorage hook টা লেখো (অধ্যায় ২৭ এর porao আর rakho দিয়ে), আর cart এর জন্য useState এর জায়গায় ব্যবহার করো।",
+        "এই component এ তিনটা ভুল আছে, খুঁজে ঠিক করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function Counter() {\n  const [count, setCount] = useState(0);\n  const [dwigun, setDwigun] = useState(0);\n\n  function barao() {\n    count++;\n    setCount(count);\n    setDwigun(count * 2);\n  }\n\n  return <button onClick={barao()}>{count} × ২ = {dwigun}</button>;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. আবহাওয়ার জাদু, React এ",
+        "অধ্যায় ৩৪ এর আবহাওয়ার app টা React এ নতুন করে লেখো। শর্ত:",
+        "1. weather.js আর api.js কোনো বদল ছাড়া ব্যবহার করবে (অধ্যায় ৩৪ এ ইচ্ছা করে এদের DOM থেকে আলাদা রাখা হয়েছিল, এবার সেই সিদ্ধান্তের পুরস্কার)",
+        "2.একটা custom hook useAbohawa(elaka) , যা ফেরত দেয় { tothyo, opekkha, bortho, abar }",
+        "3.Hook এর ভেতরে useEffect দিয়ে data আনা, আর পরিষ্কারের function এ AbortController.abort() (অধ্যায় ৩২ এর জানালার race condition, এবার অধ্যায় ৩৩ এর আসল সমাধান দিয়ে)",
+        "4.Strict Mode এ effect দুবার চললেও শুধু একটা request এর ফল দেখাবে, আর Network tab এ প্রথমটা \"(canceled)\" দেখাবে",
+        "5. Opekkha , Bortho , Fol , DinerSari আলাদা component",
+        "অধ্যায় ৩৪ এর app.js আর তোমার React সংস্করণের তুলনা করো: কোন অংশ ছোট হলো, কোন অংশ একই রইল, আর কোন নতুন জটিলতা এলো?",
+        "খ. নিজের useState",
+        "React এর hook এর ক্রমের নিয়ম কেন এত কড়া, নিজে বানিয়ে বোঝো। একটা খুব ছোট \"React\" লেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function amarRender(Component) {\n  // component চালাও, ফলাফল দেখাও\n}\n\nfunction amarUseState(shuru) {\n  // ???\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: একটা global array stateGulo আর একটা hookIndex । প্রতিবার render শুরুর আগে hookIndex = 0 । প্রতিটা amarUseState ডাকা হলে stateGulo[hookIndex] দেখে (প্রথমবার হলে shuru রাখে), একটা set function বানায় যা সেই index এ নতুন মান রেখে আবার render করে (closure এ index মনে রেখে, অধ্যায় ১৪), তারপর hookIndex++ ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বানানোর পরে একটা component লেখো যেখানে একটা amarUseState একটা if এর ভেতরে। শর্ত বদলালে কী ঘটে দেখো। এখন বুঝলে, React কেন বলে \"hook কখনো if এর ভেতরে না\"?"
+    }
+  ]
+}

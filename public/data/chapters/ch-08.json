@@ -1,0 +1,724 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": "সংখ্যার খেলা",
+  "pageStart": 69,
+  "pageEnd": 78,
+  "codeCount": 38,
+  "partTitle": "জাদুর বাক্স",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানে একটা offer চলছে: প্রতিটা স্টিকার ১০ পয়সা, মানে ০.১ টাকা। একজন কাস্টমার দুটো কিনল, আরেকটা পরে যোগ করল। কোড হিসাব করল:"
+    },
+    {
+      "type": "code",
+      "code": "const mot = 0.1 + 0.2;\nconsole.log(mot); // → 0.30000000000000004",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "০.৩ হওয়ার কথা, এসেছে 0.30000000000000004 । আর যাচাই করতে গেলে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(0.1 + 0.2 === 0.3); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Payment system ভাবল কাস্টমার ঠিক টাকা দেয়নি, অর্ডার বাতিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript কি সাধারণ যোগও পারে না? পারে, কিন্তু কম্পিউটার সংখ্যা যেভাবে রাখে, তাতে কিছু দশমিক সংখ্যা হুবহু রাখা সম্ভবই না। এটা শুধু JavaScript এর সমস্যা না, Python, Java, C তেও একই ফল আসে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "টাকা-পয়সার হিসাব করবে এমন যে কারো এই অধ্যায়টা জানা বাধ্যতামূলক।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৮-১-এক-ধরনের-সংখ্যা",
+      "level": 2,
+      "text": "৮.১ এক ধরনের সংখ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক ভাষায় পূর্ণসংখ্যা ( int ) আর দশমিক ( float ) আলাদা। JavaScript এ সব সংখ্যা একটাই ধরন, number :"
+    },
+    {
+      "type": "code",
+      "code": "const dam = 450; // পূর্ণসংখ্যা\nconst ojon = 1.5; // দশমিক\nconst tapmatra = -3; // ঋণাত্মক",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় সংখ্যা লিখতে দুটো সুবিধা আছে:"
+    },
+    {
+      "type": "code",
+      "code": "const bishal = 5_00_000; // পাঁচ লাখ, _  শুধু পড়ার সুবিধার জন্য\nconsole.log(bishal); // → 500000\n\nconst hajar = 1e3; // 1 × 10³\nconsole.log(hajar); // → 1000",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "_ কে engine পুরোপুরি উপেক্ষা করে। বাংলাদেশি হিসেবে লাখ-কোটির ধারায় 5_00_000 লিখতে পারো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৮-২-গণিতের-চিহ্ন",
+      "level": 2,
+      "text": "৮.২ গণিতের চিহ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "চিহ্ন কাজ উদাহরণ ফল"
+    },
+    {
+      "type": "paragraph",
+      "text": "+ যোগ 5 + 2 7"
+    },
+    {
+      "type": "paragraph",
+      "text": "- বিয়োগ 5 - 2 3"
+    },
+    {
+      "type": "paragraph",
+      "text": "* গুণ5 * 2 10"
+    },
+    {
+      "type": "paragraph",
+      "text": "/ ভাগ 5 / 2 2.5"
+    },
+    {
+      "type": "paragraph",
+      "text": "% ভাগশেষ 5 % 2 1"
+    },
+    {
+      "type": "paragraph",
+      "text": "** ঘাত 2 ** 10 1024"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাগ করলে সবসময় পুরো ফল আসে, দশমিক সহ। কিছু ভাষায় 5 / 2 হয় 2 , JavaScript এ হয় 2.5 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-ভাগশেষের-জাদু",
+      "level": 3,
+      "text": "% : ভাগশেষের জাদু"
+    },
+    {
+      "type": "paragraph",
+      "text": "% নতুনদের কাছে অপ্রয়োজনীয় মনে হয়, কিন্তু আসলে খুব কাজের:"
+    },
+    {
+      "type": "code",
+      "code": "//  জোড় না বিজোড়?\nconsole.log(10 % 2); // → 0 (জোড়)\nconsole.log(7 % 2); // → 1 (বিজোড়)\n\n// ১২৫ মিনিট মানে কত ঘণ্টা কত মিনিট?\nconst minute = 125;\nconsole.log(Math.floor(minute / 60), \"ঘণ্টা\", minute % 60, \"মিনিট\");\n// → 2 ঘণ্টা 5 মিনিট",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো সংখ্যা দিয়ে ভাগ যায় কিনা, প্রতি তিনটা পণ্যের পর একটা ফ্রি, টেবিলের সারিতে পালা করে রং, সব জায়গায় % লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-কোনটা-আগে-হিসাব-হবে",
+      "level": 3,
+      "text": "কোনটা আগে হিসাব হবে"
+    },
+    {
+      "type": "code",
+      "code": "console.log(2 + 3 * 4); // → 14\nconsole.log((2 + 3) * 4); // → 20",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্কুলের গণিতের মতোই, গুণ-ভাগ আগে, যোগ-বিয়োগ পরে। ** সবার আগে। সন্দেহ থাকলে বন্ধনী দাও। বন্ধনী সবসময় আগে হিসাব হয়, আর কোড পড়তেও সহজ হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৮-৩-হিসাবের-শর্টকাট",
+      "level": 2,
+      "text": "৮.৩ হিসাবের শর্টকাট"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা বাক্সের মান নিয়ে হিসাব করে আবার সেই বাক্সেই রাখা খুব সাধারণ কাজ:"
+    },
+    {
+      "type": "code",
+      "code": "let stock = 20;\nstock = stock - 3;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর ছোট রূপ:"
+    },
+    {
+      "type": "code",
+      "code": "let stock = 20;\nstock -= 3; // stock = stock - 3\nstock += 10; // stock = stock + 10\nstock *= 2; // stock = stock * 2\nconsole.log(stock); // → 54",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "+= , -= , *= , /= , %= , **= , সবগুলোই একই নিয়মে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-এক-বাড়ানো-এক-কমানো",
+      "level": 3,
+      "text": "এক বাড়ানো, এক কমানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক যোগ বা বিয়োগ এত বেশি হয় যে এর জন্য আলাদা চিহ্ন আছে:"
+    },
+    {
+      "type": "code",
+      "code": "let visitor = 0;\nvisitor++; // visitor = visitor + 1\nvisitor++;\nvisitor--; // visitor = visitor - 1\nconsole.log(visitor); // → 1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "++ বাক্সের আগে বা পরে দুই জায়গাতেই বসানো যায়, কিন্তু একটা সূক্ষ্ম পার্থক্য আছে:"
+    },
+    {
+      "type": "code",
+      "code": "let c = 0;\nconsole.log(c++); // → 0 (আগে পুরনো মান দেখায়, তারপর বাড়ায়)\nconsole.log(c); // → 1\nconsole.log(++c); // → 2 (আগে বাড়ায়, তারপর দেখায়)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পার্থক্য নিয়ে মাথা ঘামানোর চেয়ে সহজ নিয়ম: ++ বা -- একা একটা লাইনে লেখো, অন্য কোনো হিসাবের ভেতরে না। তাহলে আগে না পরে, কোনো পার্থক্য থাকবে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৮-৪-বিশেষ-তিন-সংখ্যা-infinity-infinity-nan",
+      "level": 2,
+      "text": "৮.৪ বিশেষ তিন সংখ্যা: Infinity, -Infinity, NaN"
+    },
+    {
+      "type": "code",
+      "code": "console.log(10 / 0); // → Infinity\nconsole.log(-10 / 0); // → -Infinity\nconsole.log(0 / 0); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক ভাষায় শূন্য দিয়ে ভাগ করলে program crash করে। JavaScript crash করে না, একটা বিশেষ মান দেয়। শান্ত থাকে, কিন্তু সেটাও একরকম ফাঁদ: ভুল হিসাব চুপচাপ এগিয়ে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-nan-যে-সংখ্যা-সংখ্যা-না",
+      "level": 3,
+      "text": "NaN: যে সংখ্যা সংখ্যা না"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬ এ NaN দেখেছ। এর আরো কয়েকটা অদ্ভুত স্বভাব:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof NaN); // → number\nconsole.log(NaN === NaN); // → false\nconsole.log(NaN + 5); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষেরটা সবচেয়ে বিপজ্জনক। হিসাবের কোনো এক জায়গায় NaN ঢুকলে, তার পরের সব হিসাব NaN হয়ে যায়, এক পচা আম পুরো ঝুড়ি নষ্ট করার মতো। আর কোনো error আসে না। তুমি শেষে গিয়ে দেখবে \"মোট: NaN টাকা\", অথচ জানো না কোথায় শুরু।"
+    },
+    {
+      "type": "paragraph",
+      "text": "NaN কিনা পরীক্ষা করার সঠিক উপায়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number.isNaN(NaN)); // → true\nconsole.log(Number.isNaN(Number(\"abc\"))); // → true\nconsole.log(Number.isNaN(450)); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোডে শুধু isNaN() দেখবে। সাবধান, সেটা আগে রূপান্তর করে নেয়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(isNaN(\"abc\")); // → true 😕 (\"abc\"  তো NaN না, একটা string)\nconsole.log(Number.isNaN(\"abc\")); // → false ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবসময় Number.isNaN ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৮-৫-০-১-০-২-এর-রহস্য",
+      "level": 2,
+      "text": "৮.৫ ০.১ + ০.২ এর রহস্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর রহস্যে ফিরি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দশমিক পদ্ধতিতে ১/৩ লিখতে গেলে কী হয়? ০.৩৩৩৩৩... শেষ হয় না। কোথাও না কোথাও থামতে হয়, আর থামলেই হিসাব একটু ভুল।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(1 / 3); // → 0.3333333333333333",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটার সংখ্যা রাখে binary তে, মানে শুধু ০ আর ১ দিয়ে। আর binary তে ০.১ হলো ঠিক আমাদের ১/৩ এর মতো, অসীম দীর্ঘ। কম্পিউটার একটা জায়গায় কেটে দেয়, তাই ০.১ আসলে হু বহু ০.১ না, তার খুব কাছাকাছি একটা সংখ্যা। ০.২ ও তাই। দুটো \"প্রায়\" মিলে যোগফল হয় \"প্রায় ০.৩\", যা হু বহু ০.৩ না।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(0.07 * 100); // → 7.000000000000001",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজার ব্যাপার, কিছু দশমিক ঠিকঠাক থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(0.5 + 0.25 === 0.75); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ ০.৫ (১/২) আর ০.২৫ (১/৪) binary তে হু বহু লেখা যায়। কোনটা যায় কোনটা যায় না, মনে রাখার দরকার নেই। শুধু ধরে নাও, দশমিক হিসাব কখনো কখনো একটু এদিক ওদিক হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সমাধান-১-দেখানোর-সময়-round-করো",
+      "level": 3,
+      "text": "সমাধান ১: দেখানোর সময় round করো"
+    },
+    {
+      "type": "code",
+      "code": "const mot = 0.1 + 0.2;\nconsole.log(mot.toFixed(2)); // → 0.30",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "toFixed(2) দশমিকের পরে ঠিক দুই ঘর রাখে। কিন্তু খেয়াল করো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof mot.toFixed(2)); // → string",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফলাফল string! শুধু দেখানোর জন্য ঠিক আছে, কিন্তু এটা দিয়ে আর হিসাব করবে না (অধ্যায় ৬ এর + মনে আছে?)। হিসাব লাগলে আবার Number() দিয়ে রূপান্তর করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-সমাধান-২-পয়সায়-হিসাব-করো",
+      "level": 3,
+      "text": "সমাধান ২: পয়সায় হিসাব করো"
+    },
+    {
+      "type": "paragraph",
+      "text": "টাকার হিসাবের জন্য পেশাদার পদ্ধতি হলো দশমিক একদম ব্যবহার না করা। টাকার বদলে পয়সায় হিসাব করো। পূর্ণসংখ্যার হিসাব সবসময় নির্ভুল:"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ টাকায়\nconsole.log(0.1 + 0.2); // → 0.30000000000000004\n\n// ✅ পয়সায়\nconst poisha = 10 + 20;\nconsole.log(poisha); // → 30\nconsole.log(poisha / 100); // → 0.3 (দেখানোর সময় টাকায় ফেরো)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "bKash, ব্যাংক, Stripe, বড় বড় payment system ভেতরে এভাবেই হিসাব রাখে। ৪৫০ টাকা হিসেবে রাখে ৪৫০০০ পয়সা। শুধু মানুষকে দেখানোর আগে ১০০ দিয়ে ভাগ করে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "round করার জনপ্রিয় কৌশল Math.round(x * 100) / 100 ও সবসময় কাজ করে না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(1.005 * 100); // → 100.49999999999999 console.log(Math.round(1.005 *\n 100) / 100); // → 1 (1.01 হওয়ার কথা) console.log((1.005).toFixed(2)); // → 1.00",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "গুণ করার মুহূর্তেই ভুলটা ঢুকে গেছে। তাই টাকার হিসাব শুরু থেকেই পয়সায় রাখা সবচেয়ে নিরাপদ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-৮-৬-math-শহরের-হিসাবরক্ষক",
+      "level": 2,
+      "text": "৮.৬ Math : শহরের হিসাবরক্ষক"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ Math নামে একটা তৈরি সাহায্যকারী আছে, যার কাছে গণিতের অনেক মন্ত্র:"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-গোল-করা",
+      "level": 3,
+      "text": "গোল করা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Math.round(2.4)); // → 2 (কাছের পূর্ণসংখ্যা)\nconsole.log(Math.round(2.5)); // → 3\nconsole.log(Math.floor(2.9)); // → 2 (সবসময় নিচে)\nconsole.log(Math.ceil(2.1)); // → 3 (সবসময় উপরে)\nconsole.log(Math.trunc(2.9)); // → 2 (দশমিক কেটে ফেলো)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "floor আর trunc ধনাত্মক সংখ্যায় একই কাজ করে, পার্থক্য ঋণাত্মকে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Math.floor(-2.5)); // → -3 (নিচে মানে আরো ছোট)\nconsole.log(Math.trunc(-2.7)); // → -2 (শুধু দশমিক কাটা)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা কখন? Delivery box গোনা: ২৫টা পণ্য, প্রতি box এ ১০টা। কয়টা box লাগবে?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Math.ceil(25 / 10)); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "২.৫টা box হয় না। অর্ধেক ভরা হলেও একটা পুরো box লাগবে, তাই ceil ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-বড়-ছোট-পরম-মান",
+      "level": 3,
+      "text": "বড়, ছোট, পরম মান"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Math.max(450, 890, 120)); // → 890\nconsole.log(Math.min(450, 890, 120)); // → 120\nconsole.log(Math.abs(-50)); // → 50\nconsole.log(Math.sqrt(49)); // → 7",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-এলোমেলো-সংখ্যা-math-random",
+      "level": 3,
+      "text": "এলোমেলো সংখ্যা: Math.random()"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Math.random()); // → 0.7263... (প্রতিবার আলাদা)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Math.random() ০ থেকে ১ এর মধ্যে একটা এলোমেলো দশমিক দেয় (০ হতে পারে, ১ কখনো না)। সরাসরি খুব একটা কাজের না, কিন্তু একটু হিসাব করলে যেকোনো সীমার সংখ্যা বানানো যায়। একটা লুডুর ছক্কা বানাই, ১ থেকে ৬:"
+    },
+    {
+      "type": "code",
+      "code": "const chokka = Math.floor(Math.random() * 6) + 1;\nconsole.log(chokka);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপে ধাপে দেখো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Math.random() দিল ০ থেকে ০.৯৯৯... এর মধ্যে",
+        "* 6 করলে ০ থেকে ৫.৯৯৯... এর মধ্যে",
+        "Math.floor করলে ০, ১, ২, ৩, ৪ বা ৫",
+        "+ 1 করলে ১ থেকে ৬"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো সীমার জন্য সাধারণ সূত্র:"
+    },
+    {
+      "type": "code",
+      "code": "// min  থেকে max পর্যন্ত (দুটোই সহ)\nMath.floor(Math.random() * (max - min + 1)) + min",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Math.random() খেলা, quiz এর প্রশ্ন এলোমেলো করা, বা লটারির জন্য ঠিক আছে। কিন্তু OTP, password বা নিরাপত্তার কাজে কখনো ব্যবহার করবে না, কারণ এর ফলাফল অনুমান করা যায়। নিরাপত্তার জন্য আলাদা ব্যবস্থা আছে, অধ্যায় ৩৭ এ দেখবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-৮-৭-সংখ্যার-সীমা-আর-bigint",
+      "level": 2,
+      "text": "৮.৭ সংখ্যার সীমা আর BigInt"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর number একটা র্নিদিষ্ট সীমা পর্যন্ত পূর্ণসংখ্যা নির্ভুলভাবে রাখতে পারে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number.MAX_SAFE_INTEGER); // → 9007199254740991",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নয় হাজার লাখ কোটির মতো, বিশাল। কিন্তু এর উপরে গেলে গোলমাল:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(9007199254740992 + 1); // → 9007199254740992 😲",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক যোগ করলাম, মান বদলালোই না!"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ কাজে এত বড় সংখ্যা লাগে না। কিন্তু কিছু database এর ID, বিজ্ঞানের হিসাব বা cryptography তে লাগে। তখন ব্যবহার করতে হয় bigint , সংখ্যার শেষে n দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(9007199254740993n + 1n); // → 9007199254740994n ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "BigInt আর সাধারণ number মেশানো যায় না:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(10n + 1);\n// → TypeError: Cannot mix BigInt and other types, use explicit conversions",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-phone-number-কেন-string",
+      "level": 3,
+      "text": "Phone number কেন string"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ এ বলেছিলাম phone number string হিসেবে রাখতে। এবার দেখো কেন:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number(\"01712345678\")); // → 1712345678",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর0হারিয়ে গেছে! সংখ্যার শুরুতে শূন্যের কোনো মান নেই, তাই JavaScript সেটা ফেলে দেয়। NID, বিকাশ নম্বর, পোস্ট কোড, অর্ডার নম্বর, যা দিয়ে কখনো যোগ-বিয়োগ হবে না, সেগুলো string।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-৮-৮-সংখ্যা-সুন্দর-করে-দেখানো",
+      "level": 2,
+      "text": "৮.৮ সংখ্যা সুন্দর করে দেখানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "১৫০০০০০ দেখে কেউ এক নজরে বোঝে না এটা কত। বাংলাদেশে আমরা লিখি ১৫,০০,০০০ (পনেরো লাখ)। JavaScript এর toLocaleString এটা করে দিতে পারে:"
+    },
+    {
+      "type": "code",
+      "code": "const dam = 1500000;\n\nconsole.log(dam.toLocaleString(\"en-US\")); // → 1,500,000\nconsole.log(dam.toLocaleString(\"en-IN\")); // → 15,00,000\nconsole.log(dam.toLocaleString(\"bn-BD\")); // → ১৫,০০,০০০",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"en-IN\" দেয় লাখ-কোটির ধারায় কমা, ইংরেজি অঙ্কে। \"bn-BD\" দেয় একই ধারা, বাংলা অঙ্কে। টাকার চিহ্ন সহ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(dam.toLocaleString(\"bn-BD\", { style: \"currency\", currency: \"BDT\" }));\n// → ১৫,০০,০০০.০০৳",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাংলা website এ দাম দেখানোর জন্য এটা দারুণ। মনে রাখবে, toLocaleString ও string দেয়, শুধু দেখানোর জন্য।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "অধ্যায় ৬ এর বাংলা অঙ্কের সমস্যার অর্ধেক সমাধান এখানে। ইংরেজি থেকে বাংলা অঙ্কে যেতে toLocaleString(\"bn-BD\") যথেষ্ট। উল্টোটা, বাংলা থেকে ইংরেজি, সেটা তুমি অধ্যায় ৭ এর কঠিন ধাঁধায় করেছ।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "Framework এ form নিয়ে কাজ করার সময় অধ্যায় ৬ এর সেই পুরনো সমস্যাটা বারবার ফিরে আসে: input থেকে আসা মান string, এমনকি <input type=\"number\"> হলেও।",
+        "Vue এটার জন্য একটা ছোট সুবিধা দেয়:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<input v-model.number=\"poriman\" type=\"number\">",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": ".number লিখলে Vue নিজেই মানটা সংখ্যায় রূপান্তর করে দেয়। React এ এমন কিছু নেই, তোমাকে নিজে Number(e.target.value) লিখতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর Angular এ দাম সুন্দর করে দেখাতে একটা তৈরি \"pipe\" আছে:"
+    },
+    {
+      "type": "code",
+      "code": "<p>{{ dam | currency:'BDT' }}</p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে ভেতরে এটা এই অধ্যায়ের toLocaleString এর মতোই কাজ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "দশমিক সংখ্যা === দিয়ে তুলনা। 0.1 + 0.2 === 0.3 মিথ্যা।",
+        "টাকার হিসাব দশমিকে। পয়সায় (পূর্ণসংখ্যায়) হিসাব করো, দেখানোর সময় ১০০ দিয়ে ভাগ।",
+        "toFixed এর ফলাফল দিয়ে হিসাব। এটা string দেয়।",
+        "isNaN ব্যবহার। Number.isNaN ব্যবহার করো।",
+        "NaN খুঁজে না পাওয়া। হিসাবের যেকোনো ধাপে NaN ঢুকলে পুরো ফল NaN। বাইরের মান ব্যবহারের আগে যাচাই করো।",
+        "Box বা পাতা গোনায় Math.round । আংশিক হলেও পুরো একটা লাগলে Math.ceil ।",
+        "Phone number, NID কে number হিসেবে রাখা। শুরুর ০ হারায়।",
+        "নিরাপত্তার কাজে Math.random() ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "JavaScript এ পূর্ণসংখ্যা আর দশমিক দুটোই number ।",
+        "চিহ্ন: + - * / % ** । শর্টকাট: += , -= , ++ , -- ।",
+        "শূন্য দিয়ে ভাগে crash হয় না: Infinity বা NaN আসে।",
+        "NaN নিজের সমান না। পরীক্ষা করো Number.isNaN দিয়ে।",
+        "কিছু দশমিক কম্পিউটারে হু বহু রাখা যায় না। টাকার হিসাব পয়সায় করো।",
+        "Math এ আছে round , floor , ceil , trunc , max , min , abs , random ।",
+        "Number.MAX_SAFE_INTEGER এর বেশি পূর্ণসংখ্যার জন্য bigint ।",
+        "toLocaleString(\"bn-BD\") দিয়ে বাংলা অঙ্কে, লাখের ধারায় সংখ্যা দেখানো যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-21-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চালানোর আগে লেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "17 % 5\n2 ** 3 ** 2\n10 / 4\nMath.floor(-3.5)\nMath.ceil(7 / 2)\n0.2 + 0.4 === 0.6",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( 2 ** 3 ** 2 এর উত্তর তোমাকে অবাক করতে পারে। চালিয়ে দেখো, তারপর ভাবো ডান থেকে না বাম থেকে হিসাব হলো।)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "৩৬৭ সেকেন্ডকে \"৬ মিনিট ৭ সেকেন্ড\" আকারে দেখাও। % আর Math.floor ব্যবহার করো।",
+        "একটা ক্লাসে ৪৭ জন শিক্ষার্থী, প্রতি বেঞ্চে ৩ জন বসে। কয়টা বেঞ্চ লাগবে? শেষ বেঞ্চে কয়জন বসবে?",
+        "একটা \"আজকের ভাগ্যবান নম্বর\" বানাও যা প্রতিবার চালালে ১০ থেকে ৫০ এর মধ্যে একটা এলোমেলো পূর্ণসংখ্যা দেখায়। দশবার চালিয়ে দেখো ১০ আর ৫০ কখনো আসে কিনা।",
+        "২৫০০০০০০ টাকা তিনভাবে দেখাও: আমেরিকান কমা, ভারতীয় কমা, আর বাংলা অঙ্কে টাকার চিহ্ন সহ।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "তোমার দোকানের invoice তৈরির কোড লেখো। কিন্তু একটা শর্ত: কোনো হিসাবে দশমিক সংখ্যা ব্যবহার করা যাবে না। সব হিসাব পয়সায়, শুধু শেষে দেখানোর সময় টাকায়।",
+        "তথ্য:",
+        "•একটা পণ্যের দাম ১৯.৯৯ টাকা, কাস্টমার নিয়েছে ৭টা",
+        "•আরেকটা পণ্যের দাম ১৪৯.৫০ টাকা, নিয়েছে ৩টা",
+        "•মোটের উপর ৫% VAT যোগ হবে",
+        "•তারপর ৫০ টাকার coupon ছাড়",
+        "•Delivery charge ৬০ টাকা",
+        "নিয়ম:",
+        "1.সব দাম শুরুতেই পয়সায় লেখো (যেমন ১৯.৯৯ টাকা = 1999 পয়সা)।",
+        "2.VAT এর হিসাবে পয়সার ভগ্নাংশ এলে (যেমন ১২৩.৪ পয়সা), সেটা কাছের পূর্ণ পয়সায় round করো।",
+        "3.শেষে invoice টা template literal দিয়ে কয়েক লাইনে দেখাও। প্রতিটা দাম toLocaleString(\"bn-BD\", ...) দিয়ে টাকার চিহ্ন সহ বাংলা অঙ্কে।",
+        "তারপর একই হিসাব সরাসরি টাকায় দশমিক দিয়ে করো ( 19.99 * 7 ইত্যাদি), কোনো round না করে। দুই পদ্ধতির ফলাফল হু বহু মিলছে কি? না মিললে কোথায় আর কত পয়সার পার্থক্য? হাজারো অর্ডারে এই পার্থক্য কী দাঁড়াতে পারে?"
+      ]
+    }
+  ]
+}

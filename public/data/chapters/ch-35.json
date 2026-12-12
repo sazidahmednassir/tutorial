@@ -1,0 +1,565 @@
+{
+  "id": "ch-35",
+  "slug": "ch-35",
+  "partId": "part-9",
+  "label": "অধ্যায় ৩৫",
+  "title": "আধুনিক জাদু",
+  "pageStart": 361,
+  "pageEnd": 372,
+  "codeCount": 24,
+  "partTitle": "শহরের গোপন কৌশল",
+  "prevSlug": "ch-34",
+  "nextSlug": "ch-36",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বইয়ের শুরু থেকে for...of দিয়ে কত কিছুর উপর ঘুরেছ: array (অধ্যায় ১৬), string (অধ্যায় ১০), Set আর Map (অধ্যায় ১৯), এমনকি DOM এর NodeList (অধ্যায় ২৪)। Spread ( ... ) দিয়েও এদের সবাইকে ছড়ানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার সাধারণ একটা object এ চেষ্টা করো:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam: \"শার্ট\", dam: 850 };\n\nfor (const x of pondo) {}\n// → TypeError: pondo is not iterable",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"iterable না\"? Array iterable, string iterable, Map iterable, কিন্তু object না। কে ঠিক করে দিল কে iterable আর কে না? আর নিজের বানানো কোনো জিনিসকে (ধরো অধ্যায় ২২ এর Cart class) কি for...of দিয়ে ঘোরার মতো বানানো যায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে JavaScript এর কয়েকটা আধুনিক, একটু গভীরের জাদু দেখব, যা বাইরে থেকে দেখা যায় না কিন্তু পুরো ভাষার নিচে চুপচাপ কাজ করে। শুরু করি এমন একটা জিনিস দিয়ে, যা অধ্যায় ৫ এ শুধু নাম শুনেছিলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩৫-১-symbol-শহরের-একমাত্র-চিহ্ন",
+      "level": 2,
+      "text": "৩৫.১ Symbol: শহরের একমাত্র চিহ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ এর আট ধরনের মানের তালিকায় একটা ছিল symbol , বলেছিলাম \"পুরো শহরে অনন্য, কারো সাথে কখনো মিলবে না।\" এবার তার কাজ।"
+    },
+    {
+      "type": "code",
+      "code": "const ek = Symbol(\"id\");\nconst dui = Symbol(\"id\");\n\nconsole.log(ek === dui); // → false\nconsole.log(ek.description); // → id\nconsole.log(typeof ek); // → symbol",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই বর্ণনা ( \"id\" ) দিলেও দুটো symbol কখনো সমান না। বর্ণনাটা শুধু debugging এর জন্য একটা লেবেল, আসল পরিচয় না। একজোড়া যমজ ভাই, একই নাম দিলেও দুজন আলাদা মানুষ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-কাজ-কখনো-সংঘর্ষ-না-হওয়া-key",
+      "level": 3,
+      "text": "কাজ: কখনো সংঘর্ষ না হওয়া key"
+    },
+    {
+      "type": "paragraph",
+      "text": "Symbol কে object এর key হিসেবে ব্যবহার করা যায় (বর্গ বন্ধনী দিয়ে, অধ্যায় ১৮.৪):"
+    },
+    {
+      "type": "code",
+      "code": "const gopon = Symbol(\"gopon\");\nconst pondo = {\n  naam: \"শার্ট\",\n  [gopon]: \"ভেতরের হিসাব\" ,\n};\n\nconsole.log(pondo[gopon]); // →  ভেতরের হিসাব\nconsole.log(Object.keys(pondo)); // → [ 'naam' ]\nconsole.log(JSON.stringify(pondo)); // → {\"naam\":\"শার্ট\"}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Symbol key সাধারণ তালিকায় ( Object.keys , for...in , JSON) দেখা যায় না। আর যেহেতু symbol অনন্য, অন্য কোনো কোড (ধরো কোনো library) ভুলেও একই key বানাতে পারবে না, যদি না তার হাতে ঠিক এই symbol বাক্সটা থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা অধ্যায় ২১.৫ এর সমস্যার একটা উত্তর। মনে আছে, MooTools এর flatten নামটা JavaScript এর সাথে সংঘর্ষে পড়েছিল? নাম দিয়ে key বানালে সংঘর্ষের ঝুঁকি থাকে। Symbol দিয়ে বানালে থাকে না। আর ঠিক এই কারণেই JavaScript নিজেও ভাষার কিছু বিশেষ \"গোপন দরজা\" symbol দিয়ে বানিয়েছে। যেমন..."
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৫-২-ঘোরার-চুক্তি-iterator",
+      "level": 2,
+      "text": "৩৫.২ ঘোরার চুক্তি: iterator"
+    },
+    {
+      "type": "paragraph",
+      "text": "for...of আসলে কীভাবে কাজ করে? কোনো জিনিসের উপর ঘোরার আগে সে জিজ্ঞেস করে: \"তোমার কাছে কি Symbol.iterator নামের দরজা আছে?\""
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof [][Symbol.iterator]); // → function\nconsole.log(typeof \"abc\"[Symbol.iterator]); // → function\nconsole.log(typeof {}[Symbol.iterator]); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array আর string এর আছে (তাদের prototype এ, অধ্যায় ২১), সাধারণ object এর নেই। এটাই \"iterable\" হওয়ার সংজ্ঞা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সেই দরজা (function) ডাকলে একটা iterator পাওয়া যায়, এমন একটা object যার একটা next() method আছে। প্রতিবার next() ডাকলে পরের জিনিসটা দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "const iterator = [\"ক\", \"খ\"][Symbol.iterator]();\n\nconsole.log(iterator.next()); // → { value: 'ক', done: false }\nconsole.log(iterator.next()); // → { value: 'খ', done: false }\nconsole.log(iterator.next()); // → { value: undefined, done: true }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা উত্তর একটা ছোট object: value হলো জিনিসটা, done বলে শেষ হয়েছে কিনা। done: true আসা পর্যন্ত next() ডাকতে থাকো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "for...of ঠিক এটাই করে, তোমার চোখের আড়ালে:"
+    },
+    {
+      "type": "code",
+      "code": "// for (const x of arr) { ... } আসলে এমন:\nconst it = arr[Symbol.iterator]();\nlet fol = it.next();\nwhile (!fol.done) {\n  const x = fol.value;\n  // ...  তোমার কাজ\n  fol = it.next();\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই \"দরজা আছে, next() দেয় { value, done } \" নিয়মটার নাম iteration protocol, ঘোরার চুক্তি। যে জিনিস এই চুক্তি মানে, সে for...of , spread ( ... ), array destructuring ( const [a, b] = ... ), Array.from , Promise.all , new Set(...) , সবার সাথে কাজ করে। কারণ এরা সবাই ভেতরে এই একই চুক্তি ব্যবহার করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-নিজের-iterable",
+      "level": 3,
+      "text": "নিজের iterable"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক থেকে পাঁচ পর্যন্ত একটা \"পরিসর\" বানাই, যা array না, কিন্তু array এর মতো ঘোরা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const porisor = {\n  shuru: 1,\n  shesh: 5,\n\n  [Symbol.iterator]() {\n    let x = this.shuru;\n    const shesh = this.shesh;\n\n    return {\n      next() {\n        if (x <= shesh) {\n          return { value: x++, done: false };\n        }\n        return { value: undefined, done: true };\n      },\n    };\n  },\n};\n\nconsole.log([...porisor]); // → [ 1, 2, 3, 4, 5 ]\nconsole.log(Math.max(...porisor)); // → 5\n\nconst [prothom, ditiyo] = porisor;\nconsole.log(prothom, ditiyo); // → 1 2\n\nfor (const n of porisor) {\n  console.log(n);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু একটা দরজা বসিয়েছি, আর for...of , spread, destructuring, Math.max(...) , সব নিজে থেকে কাজ করছে। অধ্যায় ১৪ এর closure ও খেয়াল করো: x বাক্সটা next() এর ব্যাগে থাকে, প্রতিবার ডাকায় এক বাড়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু এই কোডটা লিখতে বেশ ঝামেলা: iterator object বানাও, next বানাও, { value, done } এর ধারা মেনে চলো। JavaScript এর একটা সুন্দর সমাধান আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩৫-৩-থেমে-থেমে-চলা-মন্ত্র-generator",
+      "level": 2,
+      "text": "৩৫.৩ থেমে থেমে চলা মন্ত্র: generator"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত প্রতিটা function শুরু হলে শেষ পর্যন্ত একটানা চলে (অধ্যায় ৩২ এর async বাদে)। Generator এমন একটা function যা মাঝপথে থামতে পারে, একটা মান দিয়ে, আর পরে ডাকলে ঠিক যেখানে থেমেছিল সেখান থেকে আবার চলে।"
+    },
+    {
+      "type": "code",
+      "code": "function* gonona() {\n  console.log(\"শুরু\" );\n  yield 1;\n  console.log(\"মাঝে\");\n  yield 2;\n  return \"শেষ\" ;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো নতুন জিনিস: function এর পরে একটা * , আর yield শব্দ।"
+    },
+    {
+      "type": "code",
+      "code": "const g = gonona();\nconsole.log(\"বানালাম\"); //  কোনো \"শুরু\"  দেখায়নি!\n\nconsole.log(g.next()); // →  শুরু, তারপর { value: 1, done: false }\nconsole.log(g.next()); // → মাঝে, তারপর { value: 2, done: false }\nconsole.log(g.next()); // → { value: 'শেষ', done: true }\nconsole.log(g.next()); // → { value: undefined, done: true }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপে ধাপে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "gonona() ডাকলে function এর ভেতরের কোনো লাইনই চলে না। ফেরত আসে একটা generator object, যা আসলে একটা iterator (তার next() আছে)।",
+        "প্রথম next() : function শুরু হয়, প্রথম yield পর্যন্ত চলে, সেখানে থামে, আর yield এর মানটা দেয়।",
+        "দ্বিতীয় next() : ঠিক থেমে যাওয়া জায়গা থেকে আবার চলে, পরের yield পর্যন্ত।",
+        "return এ পৌঁছালে done: true ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা টেলিভিশন ধারাবাহিক নাটকের মতো। প্রতি পর্ব একটা উত্তেজনার মুহূর্তে থামে ( yield ), পরের সপ্তাহে ( next() ) ঠিক সেখান থেকে শুরু। সব চরিত্র (বাক্স) যেখানে ছিল সেখানেই থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার porisor টা generator দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const porisor = {\n  shuru: 1,\n  shesh: 5,\n\n  *[Symbol.iterator]() {\n    for (let x = this.shuru; x <= this.shesh; x++) {\n      yield x;\n    }\n  },\n};\nconsole.log([...porisor]); // → [ 1, 2, 3, 4, 5 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "next , { value, done } , closure এর বাক্স, সব উধাও। শুধু একটা সাধারণ for loop আর yield । Generator নিজেই iteration protocol মেনে চলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-অসীম-তালিকা",
+      "level": 3,
+      "text": "অসীম তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Generator এর সবচেয়ে অদ্ভুত আর শক্তিশালী ক্ষমতা: সে অসীম হতে পারে, কারণ সে একটা একটা করে মান দেয়, আর কেউ না চাইলে পরেরটা বানায়ই না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৪ এর অর্ডার নম্বরের যন্ত্রটা closure দিয়ে বানিয়েছিলে। Generator দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function* orderId(prefix, nombor) {\n  while (true) {\n    nombor++;\n    yield `${prefix}-${String(nombor).padStart(5, \"0\")}`;\n  }\n}\n\nconst notunId = orderId(\"JS\", 1000);\nconsole.log(notunId.next().value); // → JS-01001\nconsole.log(notunId.next().value); // → JS-01002",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "while (true) ! অধ্যায় ১০ এ এটা ছিল ভয়ংকর অসীম loop, browser জমে যেত। এখানে নিরাপদ, কারণ প্রতিটা yield এ function থেমে যায়, কেরানিকে ছেড়ে দেয়। শুধু কেউ next() চাইলে তবেই এক ধাপ এগোয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অসীম থেকে প্রথম কয়েকটা নেওয়া:"
+    },
+    {
+      "type": "code",
+      "code": "function* prakritikShongkha() {\n  let n = 1;\n  while (true) yield n++;\n}\n\nfunction* nao(iterable, koyta) {\n  let i = 0;\n  for (const man of iterable) {\n    if (i++ >= koyta) return;\n    yield man;\n  }\n}\n\nconsole.log([...nao(prakritikShongkha(), 5)]); // → [ 1, 2, 3, 4, 5 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "[...prakritikShongkha()] সরাসরি লিখলে? অসীম মান, অসীম array, browser জমে যাবে। সবসময় কোথাও একটা সীমা বসাতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই \"যতটুকু চাই ততটুকুই বানাও\" ধারণার নাম lazy evaluation, অলস হিসাব। অধ্যায় ১৭ এর map আর filter উল্টো, eager (উৎসাহী): পুরো array একবারে প্রক্রিয়া করে, নতুন পুরো array বানায়। দশ লাখ পণ্যের তালিকায় filter আর তারপর map মানে দুটো দশ লাখের array, অথচ হয়তো প্রথম দশটাই দেখানোর দরকার ছিল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-নতুন-iterator-helper",
+      "level": 3,
+      "text": "নতুন: iterator helper"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০২৪-২৫ থেকে নতুন browser আর Node এ iterator এর নিজেরও map , filter , take এসেছে, আর এগুলো lazy:"
+    },
+    {
+      "type": "code",
+      "code": "const fol = prakritikShongkha()\n  .filter((n) => n % 2 === 0)\n  .map((n) => n * n)\n  .take(3)\n  .toArray();\n\nconsole.log(fol); // → [ 4, 16, 36 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অসীম সংখ্যা থেকে জোড় সংখ্যা, তাদের বর্গ, প্রথম তিনটা। কোনো অসীম array তৈরি হয়নি, শুধু ছয়টা সংখ্যা দেখা হয়েছে। অধ্যায় ১৭ এর শিকল, কিন্তু অলসভাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অন্যের-কাছে-দায়িত্ব-yield",
+      "level": 3,
+      "text": "অন্যের কাছে দায়িত্ব: yield*"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা generator অন্য iterable এর সব মান নিজের মতো করে দিতে পারে:"
+    },
+    {
+      "type": "code",
+      "code": "function* shob() {\n  yield \"ক\";\n  yield* [\"খ\", \"গ\"]; // array এর সবগুলো\n  yield* nao(prakritikShongkha(), 2); // আরেক generator এর সবগুলো\n}\n\nconsole.log([...shob()]); // → [ 'ক', 'খ', 'গ', 1, 2 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৪ এর কঠিন ধাঁধায় DOM গাছ recursion দিয়ে ঘুরেছিলে। yield* দিয়ে গাছের প্রতিটা শাখা এক এক করে দেওয়া যায় (এই অধ্যায়ের অনুশীলনে)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৩৫-৪-async-iteration-অপেক্ষা-করতে-করতে-ঘোরা",
+      "level": 2,
+      "text": "৩৫.৪ Async iteration: অপেক্ষা করতে করতে ঘোরা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার পর্ব ৮ এর সাথে মিলন। অনেক API এক সাথে সব data দেয় না, পাতা করে দেয়: /orders?page=1 , তারপর page=2 , যতক্ষণ না ফাঁকা পাতা আসে। প্রতিটা পাতা আনতে await লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "async আর * একসাথে দিলে async generator:"
+    },
+    {
+      "type": "code",
+      "code": "async function* sobOrder() {\n  let pata = 1;\n  while (true) {\n    const response = await fetch(`/api/orders?page=${pata}`);\n    const orders = await response.json();\n\n    if (orders.length === 0) return; // আর নেই\n\n    yield* orders; // এই পাতার প্রতিটা অর্ডার আলাদা করে\n    pata++;\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর তার উপর ঘোরার জন্য for await...of :"
+    },
+    {
+      "type": "code",
+      "code": "for await (const order of sobOrder()) {\n  console.log(`অর্ডার #${order.id}`);\n  if (order.id === 5000) break; //  পেয়ে গেছি, আর পাতা আনার দরকার নেই\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে কোড ব্যবহার করছে, সে জানেই না পাতা কী, কখন নতুন request যাচ্ছে। সে শুধু দেখে একটার পর একটা অর্ডার। আর break দিলে generator থেমে যায়, পরের পাতার request কখনো যায় না। অলস, এবার network এর সাথে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(Node এ file বড় হলে লাইন ধরে ধরে পড়ার জন্যও for await ব্যবহার হয়, পরের অধ্যায়গুলোর একটায় দেখবে।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৩৫-৫-জাদুর-আয়না-proxy",
+      "level": 2,
+      "text": "৩৫.৫ জাদুর আয়না: Proxy"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা গভীরের জাদু, যা Vue এর পুরো ভিত্তি। Proxy হলো একটা object এর সামনে বসানো একটা আয়না, যার মধ্য দিয়ে সব পড়া আর লেখা যায়, আর আয়না চাইলে প্রতিটা কাজের মাঝে কিছু করতে পারে:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { dam: 850 };\n\nconst nojorDari = new Proxy(pondo, {\n  get(target, key) {\n    console.log(`পড়া হলো: ${String(key)}`);\n    return Reflect.get(target, key);\n  },\n  set(target, key, man) {\n    if (key === \"dam\" && man <= 0) {\n      throw new Error(\"ভুল দাম\");\n    }\n    console.log(`বদলানো হলো: ${key} = ${man}`);\n    return Reflect.set(target, key, man);\n  },\n});\n\nnojorDari.dam; // → পড়া হলো: dam\nnojorDari.dam = 900; // → বদলানো হলো: dam = 900\nnojorDari.dam = -1; // → Error: ভুল দাম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাইরে থেকে দেখতে একদম সাধারণ object। কিন্তু প্রতিটা পড়া ( get ) আর লেখা ( set ) আয়নার ভেতরের function এর মধ্য দিয়ে যায়। Reflect হলো আসল, সাধারণ কাজটা করার মন্ত্র (\"এবার যা করার কথা ছিল সেটা করো\")।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২২ এর setter এর মতো শোনাচ্ছে? পার্থক্য হলো, setter লিখতে হয় প্রতিটা খোপের জন্য আলাদা, আগে থেকে জেনে। Proxy যেকোনো খোপ ধরে, এমনকি যা এখনো তৈরিই হয়নি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-৩৫-৬-আধুনিক-ছোট-ছোট-সুবিধা",
+      "level": 2,
+      "text": "৩৫.৬ আধুনিক ছোট ছোট সুবিধা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে কয়েকটা ছোট নতুন মন্ত্র, যা গত কয়েক বছরে এসেছে আর রোজকার কোড ছোট করে। বেশিরভাগ তুমি আগের অধ্যায়ে এক ঝলক দেখেছ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দলে ভাগ করা: Object.groupBy (২০২৪)"
+    },
+    {
+      "type": "code",
+      "code": "const products = [\n  { naam: \"শার্ট\", dhoron: \"পোশাক\" },\n  { naam: \"টুপি\", dhoron: \"পোশাক\" },\n  { naam: \"ঘড়ি\", dhoron: \"গয়না\" },\n];\n\nconst dole = Object.groupBy(products, (p) => p.dhoron);\n// → {  পোশাক: [শার্ট, টুপি], গয়না: [ঘড়ি] }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৭ এর কঠিন ধাঁধায় reduce দিয়ে কষ্ট করে যা করেছিলে, এক লাইনে। Map চাইলে Map.groupBy ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যুক্তির সাথে রাখা: ??= , ||= , &&="
+    },
+    {
+      "type": "code",
+      "code": "setting.theme ??= \"light\"; // theme null/undefined হলে তবেই \"light\" রাখো\nsetting.count ||= 10; // count falsy হলে তবেই 10\nuser.naam &&= user.naam.trim(); // naam থাকলে তবেই trim করা মান রাখো",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setting.theme = setting.theme ?? \"light\" এর ছোট রূপ (অধ্যায় ৯)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অপরিবর্তনীয় বদল: with"
+    },
+    {
+      "type": "code",
+      "code": "const mul = [1, 2, 3];\nconst notun = mul.with(1, 20); // index 1 এ 20, নতুন array\nconsole.log(mul, notun); // → [ 1, 2, 3 ] [ 1, 20, 3 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "toSorted , toReversed এর ভাই (অধ্যায় ১৭)। React state এর জন্য দারুণ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পেছন থেকে খোঁজা: findLast , findLastIndex"
+    },
+    {
+      "type": "code",
+      "code": "console.log([1, 2, 3, 4].findLast((n) => n % 2 === 1)); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিশ্রুতি বাইরে থেকে: Promise.withResolvers (২০২৪)"
+    },
+    {
+      "type": "code",
+      "code": "const { promise, resolve, reject } = Promise.withResolvers();\n\nsetTimeout(() => resolve(\"হয়ে গেছে\" ), 1000);\nconsole.log(await promise);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "new Promise((res, rej) => ...) এর ভেতরের resolve আর reject বাইরে বের করে আনতে আগে একটা অস্বস্তিকর কৌশল লাগত। এখন সরাসরি পাওয়া যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "নতুন feature ব্যবহারের আগে দেখে নাও তোমার ব্যবহারকারীদের browser এ আছে কিনা। caniuse.com এ নাম লিখে খুঁজলে প্রতিটা browser এর কোন সংস্করণ থেকে আছে দেখা যায়। বাংলাদেশে অনেকে পুরনো Android ফোনে পুরনো browser ব্যবহার করে, তাই এটা এখানে বিশেষ গুরুত্বপূর্ণ। Vite এর মতো tool (অধ্যায় ৩৮) নতুন কোড পুরনো browser এর উপযোগী করে রূপান্তরও করতে পারে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "Vue 3 এর reactivity, মানে state বদলালে screen নিজে থেকে বদলানো, পুরোটা ৩৫.৫ এর Proxy এর উপর দাঁড়িয়ে। reactive({ count: 0 }) লিখলে Vue তোমার object এর সামনে একটা Proxy বসায়। কোনো component count পড়লে get ফাঁদ মনে রাখে \"এই component এর count লাগে।\" পরে count বদলালে set ফাঁদ সেই component গুলোকে আবার আঁকতে বলে। অধ্যায় ১৬ আর ১৮ এর জানালায় বলেছিলাম Vue তে cart.push() সরাসরি কাজ করে, React এ করে না। কারণটা এটাই: Vue আয়না দিয়ে প্রতিটা বদল দেখতে পায়। (Vue 2 তে Proxy ছিল না, তখন অন্য একটা পুরনো কৌশল ব্যবহার হতো, যা নতুন খোপ যোগ হলে টের পেত না। Vue 2 এর বিখ্যাত Vue.set এর কারণ সেটাই।)",
+        "Generator এর সবচেয়ে বিখ্যাত ব্যবহার ছিল React এর দুনিয়ায় Redux-Saga নামের library তে, যা জটিল async কাজ (login, তারপর data আনা, মাঝে বাতিল) generator দিয়ে লিখত। async / await আসার পর এর জনপ্রিয়তা কমেছে, কিন্তু পুরনো বড় প্রজেক্টে দেখবে।",
+        "আর Symbol? React নিজের ভেতরে প্রতিটা JSX element এর $$typeof নামের খোপে একটা বিশেষ symbol রেখে চিহ্নিত করে, যাতে server থেকে আসা কোনো JSON কে কেউ নকল React element হিসেবে চালিয়ে দিতে না পারে। JSON এ symbol থাকতে পারে না (৩৫.১), তাই এই চিহ্ন নকল করা অসম্ভব। একটা নিরাপত্তার কৌশল, যা পরের দুই অধ্যায়ের বিষয়ের দিকে ইঙ্গিত করে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সাধারণ object এ for...of । Object.entries(obj) এর উপর ঘোরো, বা Symbol.iterator দাও।",
+        "Symbol key JSON এ থাকবে ভাবা। Object.keys আর JSON.stringify symbol দেখে না।",
+        "Generator ডাকলে ভেতরের কোড চলবে ভাবা। শুধু generator object আসে, next() ডাকলে চলে।",
+        "অসীম generator কে spread বা Array.from । Browser জমে যাবে। আগে take বা নিজের সীমা।",
+        "function* এর বদলে function লিখে yield ব্যবহার। SyntaxError।",
+        "Async generator এ সাধারণ for...of । for await...of লাগবে।",
+        "নতুন feature পুরনো browser এ না দেখে ব্যবহার। caniuse.com দেখো।",
+        "সব কিছুতে Proxy। শক্তিশালী কিন্তু ধীর আর বিভ্রান্তিকর। সাধারণত framework এর কাজ, রোজকার কোডে কম লাগে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Symbol হলো অনন্য মান। Key হিসেবে কখনো সংঘর্ষ হয় না, আর সাধারণ তালিকায় দেখা যায় না।",
+        "Symbol.iterator নামের দরজা থাকলে জিনিসটা iterable। সেই দরজা একটা iterator দেয়, যার next() দেয় { value, done } ।",
+        "for...of , spread, array destructuring, Array.from সবাই এই চুক্তি ব্যবহার করে।",
+        "Generator ( function* ) yield এ থামে, next() এ আবার চলে। সহজে iterator বানানো যায়।",
+        "Generator অসীম হতে পারে, কারণ সে lazy: যতটুকু চাওয়া হয় ততটুকুই।",
+        "yield* অন্য iterable এর সব মান দেয়।",
+        "Async generator ( async function* ) আর for await...of দিয়ে পাতা করে আসা data সহজে ঘোরা যায়।",
+        "Proxy দিয়ে একটা object এর সব পড়া আর লেখার মাঝে কাজ বসানো যায়। Vue এর reactivity এর ভিত্তি।",
+        "Object.groupBy , ??= , with , findLast , Promise.withResolvers এর মতো নতুন মন্ত্র রোজকার কোড ছোট করে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা ultoPorisor(shuru, shesh) generator লেখো, যা বড় থেকে ছোট সংখ্যা দেয় ( 10, 9, 8... )। তারপর একটা lafie(shuru, shesh, dhap) যা লাফিয়ে দেয় ( 0, 5, 10, 15... )।",
+        "একটা Fibonacci generator লেখো (অধ্যায় ১৫), অসীম। তারপর nao দিয়ে প্রথম ২০টা নাও। অধ্যায় ১৫ এর memoization লাগল? কেন না?",
+        "অধ্যায় ২২ এর Cart class এ *[Symbol.iterator]() যোগ করো, যেন for (const item of cart) দিয়ে cart এর প্রতিটা পণ্য পাওয়া যায়, আর [...cart] দিয়ে array।",
+        "চালানোর আগে লেখো কী দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function* g() {\n  const x = yield 1;\n  console.log(\"পেলাম:\" , x);\n  yield x * 2;\n}\n\nconst it = g();\nconsole.log(it.next().value);\nconsole.log(it.next(10).value);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( next(10) এর ভেতরের 10 কোথায় যায়? চালিয়ে দেখো। Generator শুধু মান দেয় না, মান নিতেও পারে।)"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. গাছের পায়ে হাঁটা",
+        "অধ্যায় ২৪ এর কঠিন ধাঁধায় recursion দিয়ে DOM গাছ দেখিয়েছিলে। এবার একটা generator লেখো *shobElement(element) , যা একটা element আর তার সব বংশধরকে এক এক করে yield করে, yield* আর recursion দিয়ে।",
+        "তারপর এটা দিয়ে এক লাইনে বের করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "// প্রথম যে element এর class এ \"sale\" আছে\nconst prothomSale = shobElement(document.body).find((el) =>\nel.classList.contains(\"sale\"));",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "( find iterator helper, lazy। মানে প্রথম মিলটা পেলেই থামে, পুরো গাছ ঘোরে না।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৪ এর gono function টা এই generator দিয়ে এক লাইনে লেখো। কোনটা পড়তে সহজ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. পাতা করে আনা, সীমা সহ"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSONPlaceholder এর /posts এ ১০০টা post আছে, আর ?_page=2&_limit=10 দিয়ে পাতা করে আনা যায়। একটা async generator লেখো *postGulo(limit = 10) , যা ৩৫.৪ এর মতো একটা একটা post দেয়, দরকার হলে পরের পাতা আনে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রথম ২৫টা post এর title দেখাও। Network tab এ দেখো কয়টা request গেল। ৩টা? ১০টা?",
+        "প্রথম যে post এর title এ \"qui\" শব্দ আছে সেটা খুঁজে থামো। কয়টা পাতা আনতে হলো?",
+        "প্রতিটা request এর মাঝে ৫০০ms বিরতি যোগ করো (server এর প্রতি ভদ্রতা), আর একটা পাতা আনা ব্যর্থ হলে অধ্যায় ৩২ এর abarCheshta দিয়ে আবার চেষ্টা।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যে কোড post গুলো ব্যবহার করছে, সে কি জানে পাতা, বিরতি বা আবার চেষ্টার কথা? এই যে জটিলতা এক জায়গায় লুকিয়ে ফেলা গেল, এটাই generator এর আসল উপহার।"
+    }
+  ]
+}

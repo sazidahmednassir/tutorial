@@ -1,0 +1,570 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৬",
+  "title": "সারি সারি তাক",
+  "pageStart": 159,
+  "pageEnd": 168,
+  "codeCount": 28,
+  "partTitle": "শহরের গুদাম",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একজন কাস্টমার cart এ তিনটা পণ্য রাখল। এখন পর্যন্ত যা জানো, তা দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo1 = \"শার্ট\";\nconst pondo2 = \"প্যান্ট\";\nconst pondo3 = \"টুপি\";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলছে। কিন্তু প্রশ্ন আসতে থাকে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পরের কাস্টমার ৭টা পণ্য রাখল। pondo4 থেকে pondo7 কে বানাবে? কোড লেখার সময় তো জানোই না কে কয়টা রাখবে।",
+        "Cart এ মোট কয়টা পণ্য, সেটা কীভাবে গুনবে?",
+        "সব পণ্যের নাম এক loop এ দেখাবে কীভাবে? pondo + i দিয়ে বাক্সের নাম তো বানানো যায় না।",
+        "মাঝখানের পণ্যটা সরাতে চাইলে?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যা দরকার, তা হলো একটা বাক্স যার ভেতরে অনেকগুলো জিনিস, সারি করে সাজানো । গুদামের একটা লম্বা তাকের মতো, যার প্রতিটা খোপে একটা করে জিনিস, আর খোপগুলোর গায়ে নম্বর লেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ এই তাকের নাম array। আগের কয়েকটা অধ্যায়ে তুমি array এর ঝলক দেখেছ ( split এর ফলাফল, rest parameter)। এবার পুরো পরিচয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬-১-তাক-বানানো",
+      "level": 2,
+      "text": "১৬.১ তাক বানানো"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\", \"টুপি\"];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বর্গ বন্ধনী [ ] এর ভেতরে কমা দিয়ে আলাদা করা জিনিস। প্রতিটা জিনিসকে বলে element।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক array এ যেকোনো ধরনের জিনিস রাখা যায়, এমনকি মিশিয়েও:"
+    },
+    {
+      "type": "code",
+      "code": "const damgulo = [850, 250, 1450];\nconst mishano = [\"রহিম\", 25, true, null];\nconst khali = [];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে বাস্তবে একটা array তে সাধারণত একই ধরনের জিনিস রাখা হয়। মিশানো array পড়তে আর ব্যবহার করতে কষ্টকর। অধ্যায় ৪ এর নিয়ম মনে রাখো: এক বাক্সে এক ধরনের জিনিস।"
+    },
+    {
+      "type": "paragraph",
+      "text": "লম্বা array কয়েক লাইনে লেখা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const shohorgulo = [\n  \"ঢাকা\",\n  \"চট্টগ্রাম\",\n  \"খুলনা\",\n  \"রাজশাহী\",\n];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ element এর পরে কমা ( , ) দেওয়া বৈধ। পরে নতুন লাইন যোগ করতে সুবিধা হয়, আর Prettier ও এটাই পছন্দ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬-২-খোপের-নম্বর-index",
+      "level": 2,
+      "text": "১৬.২ খোপের নম্বর: index"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাকের প্রতিটা খোপের একটা নম্বর আছে, যাকে বলে index। অধ্যায় ৭ এর string এর মতোই, গণনা শুরু হয় ০ থেকে:"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\", \"টুপি\"];\n// 0 1 2\n\nconsole.log(cart[0]); // → শার্ট\nconsole.log(cart[2]); // → টুপি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন ০ থেকে? Index আসলে বলে \"শুরু থেকে কত ঘর দূরে\"। প্রথম জিনিস শুরু থেকে ০ ঘর দূরে, দ্বিতীয়টা ১ ঘর। দালানের নিচতলার মতো: বাংলাদেশে নিচতলাকে কেউ কেউ \"গ্রাউন্ড ফ্লোর\" বা ০ তলা বলে, তার উপরেরটা ১ তলা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোট কয়টা জিনিস:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(cart.length); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ জিনিস:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(cart[cart.length - 1]); // → টুপি\nconsole.log(cart.at(-1)); // → টুপি (আধুনিক উপায়)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "length হলো ৩, কিন্তু শেষ index হলো ২। এই এক ঘরের পার্থক্য অধ্যায় ১০ এর off-by-one ভুলের সবচেয়ে বড় উৎস।"
+    },
+    {
+      "type": "paragraph",
+      "text": "না-থাকা খোপ চাইলে error আসে না, আসে undefined :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(cart[10]); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-খোপের-জিনিস-বদলানো",
+      "level": 3,
+      "text": "খোপের জিনিস বদলানো"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\", \"টুপি\"];\ncart[1] = \"জিন্স\";\nconsole.log(cart); // → [ 'শার্ট', 'জিন্স', 'টুপি' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "const দিয়ে বানানো array তে বদলানো গেল? হঁ্যা, অধ্যায় ৪ আর ৫ এর নিয়মে। Array হলো object এর আত্মীয়, বাক্সে থাকে শুধু ঠিকানার চিরকুট। const এর তালা চিরকুটে, তাকের খোপগুলোতে না। তাকের জিনিস বদলানো যায়, কিন্তু পুরো নতুন তাক বসানো যায় না:"
+    },
+    {
+      "type": "code",
+      "code": "cart = [\"ঘড়ি\"]; // → TypeError: Assignment to constant variable.",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৬-৩-তাকে-জিনিস-রাখা-আর-সরানো",
+      "level": 2,
+      "text": "১৬.৩ তাকে জিনিস রাখা আর সরানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাকের দুই মাথায় জিনিস যোগ বা সরানোর জন্য চারটা মন্ত্র:"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\"];\n\ncart.push(\"টুপি\"); //  শেষে যোগ\nconsole.log(cart); // → [ 'শার্ট', 'প্যান্ট', 'টুপি' ]\n\nconst shesh = cart.pop(); //  শেষেরটা সরাও\nconsole.log(shesh); // → টুপি\nconsole.log(cart); // → [ 'শার্ট', 'প্যান্ট' ]\n\ncart.unshift(\"জুতা\"); //  শুরুতে যোগ\nconsole.log(cart); // → [ 'জুতা', 'শার্ট', 'প্যান্ট' ]\n\nconst prothom = cart.shift(); //  শুরুরটা সরাও\nconsole.log(prothom); // → জুতা\nconsole.log(cart); // → [ 'শার্ট', 'প্যান্ট' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মন্ত্রকোথায় কাজফেরত দেয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "push(x) শেষেযোগ নতুন length"
+    },
+    {
+      "type": "paragraph",
+      "text": "pop() শেষে সরাও সরানো জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": "unshift(x) শুরুতেযোগনতুন length"
+    },
+    {
+      "type": "paragraph",
+      "text": "shift() শুরুতেসরাওসরানো জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": "চারটাই মূল array টা বদলে দেয় । অধ্যায় ৭ এর string method এর মতো নতুন কিছু বানায় না। এই পার্থক্য মাথায় রাখো, পরের অধ্যায়ে গুরুত্বপূর্ণ হবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "push আর pop দ্রুত, কারণ শুধু শেষ খোপে কাজ। unshift আর shift ধীর, কারণ শুরুতে কিছু যোগ বা সরালে বাকি সব জিনিসের নম্বর এক ঘর করে সরাতে হয়। ছোট array তে পার্থক্য টের পাবে না, কিন্তু লাখো জিনিসের array তে পাবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-সারি-আগে-এলে-আগে-যাবে",
+      "level": 3,
+      "text": "সারি: আগে এলে আগে যাবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "push আর shift মিলিয়ে একটা সারি (queue) বানানো যায়। Customer service এ যে আগে ফোন করেছে, সে আগে সেবা পাবে:"
+    },
+    {
+      "type": "code",
+      "code": "const sari = [];\n\nsari.push(\"রহিম\");\nsari.push(\"করিম\");\nsari.push(\"সালমা\");\n\nconsole.log(`এখন সেবা পাচ্ছেন: ${sari.shift()}`); // → রহিম\nconsole.log(`অপেক্ষায়: ${sari.length} জন`); // → 2 জন",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর push আর pop মিলিয়ে একটা স্তূপ (stack), যেখানে শেষে যা রাখা হয়েছে সেটা আগে বের হয়। থালা-বাসনের স্তূপের মতো: উপরে যেটা রেখেছ সেটাই আগে তুলবে। অধ্যায় ১৫ এর call stack ঠিক এভাবেই কাজ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-মাঝখানে-কাটাছেঁড়া-splice",
+      "level": 3,
+      "text": "মাঝখানে কাটাছেঁড়া: splice"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাঝখান থেকে সরাতে বা মাঝখানে বসাতে splice :"
+    },
+    {
+      "type": "code",
+      "code": "const tak = [\"ক\", \"খ\", \"গ\", \"ঘ\", \"ঙ\"];\n\nconst sorano = tak.splice(1, 2); // index 1  থেকে 2টা সরাও\nconsole.log(tak); // → [ 'ক', 'ঘ', 'ঙ' ]\nconsole.log(sorano); // → [ 'খ', 'গ' ]\n\ntak.splice(1, 0, \"X\", \"Y\"); // index 1 এ, 0টা সরিয়ে, X আর Y বসাও\nconsole.log(tak); // → [ 'ক', 'X', 'Y', 'ঘ', 'ঙ' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "splice(শুরু, কয়টা_সরাবে, ...যা_বসাবে) । শক্তিশালী কিন্তু বিভ্রান্তিকর, আর মূল array বদলায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-কপি-কেটে-নেওয়া-slice",
+      "level": 3,
+      "text": "কপি কেটে নেওয়া: slice"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম প্রায় একই, কিন্তু কাজ আলাদা। slice অধ্যায় ৭ এর string এর slice এর মতোই: একটা অংশ কেটে নতুন array দেয়, মূলটা অক্ষত রাখে:"
+    },
+    {
+      "type": "code",
+      "code": "const tak = [\"ক\", \"খ\", \"গ\", \"ঘ\"];\nconsole.log(tak.slice(1, 3)); // → [ 'খ', 'গ' ]\nconsole.log(tak); // → [ 'ক', 'খ', 'গ', 'ঘ' ] (অক্ষত)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "splice আর slice গুলিয়ে ফেলা খুব সাধারণ। মনে রাখার উপায়: splice এর ভেতরে \"p\" আছে, যেন \"pull out\", টেনে বের করে আনে, মূল তাক বদলে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৬-৪-তাকে-খোঁজা",
+      "level": 2,
+      "text": "১৬.৪ তাকে খোঁজা"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\", \"টুপি\"];\n\nconsole.log(cart.includes(\"টুপি\")); // → true\nconsole.log(cart.indexOf(\"প্যান্ট\")); // → 1\nconsole.log(cart.indexOf(\"ঘড়ি\")); // → -1 (নেই)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "String এর মতোই। includes বলে আছে কিনা, indexOf বলে কোথায়। আরো শক্তিশালী খোঁজার উপায় ( find , filter ) আসছে পরের অধ্যায়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৬-৫-তাকের-প্রতিটা-খোপে-loop",
+      "level": 2,
+      "text": "১৬.৫ তাকের প্রতিটা খোপে: loop"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array আর loop একে অপরের জন্য তৈরি। শুরুর সমস্যা, cart এর সব পণ্য দেখানো:"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"প্যান্ট\", \"টুপি\"];\n\nfor (const pondo of cart) {\n  console.log(`🛒 ${pondo}`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১০ এর for...of , এবার array এ। Cart এ ৩টা থাকুক বা ৩০০টা, এই তিন লাইনই যথেষ্ট।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Index ও লাগলে সাধারণ for :"
+    },
+    {
+      "type": "code",
+      "code": "for (let i = 0; i < cart.length; i++) {\n  console.log(`${i + 1}. ${cart[i]}`);\n}\n// → 1. শার্ট\n// → 2. প্যান্ট\n// → 3. টুপি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "i = 0; i < cart.length ধারাটা মুখস্থ করে ফেলো। অধ্যায় ১০ এ বলেছিলাম, array এর সাথে এটাই সবচেয়ে প্রচলিত। ০ থেকে শুরু, length এর আগে থামো। <= দিলে এক ঘর বেশি ঘুরবে আর শেষে undefined পাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-১৬-৬-তাক-আর-লেখা-join-split",
+      "level": 2,
+      "text": "১৬.৬ তাক আর লেখা: join , split"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array কে একটা লেখায় জোড়া লাগাতে join :"
+    },
+    {
+      "type": "code",
+      "code": "const shohorgulo = [\"ঢাকা\", \"খুলনা\", \"সিলেট\"];\nconsole.log(shohorgulo.join(\", \")); // → ঢাকা, খুলনা, সিলেট\nconsole.log(shohorgulo.join(\" → \")); // → ঢাকা → খুলনা → সিলেট",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর উল্টোটা, লেখা থেকে array, অধ্যায় ৭ এর split :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"ঢাকা,খুলনা,সিলেট\".split(\",\"));\n// → [ 'ঢাকা', 'খুলনা', 'সিলেট' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো মিলিয়ে ছোট জাদু: একটা লেখার সব dash কে space বানাও:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"jadur-shohor-js\".split(\"-\").join(\" \")); // → jadur shohor js",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অন্য-জিনিস-থেকে-array",
+      "level": 3,
+      "text": "অন্য জিনিস থেকে array"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Array.from(\"জাদু\")); // → [ 'জ', '◌া', 'দ', '◌ু' ]\nconsole.log(Array(3).fill(0)); // → [ 0, 0, 0 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array.from যেকোনো \"গোনা যায়\" এমন জিনিস থেকে array বানায়। Array(n).fill(x) বানায় n টা খোপ, সবগুলোতে x।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-১৬-৭-আবার-সেই-ঠিকানার-চিরকুট",
+      "level": 2,
+      "text": "১৬.৭ আবার সেই ঠিকানার চিরকুট"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ এর সবচেয়ে গুরুত্বপূর্ণ শিক্ষা array তেও খাটে:"
+    },
+    {
+      "type": "code",
+      "code": "const amarCart = [\"শার্ট\", \"প্যান্ট\"];\nconst bondhurCart = amarCart;\n\nbondhurCart.push(\"টুপি\");\n\nconsole.log(amarCart); // → [ 'শার্ট', 'প্যান্ট', 'টুপি' ] 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "bondhurCart = amarCart শুধু ঠিকানা কপি করেছে। দুটো বাক্স, একটাই তাক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আসল কপি বানাতে:"
+    },
+    {
+      "type": "code",
+      "code": "const amarCart = [\"শার্ট\", \"প্যান্ট\"];\nconst bondhurCart = [...amarCart];\n\nbondhurCart.push(\"টুপি\");\n\nconsole.log(amarCart); // → [ 'শার্ট', 'প্যান্ট' ] ✅\nconsole.log(bondhurCart); // → [ 'শার্ট', 'প্যান্ট', 'টুপি' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "[...amarCart] মানে \"একটা নতুন তাক বানাও, আর amarCart এর সব জিনিস এর ভেতরে ঢেলে দাও।\" ... কে এখানে বলে spread, অধ্যায় ১৪ এর kaj(...args) এ যেটা দেখেছিলে। অধ্যায় ১৮ তে পুরোপুরি। amarCart.slice() ও একই কাজ করে, পুরনো কোডে দেখবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর তুলনা:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([1, 2] === [1, 2]); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো আলাদা তাক, আলাদা ঠিকানা। দুটো array এর ভেতরের জিনিস মেলে কিনা জানতে প্রতিটা খোপ আলাদা করে মেলাতে হবে (এই অধ্যায়ের অনুশীলনে করবে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর typeof দিয়ে array চেনা যায় না, অধ্যায় ৫ মনে আছে?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof []); // → object\nconsole.log(Array.isArray([])); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-১৬-৮-তাকের-ভেতরে-তাক",
+      "level": 2,
+      "text": "১৬.৮ তাকের ভেতরে তাক"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা array এর খোপে আরেকটা array রাখা যায়। সিনেমা হলের আসন, যেখানে প্রতিটা সারি একটা array:"
+    },
+    {
+      "type": "code",
+      "code": "const ason = [\n  [\"A1\", \"A2\", \"A3\"],\n  [\"B1\", \"B2\", \"B3\"],\n  [\"C1\", \"C2\", \"C3\"],\n];\n\nconsole.log(ason[1]); // → [ 'B1', 'B2', 'B3' ]\nconsole.log(ason[1][2]); // → B3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ason[1] দেয় দ্বিতীয় সারি, আর সেই সারির [2] দেয় তৃতীয় আসন। দুই ধাপে পৌঁছানো, প্রথমে তলা তারপর ঘর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব আসন দেখাতে loop এর ভেতরে loop (অধ্যায় ১০):"
+    },
+    {
+      "type": "code",
+      "code": "for (const sari of ason) {\n  console.log(sari.join(\" \"));\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন array কে বলে 2D array বা grid। দাবার বোর্ড, excel sheet, লুডুর ছক, সবই এভাবে রাখা যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "React এ array state নিয়ে কাজের সময় অধ্যায় ৫ এর নিয়মটা আবার ফিরে আসে: সরাসরি বদলাবে না, নতুন বানাবে।",
+        "```jsx const [cart, setCart] = useState([\"শার্ট\"]);",
+        "// ❌ React বুঝবে না কিছু বদলেছে cart.push(\"টুপি\"); setCart(cart); // ✅ নতুন তাক, নতুন ঠিকানা setCart([...cart, \"টুপি\"]); ```",
+        "push , pop , splice এর মতো যেসব মন্ত্র মূল array বদলায়, React state এ সেগুলো এড়িয়ে চলতে হয়। তাই React এ spread আর পরের অধ্যায়ের filter , map এর মতো নতুন array দেয় এমন মন্ত্রগুলো প্রতিদিনের সঙ্গী।",
+        "Vue এর নিয়ম উল্টো। Vue ভেতরে ভেতরে array এর উপর নজর রাখে, তাই cart.value.push(\"টুপি\") লিখলেই Vue টের পায় আর screen আপডেট করে। React আর Vue এর দর্শনের একটা বড় পার্থক্য এখানেই, পর্ব ১০ এ বিস্তারিত।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Index ১ থেকে শুরু ভাবা। প্রথম জিনিস [0] ।",
+        "শেষ জিনিস arr[arr.length] দিয়ে খোঁজা। এটা undefined । শেষটা arr[arr.length - 1] বা arr.at(-1) ।",
+        "Loop এ i <= arr.length । এক ঘর বেশি ঘোরে।",
+        "splice আর slice গুলিয়ে ফেলা। splice মূল array বদলায়, slice বদলায় না।",
+        "= দিয়ে array কপি। শুধু ঠিকানা কপি হয়। [...arr] ব্যবহার করো।",
+        "=== দিয়ে দুটো array এর ভেতরের জিনিস মেলানো।",
+        "typeof দিয়ে array চেনা। Array.isArray ব্যবহার করো।",
+        "লম্বা array তে বারবার shift / unshift । ধীর।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Array হলো সারি করে সাজানো জিনিসের তাক: [\"ক\", \"খ\", \"গ\"] ।",
+        "Index শুরু ০ থেকে। length মোট সংখ্যা দেয়, শেষ index হলো length - 1 ।",
+        "push / pop শেষে, unshift / shift শুরুতে। চারটাই মূল array বদলায়।",
+        "splice মাঝখানে কাটাছেঁড়া করে (মূল বদলায়), slice কপি কেটে দেয় (মূল অক্ষত)।",
+        "includes , indexOf দিয়ে খোঁজা যায়।",
+        "for...of দিয়ে প্রতিটা জিনিস, for দিয়ে index সহ।",
+        "join array কে লেখা বানায়, split লেখাকে array।",
+        "Array reference type: = ঠিকানা কপি করে, [...arr] আসল কপি।",
+        "Array এর ভেতরে array রেখে grid বানানো যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সপ্তাহের সাত দিনের নাম দিয়ে একটা array বানাও (শনিবার থেকে শুরু)। তারপর দেখাও: তৃতীয় দিন, শেষ দিন, মোট কয় দিন, আর \"শুক্রবার\" কত নম্বর index এ।",
+        "একটা খালি cart array নাও। push দিয়ে পাঁচটা পণ্য যোগ করো। তারপর প্রথমটা আর শেষটা সরাও, আর মাঝখানে (index 1 এ) \"মোজা\" বসাও। প্রতিটা ধাপের পরে cart দেখাও।",
+        "[450, 120, 80, 1450, 250] দামগুলোর মোট, গড়, সবচেয়ে বেশি আর সবচেয়ে কম দাম বের করো, শুধু loop দিয়ে ( Math.max ছাড়া)।",
+        "একটা function লেখো soman(a, b) , যা দুটো array এর ভেতরের জিনিস হু বহু এক কিনা বলবে। soman([1, 2, 3], [1, 2, 3]) দেবে true , soman([1, 2], [2, 1]) দেবে false । (প্রথমে length মেলাও, তারপর প্রতিটা খোপ।)",
+        "একটা function লেখো ulto(arr) , যা একটা নতুন array দেয় যেখানে জিনিসগুলো উল্টো ক্রমে। মূল array বদলাবে না। তারপর চালানোর পরে মূল array দেখিয়ে প্রমাণ করো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. ব্যাংকের টোকেন সারি",
+        "একটা ব্যাংকের সারি ব্যবস্থা বানাও, closure (অধ্যায় ১৪) আর array দিয়ে। sariBanao() একটা object ফেরত দেবে, যার ভেতরে:",
+        "• notunToken(naam) : সারির শেষে একজনকে যোগ করে, আর তার টোকেন নম্বর ফেরত দেয় (১, ২, ৩... ধারাবাহিক)",
+        "• porerJon() : সারির প্রথম জনকে সেবা দেয় (সরায়), আর \"টোকেন 3: রহিম, কাউন্টারে আসুন\" এর মতো বার্তা দেয়। সারি খালি হলে \"সারি খালি\" ।",
+        "• opekkha() : এখন কতজন অপেক্ষায়",
+        "• baad(token) : কেউ অপেক্ষা না করে চলে গেলে তাকে সারি থেকে বাদ দাও",
+        "সারির array বাইরে থেকে কেউ ছুঁতে পারবে না। টোকেন নম্বর কখনো পুনরাবৃত্তি হবে না, কেউ বাদ গেলেও।",
+        "ইঙ্গিত: সারিতে শুধু নাম রাখলে baad কীভাবে জানবে কোন টোকেন কার? প্রতিটা খোপে দুটো জিনিস রাখতে হবে। একটা ছোট array ( [token, naam] ) রাখতে পারো, অথবা একটু আগে থেকে পরের অধ্যায়ের object দেখে নিতে পারো।",
+        "খ. টিক-ট্যাক-টো এর বিচারক",
+        "একটা 3×3 বোর্ড:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const board = [\n  [\"X\", \"O\", \"X\"],\n  [\"O\", \"X\", \"O\"],\n  [\"O\", \"X\", \"X\"],\n];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function লেখো bijoyi(board) , যা বলবে কে জিতেছে: \"X\" , \"O\" , অথবা null (কেউ না)। জেতার উপায় আটটা: তিনটা সারি, তিনটা কলাম, দুটো কোনাকুনি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে আটটা আলাদা if দিয়ে সমাধান করো। তারপর ভাবো: সারি আর কলামের জন্য loop ব্যবহার করে কতটা ছোট করা যায়? শেষে, বোর্ড যদি 3×3 না হয়ে n×n হয় (যেমন 5×5, যেখানে পাঁচটা এক লাইনে লাগবে), তোমার কোডের কোথায় কোথায় বদলাতে হবে?"
+    }
+  ]
+}

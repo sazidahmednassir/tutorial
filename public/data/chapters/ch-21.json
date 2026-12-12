@@ -1,0 +1,471 @@
+{
+  "id": "ch-21",
+  "slug": "ch-21",
+  "partId": "part-6",
+  "label": "অধ্যায় ২১",
+  "title": "বংশের গল্প",
+  "pageStart": 214,
+  "pageEnd": 222,
+  "codeCount": 19,
+  "partTitle": "শহরের নাগরিক",
+  "prevSlug": "ch-20",
+  "nextSlug": "ch-22",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট প্রশ্ন দিয়ে শুরু করি, যা তুমি হয়তো কখনো ভাবোনি।"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"টুপি\"];\nconsole.log(cart.map(p => p.length)); // → [ 5, 4 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি cart বানিয়েছ, ভেতরে দুটো লেখা রেখেছ। map নামে কোনো খোপ তো রাখোনি! তাহলে cart.map এলো কোথা থেকে?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Object.hasOwn(cart, \"map\")); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রমাণ হলো, map আসলেই cart এর নিজের খোপ না। অথচ cart.map দিব্যি কাজ করছে। \"abc\".toUpperCase() , (5).toFixed(2) , {}.toString() , সবার বেলায় একই রহস্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা সমস্যা। ধরো তোমার দোকানে ১০০০টা পণ্য, প্রতিটা একটা object, আর প্রতিটার একটা dekhao() method:"
+    },
+    {
+      "type": "code",
+      "code": "const shirt = {\n  naam: \"শার্ট\",\n  dam: 850,\n  dekhao() { return `${this.naam}: ${this.dam} টাকা`; },\n};\n// আরো ৯৯৯টা এরকম...",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "১০০০টা object এ ১০০০টা আলাদা dekhao function, হু বহু একই কোড। Memory তে এক হাজার কপি। আর method এ একটা বদল আনতে হলে? এক হাজার জায়গায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো রহস্যের উত্তর একটাই: JavaScript এর প্রতিটা object এর একটা লুকানো পূর্বপুরুষ আছে। নিজের কাছে যা নেই, সেটা সে পূর্বপুরুষের কাছে চায়। এই পূর্বপুরুষের নাম prototype।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২১-১-বাবার-কাছে-চাওয়া",
+      "level": 2,
+      "text": "২১.১ বাবার কাছে চাওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা পরিবারের কথা ভাবো:"
+    },
+    {
+      "type": "code",
+      "code": "const dada = { podobi: \"মিয়া\", gram: \"নোয়াখালী\" };\n\nconst baba = Object.create(dada);\nbaba.naam = \"রহিম\";\n\nconst nati = Object.create(baba);\nnati.naam = \"করিম\";\n\nconsole.log(nati.naam); // → করিম\nconsole.log(nati.podobi); // → মিয়া\nconsole.log(nati.gram); // →  নোয়াখালী\nconsole.log(nati.nei); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object.create(x) একটা নতুন খালি object বানায়, যার prototype (পূর্বপুরুষ) হলো x ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "nati এর নিজের খোপ শুধু একটা, naam । তবুও podobi আর gram পেয়ে গেল। কীভাবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "nati.podobi চাওয়া হলে engine খোঁজে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "nati এর নিজের খোপে? নেই।",
+        "nati এর prototype, মানে baba এর কাছে? নেই।",
+        "baba এর prototype, মানে dada এর কাছে? আছে: \"মিয়া\" ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিবারের কেউ গ্রামের নাম জিজ্ঞেস করলে নাতি না জানলে বাবাকে জিজ্ঞেস করে, বাবা না জানলে দাদাকে। যতক্ষণ না উত্তর পাওয়া যায়, বা আর কোনো পূর্বপুরুষ নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই খোঁজার পথকে বলে prototype chain। অধ্যায় ১৩ এর scope chain এর মতো শোনাচ্ছে? দুটো আলাদা জিনিস, কিন্তু একই ধরনের চিন্তা। Scope chain খোঁজে বাক্স (variable), prototype chain খোঁজে object এর খোপ (property)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর naam ? nati এর নিজেরই আছে, তাই সে বাবার naam পর্যন্ত যায়ইনি। নিজের থাকলে পূর্বপুরুষেরটা ঢাকা পড়ে যায়, অধ্যায় ১৩ এর shadowing এর মতো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-বংশের-শেষ-কোথায়",
+      "level": 3,
+      "text": "বংশের শেষ কোথায়?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Object.getPrototypeOf(nati) === baba); // → true\nconsole.log(Object.getPrototypeOf(baba) === dada); // → true\nconsole.log(Object.getPrototypeOf(dada) === Object.prototype); // → true\nconsole.log(Object.getPrototypeOf(Object.prototype)); // → null",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object.getPrototypeOf দিয়ে যেকোনো object এর পূর্বপুরুষ দেখা যায়। আর দেখো, dada কে তো আমরা { } দিয়ে সাধারণভাবে বানিয়েছিলাম, তবুও তারও একজন পূর্বপুরুষ আছে: Object.prototype । সব সাধারণ object এর আদি পুরুষ এটাই। আর তার পূর্বপুরুষ null , বংশের শেষ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন বোঝা গেল {}.toString() কোথা থেকে আসে। toString থাকে Object.prototype এ, আর প্রতিটা object সেখান পর্যন্ত খুঁজতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২১-২-রহস্যের-সমাধান-array-এর-map",
+      "level": 2,
+      "text": "২১.২ রহস্যের সমাধান: array এর map"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর প্রশ্ন:"
+    },
+    {
+      "type": "code",
+      "code": "const cart = [\"শার্ট\", \"টুপি\"];\n\nconsole.log(Object.getPrototypeOf(cart) === Array.prototype); // → true\nconsole.log(Object.hasOwn(Array.prototype, \"map\")); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা array এর পূর্বপুরুষ হলো Array.prototype , একটা বিশেষ object যার ভেতরে map , filter , push , sort , আগের দুই অধ্যায়ের সব মন্ত্র রাখা। cart.map চাইলে engine cart এ খোঁজে, পায় না, তারপর Array.prototype এ খোঁজে, পায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই শহরে লাখো array থাকলেও map function আছে একটাই, সবাই সেটা ভাগাভাগি করে। মেমরির কোনো অপচয় নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array এর বংশতালিকা:"
+    },
+    {
+      "type": "code",
+      "code": "cart → Array.prototype → Object.prototype → null",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "String আর number এর বেলাতেও একই। \"abc\".toUpperCase থাকে String.prototype এ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"abc\".toUpperCase === String.prototype.toUpperCase); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "(কিন্তু string তো primitive, object না! কীভাবে? \"abc\".toUpperCase() লিখলে engine মুহূর্তের জন্য একটা অস্থায়ী String object বানায়, method ডাকে, তারপর ফেলে দেয়। তুমি টের পাও না।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-in-আর-object-hasown-এর-পার্থক্য",
+      "level": 3,
+      "text": "in আর Object.hasOwn এর পার্থক্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮ তে বলেছিলাম, দুটোর পার্থক্য prototype শেখার পর বুঝবে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"map\" in cart); // → true (বংশের যেকোনো জায়গায় থাকলেই)\nconsole.log(Object.hasOwn(cart, \"map\")); // → false (শুধু নিজের খোপ)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "in পুরো বংশতালিকা খোঁজে। Object.hasOwn শুধু object এর নিজের খোপ দেখে। তাই \"এই object এ কি আমি এটা রেখেছি?\" জানতে সবসময় Object.hasOwn ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কারণে অধ্যায় ১৮ তে for...in নিয়ে সাবধান করেছিলাম। for...in পূর্বপুরুষের খোপগুলোও দেখায়:"
+    },
+    {
+      "type": "code",
+      "code": "const pondoMethod = { dekhao() {} };\nconst shirt = Object.create(pondoMethod);\nshirt.naam = \"শার্ট\";\n\nfor (const k in shirt) console.log(k); // → naam, dekhao (পূর্বপুরুষেরটাও!)\nconsole.log(Object.keys(shirt)); // → [ 'naam' ] (শুধু নিজের)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২১-৩-হাজার-পণ্যের-এক-method",
+      "level": 2,
+      "text": "২১.৩ হাজার পণ্যের এক method"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার দ্বিতীয় সমস্যার সমাধান। Method গুলো একটা পূর্বপুরুষ object এ রাখো, আর প্রতিটা পণ্য সেখান থেকে ধার নেবে:"
+    },
+    {
+      "type": "code",
+      "code": "const pondoMethod = {\n  dekhao() {\n    return `${this.naam}: ${this.dam} টাকা`;\n  },\n  vatSoho() {\n    return Math.round(this.dam * 1.05);\n  },\n};\n\nconst shirt = Object.create(pondoMethod);\nshirt.naam = \"শার্ট\";\nshirt.dam = 850;\n\nconst tupi = Object.create(pondoMethod);\ntupi.naam = \"টুপি\";\ntupi.dam = 250;\n\nconsole.log(shirt.dekhao()); // → শার্ট: 850 টাকা\nconsole.log(tupi.vatSoho()); // → 263",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "হাজারটা পণ্য হলেও dekhao আছে একটাই, pondoMethod এ। আর dekhao এর ভেতরের this ? আগের অধ্যায়ের নিয়ম ১: shirt.dekhao() ডাকা হয়েছে বিন্দু সহ, বিন্দুর বাম পাশে shirt , তাই this হলো shirt । Method পূর্বপুরুষের কাছে থাকলেও this হলো যে ডেকেছে সে। this আর prototype একসাথে এভাবেই কাজ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২১-৪-পুরনো-দিনের-কারখানা-constructor-function-আর",
+      "level": 2,
+      "text": "২১.৪ পুরনো দিনের কারখানা: constructor function আর new"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা পণ্যের জন্য Object.create , তারপর একটা একটা খোপ ভরা, এটা ক্লান্তিকর। ২০১৫ এর আগে JavaScript এ এর জন্য একটা কারখানা পদ্ধতি ছিল: constructor function।"
+    },
+    {
+      "type": "code",
+      "code": "function Pondo(naam, dam) {\n  this.naam = naam;\n  this.dam = dam;\n}\n\nPondo.prototype.dekhao = function () {\n  return `${this.naam}: ${this.dam} টাকা`;\n};\n\nconst tupi = new Pondo(\"টুপি\", 250);\nconst moja = new Pondo(\"মোজা\" , 120);\nconsole.log(tupi.dekhao()); // → টুপি: 250 টাকা\nconsole.log(tupi.dekhao === moja.dekhao); // → true (একই function)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামটা বড় হাতের অক্ষরে শুরু, অধ্যায় ৩ এর PascalCase, রীতি অনুযায়ী যাতে সবাই বোঝে \"এটা new দিয়ে ডাকতে হবে\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ে বলেছিলাম, new দিয়ে ডাকলে this হয় একটা নতুন object। আসলে new Pondo(\"টুপি\", 250) চারটা কাজ করে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা নতুন খালি object বানায়",
+        "সেই object এর prototype বানায় Pondo.prototype",
+        "Pondo function টা চালায়, this হিসেবে সেই নতুন object দিয়ে। ফলে this.naam = naam নতুন object এ খোপ বসায়",
+        "নতুন object টা ফেরত দেয় (function নিজে অন্য কোনো object ফেরত না দিলে)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা function এর সাথে একটা prototype নামের খোপ নিজে থেকেই থাকে। সেখানে যা রাখবে, সেই function দিয়ে new করে বানানো সব object তার উত্তরাধিকারী।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Object.getPrototypeOf(tupi) === Pondo.prototype); // → true\nconsole.log(tupi instanceof Pondo); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "instanceof বলে, \"এই object এর বংশতালিকার কোথাও কি Pondo.prototype আছে?\""
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "new ভুলে গেলে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\"; const vul = Pondo(\"টুপি\", 250); // → TypeError: Cannot set\n properties of undefined (setting 'naam')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "new ছাড়া এটা একটা সাধারণ function call, বিন্দু ছাড়া। আগের অধ্যায়ের নিয়ম ২: this হলো undefined । Strict mode ছাড়া আরো খারাপ, this হতো global object, আর naam আর dam চুপচাপ global বাক্স হয়ে যেত। পরের অধ্যায়ের class এই ফাঁদ বন্ধ করে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি নিজে হয়তো কখনো constructor function লিখবে না, পরের অধ্যায়ের class অনেক পরিষ্কার। কিন্তু class আসলে এই পদ্ধতিরই সুন্দর মোড়ক। ভেতরে ভেতরে ঠিক এই prototype চলে। আর পুরনো library, Stack Overflow এর উত্তর, পুরনো কোম্পানির কোডে এটা প্রচুর দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২১-৫-শহরের-পুরনো-দালানে-হাত-দিও-না",
+      "level": 2,
+      "text": "২১.৫ ⚠ শহরের পুরনো দালানে হাত দিও না"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array.prototype একটা সাধারণ object। তাতে নিজের method যোগ করা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "Array.prototype.shesh = function () {\n  return this[this.length - 1];\n};\n\nconsole.log([1, 2, 3].shesh()); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন শহরের সব array এ shesh আছে। চমৎকার শোনায়, কিন্তু এটা কখনো করবে না। কারণ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "তুমি যে library ব্যবহার করছ, সেও হয়তো একই নামে কিছু যোগ করেছে, আলাদা কাজ নিয়ে। কে জিতবে?",
+        "ভবিষ্যতে JavaScript নিজেই হয়তো সেই নামে কিছু যোগ করবে, আর তোমার সংস্করণ সেটাকে নষ্ট করবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টা সত্যিই ঘটেছে। ২০১৮ সালে JavaScript এ array চেপ্টা করার একটা method আনার পরিকল্পনা ছিল, নাম flatten । কিন্তু দেখা গেল MooTools নামের একটা পুরনো জনপ্রিয় library বহু বছর আগে Array.prototype এ নিজের flatten বসিয়েছিল, আলাদা আচরণ নিয়ে। নতুন flatten আনলে সেই library ব্যবহার করা হাজারো পুরনো website ভেঙে যেত। শেষে JavaScript কমিটি হার মেনে নামটাই বদলে দিল। অধ্যায় ১৭ তে যে flat শিখেছ, তার নাম flat হওয়ার কারণ এটাই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের কাজের জন্য একটা সাধারণ function লেখো: shesh(arr) ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-পূর্বপুরুষহীন-object",
+      "level": 3,
+      "text": "পূর্বপুরুষহীন object"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো এমন object লাগে যার কোনো পূর্বপুরুষ নেই, একদম খালি, যেমন অধ্যায় ১৯ এর মতো গণনার সিন্দুক, যেখানে কেউ key হিসেবে \"toString\" লিখলেও গোলমাল হবে না:"
+    },
+    {
+      "type": "code",
+      "code": "const khatiKhali = Object.create(null);\nconsole.log(khatiKhali.toString); // → undefined (কোনো উত্তরাধিকার নেই)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে আজকাল এমন কাজে সাধারণত Map ব্যবহার হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "পরের অধ্যায়ের class যেহেতু prototype এর মোড়ক, যেকোনো framework যেখানে class আছে (Angular এর component, React এর পুরনো class component), তার ভেতরে এই অধ্যায়ের বংশতালিকা চলছে। React এর পুরনো class component এ this.setState কোথা থেকে আসে? extends React.Component লেখার কারণে তোমার component এর বংশতালিকায় React.Component.prototype ঢুকে গেছে, আর setState সেখানে রাখা।",
+        "Vue এর পুরনো সংস্করণে (Vue 2) plugin লেখার জনপ্রিয় উপায় ছিল Vue.prototype.$http = ... , যাতে সব component এ this.$http পাওয়া যায়। ঠিক ২১.৩ এর ধারণা, এক জায়গায় রাখো, সবাই পাবে। Vue 3 এ এটা বদলে app.config.globalProperties হয়েছে, ২১.৫ এর মতো সবার ভাগের জিনিসে হাত দেওয়ার ঝুঁকি কমাতে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "পূর্বপুরুষের খোপকে নিজের ভাবা। Object.keys আর Object.hasOwn শুধু নিজেরগুলো দেখে, in আর for...in পুরো বংশ।",
+        "হাজার object এ একই method আলাদা করে রাখা। Prototype এ একবার রাখো।",
+        "Constructor function new ছাড়া ডাকা।",
+        "Built-in prototype ( Array.prototype , String.prototype ) এ কিছু যোগ করা।",
+        "Prototype chain আর scope chain গুলিয়ে ফেলা। একটা খোঁজে object এর খোপ, আরেকটা খোঁজে variable।",
+        "__proto__ ব্যবহার। পুরনো কোডে obj.__proto__ দেখবে, prototype দেখার পুরনো উপায়। নতুন কোডে Object.getPrototypeOf ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "প্রতিটা object এর একটা লুকানো পূর্বপুরুষ (prototype) আছে।",
+        "নিজের খোপে কিছু না পেলে object পূর্বপুরুষের কাছে খোঁজে, তারপর তার পূর্বপুরুষের কাছে। এটাই prototype chain।",
+        "সব সাধারণ object এর আদি পুরুষ Object.prototype , তার পরে null ।",
+        "Array এর method গুলো থাকে Array.prototype এ, সব array ভাগাভাগি করে।",
+        "Object.create(x) দিয়ে x কে পূর্বপুরুষ বানিয়ে নতুন object তৈরি হয়।",
+        "Constructor function আর new : নতুন object বানায়, prototype জোড়ে, this দিয়ে ভরে, ফেরত দেয়।",
+        "Method prototype এ থাকলেও this হলো যে ডেকেছে সে।",
+        "Built-in prototype এ কখনো হাত দিও না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা prani object বানাও যার একটা method dako() আছে, যা ${this.naam} ডাকছে: ${this.shobdo} ফেরত দেয়। তারপর Object.create দিয়ে biral আর kukur বানাও, প্রত্যেকের নিজের naam আর shobdo । দুটোর dako() চালাও।",
+        "এই কোড চালানোর আগে লেখো প্রতিটা লাইন কী দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const a = { x: 1, y: 2 };\nconst b = Object.create(a);\nb.y = 20;\nb.z = 30;\n\nconsole.log(b.x, b.y, b.z);\nconsole.log(Object.keys(b));\nconsole.log(\"x\" in b, Object.hasOwn(b, \"x\"));\ndelete b.y;\nconsole.log(b.y);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ লাইনটায় বিশেষ নজর দাও। b.y মুছে ফেলার পর কী আসবে, undefined নাকি অন্য কিছু?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা constructor function Customer(naam, phone) লেখো। Prototype এ একটা method porichoy() যোগ করো। তিনজন customer বানিয়ে প্রমাণ করো যে তিনজনের porichoy আসলে একই function।",
+        "[] থেকে Object.getPrototypeOf ধরে ধরে null পর্যন্ত পুরো বংশতালিকা একটা loop দিয়ে দেখাও। কয় ধাপ লাগে?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "এই অধ্যায়ের দুটো জাদুকে নিজের হাতে বানাও। এটা করতে পারলে বুঝবে prototype এর আর কোনো রহস্য তোমার কাছে বাকি নেই।",
+        "ক. নিজের new",
+        "২১.৪ এ new এর চারটা ধাপ দেখেছ। একটা function লেখো amarNew(Constructor, ...args) , যা new শব্দটা ব্যবহার না করে ঠিক একই কাজ করে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function Pondo(naam, dam) {\n  this.naam = naam;\n  this.dam = dam;\n}\nPondo.prototype.dekhao = function () {\n  return `${this.naam}: ${this.dam} টাকা`;\n};\n\nconst ghori = amarNew(Pondo, \"ঘড়ি\", 2000);\nconsole.log(ghori.dekhao()); // → ঘড়ি: 2000 টাকা\nconsole.log(ghori instanceof Pondo); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: ধাপ ১ আর ২ একসাথে করে একটা মন্ত্র, যা এই অধ্যায়ে শিখেছ। ধাপ ৩ এ constructor কে চালাতে হবে র্নিদিষ্ট this দিয়ে, যা আগের অধ্যায়ে শিখেছ। আর ধাপ ৪ এর বিশেষ শর্তটা ভুলো না: constructor নিজে কোনো object return করলে সেটাই ফেরত যায়। (এটা পরীক্ষা করতে এমন একটা constructor বানাও যা return { vishesh: true } করে।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. নিজের instanceof"
+    },
+    {
+      "type": "paragraph",
+      "text": "amarInstanceof(obj, Constructor) লেখো, যা বলে obj এর বংশতালিকায় কোথাও Constructor.prototype আছে কিনা:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(amarInstanceof(ghori, Pondo)); // → true\nconsole.log(amarInstanceof([], Array)); // → true\nconsole.log(amarInstanceof([], Object)); // → true (কেন?)\nconsole.log(amarInstanceof([], Pondo)); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: Object.getPrototypeOf দিয়ে এক ধাপ করে উপরে ওঠো, null পাওয়া পর্যন্ত। Loop দিয়ে একবার, recursion দিয়ে একবার লেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তৃতীয় লাইনটার উত্তর নিজের ভাষায় ব্যাখ্যা করো। একটা array কেন একই সাথে Array আর Object দুটোরই instance?"
+    }
+  ]
+}

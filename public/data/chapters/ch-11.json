@@ -1,0 +1,650 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "ভুলের ফাঁদ",
+  "pageStart": 102,
+  "pageEnd": 112,
+  "codeCount": 18,
+  "partTitle": "শহরের রাস্তা",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "রাত ১১টা। তোমার দোকানের একজন কাস্টমার Facebook page এ message দিল:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাই, checkout এ গেলে লেখা আসে \"মোট: NaN টাকা\"। কিনব কীভাবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি কোড খুললে। দুইশো লাইন। কোথাও কোনো লাল error নেই, কোড দিব্যি চলছে। শুধু শেষে গিয়ে একটা NaN । কোন লাইনে গোলমাল শুরু, কোনো ধারণা নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন programmer রা এই অবস্থায় যা করে: এলোমেলো জায়গায় কোড বদলাতে থাকে, আশা করে কোনোভাবে ঠিক হয়ে যাবে। এক ঘণ্টা পরে দেখা যায় আগের bug তো আছেই, সাথে নতুন তিনটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অভিজ্ঞ programmer রা জানে, bug খোঁজা একটা দক্ষতা। গোয়েন্দার মতো সূত্র ধরে ধরে এগোতে হয়। কোড লেখার চেয়ে কোড ঠিক করায় বেশি সময় যায়, তাই এই দক্ষতা যত আগে শেখা যায় তত ভালো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে দুটো জিনিস শিখব: engine যখন ভুল ধরে (error) তখন কী করবে, আর engine যখন ভুল ধরে না (bug) তখন কীভাবে খুঁজবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১-১-error-আর-bug-দুই-ধরনের-বিপদ",
+      "level": 2,
+      "text": "১১.১ Error আর bug: দুই ধরনের বিপদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error হলো engine যে ভুল ধরতে পারে। লাল লেখা আসে, কোড থেমে যায়। বিরক্তিকর, কিন্তু আসলে এটা ভালো খবর: engine তোমাকে ঠিক জায়গাটা দেখিয়ে দিচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bug হলো কোড চলছে, কোনো error নেই, কিন্তু ফলাফল ভুল। \"251\" বছর বয়স, NaN টাকা, ২০% এর বদলে ৫% ছাড়। এগুলো অনেক বেশি বিপজ্জনক, কারণ চুপচাপ ঘটে, আর প্রায়ই কাস্টমার প্রথম টের পায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে এখন পর্যন্ত যত \"ফাঁদ\" দেখেছ, তার বেশিরভাগই bug। আর অধ্যায় ৩ এর \"use strict\" এর কাজ ছিল কিছু bug কে error এ রূপান্তর করা, যাতে সেগুলো লুকিয়ে থাকতে না পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১১-২-error-এর-জাত",
+      "level": 2,
+      "text": "১১.২ Error এর জাত"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩ এ তিনটা error দেখেছিলে। পুরো তালিকাটা দেখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error মানে উদাহরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "SyntaxError লেখার নিয়ম ভুল, engine বুঝতেই পারছে না বন্ধনী বাদ, let 1st"
+    },
+    {
+      "type": "paragraph",
+      "text": "ReferenceError এমন নাম যা শহরে নেই বানানো হয়নি এমন variable Error মানে উদাহরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeError জিনিস আছে, কিন্তু ভুল কাজে ব্যবহার undefined এর ভেতরে কিছু খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "RangeError মান সীমার বাইরে (5).toFixed(200)"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে বেশি দেখবে TypeError , আর তার মধ্যে সবচেয়ে বিখ্যাত:"
+    },
+    {
+      "type": "code",
+      "code": "TypeError: Cannot read properties of undefined (reading 'shohor')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে: তুমি কোনো একটা জিনিসের .shohor খুঁজেছ, কিন্তু সেই জিনিসটাই undefined । বার্তায় shohor দেখে ভাববে না যে shohor এ সমস্যা। সমস্যা হলো বিন্দুর বাম পাশের জিনিসটায়। customer.thikana.shohor লিখলে দোষী customer.thikana ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা পরিচিত:"
+    },
+    {
+      "type": "code",
+      "code": "const x = 5;\nx.toUpperCase();\n// → TypeError: x.toUpperCase is not a function",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যার তো বড় হাত-ছোট হাত নেই। এই মন্ত্রটা শুধু string এর আছে। \"is not a function\" দেখলে প্রথমে দেখো, জিনিসটা আসলে কোন ধরনের ( typeof )।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১১-৩-বিপদ-সামলানো-try-catch",
+      "level": 2,
+      "text": "১১.৩ বিপদ সামলানো: try...catch"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু কাজে error হতে পারে, আর সেটা তোমার হাতে নেই। Server থেকে ভাঙা data আসতে পারে, ব্যবহারকারী আজব কিছু লিখতে পারে। এমন জায়গায় পুরো page crash না করে বিপদটা সামলানো দরকার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা উদাহরণ। Server থেকে data আসে JSON নামের একটা লেখার আকারে (অধ্যায় ১৯ আর ৩৩ এ বিস্তারিত)। সেই লেখাকে JavaScript এর জিনিসে রূপান্তর করে JSON.parse । কিন্তু লেখাটা ভাঙা হলে:"
+    },
+    {
+      "type": "code",
+      "code": "const serverTheke = \"{naam: 'রহিম'}\"; // ভুল ধারার JSON\n\nconst customer = JSON.parse(serverTheke);\nconsole.log(\"এই লাইন কখনো চলবে না\");\n// → SyntaxError: Expected property name or '}' in JSON at position 1 ...",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error এর পরে আর কিছু চলল না। Page এর বাকি সব কাজ বন্ধ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার try...catch দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const serverTheke = \"{naam: 'রহিম'}\";\ntry {\n  const customer = JSON.parse(serverTheke);\n  console.log(\"স্বাগতম,\", customer.naam);\n} catch (error) {\n  console.log(\"data পড়া গেল না, একটু পরে আবার চেষ্টা করুন\" );\n  console.log(\"কারিগরি কারণ:\", error.message);\n}\n\nconsole.log(\"বাকি page ঠিকঠাক চলছে ✅\");\ndata পড়া গেল না, একটু পরে আবার চেষ্টা করুন\nকারিগরি কারণ: Expected property name or '}' in JSON at position 1 ...\nবাকি page ঠিকঠাক চলছে ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "try মানে \"এটা চেষ্টা করো।\" এর ভেতরে কোনো error হলে engine সাথে সাথে try এর বাকি অংশ ছেড়ে catch এ লাফ দেয়। Error না হলে catch একদম চলে না। যেভাবেই হোক, তারপর কোড স্বাভাবিকভাবে এগিয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সার্কাসের দড়াবাজির নিচের জালের মতো। দড়াবাজ পড়ে গেলে জাল ধরে নেয়, শো চলতে থাকে। না পড়লে জালের কোনো কাজই নেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-error-object",
+      "level": 3,
+      "text": "Error object"
+    },
+    {
+      "type": "paragraph",
+      "text": "catch (error) এর error একটা object, যার ভেতরে দরকারি তথ্য থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "try {\n  null.kichhu;\n} catch (error) {\n  console.log(error.name); // → TypeError\n  console.log(error.message); // → Cannot read properties of null (reading 'kichhu')\n  console.log(error.stack); // → পুরো ঠিকানা:  কোন file,  কোন লাইন\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "error এর তথ্য দরকার না হলে বন্ধনী বাদ দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "try {\n  JSON.parse(\"ভাঙা\");\n} catch {\n  console.log(\"পড়া গেল না\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-try-catch-সব-ধরতে-পারে-না",
+      "level": 3,
+      "text": "⚠ try...catch সব ধরতে পারে না"
+    },
+    {
+      "type": "code",
+      "code": "try {\n  let 1st = \"শুরু\" ;\n} catch {\n  console.log(\"ধরা পড়ল\");\n}\n// → SyntaxError, catch কাজ করেনি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩ এ দেখেছিলে, SyntaxError থাকলে engine file এর কোনো লাইনই চালায় না, চালানোর আগেই আটকে যায়। try নিজেও তো একটা লাইন, সেটাও চলেনি। try...catch শুধুচলার সময়ের error ধরে। (উপরের JSON.parse এর SyntaxError ধরা পড়েছিল, কারণ সেটা তোমার কোডের ভুল না, চলার সময় JSON পড়তে গিয়ে হয়েছে।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১১-৪-সবসময়-চলবে-finally",
+      "level": 2,
+      "text": "১১.৪ সবসময় চলবে: finally"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু কাজ সফল হোক বা ব্যর্থ, শেষে করতেই হয়। যেমন \"অপেক্ষা করুন...\" লেখাটা সরানো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"⏳ অপেক্ষা করুন...\" );\n\ntry {\n  const data = JSON.parse('{\"mot\": 960}');\n  console.log(\"মোট:\" , data.mot);\n} catch {\n  console.log(\"❌ সমস্যা হয়েছে\");\n} finally {\n  console.log(\"অপেক্ষার লেখা সরানো হলো\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "finally এর ভেতরের কোড সবসময় চলে, error হোক বা না হোক। অধ্যায় ৩২ এ server থেকে data আনার সময় loading spinner লুকাতে এটা প্রতিদিন লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১১-৫-নিজে-বিপদসংকেত-দেওয়া-throw",
+      "level": 2,
+      "text": "১১.৫ নিজে বিপদসংকেত দেওয়া: throw"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত error দিত engine। কিন্তু কিছু ভুল engine এর চোখে ভুল না, তোমার দোকানের নিয়মে ভুল। যেমন শূন্য বা ঋণাত্মক পরিমাণ। JavaScript এর কাছে -3 একটা একদম বৈধ সংখ্যা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন অবস্থায় তুমি নিজে error তৈরি করতে পারো:"
+    },
+    {
+      "type": "code",
+      "code": "const poriman = -3;\n\ntry {\n  if (poriman <= 0) {\n    throw new Error(\"পরিমাণ অন্তত ১ হতে হবে\");\n  }\n  console.log(\"অর্ডার নেওয়া হলো\" );\n} catch (error) {\n  console.log(\"❌\", error.message);\n}\n// → ❌ পরিমাণ অন্তত ১ হতে হবে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "throw মানে \"এখানে থামো, বিপদ!\" Engine এর তৈরি error যেমন কোড থামায়, throw ও ঠিক তেমন। কাছাকাছি কোনো catch থাকলে সেটা ধরবে, না থাকলে পুরো কোড থেমে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "new Error(\"...\") দিয়ে একটা error object বানানো হয়। new TypeError(...) , new RangeError(...) ও বানানো যায়, যদি ধরনটা মেলে। অধ্যায় ২২ এ class শিখে নিজের error জাতও বানাতে পারবে, যেমন PaymentError ।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "JavaScript যেকোনো কিছু throw করতে দেয়, এমনকি সাধারণ লেখা:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "throw \"শুধু লেখা\";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু তখন catch এর error.message বা error.stack থাকবে না, কারণ এটা error object না। সবসময় new Error(...) দিয়ে throw করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-কখন-try-catch-লাগবে-না",
+      "level": 3,
+      "text": "কখন try...catch লাগবে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুনরা try...catch শিখে সব কোড এর ভেতরে ঢুকিয়ে ফেলে। এটা ভুল। আরো খারাপ হলো খালি catch :"
+    },
+    {
+      "type": "code",
+      "code": "try {\n  // অনেক কোড\n} catch {\n  // কিছুই না 🙈\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা error কে লুকিয়ে ফেলে, ধরে না। কোড চুপচাপ ভুল কাজ করবে, আর তুমি কখনো জানবে না কেন। Error কে bug বানানোর নিশ্চিত উপায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "তোমার নিয়ন্ত্রণের বাইরের জিনিসে try...catch : server এর data, ব্যবহারকারীর দেওয়া file, JSON পড়া।",
+        "তোমার নিজের কোডের ভুলে try...catch না। সেগুলো ঠিক করো।",
+        "catch এ কিছু না কিছু করো: ব্যবহারকারীকে জানাও, অন্তত console.error দিয়ে লিখে রাখো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১১-৬-bug-খোঁজার-গোয়েন্দাগিরি",
+      "level": 2,
+      "text": "১১.৬ Bug খোঁজার গোয়েন্দাগিরি"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার আসল দক্ষতা, যেখানে কোনো error নেই কিন্তু ফলাফল ভুল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-ধাপ-১-সমস্যাটা-নিশ্চিতভাবে-ঘটাও",
+      "level": 3,
+      "text": "ধাপ ১: সমস্যাটা নিশ্চিতভাবে ঘটাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"মাঝে মাঝে NaN আসে\" দিয়ে কিছু খোঁজা যায় না। ঠিক কোন অবস্থায় আসে? কোন পণ্যে, কত পরিমাণে, কোন শহরে? যতক্ষণ না নিজে প্রতিবার সমস্যাটা ঘটাতে পারছ, ততক্ষণ কোড বদলাবে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ধাপ-২-console-log-দিয়ে-পায়ের-ছাপ-খোঁজো",
+      "level": 3,
+      "text": "ধাপ ২: console.log দিয়ে পায়ের ছাপ খোঁজো"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে সহজ আর সবচেয়ে বেশি ব্যবহৃত অস্ত্র। সন্দেহের জায়গায় জায়গায় মান দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "const dam = 450;\nlet poriman; //  কোথাও মান দেওয়া হয়নি\nconst delivery = 60;\n\nconsole.log(\"dam:\", dam, \"poriman:\", poriman);\n\nconst subtotal = dam * poriman;\nconsole.log(\"subtotal:\", subtotal);\n\nconst mot = subtotal + delivery;\nconsole.log(\"mot:\", mot);\ndam: 450 poriman: undefined\nsubtotal: NaN\nmot: NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক নজরে দেখা গেল, NaN শুরু হয়েছে subtotal এ, আর কারণ poriman এর undefined । অধ্যায় ৮ এর \"পচা আম\" কোথায় ঢুকেছে, সেটা খুঁজে পাওয়া গেল।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "নাম আলাদা করে না লিখে বাক্সটাকে { } এর ভেতরে দাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const mot = 960; console.log({ mot }); // → { mot: 960 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম আর মান দুটোই দেখা যায়, আর টাইপ করতেও কম। অনেকগুলো একসাথে: console.log({ dam, poriman, mot }) ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-ধাপ-৩-অর্ধেক-করে-খোঁজো",
+      "level": 3,
+      "text": "ধাপ ৩: অর্ধেক করে খোঁজো"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুইশো লাইনে প্রতিটা লাইনে console.log দেওয়ার দরকার নেই। মাঝখানে একটা দাও। সেখানে মান ঠিক থাকলে সমস্যা নিচের অর্ধেকে, ভুল থাকলে উপরের অর্ধেকে। তারপর সেই অর্ধেকের মাঝখানে। এভাবে প্রতিবার খোঁজার জায়গা অর্ধেক হয়। ২০০ লাইনে মাত্র ৭-৮ বারেই ঠিক লাইনে পৌঁছে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অভিধানে শব্দ খোঁজার মতো, প্রথম পাতা থেকে একটা একটা করে না, মাঝখানে খুলে দেখো শব্দটা আগে না পরে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-ধাপ-৪-হলুদ-হাঁসের-সাথে-কথা-বলো",
+      "level": 3,
+      "text": "ধাপ ৪: হলুদ হাঁসের সাথে কথা বলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুনতে হাস্যকর, কিন্তু সারা বিশ্বের programmer রা এটা করে। টেবিলে একটা খেলনা হাঁস (বা যেকোনো কিছু) রাখো, আর তাকে লাইন ধরে ধরে বোঝাও তোমার কোড কী করছে: \"এই লাইনে dam এ ৪৫০ রাখছি, এই লাইনে poriman দিয়ে গুণ করছি, poriman এ আছে... আরে, poriman এ তো কিছুই রাখিনি!\" মুখে জোরে বলতে গেলে মাথা এমন সব জিনিস খেয়াল করে, যা চোখ দিয়ে পড়ার সময় এড়িয়ে যায়। এর নাম rubber duck debugging।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-১১-৭-গোয়েন্দার-আসল-যন্ত্র-devtools-debugger",
+      "level": 2,
+      "text": "১১.৭ গোয়েন্দার আসল যন্ত্র: DevTools debugger"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log দিয়ে কাজ চলে, কিন্তু প্রতিবার লাইন যোগ করা, save করা, আবার চালানো, তারপর মুছে ফেলা। বড় কোডে এটা ক্লান্তিকর। Browser এর DevTools এ এর চেয়ে শক্তিশালী একটা যন্ত্র আছে: debugger, যা দিয়ে কোড যেকোনো লাইনে থামিয়ে ভেতরের সব কিছু দেখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-breakpoint-বসানো",
+      "level": 3,
+      "text": "Breakpoint বসানো"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তোমার page টা Live Server দিয়ে খোলো, F12 চাপো।",
+        "উপরে Sources tab এ যাও।",
+        "বাম পাশ থেকে তোমার script.js খোলো।",
+        "যে লাইনে থামাতে চাও, তার লাইন নম্বরের উপর ক্লিক করো। একটা নীল চিহ্ন আসবে। এটাই breakpoint।",
+        "Page reload করো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কোড ওই লাইনে এসে থেমে যাবে, যেন সময় জমে গেছে। এখন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ডান পাশের Scope অংশে সেই মুহূর্তের সব বাক্স আর তাদের মান দেখা যাবে",
+        "কোডের যেকোনো বাক্সের নামের উপর mouse রাখলে মান দেখাবে",
+        "নিচের Console এ সেই মুহূর্তের যেকোনো হিসাব চালিয়ে দেখা যাবে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-ধাপে-ধাপে-চালানো",
+      "level": 3,
+      "text": "ধাপে ধাপে চালানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "থেমে থাকা অবস্থায় উপরের বোতামগুলো দিয়ে এগোনো যায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "বোতাম Shortcut কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Resume F8 পরের breakpoint পর্যন্ত চালাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "Step over F10 পরের লাইনে যাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "Step into F11 এই লাইনে কোনো function থাকলে তার ভেতরে ঢোকো"
+    },
+    {
+      "type": "paragraph",
+      "text": "F10 চেপে চেপে এক লাইন করে এগোও, আর প্রতিটা ধাপে Scope এ দেখো কোন বাক্সের মান কীভাবে বদলাচ্ছে। Loop এর ভেতরে breakpoint দিলে প্রতিটা চক্কর আলাদা করে দেখতে পাবে। console.log দিয়ে যা পাঁচবার চালিয়ে বুঝতে হতো, এখানে একবারেই দেখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-কোড-থেকেই-থামানো-debugger",
+      "level": 3,
+      "text": "কোড থেকেই থামানো: debugger"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোডের ভেতরে এই শব্দটা লিখে দিলেও একই কাজ হয়:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nlet mot = 0;\nfor (let i = 1; i <= 3; i++) {\n  debugger; // DevTools  খোলা থাকলে প্রতি চক্করে এখানে থামবে\n  mot += i * 100;\n}",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "DevTools বন্ধ থাকলে debugger কিছুই করে না। কাজ শেষে অবশ্যই মুছে দেবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "Node এর কোডও একইভাবে debug করা যায়। VS Code এ file খুলে লাইন নম্বরের বাম পাশে ক্লিক করে লাল বিন্দু বসাও, তারপর F5 চেপে Node.js বেছে নাও। Browser এর মতোই থামবে, আর বাম পাশে সব বাক্সের মান দেখাবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-১১-৮-stack-trace-পড়া",
+      "level": 2,
+      "text": "১১.৮ Stack trace পড়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error এর সাথে প্রায়ই কয়েক লাইনের একটা তালিকা আসে:"
+    },
+    {
+      "type": "code",
+      "code": "TypeError: Cannot read properties of undefined (reading 'shohor')\n    at getDelivery (checkout.js:14:32)\n    at calculateTotal (checkout.js:27:20)\n    at checkout.js:40:1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটাকে বলে stack trace, error এর পায়ের ছাপের তালিকা। উপর থেকে নিচে পড়লে দেখবে error কোথায় ঘটেছে, আর সেখানে কীভাবে পৌঁছানো হয়েছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "error ঘটেছে getDelivery এর ভেতরে, checkout.js এর ১৪ নম্বর লাইনে",
+        "getDelivery কে ডেকেছে calculateTotal , ২৭ নম্বর লাইন থেকে",
+        "calculateTotal কে ডাকা হয়েছে ৪০ নম্বর লাইন থেকে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে getDelivery , calculateTotal হলো function এর নাম, পরের অধ্যায়ে শিখবে। এখন শুধু মনে রাখো: প্রথম লাইনটা তোমার নিজের file এর দিকে ইশারা করলে সেখান থেকে শুরু করো। Browser এর console এ file এর নামের উপর ক্লিক করলে সরাসরি সেই লাইনে নিয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় প্রজেক্টে stack trace এর উপরের দিকে প্রায়ই React বা অন্য library এর file দেখবে। সেগুলো পার হয়ে নিচে নামো, যতক্ষণ না তোমার নিজের কোনো file পাও। প্রায় সবসময় ভুলটা সেখানেই।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "সাধারণ JavaScript এ একটা error পুরো script থামিয়ে দেয়। Framework এ একটা ছোট component এর error কি পুরো app ভেঙে ফেলবে? এর জন্য প্রত্যেকের নিজস্ব জাল আছে।",
+        "React এ আছে Error Boundary: app এর কোনো অংশকে এর ভেতরে রাখলে, সেই অংশে error হলে শুধু ওই অংশের জায়গায় একটা বিকল্প বার্তা দেখায়, বাকি app চলতে থাকে। অনেকটা একটা বড় try...catch যা component কে ঘিরে রাখে।",
+        "Vue তে app.config.errorHandler দিয়ে পুরো app এর সব error এক জায়গায় ধরা যায়। Angular এ একই কাজ করে ErrorHandler ।",
+        "HTMX এ server থেকে error এলে (যেমন ৫০০ Internal Server Error) htmx:responseError নামে একটা ঘটনা ঘটে, যা শুনে ব্যবহারকারীকে বার্তা দেখানো যায়।",
+        "আর React ও Vue দুটোরই browser এর জন্য DevTools extension আছে। এগুলো এই অধ্যায়ের DevTools এর সাথে নতুন একটা tab যোগ করে, যেখানে প্রতিটা component আর তার data দেখা যায়। Framework শেখা শুরু করলে প্রথম দিনেই install করে নিও।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Error বার্তা না পড়ে কোড বদলানো। আগে পুরোটা পড়ো: ধরন, বার্তা, ঠিকানা।",
+        "Cannot read properties of undefined (reading 'x') এ x কে দোষী ভাবা। দোষী বিন্দুর বাম পাশের জিনিস।",
+        "খালি catch । Error লুকিয়ে bug বানায়।",
+        "নিজের কোডের ভুল try...catch দিয়ে ঢাকা। ভুলটা ঠিক করো।",
+        "SyntaxError try...catch দিয়ে ধরার আশা।",
+        "Error object ছাড়া throw । throw \"লেখা\" না, throw new Error(\"লেখা\") ।",
+        "সমস্যা নিশ্চিতভাবে না ঘটিয়েই সমাধান খোঁজা।",
+        "console.log আর debugger কোডে রেখে দেওয়া। কাজ শেষে পরিষ্কার করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Error হলো engine যা ধরে। Bug হলো কোড চলে কিন্তু ফল ভুল, যা বেশি বিপজ্জনক।",
+        "প্রধান error: SyntaxError , ReferenceError , TypeError , RangeError ।",
+        "try...catch চলার সময়ের error ধরে, কোড থামতে দেয় না। finally সবসময় চলে।",
+        "throw new Error(\"...\") দিয়ে নিজের নিয়ম ভাঙলে error তৈরি করা যায়।",
+        "try...catch শুধু নিয়ন্ত্রণের বাইরের জিনিসে। খালি catch কখনো না।",
+        "Bug খোঁজা: সমস্যা নিশ্চিত করো, console.log দিয়ে ছাপ খোঁজো, অর্ধেক করে এগোও, মুখে বলে দেখো।",
+        "DevTools এর breakpoint দিয়ে কোড থামিয়ে প্রতিটা ধাপ দেখা যায়।",
+        "Stack trace উপর থেকে পড়ো, প্রথম নিজের file থেকে শুরু করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-21-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের প্রতিটা কোড কোন error দেবে, আগে অনুমান করো, তারপর চালিয়ে দেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(naam);\nconst x = undefined;\nx.length;\nconst y = 10;\ny();\n(3.14).toFixed(150);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "try...catch দিয়ে এই তিনটা JSON লেখা পড়ার চেষ্টা করো। যেটা ঠিকঠাক পড়া যায় সেটার naam দেখাও, আর যেটা যায় না সেটার জন্য বার্তা দেখাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "'{\"naam\": \"রহিম\"}'\n\"{naam: 'করিম'}\"\n'{\"naam\": \"সালমা\",}'",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "(তিনটা আলাদা try...catch লিখতে হবে। অধ্যায় ১২ তে function শেখার পরে একটা দিয়েই হবে।)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা পরিমাণ যাচাই করো throw দিয়ে। poriman সংখ্যা না হলে একটা error, ১ এর কম হলে আরেকটা error, ১০ এর বেশি হলে তৃতীয় আরেকটা error, সবগুলোর আলাদা বার্তা। finally তে লেখো \"যাচাই শেষ\"।",
+        "অধ্যায় ১০ এর নামতার কোডটা browser এ চালাও। Loop এর ভেতরের লাইনে breakpoint বসাও, আর F8 চেপে চেপে প্রতিটা চক্করে Scope অংশে i এর মান বদলাতে দেখো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "এই কোডটা তিনটা পণ্যের দাম যোগ করে মোট দেখানোর কথা। পণ্য ১ এর দাম ৪৫০, পণ্য ২ এর ১২০, পণ্য ৩ এর ৮০। কোনো ছাড় নেই। সঠিক উত্তর: মোট: 650 টাকা ।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "let mot = 0;\nlet chhar;\n\nfor (let i = 1; i < 3; i++) {\n  let dam;\n  switch (i) {\n    case 1:\n      dam = \"450\";\n    case 2:\n      dam = 120;\n      break;\n    case 3:\n      dam = 80;\n      break;\n  }\n  mot += dam;\n}\n\nif (mot = 0) {\n  console.log(\"cart খালি\");\n}\n\nconst final = mot - chhar;\nconsole.log(`মোট: ${final} টাকা`);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "চালালে আসে: মোট: NaN টাকা । কোনো error নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে পাঁচটা আলাদা bug আছে, সবগুলো এই বইয়ের আগের কোনো না কোনো অধ্যায়ের ফাঁদ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কোনো bug খোঁজার আগে এই অধ্যায়ের পদ্ধতি মানবে। প্রথমে console.log({ ... }) দিয়ে loop এর প্রতিটা চক্করে i , dam আর mot দেখো। তারপর browser এ চালিয়ে একটা breakpoint দিয়ে একই জিনিস দেখো।",
+        "একবারে একটাই bug ঠিক করবে, তারপর আবার চালাবে। প্রতিবার output কী আসছে লিখে রাখো।",
+        "প্রতিটা bug এর জন্য লেখো: কোন লাইনে, কোন অধ্যায়ের কোন ফাঁদ, আর ঠিক করার পর output কী হলো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সতর্কবাণী: কোনো একটা bug ঠিক করার পর output আরো অদ্ভুত হয়ে যেতে পারে, NaN এর বদলে একটা লম্বা আজব সংখ্যা। ঘাবড়াবে না। এর মানে আগের bug টা আরেকটা bug কে ঢেকে রেখেছিল। বাস্তব জীবনেও প্রায়ই এমন হয়, আর এজন্যই একবারে একটা করে ঠিক করতে হয়।"
+    }
+  ]
+}

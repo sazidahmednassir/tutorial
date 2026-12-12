@@ -1,0 +1,420 @@
+{
+  "id": "ch-29",
+  "slug": "ch-29",
+  "partId": "part-8",
+  "label": "অধ্যায় ২৯",
+  "title": "ঘড়িঘরের রহস্য",
+  "pageStart": 300,
+  "pageEnd": 307,
+  "codeCount": 9,
+  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "prevSlug": "ch-28",
+  "nextSlug": "ch-30",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের কঠিন ধাঁধায় file পড়তে গিয়ে await নামে একটা অচেনা শব্দ দেখেছ। অধ্যায় ২৩ এ dynamic import এর সময়ও। বলেছিলাম, কিছু কাজে \"অপেক্ষা করতে হয়\"। এই পর্ব সেই অপেক্ষার রহস্য নিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু শুরুর আগে দুটো পরীক্ষা, যা তোমাকে বিভ্রান্ত করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরীক্ষা ১:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"১.  শুরু\" );\n\nsetTimeout(() => {\n  console.log(\"৩. timeout\");\n}, 0);\n\nconsole.log(\"২.  শেষ\" );",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout কে বলেছি ০ millisecond পরে চালাতে, মানে সাথে সাথে। তাহলে ক্রম হওয়া উচিত ১, ৩, ২। কিন্তু চালালে:"
+    },
+    {
+      "type": "code",
+      "code": "১.\n২.  শুরুশেষ\n৩. timeout",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শূন্য সময়ের অপেক্ষাও নিচের লাইনের পরে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরীক্ষা ২: browser এ একটা page বানাও, একটা button আর একটা <input> সহ। Button এ এই কোড:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nbutton.addEventListener(\"click\", () => {\n  const shuru = Date.now();\n  while (Date.now() - shuru < 5000) {\n    // ৫ সেকেন্ড শুধু ঘুরতে থাকো\n  }\n  console.log(\"শেষ!\" );\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Button চাপো, তারপর সাথে সাথে input এ কিছু লেখার চেষ্টা করো। লেখা যাবে না। অন্য button চাপা যাবে না। Scroll হবে না। এমনকি button এর চেহারাও \"চাপা\" অবস্থায় আটকে থাকবে। পুরো page পাঁচ সেকেন্ডের জন্য জমে পাথর। তারপর হঠাৎ সব একসাথে জেগে ওঠে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো রহস্যের উত্তর একটাই জায়গায়: JavaScript এর শহরের কেন্দ্রে বসে থাকা একটা ঘড়িঘর।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৯-১-শহরে-একজনই-কেরানি",
+      "level": 2,
+      "text": "২৯.১ শহরে একজনই কেরানি"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১ এ বলেছিলাম, JavaScript single-threaded: একসাথে একটাই কাজ করে। আর প্রশ্ন রেখেছিলাম, তাহলে একই সাথে গান বাজানো, data আনা আর button চাপা সামলায় কীভাবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা পুরনো সরকারি অফিসের কথা ভাবো, যেখানে মাত্র একজন কেরানি । সে একবারে একটা ফাইলেই কাজ করতে পারে। একটা ফাইল শেষ না করে পরেরটায় হাত দেয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটাই JavaScript engine। তার টেবিলের ফাইলগুলোর স্তূপ হলো অধ্যায় ১৫ এর call stack। একটা function ডাকলে একটা ফাইল স্তূপে ওঠে, শেষ হলে নামে। যতক্ষণ স্তূপে কিছু আছে, কেরানি ব্যস্ত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরীক্ষা ২ এর রহস্য এখানেই। while loop টা একটা ফাইল যা পাঁচ সেকেন্ড ধরে শেষ হয় না। কেরানি পাঁচ সেকেন্ড সেটা নিয়েই ব্যস্ত। এই সময়ে তুমি input এ লিখলে, সেই খবরও কাউকে না কাউকে সামলাতে হবে, আর সামলানোর মানুষ তো একজনই। Screen নতুন করে আঁকার কাজটাও (button এর চেহারা বদলানো) সেই একই কেরানির। সবাই লাইনে দাঁড়িয়ে অপেক্ষা করছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একে বলে blocking, কেরানিকে আটকে রাখা। আর web এর সবচেয়ে বড় পাপগুলোর একটা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২৯-২-অফিসের-বাকি-কর্মচারীরা",
+      "level": 2,
+      "text": "২৯.২ অফিসের বাকি কর্মচারীরা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু তাহলে setTimeout(..., 2000) কীভাবে কাজ করে? কেরানি যদি দুই সেকেন্ড বসে অপেক্ষা করে, তাহলে তো page দুই সেকেন্ড জমে থাকার কথা। অথচ থাকে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ অফিসে কেরানি একজন হলেও, অফিসটা একা না। Browser (বা Node) কেরানিকে অনেক সাহায্যকারী দিয়েছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একজন ঘড়িওয়ালা, যে timer এর হিসাব রাখে",
+        "একজন ডাকপিয়ন, যে internet থেকে data আনে (অধ্যায় ৩৩)",
+        "একজন দারোয়ান, যে click, key চাপা, scroll এর খবর নেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এরা কেউ JavaScript চালাতে পারে না, শুধু অপেক্ষা আর খবর আনার কাজ করে। আর এরা কেরানির সাথে একই সময়ে, আলাদাভাবে কাজ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout(kaj, 2000) লিখলে যা ঘটে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কেরানি ঘড়িওয়ালাকে বলে, \"দুই সেকেন্ড পরে এই kaj টা আমাকে মনে করিয়ে দিও।\" তারপর সাথে সাথে নিজের পরের কাজে চলে যায়। এক মুহূর্তও অপেক্ষা করে না।",
+        "ঘড়িওয়ালা নিজের মতো দুই সেকেন্ড গোনে।",
+        "দুই সেকেন্ড পরে ঘড়িওয়ালা kaj টা সরাসরি কেরানির হাতে দেয় না (কেরানি তো অন্য কাজে ব্যস্ত থাকতে পারে)। সে kaj কে একটা অপেক্ষার সারিতে দাঁড় করিয়ে দেয়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সেই সারির নাম task queue।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৯-৩-ঘড়িঘর-event-loop",
+      "level": 2,
+      "text": "২৯.৩ ঘড়িঘর: event loop"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার সেই ঘড়িঘর, যে পুরো ব্যবস্থা চালায়। এর নিয়ম একটাই, আর খুব সরল:"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেরানির টেবিল (call stack) পুরো খালি হলে, সারির প্রথম কাজটা তার টেবিলে তুলে দাও। তারপর আবার দেখো। চিরকাল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই চিরকাল ঘুরতে থাকা পাহারাদারের নাম event loop।"
+    },
+    {
+      "type": "code",
+      "code": "    ┌──────────────────────┐\n    │ Call Stack │ ←  কেরানির টেবিল (একবারে একটা)\n    │ (এখন যা চলছে) │\n    └──────────┬───────────┘\n               │ খালি হলে?\n               ▼\n       ╔═══════════════╗\n       ║ Event Loop ║ ← ঘড়িঘর\n       ╚═══════╤═══════╝\n               │ সারির প্রথমটা নাও\n               ▼\n    ┌──────────────────────┐\n    │ Task Queue │ ← অপেক্ষার সারি\n    │ [timer] [click] ... │\n    └──────────▲───────────┘\n               │ সময় হলে বা ঘটনা ঘটলে\n    ┌──────────┴───────────┐\n    │ ঘড়িওয়ালা, দারোয়ান, │ ← browser এর সাহায্যকারীরা\n    │ ডাকপিয়ন... │\n    └──────────────────────┘",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার পরীক্ষা ১ এর রহস্য খোলো, ধাপে ধাপে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "console.log(\"১. শুরু\") চলল।",
+        "setTimeout(..., 0) : কেরানি কাজটা ঘড়িওয়ালাকে দিল। ঘড়িওয়ালা শূন্য সেকেন্ড গুনে সাথে সাথে কাজটা সারিতে দাঁড় করাল।",
+        "কেরানি থামেনি, পরের লাইন: console.log(\"২. শেষ\") চলল।",
+        "পুরো file শেষ। টেবিল খালি।",
+        "এবার ঘড়িঘর দেখল টেবিল খালি, সারিতে একটা কাজ আছে। তুলে দিল। \"৩. timeout\" ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout(fn, 0) মানে \"এখনই চালাও\" না। মানে \"যত দ্রুত সম্ভব, কিন্তু এখন যা চলছে তা শেষ হওয়ার পরে। \" সারিতে দাঁড়াতেই হয়, আর সারি এগোয় শুধু টেবিল খালি হলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-সময়-একটা-প্রতিশ্রুতি-না-সর্বনিম্ন-সীমা",
+      "level": 3,
+      "text": "সময় একটা প্রতিশ্রুতি না, সর্বনিম্ন সীমা"
+    },
+    {
+      "type": "code",
+      "code": "const shuru = Date.now();\n\nsetTimeout(() => {\n  console.log(`চেয়েছিলাম 100ms,  পেলাম ${Date.now() - shuru}ms`);\n}, 100);\n\n// ২০০ms ধরে কেরানিকে আটকে রাখো\nwhile (Date.now() - shuru < 200) {}\nচেয়েছিলাম 100ms,  পেলাম 200ms",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘড়িওয়ালা ঠিক ১০০ms এ কাজটা সারিতে দিয়েছিল। কিন্তু কেরানি তখন while নিয়ে ব্যস্ত। ঘড়িঘর তাকে বিরক্ত করে না, টেবিল খালি হওয়ার অপেক্ষা করে। তাই setTimeout এর সময় মানে \"অন্তত এতক্ষণ পরে\", ঠিক এতক্ষণ পরে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এজন্যই setInterval দিয়ে বানানো ঘড়ি সময়ের সাথে একটু একটু পিছিয়ে পড়ে। নির্ভুল সময় দরকার হলে প্রতিবার Date.now() দিয়ে আসল সময় মেপে নিতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২৯-৪-vip-সারি-microtask",
+      "level": 2,
+      "text": "২৯.৪ VIP সারি: microtask"
+    },
+    {
+      "type": "paragraph",
+      "text": "সারি আসলে দুটো। দ্বিতীয়টা VIP সারি, যার নাম microtask queue। এর নিয়ম:"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা কাজ শেষ হওয়ার পরে, সাধারণ সারির পরের কাজে যাওয়ার আগে, VIP সারির সব কাজ শেষ করতে হবে। একদম খালি না হওয়া পর্যন্ত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "VIP সারিতে কারা দাঁড়ায়? প্রধানত Promise এর কাজ (অধ্যায় ৩১), আর queueMicrotask দিয়ে দেওয়া কাজ।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"১.  শুরু\" );\n\nsetTimeout(() => console.log(\"৪. timeout\"), 0);\n\nPromise.resolve().then(() => console.log(\"৩. promise\"));\n\nconsole.log(\"২.  শেষ\" );\n১.\n২.  শুরুশেষ\n৩. promise\n৪. timeout",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout আগে লেখা, তবুও promise আগে চলল। কারণ file শেষ হওয়ার পরে ঘড়িঘর আগে VIP সারি খালি করে, তারপর সাধারণ সারি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো ক্রমটা মনে রাখো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এখন যা চলছে (টেবিলের কাজ) শেষ করো",
+        "সব microtask শেষ করো (VIP সারি পুরো খালি)",
+        "দরকার হলে screen আঁকো",
+        "একটা task সাধারণ সারি থেকে নাও",
+        "আবার ধাপ ১ থেকে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৩ টা খেয়াল করো। Browser screen আঁকে শুধু কাজের ফাঁকে ফাঁকে। কোনো কাজ চলার মাঝখানে কখনো আঁকে না। পরীক্ষা ২ এ button এর চেহারা আটকে ছিল কারণ কাজটা শেষই হচ্ছিল না, আর আঁকার পালা আসছিল না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "VIP সারির নিয়ম \"একদম খালি না হওয়া পর্যন্ত\"। একটা microtask যদি আরেকটা microtask যোগ করে, সেটাও এই পালাতেই চলবে। আর যদি অসীমভাবে যোগ করতেই থাকে? সাধারণ সারি আর screen আঁকার পালা কখনো আসবে না। Page জমে যাবে, ঠিক while loop এর মতো, শুধু আরো লুকিয়ে। Promise এর অসীম শিকল দিয়ে এমন ঘটতে পারে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৯-৫-কেরানিকে-আটকে-রেখো-না",
+      "level": 2,
+      "text": "২৯.৫ কেরানিকে আটকে রেখো না"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন তুমি web এর গতির সবচেয়ে গুরুত্বপূর্ণ নিয়ম বুঝতে পারবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো একটা কাজ যেন অনেকক্ষণ ধরে কেরানিকে আটকে না রাখে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Screen সুন্দর আর মসৃণ দেখাতে browser প্রতি সেকেন্ডে প্রায় ৬০ বার আঁকতে চায়, মানে প্রতি ১৬ millisecond এ একবার। কোনো কাজ ৫০ms এর বেশি নিলে ব্যবহারকারী টের পেতে শুরু করে: animation ঝাঁকুনি দেয়, click এ দেরিতে সাড়া আসে। Chrome এর DevTools এমন কাজকে \"long task\" বলে লাল দাগ দিয়ে দেখায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে সত্যিই ভারী কাজ থাকলে (ধরো ১০ লাখ পণ্যের হিসাব)?"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপায় ১: টুকরো করো। কাজটা ছোট ছোট ভাগে ভাঙো, আর প্রতি ভাগের পরে setTimeout দিয়ে পরের ভাগটা সারিতে পাঠাও। ফাঁকে ফাঁকে ঘড়িঘর অন্য কাজ (click, screen আঁকা) সারতে পারবে:"
+    },
+    {
+      "type": "code",
+      "code": "function tukroTukroKoro(tolika, kaj, tukroAkar = 1000) {\n  let i = 0;\n\n  function porerTukro() {\n    const shesh = Math.min(i + tukroAkar, tolika.length);\n    for (; i < shesh; i++) {\n      kaj(tolika[i]);\n    }\n    if (i < tolika.length) {\n      setTimeout(porerTukro, 0); // বাকিটা সারিতে পাঠাও,  কেরানিকে একটু শ্বাস নিতে দাও\n    }\n  }\n\n  porerTukro();\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোট কাজ একই, কিন্তু কেরানি প্রতি হাজারটার পরে ফাইল নামিয়ে রাখে, দেখে সারিতে কেউ অপেক্ষা করছে কিনা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপায় ২: আরেকজন কেরানি ভাড়া করো। Browser এ Web Worker নামে একটা ব্যবস্থা আছে, যা আলাদা একটা thread এ JavaScript চালায়, সত্যিকারের দ্বিতীয় কেরানি। কিন্তু সে তোমার page এর DOM ছুঁতে পারে না, শুধু বার্তা আদান-প্রদান করে। ছবি প্রসেস করা, বড় data এর হিসাব, এমন কাজে ব্যবহার হয়। এই বইয়ে বিস্তারিত যাব না, নামটা মনে রাখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৯-৬-node-এর-ঘড়িঘর",
+      "level": 2,
+      "text": "২৯.৬ Node এর ঘড়িঘর"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এও একই ধারণা: একজন কেরানি, সাহায্যকারী কর্মচারী (Node এ এদের দলের নাম libuv), সারি, আর event loop। File পড়া, database এর সাথে কথা বলা, network, সব কাজ কর্মচারীদের দিয়ে করানো হয়, কেরানি আটকে থাকে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এজন্যই Node একটা মাত্র thread দিয়েই হাজারো ব্যবহারকারীর request সামলাতে পারে। একজন ব্যবহারকারীর জন্য database থেকে data আসার অপেক্ষায় কেরানি বসে থাকে না, অন্যজনের কাজ ধরে। ২০০৯ সালে Ryan Dahl এর মূল বুদ্ধিটাই ছিল এটা (অধ্যায় ১)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এ process.nextTick নামে আরেকটা ব্যবস্থা আছে, যা VIP সারিরও আগে চলে। শুধু চিনে রাখো।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "Vue তে একটা function আছে যার নাম সরাসরি এই অধ্যায় থেকে নেওয়া: nextTick ।",
+        "```js count.value++; console.log(el.textContent); // এখনো পুরনো সংখ্যা!",
+        "await nextTick(); console.log(el.textContent); // এবার নতুন ```",
+        "Vue state বদলালে সাথে সাথে DOM বদলায় না। সে বদলগুলো জমিয়ে রাখে, আর একটা microtask এ সব একসাথে প্রয়োগ করে। দশবার state বদলালে DOM বদলায় একবার। nextTick মানে \"সেই microtask শেষ হওয়া পর্যন্ত অপেক্ষা করো।\"",
+        "React ও একই কাজ করে, নাম batching। একটা click handler এর ভেতরে তিনবার setState ডাকলে React একবারই আঁকে। আর useEffect এর কাজ চলে screen আঁকার পরে, যাতে আঁকা আটকে না যায়, ঠিক ২৯.৪ এর ধাপ ৩ এর পরে।",
+        "Angular এর পুরনো ব্যবস্থা zone.js আরো সাহসী কাজ করত: সে setTimeout , promise, event সব কিছুকে মুড়ে দিত, যাতে জানতে পারে কখন কোনো async কাজ শেষ হলো, আর তখন screen আপডেট করত। নতুন Angular এ signal আসার পর zone.js এর দরকার কমে আসছে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "setTimeout(fn, 0) কে \"এখনই\" ভাবা। এটা \"বর্তমান কাজ শেষ হওয়ার পরে\"।",
+        "setTimeout এর সময়কে নির্ভুল ভাবা। এটা সর্বনিম্ন সীমা।",
+        "Browser এ দীর্ঘ loop বা হিসাব। Page জমে যায়। টুকরো করো বা Worker ব্যবহার করো।",
+        "Busy-wait দিয়ে অপেক্ষা করা ( while (Date.now() < ...) )। কখনো না। setTimeout ব্যবহার করো।",
+        "Promise আর timeout এর ক্রম গুলিয়ে ফেলা। Microtask সবসময় আগে।",
+        "অসীম microtask। Page জমে যায়, কারণ সাধারণ সারি আর আঁকার পালা আসে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "JavaScript এ একজনই কেরানি (single thread)। একবারে একটা কাজ, call stack এ।",
+        "অপেক্ষার কাজ (timer, network, event) করে browser বা Node এর সাহায্যকারীরা, আলাদাভাবে।",
+        "কাজ শেষ হলে সাহায্যকারীরা callback টা সারিতে (task queue) দাঁড় করায়।",
+        "Event loop: টেবিল খালি হলে সারি থেকে পরের কাজ তোলে।",
+        "Microtask (promise) এর VIP সারি সাধারণ সারির আগে, আর পুরো খালি না হওয়া পর্যন্ত চলে।",
+        "ক্রম: এখনকার কাজ → সব microtask → screen আঁকা → একটা task → আবার।",
+        "Browser screen আঁকে শুধু কাজের ফাঁকে। দীর্ঘ কাজ মানে জমে থাকা page।",
+        "setTimeout এর সময় সর্বনিম্ন সীমা, প্রতিশ্রুতি না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চালানোর আগে লেখো কোন ক্রমে দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"ক\");\nsetTimeout(() => console.log(\"খ\"), 10);\nsetTimeout(() => console.log(\"গ\"), 0);\nPromise.resolve().then(() => console.log(\"ঘ\"));\nconsole.log(\"ঙ\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায়ের শুরুর পরীক্ষা ২ টা browser এ করো। তারপর F12 → Performance tab খুলে record চাপো, button চাপো, record থামাও। লাল দাগওয়ালা \"long task\" টা খুঁজে বের করো।",
+        "১ থেকে ৫ কোটি পর্যন্ত যোগফল বের করার একটা loop লেখো, আর একটা button দাও যা চাপলে loop চলে। পাশে একটা CSS animation রাখো (যেমন ঘুরতে থাকা একটা বৃত্ত)। Button চাপলে animation থেমে যায় কিনা দেখো। তারপর ২৯.৫ এর tukroTukroKoro দিয়ে একই হিসাব করো, আর একটা progress দেখাও (কত % শেষ)। এবার animation চলতে থাকে?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "এই কোডটা চালানোর আগে খাতায় লেখো আটটা অক্ষর কোন ক্রমে দেখাবে। তারপর প্রতিটা অক্ষর কোন ধাপে (টেবিল, VIP সারি, সাধারণ সারি) চলল, সেটা ২৯.৪ এর পাঁচ ধাপের ভাষায় ব্যাখ্যা করো। শেষে চালিয়ে মেলাও।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"A\");\n\nsetTimeout(() => console.log(\"B\"), 0);\n\nPromise.resolve().then(() => {\n  console.log(\"C\");\n  setTimeout(() => console.log(\"D\"), 0);\n  Promise.resolve().then(() => console.log(\"E\"));\n});\n\nnew Promise((resolve) => {\n  console.log(\"F\");\n  resolve();\n}).then(() => console.log(\"G\"));\n\nconsole.log(\"H\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিশেষ নজর দাও:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "F: new Promise এর ভেতরের function কখন চলে? সাথে সাথে, নাকি সারিতে গিয়ে? (অধ্যায় ৩১ এ এর উত্তর আনুষ্ঠানিকভাবে পাবে, কিন্তু এখনই অনুমান করো।)",
+        "E: একটা microtask এর ভেতর থেকে যোগ হওয়া আরেকটা microtask, সে কি G এর আগে না পরে? B এর আগে না পরে?",
+        "D: একটা microtask এর ভেতর থেকে যোগ হওয়া timer, সে কি B এর আগে চলবে? কেন না?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো ব্যাপারটা একটা ছবিতে আঁকো: প্রতিটা ধাপের পরে টেবিল, VIP সারি আর সাধারণ সারিতে কী কী আছে। এই ছবি আঁকতে পারলে তুমি JavaScript এর async এর সবচেয়ে কঠিন অংশটা পার হয়ে গেলে।"
+    }
+  ]
+}

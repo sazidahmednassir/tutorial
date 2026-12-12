@@ -1,0 +1,746 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-3",
+  "label": "অধ্যায় ৯",
+  "title": "মোড়ে মোড়ে সিদ্ধান্ত",
+  "pageStart": 80,
+  "pageEnd": 91,
+  "codeCount": 36,
+  "partTitle": "শহরের রাস্তা",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানের delivery charge এর নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঢাকার ভেতরে ৬০ টাকা",
+        "ঢাকার বাইরে ১২০ টাকা",
+        "১০০০ টাকার বেশি অর্ডারে delivery ফ্রি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমাদের সব কোড একটা সোজা রাস্তার মতো। উপর থেকে নিচে প্রতিটা লাইন চলে, একটার পর একটা। কোনো মোড় নেই, কোনো বিকল্প নেই।"
+    },
+    {
+      "type": "code",
+      "code": "const mot = 1200;\nconst shohor = \"খুলনা\";\nconst delivery = 60; // সবার জন্য ৬০? ভুল!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু আসল জীবনে সব কাস্টমার এক না। কারো জন্য ৬০, কারো জন্য ১২০, কারো জন্য ফ্রি। কোডকে পরিস্থিতি দেখে সিদ্ধান্ত নিতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের রাস্তায় মোড় আসে। মোড়ে দাঁড়িয়ে দেখতে হয়, \"ঢাকার দিকে যাব, নাকি খুলনার দিকে?\" এই অধ্যায়ে আমরা কোডের রাস্তায় মোড় বানানো শিখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯-১-প্রশ্ন-করা-তুলনার-চিহ্ন",
+      "level": 2,
+      "text": "৯.১ প্রশ্ন করা: তুলনার চিহ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "সিদ্ধান্ত নিতে হলে আগে প্রশ্ন করতে হয়। \"অর্ডার কি ১০০০ এর বেশি?\" \"শহর কি ঢাকা?\" প্রতিটা প্রশ্নের উত্তর হয় true অথবা false :"
+    },
+    {
+      "type": "paragraph",
+      "text": "চিহ্ন প্রশ্ন উদাহরণ ফল"
+    },
+    {
+      "type": "paragraph",
+      "text": "> বড়? 1200 > 1000 true"
+    },
+    {
+      "type": "paragraph",
+      "text": "< ছোট? 1200 < 1000 false"
+    },
+    {
+      "type": "paragraph",
+      "text": ">= বড় বা সমান? 1000 >= 1000 true"
+    },
+    {
+      "type": "paragraph",
+      "text": "<= ছোট বা সমান? 999 <= 1000 true"
+    },
+    {
+      "type": "paragraph",
+      "text": "=== সমান? \"ঢাকা\" === \"ঢাকা\" true"
+    },
+    {
+      "type": "paragraph",
+      "text": "!== অসমান? \"খুলনা\" !== \"ঢাকা\" true"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬ এর নিয়ম মনে রাখো: সমতার জন্য সবসময় === আর !== , কখনো == ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯-২-প্রথম-মোড়-if",
+      "level": 2,
+      "text": "৯.২ প্রথম মোড়: if"
+    },
+    {
+      "type": "code",
+      "code": "const mot = 1200;\n\nif (mot > 1000) {\n  console.log(\"অভিনন্দন! delivery ফ্রি 🎉\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বন্ধনীর ভেতরের প্রশ্নের উত্তর true হলে { } এর ভেতরের কোড চলবে। false হলে পুরো block টা লাফিয়ে পার হয়ে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বন্ধনীর ভেতরে যেকোনো মান বসানো যায়, শুধু true / false না। JavaScript তখন অধ্যায় ৬ এর truthy/falsy নিয়মে বিচার করে:"
+    },
+    {
+      "type": "code",
+      "code": "const couponCode = \"\";\n\nif (couponCode) {\n  console.log(\"coupon প্রয়োগ হচ্ছে...\");\n}\n// কিছুই দেখাবে না, কারণ \"\" falsy",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-দুই-রাস্তা-if-else",
+      "level": 3,
+      "text": "দুই রাস্তা: if...else"
+    },
+    {
+      "type": "code",
+      "code": "const shohor = \"খুলনা\";\nlet delivery;\n\nif (shohor === \"ঢাকা\") {\n  delivery = 60;\n} else {\n  delivery = 120;\n}\n\nconsole.log(\"delivery:\", delivery); // → delivery: 120",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রশ্নের উত্তর সত্য হলে প্রথম রাস্তা, মিথ্যা হলে দ্বিতীয় রাস্তা। দুটো একসাথে কখনো চলবে না, আর কোনো একটা অবশ্যই চলবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো, delivery বাক্সটা let দিয়ে if এর বাইরে বানিয়েছি। ভেতরে বানালে অধ্যায় ৪ এর নিয়মে block এর বাইরে থেকে পাওয়া যেত না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-অনেক-রাস্তা-else-if",
+      "level": 3,
+      "text": "অনেক রাস্তা: else if"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার পুরো নিয়মটা:"
+    },
+    {
+      "type": "code",
+      "code": "const mot = 800;\nconst shohor = \"খুলনা\";\nlet delivery;\n\nif (mot > 1000) {\n  delivery = 0;\n} else if (shohor === \"ঢাকা\") {\n  delivery = 60;\n} else {\n  delivery = 120;\n}\n\nconsole.log(\"delivery:\", delivery); // → delivery: 120",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine উপর থেকে একটা একটা প্রশ্ন করতে থাকে। যেটার উত্তর প্রথম true পায়, সেই রাস্তায় ঢোকে, বাকি সব প্রশ্ন আর করেই না। কোনোটাই সত্য না হলে শেষের else ।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ ক্রমের ফাঁদ"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের সবচেয়ে সাধারণ ভুল। ধরো অর্ডারের পরিমাণ অনুযায়ী ছাড়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "৫০০০ এর বেশি: ২০% ছাড়",
+        "২০০০ এর বেশি: ১০% ছাড়",
+        "১০০০ এর বেশি: ৫% ছাড়"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const mot = 6000;\nlet chhar;\n\nif (mot > 1000) {\n  chhar = 5;\n} else if (mot > 2000) {\n  chhar = 10;\n} else if (mot > 5000) {\n  chhar = 20;\n}\n\nconsole.log(chhar); // → 5 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "৬০০০ টাকার কাস্টমার ২০% পাওয়ার কথা, পেল ৫%। কারণ প্রথম প্রশ্নটাই ছিল \"১০০০ এর বেশি?\", আর ৬০০০ তো ১০০০ এর বেশি। Engine সেখানেই থেমে গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: সবচেয়ে কঠিন শর্ত আগে।"
+    },
+    {
+      "type": "code",
+      "code": "if (mot > 5000) {\n  chhar = 20;\n} else if (mot > 2000) {\n  chhar = 10;\n} else if (mot > 1000) {\n  chhar = 5;\n} else {\n  chhar = 0;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৯-৩-প্রশ্ন-জোড়া-লাগানো",
+      "level": 2,
+      "text": "৯.৩ প্রশ্ন জোড়া লাগানো: && , || , !"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক সময় একটা প্রশ্ন যথেষ্ট না। \"ঢাকার ভেতরে এবং ৫০০ টাকার বেশি হলে একদিনে delivery।\" এর জন্য আছে তিনটা logical operator।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-এবং-দুটোই-সত্য-হতে-হবে",
+      "level": 3,
+      "text": "&& (এবং): দুটোই সত্য হতে হবে"
+    },
+    {
+      "type": "code",
+      "code": "const shohor = \"ঢাকা\";\nconst mot = 700;\n\nif (shohor === \"ঢাকা\" && mot > 500) {\n  console.log(\"আজই delivery! 🚀\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-অথবা-যেকোনো-একটা-সত্য-হলেই-চলবে",
+      "level": 3,
+      "text": "|| (অথবা): যেকোনো একটা সত্য হলেই চলবে"
+    },
+    {
+      "type": "code",
+      "code": "const din = \"শুক্রবার\" ;\n\nif (din === \"শুক্রবার\" || din === \"শনিবার\") {\n  console.log(\"সাপ্তাহিক ছুটি, delivery বন্ধ\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-না-উল্টে-দাও",
+      "level": 3,
+      "text": "! (না): উল্টে দাও"
+    },
+    {
+      "type": "code",
+      "code": "const isPaid = false;\n\nif (!isPaid) {\n  console.log(\"আগে payment করুন\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "!isPaid পড়ো \"payment হয়নি?\""
+    },
+    {
+      "type": "paragraph",
+      "text": "সংক্ষেপে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফল true হয় যখন"
+    },
+    {
+      "type": "paragraph",
+      "text": "a && b a আর b দুটোই truthy"
+    },
+    {
+      "type": "paragraph",
+      "text": "a \\|\\| b অন্তত একটা truthy"
+    },
+    {
+      "type": "paragraph",
+      "text": "!a a falsy"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "গণিতের মতো লেখা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "গণিতে লেখা হয় ১৮ < বয়স < ৬০। JavaScript এ এভাবে লিখলে:"
+    },
+    {
+      "type": "code",
+      "code": "const boyosh = 70;\nconsole.log(18 < boyosh < 60); // → true 😵",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "৭০ বছর তো ৬০ এর বেশি! কী হলো? Engine বাম থেকে এক ধাপ করে হিসাব করে: 18 < 70 হলো true । তারপর true < 60 , অধ্যায় ৬ এর নিয়মে true হয়ে যায় 1 , আর 1 < 60 সত্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সঠিক উপায়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(boyosh > 18 && boyosh < 60); // → false ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৯-৪-short-circuit-যেখানে-দরকার-সেখানেই-থামো",
+      "level": 2,
+      "text": "৯.৪ Short-circuit: যেখানে দরকার সেখানেই থামো"
+    },
+    {
+      "type": "paragraph",
+      "text": "&& আর || এর একটা গোপন স্বভাব আছে, যা অধ্যায় ৬ এর React bug এর রহস্য খুলে দেবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "&& বাম থেকে দেখতে থাকে। কোনো falsy মান পেলেই সেখানে থামে, আর সেই মানটাই ফেরত দেয়। সব truthy হলে শেষেরটা ফেরত দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(true && \"হঁ্যা\"); // → হঁ্যা\nconsole.log(0 && \"কিছু\"); // → 0\nconsole.log(\"ক\" && \"খ\" && \"গ\"); // → গ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "|| উল্টো। প্রথম truthy মান পেলেই থামে আর সেটা ফেরত দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"\" || \"অতিথি\"); // → অতিথি\nconsole.log(\"রহিম\" || \"অতিথি\"); // → রহিম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখলে? এরা সবসময় true / false ফেরত দেয় না, আসল মানটাই দেয়। এজন্যই cartItems.length && <CartList /> এ cart খালি থাকলে 0 ফেরত আসত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই স্বভাবকে বলে short-circuit: উত্তর জানা হয়ে গেলে বাকিটা দেখার দরকার নেই। && এ প্রথমটা মিথ্যা হলেই পুরোটা মিথ্যা, || এ প্রথমটা সত্য হলেই পুরোটা সত্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-ডিফল্ট-মান-আর",
+      "level": 3,
+      "text": "ডিফল্ট মান: || আর ??"
+    },
+    {
+      "type": "paragraph",
+      "text": "|| এর এই স্বভাব দিয়ে ডিফল্ট মান দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"\"; // কাস্টমার নাম দেয়নি\nconst dekhanoNaam = naam || \"অতিথি\";\nconsole.log(`স্বাগতম, ${dekhanoNaam}!`); // → স্বাগতম, অতিথি!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা বড় ফাঁদ:"
+    },
+    {
+      "type": "code",
+      "code": "const stock = 0; // স্টক শেষ\nconst dekhanoStock = stock || 10;\nconsole.log(dekhanoStock); // → 10 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্টক শূন্য, কিন্তু দেখাচ্ছে ১০! কারণ 0 falsy, তাই || সেটা বাদ দিয়ে ডিফল্ট নিয়েছে। কাস্টমার অর্ডার দেবে এমন পণ্যের, যা আসলে নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর জন্য আছে ?? (nullish coalescing)। এটা শুধু null আর undefined কে \"খালি\" ধরে, 0 বা \"\" কে না:"
+    },
+    {
+      "type": "code",
+      "code": "const stock = 0;\nconsole.log(stock ?? 10); // → 0 ✅\n\nlet dam;\nconsole.log(dam ?? \"দাম জানা নেই\" ); // → দাম জানা নেই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "মান আদৌ দেওয়া হয়নি এমন অবস্থায় ডিফল্ট চাইলে: ??",
+        "যেকোনো falsy মানে (খালি লেখা সহ) ডিফল্ট চাইলে: ||"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যার ক্ষেত্রে প্রায় সবসময় ?? ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-৯-৫-সাবধানে-দরজা-খোলা",
+      "level": 2,
+      "text": "৯.৫ সাবধানে দরজা খোলা: ?."
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮ তে object বিস্তারিত শিখবে, কিন্তু একটা জিনিস এখনই জেনে রাখো, কারণ এটা সিদ্ধান্তেরই অংশ।"
+    },
+    {
+      "type": "code",
+      "code": "const customer = { naam: \"রহিম\" };\n\nconsole.log(customer.thikana.shohor);\n// → TypeError: Cannot read properties of undefined (reading 'shohor')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Customer এর ঠিকানাই নেই ( undefined ), আর আমরা সেই না-থাকা ঠিকানার শহর খুঁজছি। যে বাড়ি নেই, তার দরজা খুলতে গেলে তো হোঁচট খাবেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "if দিয়ে সমাধান করা যায়, কিন্তু লম্বা হয়। ছোট উপায় optional chaining, ?. :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(customer.thikana?.shohor); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "?. মানে \"বাম পাশের জিনিসটা থাকলে তবেই সামনে এগোও, না থাকলে চুপচাপ undefined দাও।\" ?? এর সাথে মিলিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const shohor = customer.thikana?.shohor ?? \"ঠিকানা দেওয়া হয়নি\" ;\nconsole.log(shohor); // → ঠিকানা দেওয়া হয়নি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "API থেকে আসা data তে কোন অংশ থাকবে কোনটা থাকবে না, সবসময় নিশ্চিত হওয়া যায় না। তখন ?. জীবন বাঁচায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-৯-৬-এক-লাইনের-সিদ্ধান্ত-ternary",
+      "level": 2,
+      "text": "৯.৬ এক লাইনের সিদ্ধান্ত: ternary"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোর মধ্যে একটা মান বেছে নিতে হলে if...else একটু লম্বা:"
+    },
+    {
+      "type": "code",
+      "code": "let delivery;\nif (shohor === \"ঢাকা\") {\n  delivery = 60;\n} else {\n  delivery = 120;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর ছোট রূপ, ternary operator:"
+    },
+    {
+      "type": "code",
+      "code": "const delivery = shohor === \"ঢাকা\" ? 60 : 120;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পড়ো এভাবে: \"শহর কি ঢাকা? হঁ্যা হলে ৬০, না হলে ১২০।\""
+    },
+    {
+      "type": "code",
+      "code": "প্রশ্ন ? হঁ্যা হলে এটা : না হলে এটা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুবিধা খেয়াল করো: এবার const ব্যবহার করতে পেরেছি, কারণ মানটা একবারেই ঠিক হয়ে যাচ্ছে। Template literal এর ভেতরেও বসানো যায় (এটা একটা expression):"
+    },
+    {
+      "type": "code",
+      "code": "const poriman = 0;\nconsole.log(poriman === 0 ? \"cart খালি\" : `${poriman} টা পণ্য cart এ`);\n// → cart খালি\n\nconst isPaid = true;\nconsole.log(`অবস্থা: ${isPaid ? \"পরিশোধিত ✅\" : \"বাকি ⏳\"}`);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "ternary এর ভেতরে ternary বসানো যায়, কিন্তু বসিও না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const chhar = mot > 5000 ? 20 : mot > 2000 ? 10 : mot > 1000 ? 5 : 0;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ করে, কিন্তু কেউ এক নজরে পড়তে পারে না। দুটো বিকল্পের বেশি হলে if...else if ব্যবহার করো। Ternary শুধু সহজ হঁ্যা/না সিদ্ধান্তের জন্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৯-৭-অনেক-দরজার-ঘর-switch",
+      "level": 2,
+      "text": "৯.৭ অনেক দরজার ঘর: switch"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা অর্ডারের অবস্থা অনেক রকম হতে পারে, আর প্রতিটার জন্য আলাদা বার্তা:"
+    },
+    {
+      "type": "code",
+      "code": "const status = \"shipped\";\n\nswitch (status) {\n  case \"pending\":\n    console.log(\"⏳ অর্ডার অপেক্ষায়\");\n    break;\n  case \"shipped\":\n    console.log(\"🚚 পণ্য পথে আছে\");\n    break;\n  case \"delivered\":\n    console.log(\"✅  পৌঁছে গেছে\" );\n    break;\n  default:\n    console.log(\"❓ অজানা অবস্থা\");\n}\n// → 🚚 পণ্য পথে আছে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "switch একটা মান নিয়ে প্রতিটা case এর সাথে === দিয়ে মেলায়। মিললে সেখান থেকে কোড চালানো শুরু করে। কোনোটা না মিললে default ।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ break ভুলে যাওয়ার ফাঁদ"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const status = \"shipped\";\n\nswitch (status) {\n  case \"pending\":\n    console.log(\"অপেক্ষায়\");\n  case \"shipped\":\n    console.log(\"পথে\");\n  case \"delivered\":\n    console.log(\"পৌঁছেছে\" );\n}\n// → পথে\n// →  পৌঁছেছে 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "break না থাকলে switch মিলে যাওয়া case থেকে শুরু করে নিচের সব case চালাতে থাকে, মিলুক বা না মিলুক। একে বলে fall-through। কাস্টমার একসাথে দেখল \"পথে\" আর \"পৌঁছেছে\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাঝে মাঝে এটা ইচ্ছা করে ব্যবহার করা হয়, কয়েকটা case এর একই কাজ হলে:"
+    },
+    {
+      "type": "code",
+      "code": "switch (din) {\n  case \"শুক্রবার\" :\n  case \"শনিবার\":\n    console.log(\"ছুটির দিন\");\n    break;\n  default:\n    console.log(\"কাজের দিন\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এছাড়া সবসময় প্রতিটা case এর শেষে break দেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-switch-নাকি-if",
+      "level": 3,
+      "text": "switch নাকি if ?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একটা মান, অনেকগুলো র্নিদিষ্ট বিকল্প (status, দিনের নাম, menu option) → switch",
+        "সীমা বা জটিল শর্ত ( mot > 5000 , a && b ) → if...else if"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "switch সীমা নিয়ে কাজ করতে পারে না, কারণ এটা শুধু === দিয়ে মেলায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-৯-৮-গভীর-জঙ্গলের-বদলে-সোজা-রাস্তা",
+      "level": 2,
+      "text": "৯.৮ গভীর জঙ্গলের বদলে সোজা রাস্তা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শর্তের ভেতরে শর্ত বসাতে বসাতে কোড এমন হয়ে যায়:"
+    },
+    {
+      "type": "code",
+      "code": "if (isLoggedIn) {\n  if (hasStock) {\n    if (isPaid) {\n      console.log(\"অর্ডার নিশ্চিত\");\n    } else {\n      console.log(\"payment করুন\" );\n    }\n  } else {\n    console.log(\"স্টক শেষ\" );\n  }\n} else {\n  console.log(\"আগে login করুন\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডান দিকে সরতে সরতে একটা পিরামিড। কোন else কোন if এর, বুঝতে কষ্ট। এর চেয়ে ভালো, আগে সমস্যাগুলো বাদ দাও, তারপর মূল কাজ:"
+    },
+    {
+      "type": "code",
+      "code": "if (!isLoggedIn) {\n  console.log(\"আগে login করুন\" );\n} else if (!hasStock) {\n  console.log(\"স্টক শেষ\" );\n} else if (!isPaid) {\n  console.log(\"payment করুন\" );\n} else {\n  console.log(\"অর্ডার নিশ্চিত\");\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কাজ, কিন্তু এক স্তরে। উপর থেকে পড়লেই বোঝা যায় কোন বাধার পর কোন বাধা। অধ্যায় ১২ তে function শেখার পর এই কৌশলটা আরো পরিষ্কার হবে, সেখানে এর নাম guard clause।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "প্রতিটা framework এ \"কিছু একটা দেখাবে কিনা\" সিদ্ধান্ত নেওয়ার নিজস্ব উপায় আছে।",
+        "React এ সরাসরি JavaScript: ternary আর && ।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "{isPaid ? <p>পরিশোধিত ✅</p> : <p>বাকি ⏳</p>} {hasStock && <button>কিনুন</button>}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSX এর { } এর ভেতরে শুধু expression চলে, তাই if বসানো যায় না, ternary লাগে। অধ্যায় ৩ এর statement বনাম expression এখানে কাজে লাগল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে HTML এর ভেতরে বিশেষ attribute:"
+    },
+    {
+      "type": "code",
+      "code": "<p v-if=\"isPaid\">পরিশোধিত ✅</p> <p v-else>বাকি ⏳</p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এর নতুন ধারায়:"
+    },
+    {
+      "type": "code",
+      "code": "@if (isPaid) { <p>পরিশোধিত ✅</p> } @else { <p>বাকি ⏳</p> }",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর HTMX এ সিদ্ধান্তটা সাধারণত browser এ হয়ই না। Server (যেমন Django) নিজেই ঠিক করে কোন HTML পাঠাবে, browser শুধু সেটা বসিয়ে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শর্তে = লেখা। এটা তুলনা না, মান রাখা:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "let x = 0; if (x = 5) { console.log(\"এটা সবসময় চলবে!\"); }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "x = 5 এর মান 5 , যা truthy। তাই শর্ত সবসময় সত্য, আর x এর আসল মানও নষ্ট হলো। সবসময় === । 2. else if এর ভুল ক্রম। সবচেয়ে কঠিন শর্ত আগে। 3. 18 < boyosh < 60 লেখা। boyosh > 18 && boyosh < 60 লেখো। 4. সংখ্যার ডিফল্টে || । 0 হারিয়ে যায়। ?? ব্যবহার করো। 5. switch এ break ভুলে যাওয়া। 6. switch এ ধরনের অমিল। switch (\"5\") আর case 5: মিলবে না, কারণ === দিয়ে তুলনা। 7. ternary এর ভেতরে ternary। 8. শর্তের ভেতরে শর্তের পিরামিড। সমস্যাগুলো আগে বাদ দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "তুলনার চিহ্ন: > , < , >= , <= , === , !== । উত্তর true বা false ।",
+        "if , else if , else দিয়ে মোড় বানানো হয়। প্রথম সত্য শর্তে ঢুকে বাকিগুলো বাদ।",
+        "&& (এবং), || (অথবা), ! (না) দিয়ে শর্ত জোড়া লাগে।",
+        "&& আর || short-circuit করে, আর আসল মানটা ফেরত দেয়, শুধু true / false না।",
+        "ডিফল্ট মানের জন্য ?? (শুধু null / undefined ) আর || (যেকোনো falsy)।",
+        "?. দিয়ে না-থাকা জিনিসের ভেতরে নিরাপদে ঢোকা যায়।",
+        "Ternary ( ? : ) দুটো মানের মধ্যে একটা বাছাইয়ের জন্য।",
+        "switch একটা মানের অনেক র্নিদিষ্ট বিকল্পের জন্য। প্রতিটা case এ break ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা পরীক্ষার নম্বর থেকে গ্রেড বের করো: ৮০+ হলে A+, ৭০+ A, ৬০+ A-, ৫০+ B, ৪০+ C, ৩৩+ D, নইলে F। নম্বর ০ থেকে ১০০ এর বাইরে হলে \"ভুল নম্বর\" দেখাও।",
+        "একটা বছর অধিবর্ষ (leap year) কিনা বের করো। নিয়ম: ৪ দিয়ে বিভাজ্য হলে অধিবর্ষ, কিন্তু ১০০ দিয়ে বিভাজ্য হলে না, তবে ৪০০ দিয়ে বিভাজ্য হলে আবার অধিবর্ষ। ২০২৪, ১৯০০, ২০০০, ২০২৬ দিয়ে পরীক্ষা করো। (ইঙ্গিত: % আর && , || ।)",
+        "সপ্তাহের দিনের নম্বর (১ থেকে ৭, ১ = শনিবার) থেকে দিনের নাম দেখাও switch দিয়ে। শুক্রবার হলে সাথে \"🕌 জুমার দিন\" লেখাও দেখাও।",
+        "এই কোডটা ternary দিয়ে এক লাইনে লেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "let barta;\nif (stock > 0) {\n  barta = \"স্টকে আছে\";\n} else {\n  barta = \"স্টক শেষ\" ;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চালানোর আগে লেখো কী আসবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(0 || \"খ\");\nconsole.log(0 ?? \"খ\");\nconsole.log(\"\" && \"খ\");\nconsole.log(null ?? undefined ?? \"গ\");\nconsole.log(\"ক\" || \"খ\" && \"গ\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "তোমার দোকানের পুরো delivery আর ছাড়ের নিয়ম এখানে। if , else if , switch , && , || , ?? , যেটা যেখানে মানায় সেটা ব্যবহার করে কোডটা লেখো।",
+        "তথ্য (বাক্সে রাখো): mot (অর্ডারের মোট টাকা), shohor , din (সপ্তাহের দিনের নাম), isMember (true/false), couponCode (খালিও হতে পারে)।",
+        "Delivery এর নিয়ম:",
+        "•১০০০ টাকার বেশি অর্ডারে ফ্রি",
+        "•নাহলে ঢাকায় ৬০, চট্টগ্রামে ৯০, বাকি সব জায়গায় ১২০",
+        "•Member হলে যেকোনো delivery charge অর্ধেক",
+        "•শুক্রবারে delivery হয় না: তখন delivery charge এর বদলে বার্তা দেখাবে \"শনিবার পাঠানো হবে\"",
+        "ছাড়ের নিয়ম:",
+        "•৫০০০+ তে ২০%, ২০০০+ তে ১০%, ১০০০+ তে ৫%",
+        "• couponCode যদি \"JADU50\" হয়, আরো ৫০ টাকা ছাড় (বড় বা ছোট হাতে লিখলেও কাজ করবে, দুই পাশে ফাঁকা থাকলেও)",
+        "•কিন্তু মোট ছাড় কখনো অর্ডারের ২৫% এর বেশি হবে না",
+        "শেষে দেখাও (template literal দিয়ে): মূল দাম, ছাড়, delivery, মোট পরিশোধ।",
+        "তোমার কোড অন্তত এই পাঁচটা অবস্থায় চালিয়ে দেখো:",
+        "1.৮০০ টাকা, ঢাকা, মঙ্গলবার, member না, coupon নেই",
+        "2.৬০০০ টাকা, সিলেট, শুক্রবার, member, \" jadu50 \"",
+        "3.১০০০ টাকা ঠিক, চট্টগ্রাম, রবিবার, member, coupon নেই",
+        "4.২০০ টাকা, খুলনা, সোমবার, member না, \"JADU50\"",
+        "5.৩০০০ টাকা, ঢাকা, বুধবার, member না, \"JADU100\"",
+        "প্রতিটার উত্তর আগে হাতে হিসাব করো, তারপর কোডের সাথে মেলাও। অবস্থা ৩ আর ৪ এ বিশেষ নজর দাও, ঠিক সীমায় ( > নাকি >= ) আর ২৫% এর সীমায় তোমার কোড কী করছে।"
+      ]
+    }
+  ]
+}

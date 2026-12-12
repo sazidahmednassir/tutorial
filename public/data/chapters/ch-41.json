@@ -1,0 +1,369 @@
+{
+  "id": "ch-41",
+  "slug": "ch-41",
+  "partId": "part-10",
+  "label": "অধ্যায় ৪১",
+  "title": "jQuery: পুরনো শহরের গল্প",
+  "pageStart": 432,
+  "pageEnd": 438,
+  "codeCount": 8,
+  "partTitle": "পাশের শহরগুলো",
+  "prevSlug": "ch-40",
+  "nextSlug": "ch-42",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "২০০৬ সাল। তুমি একজন web developer। একটা button এ click হলে একটা লেখা লুকাতে চাও। সহজ কাজ, তাই না?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু তখন Internet Explorer আর Firefox একই কাজের জন্য আলাদা আলাদা মন্ত্র বুঝত। Event লাগাতে Firefox এ addEventListener , Internet Explorer এ attachEvent , আর event object পাওয়ার নিয়মও আলাদা। Class দিয়ে element খোঁজার কোনো তৈরি উপায় ছিল না ( querySelector আসেনি, getElementsByClassName ও না)। AJAX এর জন্য XMLHttpRequest বানাতে Internet Explorer এ লাগত new ActiveXObject(\"Microsoft.XMLHTTP\") । প্রতিটা ছোট কাজের জন্য প্রতিটা browser এর আলাদা কোড, if দিয়ে দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সে বছর John Resig নামে একজন তরুণ developer একটা ছোট library প্রকাশ করলেন, যার প্রতিশ্রুতি ছিল: \"কম লেখো, বেশি করো।\" নাম jQuery।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক লাইনে:"
+    },
+    {
+      "type": "code",
+      "code": "$(\".barta\").hide();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব browser এ, কোনো if ছাড়া। Developer রা পাগলের মতো ভালোবেসে ফেলল। কয়েক বছরের মধ্যে jQuery হয়ে গেল web এর প্রায় অঘোষিত মানদণ্ড। আজও, এত বছর পরেও, লাখো website এ jQuery চলছে, আর এটা এখনো পৃথিবীর সবচেয়ে বেশি ব্যবহৃত JavaScript library গুলোর একটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায় সেই গল্প, কারণ পুরনো প্রজেক্টে কাজ করতে গেলে jQuery তোমার সাথে দেখা করবেই। আর এর গল্পের মধ্যে লুকিয়ে আছে একটা শিক্ষা, যা পরের framework গুলো বুঝতে সাহায্য করবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪১-১-সবকিছুর-দরজা",
+      "level": 2,
+      "text": "৪১.১ $ : সবকিছুর দরজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery এর পুরোটা একটা function এর চারপাশে: $ (বা তার পুরো নাম jQuery )। হঁ্যা, $ একটা বৈধ বাক্সের নাম (অধ্যায় ৩.৬)।"
+    },
+    {
+      "type": "code",
+      "code": "$(\"#khoj\"); // id দিয়ে\n$(\".kinun\"); // class দিয়ে\n$(\"ul li\"); // CSS selector দিয়ে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৪ এর querySelectorAll এর মতো, কিন্তু ফলাফল একটা jQuery object, যার ভেতরে মিলে যাওয়া সব element, আর যার উপর যেকোনো কাজ করলে সবগুলোতে একসাথে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "$(\".kinun\").text(\"এখনই কিনুন\"); // সব \"কিনুন\" button এর লেখা বদলাল\n$(\".sale\").addClass(\"lal\"); // সব sale এ লাল class",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Loop লাগে না। আর কিছু না মিললে? Error দেয় না, চুপচাপ কিছু করে না। (অধ্যায় ২৪ এ querySelector এর null নিয়ে যে ঝামেলা ছিল, jQuery তে সেটা নেই। সুবিধা, আবার ফাঁদও: ভুল selector লিখলে কখনো জানতে পারবে না।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-শিকল",
+      "level": 3,
+      "text": "শিকল"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা jQuery method আবার সেই jQuery object ফেরত দেয়, তাই অধ্যায় ৭ এর মতো শিকল বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "$(\"<li>\")\n  .attr(\"data-id\", 3)\n  .text(\"জিন্স: ১,৪৫০ টাকা \")\n  .append($(\"<button>\").addClass(\"kinun\").text(\"কিনুন\"))\n  .appendTo(\"#talika\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "$(\"<li>\") এ HTML tag দিলে সেটা খোঁজে না, নতুন element বানায় (অধ্যায় ২৫ এর createElement )। তারপর attribute, লেখা, ভেতরে একটা button, শেষে তালিকায় বসানো। এক শিকলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-দরকারি-মন্ত্র-আর-তাদের-আধুনিক-রূপ",
+      "level": 3,
+      "text": "দরকারি মন্ত্র আর তাদের আধুনিক রূপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery এই বইয়ের আধুনিক JavaScript অধ্যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "$(\".x\") document.querySelectorAll(\".x\") ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": ".text(\"...\") .textContent = \"...\" ২৫"
+    },
+    {
+      "type": "paragraph",
+      "text": ".html(\"...\") .innerHTML = \"...\" ২৫"
+    },
+    {
+      "type": "paragraph",
+      "text": ".val() .value ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": ".attr(\"data-id\") .getAttribute(\"data-id\") বা .dataset.id ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": ".addClass , .removeClass , .toggleClass .classList.add/remove/toggle ২৫"
+    },
+    {
+      "type": "paragraph",
+      "text": ".show() , .hide() , .toggle(shorto) .hidden = false/true ২৫"
+    },
+    {
+      "type": "paragraph",
+      "text": ".append , .prepend , .remove একই নাম ২৫"
+    },
+    {
+      "type": "paragraph",
+      "text": ".closest(\".x\") .closest(\".x\") ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": ".on(\"click\", fn) .addEventListener(\"click\", fn) ২৬"
+    },
+    {
+      "type": "paragraph",
+      "text": ".on(\"click\", \".kinun\", fn) delegation, e.target.closest(\".kinun\") ২৬"
+    },
+    {
+      "type": "paragraph",
+      "text": "$.ajax , $.get , $.post fetch ৩৩"
+    },
+    {
+      "type": "paragraph",
+      "text": "$(document).ready(fn) defer বা type=\"module\" ২, ২৩ শেষ কলাম দেখো। এই টেবিলের প্রায় প্রতিটা ডান পাশের জিনিস তুমি ইতিমধ্যে শিখে ফেলেছ। আর এখানেই jQuery এর গল্পের মোড়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৪১-২-জাদুর-তালিকা-jquery-তে",
+      "level": 2,
+      "text": "৪১.২ জাদুর তালিকা, jQuery তে"
+    },
+    {
+      "type": "code",
+      "code": "import { PRODUCTS, taka, bangla } from \"../products.js\";\n\nlet cart = [];\n\nfunction talikaDekhao(khoj) {\n  const $talika = $(\"#talika\").empty();\n  for (const p of PRODUCTS.filter((p) => p.naam.includes(khoj))) {\n    $(\"<li>\")\n      .attr(\"data-id\", p.id)\n      .text(`${p.naam}: ${taka(p.dam)} `)\n      .append($(\"<button>\").addClass(\"kinun\").text(\"কিনুন\"))\n      .appendTo($talika);\n  }\n}\n\nfunction cartDekhao() {\n  const mot = cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0);\n  $(\"#cart\").text(cart.length === 0 ? \"cart খালি\" : `cart এ ${bangla(cart.length)} টা,  মোট\n${taka(mot)}`);\n  $(\"#khali-koro\").toggle(cart.length > 0);\n}\n\n$(\"#khoj\").on(\"input\", function () {\n  talikaDekhao($(this).val().trim());\n});\n\n$(\"#talika\").on(\"click\", \".kinun\", function () {\n  cart.push(Number($(this).closest(\"li\").attr(\"data-id\")));\n  cartDekhao();\n});\n\n$(\"#khali-koro\").on(\"click\", () => {\n  cart = [];\n  cartDekhao();\n});\n\ntalikaDekhao(\"\");\ncartDekhao();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের vanilla সংস্করণের সাথে পাশাপাশি রাখো। প্রায় একই দৈর্ঘ্য, প্রায় একই চিন্তা। কয়েকটা জিনিস খেয়াল করো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "$talika : নামের শুরুতে $ দেওয়া jQuery developer দের একটা রীতি, মানে \"এই বাক্সে একটা jQuery object আছে\"।",
+        ".on(\"click\", \".kinun\", fn) : jQuery তে delegation এক লাইনে, দ্বিতীয় argument এ selector দিয়ে। অধ্যায় ২৬.৬ এর পুরো ধারণা, jQuery ২০০৬ সাল থেকেই এটা সহজ করে রেখেছিল।",
+        "function () { $(this) } : jQuery event handler এ this হলো element (অধ্যায় ২০.৭ এর ব্যতিক্রম)। তাই arrow না, সাধারণ function। আর this কে jQuery object বানাতে $(this) , পুরনো jQuery কোডে সবচেয়ে বেশি দেখা লাইনগুলোর একটা।",
+        "কোনো state object নেই। cart একটা বাক্স, আর দুটো আলাদা function দুটো আলাদা অংশ আঁকে। Search বদলালে শুধু তালিকা, cart বদলালে শুধু cart। এটা সুবিধাজনক, কিন্তু বড় app এ ৪০.২ এর সমস্যা ২ এর দিকে ঠেলে দেয়: কোন ঘটনায় কোন কোন অংশ আঁকতে হবে, সেই হিসাব নিজের মাথায়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery কোনো র্নিদিষ্ট কাঠামো চাপিয়ে দেয় না। তুমি চাইলে এখানেও অধ্যায় ২৮ এর stateBodlao আর render পদ্ধতি মানতে পারো। কিন্তু বেশিরভাগ jQuery কোডে তা মানা হয়নি, আর \"jQuery spaghetti\" নামটা এসেছে সেখান থেকে: হাজারো লাইনের কোড, যেখানে যে কোনো জায়গা থেকে যে কোনো element বদলানো হচ্ছে, সুতো জট পাকানো নুডলসের মতো।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ একই পুরনো ফাঁদ"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "$(\"#review\").html(review.lekha); // ❌ XSS (অধ্যায় ২৫, ৩৭)\n$(\"#review\").text(review.lekha); // ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery নিরাপত্তা দেয় না। .html() হলো innerHTML , সব বিপদ সহ। পুরনো jQuery কোডে XSS খুঁজলে প্রথমে .html( আর $(\"<\" + ...) খোঁজো (লেখা জুড়ে HTML বানানো)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৪১-৩-কেন-আজ-কম-দেখা-যায়",
+      "level": 2,
+      "text": "৪১.৩ কেন আজ কম দেখা যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery এর ভাগ্যের পরিহাস হলো: সে এত সফল হয়েছিল যে নিজেকেই অপ্রয়োজনীয় বানিয়ে ফেলেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "jQuery দেখিয়েছিল developer রা কী চায়। Browser কোম্পানি আর JavaScript এর নিয়ম বানানোর কমিটি (অধ্যায় ১ এর TC39) শিখল। একে একে এলো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "querySelector আর querySelectorAll , jQuery এর $ এর আদলে",
+        "classList , jQuery এর addClass এর মতো",
+        "fetch , $.ajax এর চেয়েও সহজ, promise সহ",
+        "সব browser এর আচরণ একই রকম হয়ে এলো, Internet Explorer বিদায় নিল ফলে যে সমস্যার জন্য jQuery এর জন্ম, সেই সমস্যাটাই আর নেই। অধ্যায় ৪১.১ এর টেবিলের ডান কলাম এখন সব browser এ চলে, কোনো library ছাড়া। একটা জনপ্রিয় website আছে, \"You Might Not Need jQuery\", যার পুরো কাজ হলো দেখানো প্রতিটা jQuery মন্ত্রের সাধারণ JavaScript বিকল্প।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর অন্য দিক থেকে, React, Vue, Angular এর মতো framework এলো, যারা ৪০.২ এর বড় app এর সমস্যাগুলোর সমাধান দেয়, যা jQuery কখনো দিতে চায়নি। jQuery DOM বদলানো সহজ করেছিল, কিন্তু কখন কী বদলাতে হবে সেই হিসাব developer এর ঘাড়েই রেখেছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমনকি Bootstrap, সবচেয়ে জনপ্রিয় CSS framework গুলোর একটা, যার JavaScript অংশ বহু বছর jQuery ছাড়া চলত না, তার পঞ্চম সংস্করণে jQuery ছেড়ে দিয়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৪১-৪-তবু-কেন-জানা-দরকার",
+      "level": 2,
+      "text": "৪১.৪ তবু কেন জানা দরকার"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবুও jQuery কে ছোট করে দেখা ভুল হবে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পুরনো প্রজেক্ট: বাংলাদেশে অনেক কোম্পানির পুরনো software, সরকারি website, অনেক software agency এর দশ বছরের পুরনো প্রজেক্টে jQuery আছে। সেখানে চাকরি নিলে প্রথম দিনই দেখবে।",
+        "WordPress: পৃথিবীর বিশাল সংখ্যক website WordPress এ চলে, আর WordPress এর সাথে jQuery এখনো আসে। অনেক WordPress plugin আর theme jQuery নির্ভর।",
+        "ছোট কাজ: একটা পুরনো server-rendered site এ ছোট একটু interactivity যোগ করতে, যেখানে jQuery আগে থেকেই আছে, নতুন করে React আনার কোনো মানে নেই।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম হলো: নতুন প্রজেক্টে jQuery না, আধুনিক JavaScript বা পরের অধ্যায়গুলোর কোনো একটা। কিন্তু পুরনো প্রজেক্টে jQuery দেখলে ভয় পেও না। এই বই শেষ করে তুমি jQuery এর প্রতিটা লাইন বুঝবে, আর চাইলে ধীরে ধীরে তাকে আধুনিক JavaScript এ রূপান্তরও করতে পারবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "jQuery এর উত্তরাধিকার আজকের framework গুলোর মধ্যে বেঁচে আছে, অপ্রত্যাশিত জায়গায়।",
+        "jQuery দেখিয়েছিল, \"CSS selector দিয়ে element বাছাই করো আর তার উপর কাজ করো\" ধারণাটা কত শক্তিশালী। পরের অধ্যায়ের HTMX ঠিক এটাই ব্যবহার করে: hx-target=\"#cart\" , hx-target=\"closest li\" ।",
+        "আর jQuery এর event delegation আর শিকলের সহজতা এত প্রভাবশালী ছিল যে, আধুনিক HTMX এর পাশে ছোট client-side কাজের জন্য ব্যবহৃত Alpine.js এর মতো ছোট library গুলোও সেই \"HTML এর উপর সরাসরি ছোট আচরণ বসাও\" দর্শন থেকেই এসেছে, শুধু jQuery এর মতো JavaScript file এ না, HTML এর attribute এ।",
+        "React, Vue, Angular আবার উল্টো পথে হেঁটেছে। তারা বলেছে, \"DOM এ সরাসরি হাত দিও না, state বদলাও।\" jQuery এর মূল কাজটা ঠিক যা, সেটাকেই তারা নিরুৎসাহিত করে। React প্রজেক্টে jQuery ঢোকানো প্রায় সবসময় একটা খারাপ সংকেত: দুজন আলাদা মালিক একই DOM এর উপর দখল নিতে চায়, আর একজন অন্যজনের কাজ চুপচাপ মুছে দেয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নতুন প্রজেক্টে jQuery আনা। আধুনিক JavaScript প্রায় সব কিছু পারে।",
+        "ভুল selector এর নীরবতা। কিছু না মিললে jQuery error দেয় না। $(...).length দিয়ে দেখো পাওয়া গেছে কিনা।",
+        ".html() এ বাইরের লেখা। XSS।",
+        "Event handler এ arrow দিয়ে $(this) । Arrow এ this element না (অধ্যায় ২০)।",
+        "React, Vue বা Angular এর সাথে jQuery মেশানো। দুজন DOM এর মালিক।",
+        "jQuery object আর সাধারণ DOM element গুলিয়ে ফেলা। $(\"#x\").textContent কাজ করে না (jQuery object এ textContent নেই)। $(\"#x\")[0] দিয়ে ভেতরের আসল element পাওয়া যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "jQuery (২০০৬) জন্মেছিল browser গুলোর পার্থক্য আর কষ্টকর DOM এর সমস্যা সমাধানে। \"কম লেখো, বেশি করো।\"",
+        "$(\"selector\") সব মিলে যাওয়া element দেয়, আর তার উপর কাজ সবগুলোতে একসাথে হয়। Method গুলো শিকলের মতো জোড়া যায়।",
+        ".on(\"click\", \".x\", fn) দিয়ে সহজ delegation।",
+        "jQuery এর প্রায় সব কাজ এখন আধুনিক JavaScript নিজেই পারে: querySelector , classList , fetch ।",
+        "jQuery DOM বদলানো সহজ করে, কিন্তু কখন কী বদলাতে হবে সেই হিসাব developer এর ঘাড়ে রাখে।",
+        "নতুন প্রজেক্টে না, কিন্তু পুরনো প্রজেক্ট আর WordPress এ এখনো সর্বত্র।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "projects/pasher-shohor/jquery/ এর app টা চালাও। তারপর একই app এ ৪০ এর অনুশীলন ২ এর feature (একই পণ্য কয়বার, \"−\" বোতাম) যোগ করো।",
+        "এই jQuery কোডটা আধুনিক JavaScript এ লেখো, কোনো library ছাড়া:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "$(document).ready(function () {\n  $(\".tab-btn\").on(\"click\", function () {\n    $(\".tab-btn\").removeClass(\"active\");\n    $(this).addClass(\"active\");\n    $(\".tab-content\").hide();\n    $(\"#\" + $(this).attr(\"data-tab\")).show();\n  });\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ৩৩ এর JSONPlaceholder থেকে user এর তালিকা আনো, একবার $.get দিয়ে (jQuery), একবার fetch দিয়ে। কোনটায় error সামলানো সহজ লাগল?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "নিজের ছোট্ট jQuery",
+        "jQuery এর মূল জাদুটা আসলে অবাক করা রকম ছোট। নিজে একটা বানাও, নাম দাও $$ (আসল jQuery এর সাথে গুলিয়ে না যেতে):"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "$$(\".kinun\").addClass(\"boro\").text(\"কিনুন!\");\n$$(\"#talika\").on(\"click\", \".kinun\", (e, btn) => console.log(btn.textContent));\n$$(\"<li>\").text(\"নতুন\").appendTo(\"#talika\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তৈরি করো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "$$(selector) : string টা < দিয়ে শুরু হলে নতুন element বানাও, নইলে querySelectorAll । ফলাফল একটা class এর instance (অধ্যায় ২২), যার ভেতরে element গুলোর একটা array।",
+        "addClass , removeClass , text , attr , hide , show : প্রতিটা সব element এ কাজ করে, আর this ফেরত দেয় (শিকলের জন্য)।",
+        "text() argument ছাড়া ডাকলে প্রথম element এর লেখা ফেরত দেয় (jQuery এর getter/setter দুই রূপের নিয়ম)।",
+        "on(event, selector, fn) : delegation, অধ্যায় ২৬.৬ এর মতো। fn কে event আর মিলে যাওয়া element দুটোই দাও।",
+        "appendTo(selector)",
+        "*[Symbol.iterator]() , যেন for (const el of $$(\"li\")) কাজ করে (অধ্যায় ৩৫)।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে ৪১.২ এর জাদুর তালিকা টা আসল jQuery এর বদলে তোমার $$ দিয়ে চালাও। কত লাইন লাগল তোমার library তে? এখন বুঝতে পারছ, কেন বলা হয় jQuery ছিল \"আধুনিক JavaScript এর নকশার খসড়া\"?"
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "id": "ch-30",
+  "slug": "ch-30",
+  "partId": "part-8",
+  "label": "অধ্যায় ৩০",
+  "title": "ডাকঘরের চিঠি",
+  "pageStart": 308,
+  "pageEnd": 316,
+  "codeCount": 13,
+  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "prevSlug": "ch-29",
+  "nextSlug": "ch-31",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ে দেখেছ, অপেক্ষার কাজ কেরানি নিজে করে না, সাহায্যকারীদের দিয়ে করায়, আর কাজ শেষ হলে তারা একটা callback সারিতে দাঁড় করায়। এবার এর সরাসরি ফল নিয়ে ভাবো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো server থেকে একজন কাস্টমারের তথ্য আনতে হবে। Server এর উত্তর আসতে সময় লাগে। সেই অপেক্ষাটা আমরা setTimeout দিয়ে নকল করি:"
+    },
+    {
+      "type": "code",
+      "code": "function dataAno() {\n  let data;\n\n  setTimeout(() => {\n    data = { naam: \"রহিম\" };\n  }, 1000);\n\n  return data;\n}\n\nconst customer = dataAno();\nconsole.log(customer); // → undefined 😕",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined ! কেন? ঘড়িঘরের ভাষায় ধাপে ধাপে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "dataAno চলল। data বাক্স বানাল, খালি।",
+        "setTimeout এর কাজটা ঘড়িওয়ালাকে দিল, \"এক সেকেন্ড পরে\"।",
+        "কেরানি অপেক্ষা করল না, সাথে সাথে পরের লাইন: return data । তখনো data খালি।",
+        "এক সেকেন্ড পরে data তে রহিম এলো। কিন্তু ততক্ষণে dataAno অনেক আগেই শেষ, ফেরত দেওয়া মান অনেক আগেই পাঠানো হয়ে গেছে। কেউ আর শুনছে না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা async programming এর মূল সমস্যা: যে মান এখনো আসেনি, সেটা return করা যায় না। অধ্যায় ১২ থেকে যে return দিয়ে সব কিছু ফেরত দিয়ে এসেছ, দূর থেকে আসা জিনিসের বেলায় সেটা অচল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে উপায়?"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩০-১-এলে-জানিও",
+      "level": 2,
+      "text": "৩০.১ \"এলে জানিও\""
+    },
+    {
+      "type": "paragraph",
+      "text": "ডাকঘরের কথা ভাবো। তুমি দূর শহরে চিঠি পাঠালে। উত্তর আসতে কয়েকদিন লাগবে। তুমি কি ডাকঘরের সামনে দাঁড়িয়ে থাকবে? না। তুমি নিজের ঠিকানা দিয়ে আসবে: \"উত্তর এলে এই ঠিকানায় পৌঁছে দিও।\" তারপর বাড়ি ফিরে নিজের কাজ করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সেই ঠিকানাটাই callback:"
+    },
+    {
+      "type": "code",
+      "code": "function dataAno(callback) {\n  setTimeout(() => {\n    const data = { naam: \"রহিম\" };\n    callback(data); // data এসেছে, এবার জানাও\n  }, 1000);\n}\n\ndataAno((customer) => {\n  console.log(customer); // → { naam: 'রহিম' } ✅ (এক সেকেন্ড পরে)\n});\n\nconsole.log(\"অপেক্ষার সময় অন্য কাজ চলছে...\");\nঅপেক্ষার সময় অন্য কাজ চলছে...\n{ naam: 'রহিম' }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "return এর বদলে এবার dataAno কে একটা function দেওয়া হয়েছে, \"data এলে এটা ডেকো।\" অধ্যায় ১৫ এর callback, শুধু এবার অপেক্ষার কাজে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আসলে তুমি অনেকদিন ধরেই এই ধারা ব্যবহার করছ:"
+    },
+    {
+      "type": "code",
+      "code": "setTimeout(callback, 1000); // সময় হলে জানিও\nbutton.addEventListener(\"click\", callback); // click হলে জানিও",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩০-২-খারাপ-খবরও-জানাতে-হবে",
+      "level": 2,
+      "text": "৩০.২ খারাপ খবরও জানাতে হবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "দূরের কাজ ব্যর্থও হতে পারে। Server বন্ধ, internet নেই, কাস্টমার খুঁজে পাওয়া যায়নি। অধ্যায় ১১ এর throw এখানে কাজ করে না:"
+    },
+    {
+      "type": "code",
+      "code": "function dataAno(phone, callback) {\n  setTimeout(() => {\n    if (phone !== \"01711111111\") {\n      throw new Error(\"কাস্টমার নেই\" ); // ❌  কে ধরবে?\n    }\n    callback({ naam: \"রহিম\" });\n  }, 1000);\n}\n\ntry {\n  dataAno(\"01899999999\", (c) => console.log(c));\n} catch (error) {\n  console.log(\"ধরা পড়ল\"); // কখনো চলবে না!\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "try...catch চলেছে, শেষ হয়ে গেছে, এক সেকেন্ড আগেই। Error যখন ঘটল, তখন try এর কোনো অস্তিত্বই নেই। Error টা একটা ফাঁকা টেবিলে পড়ে, কেউ ধরে না, আর program crash করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই callback দিয়েই খারাপ খবর পাঠাতে হয়। Node এর দুনিয়ায় এর একটা প্রচলিত নিয়ম আছে, নাম error-first callback: callback এর প্রথম argument সবসময় error (না থাকলে null ), দ্বিতীয়টা আসল data।"
+    },
+    {
+      "type": "code",
+      "code": "function getCustomer(phone, callback) {\n  setTimeout(() => {\n    if (phone !== \"01711111111\") {\n      return callback(new Error(\"কাস্টমার নেই\" ));\n    }\n    callback(null, { id: 7, naam: \"রহিম\" });\n  }, 1000);\n}\n\ngetCustomer(\"01711111111\", (err, customer) => {\n  if (err) {\n    console.log(\"❌\", err.message);\n    return;\n  }\n  console.log(\"✅\", customer.naam);\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা callback এর শুরুতে একই guard clause (অধ্যায় ১২): error থাকলে সামলাও আর বিদায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এর পুরনো সব মন্ত্র এভাবে লেখা:"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node\nconst fs = require(\"fs\");\n\nfs.readFile(\"orders.json\", \"utf8\", (err, lekha) => {\n  if (err) {\n    console.log(\"file পড়া গেল না:\" , err.message);\n    return;\n  }\n  console.log(lekha);\n});",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩০-৩-জাহান্নামের-পিরামিড",
+      "level": 2,
+      "text": "৩০.৩ জাহান্নামের পিরামিড"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন একটা বাস্তব কাজ। কাস্টমার তার phone number দিয়েছে। দেখাতে হবে তার প্রথম অর্ডারের পণ্যের নাম। তিনটা ধাপ, প্রতিটা server এ যায়, আর প্রতিটা আগেরটার ফলাফলের উপর নির্ভর করে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Phone থেকে কাস্টমার খোঁজো",
+        "কাস্টমারের id থেকে তার অর্ডারগুলো আনো",
+        "প্রথম অর্ডারের পণ্যের id থেকে পণ্যের তথ্য আনো"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "getCustomer(\"01711111111\", (err, customer) => {\n  if (err) return console.log(err.message);\n\n  getOrders(customer.id, (err, orders) => {\n    if (err) return console.log(err.message);\n\n    getPondo(orders[0].pondoId, (err, pondo) => {\n      if (err) return console.log(err.message);\n\n      console.log(`${customer.naam} এর প্রথম অর্ডার: ${pondo.naam}`);\n    });\n  });\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখো কোডটা কীভাবে ডানে সরে যাচ্ছে। প্রতিটা ধাপ আগেরটার ভেতরে , কারণ আগের ফলাফল ছাড়া পরের ধাপ শুরুই করা যায় না। তিন ধাপে এই অবস্থা। এবার ভাবো আসল checkout: কাস্টমার যাচাই, cart আনা, প্রতিটা পণ্যের stock দেখা, coupon যাচাই, delivery হিসাব, bKash এ payment, অর্ডার তৈরি, SMS পাঠানো। আট স্তর।"
+    },
+    {
+      "type": "code",
+      "code": "a((err, x) => {\n  b(x, (err, y) => {\n    c(y, (err, z) => {\n      d(z, (err, w) => {\n        e(w, (err, v) => {\n          // ...\n        });\n      });\n    });\n  });\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই আকৃতির নাম developer রা দিয়েছে callback hell, আবার কেউ বলে pyramid of doom, সর্বনাশের পিরামিড। অধ্যায় ৯ এর শর্তের পিরামিডের চেয়েও খারাপ, কারণ এখানে guard clause দিয়ে সোজা করারও উপায় নেই। প্রতিটা ধাপ সত্যিই আগেরটার ভেতরে থাকতে বাধ্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা শুধু দেখতে খারাপ হওয়া না:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Error সামলানো পুনরাবৃত্তি: প্রতিটা স্তরে একই if (err) return ... । কোথাও একটা ভুলে গেলে error চুপচাপ হারিয়ে যায়।",
+        "বদলানো কঠিন: মাঝে একটা ধাপ যোগ করতে পুরো কাঠামো ভাঙতে হয়।",
+        "পড়া কঠিন: কোন }) কোন ধাপের শেষ, খুঁজে পাওয়া কষ্টকর।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-নাম-দিয়ে-কিছুটা-স্বস্তি",
+      "level": 3,
+      "text": "নাম দিয়ে কিছুটা স্বস্তি"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা callback কে নাম দিয়ে আলাদা function বানালে পিরামিড কিছুটা সমতল হয়:"
+    },
+    {
+      "type": "code",
+      "code": "function customerPele(err, customer) {\n  if (err) return console.log(err.message);\n  getOrders(customer.id, (err, orders) => ordersPele(err, orders, customer));\n}\n\nfunction ordersPele(err, orders, customer) {\n  if (err) return console.log(err.message);\n  getPondo(orders[0].pondoId, (err, pondo) => pondoPele(err, pondo, customer));\n}\n\nfunction pondoPele(err, pondo, customer) {\n  if (err) return console.log(err.message);\n  console.log(`${customer.naam} এর প্রথম অর্ডার: ${pondo.naam}`);\n}\n\ngetCustomer(\"01711111111\", customerPele);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমতল হলো, কিন্তু এখন কাজের প্রবাহ তিনটা function এ ছড়িয়ে গেছে, আর customer কে ধাপে ধাপে হাতে হাতে পাঠাতে হচ্ছে। সমস্যা আসলে সমাধান হয়নি, শুধু অন্য জায়গায় সরেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩০-৪-বিশ্বাসের-সংকট",
+      "level": 2,
+      "text": "৩০.৪ বিশ্বাসের সংকট"
+    },
+    {
+      "type": "paragraph",
+      "text": "Callback এর আরেকটা সমস্যা আছে, যা পিরামিডের চেয়েও গভীর। যখন তুমি অন্য কারো লেখা function কে callback দাও, তুমি আসলে বলছ, \"আমার কোড চালানোর দায়িত্ব তোমার।\" তোমার কোড কখন, কতবার, আদৌ চলবে কিনা, সেটা এখন তার হাতে। একে বলে inversion of control, নিয়ন্ত্রণ উল্টে যাওয়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর অন্যের কোডে ভুল থাকতে পারে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুবার ডাকা:"
+    },
+    {
+      "type": "code",
+      "code": "function khropLibrary(callback) {\n  callback(null, \"প্রথমবার\");\n  callback(null, \"দ্বিতীয়বার\"); // ভুল করে দুবার\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা যদি payment এর callback হয়? কাস্টমারের কাছ থেকে দুবার টাকা কাটা, দুটো অর্ডার তৈরি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো না ডাকা: Server এর উত্তর এলো না, library নিজের ভুলে callback ডাকতে ভুলে গেল। তোমার \"অপেক্ষা করুন...\" spinner চিরকাল ঘুরতে থাকবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো সাথে সাথে, কখনো পরে:"
+    },
+    {
+      "type": "code",
+      "code": "function syncNakiAsync(cacheAche, callback) {\n  if (cacheAche) {\n    callback(\"cache  থেকে\" ); // সাথে সাথে\n  } else {\n    setTimeout(() => callback(\"server  থেকে\" ), 0); // পরে\n  }\n}\n\nconsole.log(\"আগে\");\nsyncNakiAsync(true, (v) => console.log(v));\nconsole.log(\"পরে\");\n// → আগে, cache  থেকে, পরে\n\n// cacheAche false হলে: আগে, পরে, server  থেকে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই function, কিন্তু কখনো তোমার কোডের আগে callback চলে, কখনো পরে। এমন অনিশ্চিত ক্রম থেকে এমন bug জন্মায় যা মাঝে মাঝে ঘটে, আর কখনো নিজে ঘটানো যায় না (অধ্যায় ১১ এর গোয়েন্দাগিরির সবচেয়ে কঠিন ধরন)। Developer রা এই ধরনের function এর একটা ভয়ংকর নাম দিয়েছে: Zalgo।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা callback ব্যবহারের সময় এই সব ঝুঁকির জন্য পাহারা বসাতে হয়। অধ্যায় ১৪ এর once দিয়ে দুবার ডাকা আটকানো, একটা timer দিয়ে কখনো না ডাকা ধরা। প্রতিটা জায়গায়, প্রতিবার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৩০-৫-একসাথে-অনেকগুলো",
+      "level": 2,
+      "text": "৩০.৫ একসাথে অনেকগুলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার উল্টো সমস্যা। কাস্টমারের cart এ তিনটা পণ্য, তিনটার তথ্য server থেকে আনতে হবে। এরা একে অপরের উপর নির্ভর করে না, তাই একটার পর একটা আনার দরকার নেই। একসাথে তিনটা চিঠি পাঠাও, তিনগুণ দ্রুত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু কখন জানবে সবগুলো এসেছে? আর তারা কোন ক্রমে আসবে, সেটাও নিশ্চিত না:"
+    },
+    {
+      "type": "code",
+      "code": "function shobPondoAno(idGulo, callback) {\n  const fol = [];\n  let baki = idGulo.length;\n  let sheshHoyeche = false;\n\n  if (baki === 0) return callback(null, fol);\n\n  idGulo.forEach((id, i) => {\n    getPondo(id, (err, pondo) => {\n      if (sheshHoyeche) return;\n\n      if (err) {\n        sheshHoyeche = true;\n        return callback(err);\n      }\n\n      fol[i] = pondo; // push না, কারণ ক্রম ঠিক রাখতে হবে\n      baki--;\n\n      if (baki === 0) {\n        callback(null, fol);\n      }\n    });\n  });\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখো এই ছোট কাজের জন্য কত হিসাব:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "baki গণনা, কয়টা বাকি, শূন্য হলে সব শেষ",
+        "fol[i] , push না, কারণ দ্বিতীয় পণ্যের উত্তর প্রথমটার আগে আসতে পারে, অথচ ফলাফলে ক্রম ঠিক থাকা চাই",
+        "sheshHoyeche , একটা ব্যর্থ হলে সাথে সাথে error জানাও, কিন্তু শুধু একবার। পরে বাকিগুলো সফল বা ব্যর্থ হলেও আর callback ডাকা যাবে না",
+        "খালি তালিকা, কোনো id না থাকলে loop চলবেই না, callback কখনো ডাকা হবে না! তাই আলাদা করে দেখা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "চারটা সূক্ষ্ম নিয়ম, যার যেকোনো একটা ভুলে গেলে bug। আর প্রতিটা প্রজেক্টে, প্রতিটা এমন কাজে এই একই কোড বারবার লিখতে হবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "২০১০ এর দিকে web এ AJAX এর রাজা ছিল jQuery, আর তার ধারা ছিল callback:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "$.ajax({ url: \"/api/customer\", success: function (customer) { $.ajax({ url: \"/\n api/orders/\" + customer.id, success: function (orders) { // আরো ভেতরে... }, error:\n function () { /* ... */ }, }); }, error: function () { /* ... */ }, });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোম্পানির প্রজেক্টে এখনো এমন কোড প্রচুর দেখবে। Node এর পুরনো প্রায় সব library ও error-first callback এ লেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আজকের React, Vue বা Angular এ এমন callback এর পিরামিড প্রায় দেখাই যায় না। কেন? কারণ JavaScript এই অধ্যায়ের সব সমস্যার একটা সমাধান পেয়েছিল, যা ২০১৫ সালে ES6 এর সাথে ভাষার অংশ হলো। সব আধুনিক framework সেই সমাধানের উপর দাঁড়িয়ে। পরের অধ্যায়ে তার সাথে পরিচয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node ও পাল্টেছে। fs.readFile এর পাশাপাশি এখন fs/promises আছে, একই কাজ, নতুন ধারায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Async কাজের ফলাফল return করার চেষ্টা। ফেরত যায় undefined , কারণ ফলাফল তখনো আসেনি।",
+        "Async callback এর ভেতরের error বাইরের try...catch দিয়ে ধরার আশা।",
+        "Error-first callback এ error না দেখে data ব্যবহার।",
+        "Error পেয়ে return ভুলে যাওয়া। নিচের কোডও চলে, undefined data নিয়ে।",
+        "অনেকগুলো async কাজের ফল push দিয়ে রাখা। উত্তরের ক্রম নিশ্চিত না। index ব্যবহার করো।",
+        "অনেকগুলোর মধ্যে একটা ব্যর্থ হলে বারবার callback ডাকা।",
+        "খালি তালিকার অবস্থা ভুলে যাওয়া। Callback কখনো ডাকা হয় না।",
+        "কখনো sync, কখনো async callback ডাকা (Zalgo)। সবসময় একই রকম রাখো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "যে মান এখনো আসেনি, তা return করা যায় না।",
+        "Callback দিয়ে বলা হয়, \"ফলাফল এলে এটা ডেকো।\"",
+        "Async কাজের error throw দিয়ে বাইরে যায় না। Error-first callback: (err, data) ।",
+        "একটার পর একটা async কাজ মানে ভেতরে ভেতরে callback, callback hell।",
+        "Callback দিলে নিয়ন্ত্রণ অন্যের হাতে চলে যায়: দুবার, কখনো না, বা অনিশ্চিত সময়ে ডাকার ঝুঁকি।",
+        "একসাথে অনেকগুলো async কাজের ফল জোড়া লাগাতে গণনা, ক্রম, error আর খালি তালিকা, সব নিজে সামলাতে হয়।",
+        "এই সব সমস্যার জন্যই Promise এর জন্ম।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা function লেখো opekkhaKoro(ms, callback) , যা ms millisecond পরে callback ডাকে। তারপর এটা দিয়ে \"৩\", \"২\", \"১\", \"🚀\" একেক সেকেন্ড পরপর দেখাও। কোডটা কেমন দেখতে হলো?",
+        "একটা নকল login(phone, password, callback) বানাও, যা এক সেকেন্ড পরে সঠিক তথ্য হলে (null, user) দেয়, ভুল হলে (new Error(\"ভুল password\")) । তারপর ডাকো, আর দুই অবস্থাই সামলাও।",
+        "অধ্যায় ১৪ এর once ব্যবহার করে একটা পাহারাদার লেখো, nirapodCallback(callback) , যা নিশ্চিত করে একটা callback কখনো দুবার চলবে না। ৩০.৪ এর khropLibrary দিয়ে পরীক্ষা করো।",
+        "একটা function লেখো somoySimaSoho(kaj, ms, callback) : kaj কে callback দিয়ে চালাও, কিন্তু ms এর মধ্যে উত্তর না এলে new Error(\"সময় শেষ\") দিয়ে callback ডাকো। পরে উত্তর এলেও আর কিছু করবে না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. ক্রমে চালানো",
+        "ekerPorEk(idGulo, callback) লেখো, যা পণ্যগুলো একটার পর একটা আনে (একটা এলে তবেই পরেরটার জন্য চিঠি পাঠায়), আর সব শেষে callback(null, sobPondo) দেয়। কোনো একটা ব্যর্থ হলে সেখানেই থেমে callback(err) ।",
+        "তালিকার দৈর্ঘ্য আগে থেকে জানা নেই, তাই কোড লেখার সময় ভেতরে কয়টা callback বসাবে জানো না। Loop দিয়ে হবে কি? চেষ্টা করে দেখো কী সমস্যা হয়। তারপর ইঙ্গিত নাও: অধ্যায় ১৫ এর recursion। একটা ভেতরের function porer(i) , যা i তম পণ্য আনে, আর তার callback থেকে porer(i + 1) ডাকে। Base case কী?",
+        "খ. সীমিত একসাথে",
+        "এবার দুইয়ের মাঝামাঝি। ১০০টা পণ্যের তথ্য আনতে হবে। একটা একটা করে আনলে অনেক ধীর। কিন্তু একসাথে ১০০টা চিঠি পাঠালে server হয়তো বিরক্ত হয়ে তোমাকে আটকে দেবে। তাই নিয়ম: একসাথে সর্বোচ্চ ৩টা। একটা শেষ হলে পরেরটা শুরু, যেন সবসময় ৩টা চলতে থাকে।",
+        "simitEkshathe(idGulo, sorbochcho, callback) লেখো। ফলাফল মূল ক্রমেই আসবে।",
+        "পরীক্ষার জন্য একটা নকল getPondo বানাও যা এলোমেলো সময় নেয় ( Math.random() * 500 millisecond), আর প্রতিটা চিঠি পাঠানো আর উত্তর আসার সময় console এ দেখাও, যেন যাচাই করতে পারো কখনো ৩টার বেশি একসাথে চলছে না।",
+        "এটা লিখতে গিয়ে কতগুলো বাক্স লাগল ( cholche , porerIndex , baki ...)? কতবার ভুল করলে? পরের দুই অধ্যায় শেষে একই কাজ আবার করবে, আর তুলনা করবে।"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "id": "ch-31",
+  "slug": "ch-31",
+  "partId": "part-8",
+  "label": "অধ্যায় ৩১",
+  "title": "প্রতিশ্রুতির চিঠি",
+  "pageStart": 317,
+  "pageEnd": 326,
+  "codeCount": 25,
+  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "prevSlug": "ch-30",
+  "nextSlug": "ch-32",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Courier এ একটা পার্সেল পাঠালে তুমি একটা রসিদ পাও, সাথে একটা tracking নম্বর। পার্সেল এখনো পৌঁছায়নি, কিন্তু রসিদটা এখনই তোমার হাতে। সেটা পকেটে রাখতে পারো, বন্ধুকে দিতে পারো, পরে দেখতে পারো কী অবস্থা। রসিদটা একটা প্রতিশ্রুতি : \"পার্সেলটা হয় পৌঁছাবে, নয়তো জানাব কেন পৌঁছায়নি।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "আর রসিদের তিনটা অবস্থা থাকতে পারে: পথে আছে, পৌঁছে গেছে , বা ফেরত এসেছে । একবার পৌঁছে গেলে সেটা আর ফেরত আসতে পারে না, আর ফেরত এলে আর পৌঁছাতে পারে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের সমস্যাটা মনে করো: async কাজের ফলাফল return করা যায় না, কারণ সেটা এখনো আসেনি। তাই callback দিতে হতো, আর তার সাথে এল পিরামিড আর বিশ্বাসের সংকট।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু যদি ফলাফলের বদলে একটা রসিদ return করা যেত? এখনই, সাথে সাথে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর সেই রসিদের নাম Promise।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩১-১-প্রথম-promise",
+      "level": 2,
+      "text": "৩১.১ প্রথম promise"
+    },
+    {
+      "type": "code",
+      "code": "const p = fetch(\"https://jsonplaceholder.typicode.com/users/1\");\nconsole.log(p); // → Promise { <pending> }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "fetch (অধ্যায় ৩৩ এ বিস্তারিত) internet থেকে data আনে। কিন্তু দেখো, সে data ফেরত দেয়নি, দিয়েছে একটা Promise , যার অবস্থা pending । রসিদ পকেটে এলো, পার্সেল পথে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা promise এর তিন অবস্থা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অবস্থা মানে Courier এর ভাষায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "pending কাজ চলছে পথে আছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "fulfilled সফল, একটা মান পাওয়া গেছেপৌঁছে গেছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "rejected ব্যর্থ, একটা কারণ (error) আছেফেরত এসেছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "pending থেকে একবারই বদলায়, হয় fulfilled নয় rejected, আর তারপর চিরকাল সেখানেই থাকে । একে বলে settled।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই \"একবারই\" নিয়মটা আগের অধ্যায়ের বিশ্বাসের সংকটের প্রথম সমাধান। একটা promise কখনো দুবার সফল হতে পারে না। দুবার টাকা কাটার ভয় শেষ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩১-২-রসিদ-থেকে-পার্সেল-then-আর-catch",
+      "level": 2,
+      "text": "৩১.২ রসিদ থেকে পার্সেল: then আর catch"
+    },
+    {
+      "type": "paragraph",
+      "text": "Promise সফল হলে কী করবে, বলার জন্য .then() :"
+    },
+    {
+      "type": "code",
+      "code": "fetch(\"https://jsonplaceholder.typicode.com/users/1\")\n  .then((response) => response.json())\n  .then((user) => console.log(user.name)); // → Leanne Graham",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যর্থ হলে কী করবে, .catch() :"
+    },
+    {
+      "type": "code",
+      "code": "fetch(\"https://ভুল-ঠিকানা.invalid\")\n  .then((response) => response.json())\n  .catch((error) => console.log(\"❌\", error.message));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সফল বা ব্যর্থ যাই হোক, শেষে একটা কাজ, .finally() (অধ্যায় ১১ এর মতো):"
+    },
+    {
+      "type": "code",
+      "code": "spinnerDekhao();\n\nfetch(url)\n  .then((r) => r.json())\n  .then((data) => render(data))\n  .catch((error) => errorDekhao(error))\n  .finally(() => spinnerLukao());",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"এটা তো callback ই দেওয়া হলো!\" হঁ্যা, then ও একটা callback নেয়। কিন্তু পার্থক্যটা গভীর:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "আগে তুমি callback দিতে অন্যের function কে, আর সে তোমার কোড নিয়ন্ত্রণ করত। এখন অন্যের function তোমাকে একটা রসিদ দেয় , আর তুমি নিজে ঠিক করো কী করবে। নিয়ন্ত্রণ আবার তোমার হাতে।",
+        "Promise এর callback সবসময় async, microtask হিসেবে (অধ্যায় ২৯)। Promise আগে থেকেই fulfilled থাকলেও then এর কাজ সাথে সাথে চলে না, VIP সারিতে যায়। আগের অধ্যায়ের Zalgo এর সমস্যা শেষ, ক্রম সবসময় অনুমেয়।",
+        "then যতবার খুশি লাগানো যায়, আর promise settled হওয়ার পরে লাগালেও কাজ করে। রসিদ দেখতে দেরি হলেও পার্সেলের খবর হারায় না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩১-৩-নিজের-promise-বানানো",
+      "level": 2,
+      "text": "৩১.৩ নিজের promise বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত fetch এর তৈরি promise দেখলাম। নিজেও বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const p = new Promise((resolve, reject) => {\n  // এখানে async কাজ\n  // সফল হলে: resolve(man)\n  // ব্যর্থ হলে: reject(error)\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "new Promise একটা function নেয় (নাম executor), যা দুটো মন্ত্র পায়: resolve আর reject । কাজ শেষে এদের একটা ডাকো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের নকল server টা promise দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function getCustomer(phone) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (phone !== \"01711111111\") {\n        reject(new Error(\"কাস্টমার নেই\" ));\n      } else {\n        resolve({ id: 7, naam: \"রহিম\" });\n      }\n    }, 1000);\n  });\n}\n\ngetCustomer(\"01711111111\")\n  .then((c) => console.log(\"✅\", c.naam))\n  .catch((e) => console.log(\"❌\", e.message));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Callback parameter নেই। Function টা সাথে সাথে একটা রসিদ ফেরত দেয়। অধ্যায় ১২ এর মতো return আবার কাজ করছে, শুধু এবার ফলাফলের বদলে ফলাফলের প্রতিশ্রুতি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে কাজের ছোট একটা promise:"
+    },
+    {
+      "type": "code",
+      "code": "function opekkha(ms) {\n  return new Promise((resolve) => setTimeout(resolve, ms));\n}\n\nopekkha(2000).then(() => console.log(\"দুই সেকেন্ড পরে\" ));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout এর callback ধারাকে promise এ মুড়ে দেওয়া হলো। একে বলে promisify করা। পুরনো যেকোনো callback ওয়ালা function কে এভাবে promise এ রূপান্তর করা যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "executor function টা সাথে সাথে চলে, new Promise লেখার মুহূর্তেই, কোনো সারিতে না। অধ্যায় ২৯ এর কঠিন ধাঁধার \"F\" এর রহস্য এটাই: new Promise এর ভেতরের console.log sync। শুধু then এর callback গুলো পরে চলে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর \"একবারই\" নিয়মের প্রমাণ:"
+    },
+    {
+      "type": "code",
+      "code": "new Promise((resolve, reject) => {\n  resolve(\"প্রথম\");\n  resolve(\"দ্বিতীয়\"); // উপেক্ষিত\n  reject(new Error(\"x\")); // উপেক্ষিত\n}).then((v) => console.log(v)); // → প্রথম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩১-৪-শিকল-পিরামিড-ভাঙার-জাদু",
+      "level": 2,
+      "text": "৩১.৪ শিকল: পিরামিড ভাঙার জাদু"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার promise এর আসল শক্তি। then নিজেও একটা নতুন promise ফেরত দেয়। তাই .then().then().then() লেখা যায়, আর প্রতিটা then এর callback যা return করে, সেটা পরের then পায়:"
+    },
+    {
+      "type": "code",
+      "code": "Promise.resolve(2)\n  .then((x) => x * 10) // 20  ফেরত দিল\n  .then((x) => x + 1) // 21  ফেরত দিল\n  .then((x) => console.log(x)); // → 21",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( Promise.resolve(man) মানে সাথে সাথে fulfilled একটা promise।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর callback যদি নিজেই একটা promise ফেরত দেয়? তাহলে পরের then সেই promise শেষ হওয়া পর্যন্ত অপেক্ষা করে, আর তার ভেতরের মানটা পায়:"
+    },
+    {
+      "type": "code",
+      "code": "Promise.resolve(2)\n  .then((x) => opekkha(1000).then(() => x + 1)) // promise  ফেরত দিল\n  .then((x) => console.log(x)); // → 3 (এক সেকেন্ড পরে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার আগের অধ্যায়ের পিরামিড:"
+    },
+    {
+      "type": "code",
+      "code": "// অধ্যায় ৩০: callback hell\ngetCustomer(phone, (err, customer) => {\n  if (err) return console.log(err.message);\n  getOrders(customer.id, (err, orders) => {\n    if (err) return console.log(err.message);\n    getPondo(orders[0].pondoId, (err, pondo) => {\n      if (err) return console.log(err.message);\n      console.log(pondo.naam);\n    });\n  });\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Promise দিয়ে (ধরে নাও তিনটা function ই এখন promise ফেরত দেয়):"
+    },
+    {
+      "type": "code",
+      "code": "getCustomer(phone)\n  .then((customer) => getOrders(customer.id))\n  .then((orders) => getPondo(orders[0].pondoId))\n  .then((pondo) => console.log(pondo.naam))\n  .catch((error) => console.log(error.message));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পিরামিড উধাও। প্রতিটা ধাপ একই স্তরে, উপর থেকে নিচে পড়া যায়, ঠিক ধাপের ক্রমে। আর খেয়াল করো, error সামলানো একবার, শেষে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-error-ভেসে-যায়-শেষ-পর্যন্ত",
+      "level": 3,
+      "text": "Error ভেসে যায় শেষ পর্যন্ত"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিকলের যেকোনো জায়গায় error হলে (promise rejected হলে, বা কোনো then এর ভেতরে throw হলে), বাকি সব then লাফিয়ে পার হয়ে সরাসরি পরের catch এ চলে যায়:"
+    },
+    {
+      "type": "code",
+      "code": "Promise.resolve(1)\n  .then(() => {\n    throw new Error(\"মাঝে ভাঙল\");\n  })\n  .then(() => console.log(\"এটা চলবে না\"))\n  .then(() => console.log(\"এটাও না\"))\n  .catch((e) => console.log(\"ধরা:\", e.message)) // → ধরা: মাঝে ভাঙল\n  .then(() => console.log(\"catch এর পরে আবার চলে\"));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১ এর try...catch এর মতো, কিন্তু async কাজে। আগের অধ্যায়ের সমস্যা ছিল async callback এর ভেতরের error বাইরে যায় না। Promise এর শিকলে যায়। আর catch নিজেও একটা promise দেয়, তাই error সামলানোর পরে শিকল আবার স্বাভাবিকভাবে চলতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-return-ভুলে-যাওয়া",
+      "level": 3,
+      "text": "⚠ return ভুলে যাওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিকলের সবচেয়ে সাধারণ ভুল:"
+    },
+    {
+      "type": "code",
+      "code": "getCustomer(phone)\n  .then((customer) => {\n    getOrders(customer.id); // ❌ return  নেই!\n  })\n  .then((orders) => {\n    console.log(orders); // → undefined\n  });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম then এর callback কিছু return করেনি, তাই পরের then পেল undefined । আর getOrders এর promise টা হারিয়ে গেল, শিকলের সাথে যুক্তই হলো না। তার error হলেও catch কখনো জানবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ এর arrow ফাঁদ এখানে আরো মারাত্মক। { } দিলে return লিখতেই হবে। নিয়ম: then এর ভেতরে যা শুরু করো, সেটা return করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-শিকলের-ভেতরে-শিকল",
+      "level": 3,
+      "text": "⚠ শিকলের ভেতরে শিকল"
+    },
+    {
+      "type": "paragraph",
+      "text": "Promise শেখার পরেও অনেকে পুরনো অভ্যাসে পিরামিড বানায়:"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ promise দিয়ে callback hell\ngetCustomer(phone).then((customer) => {\n  getOrders(customer.id).then((orders) => {\n    getPondo(orders[0].pondoId).then((pondo) => {\n      console.log(pondo.naam);\n    });\n  });\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ করে, কিন্তু promise এর সব সুবিধা হারাল। Error ভেসে যায় না, ভেতরের কোনো ধাপের error ধরা পড়ে না। শিকল সমতল রাখো, প্রতিটা ধাপ return করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(একটা ব্যতিক্রম: শেষ ধাপে customer আর pondo দুটোই লাগলে, সমতল শিকলে customer হারিয়ে যায়, কারণ প্রতিটা then শুধু আগেরটার ফল পায়। এটার সুন্দর সমাধান পরের অধ্যায়ে।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-ধরা-না-পড়া-error",
+      "level": 3,
+      "text": "⚠ ধরা না পড়া error"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো promise rejected হলো, অথচ কোথাও catch নেই:"
+    },
+    {
+      "type": "code",
+      "code": "getCustomer(\"ভুল নম্বর\").then((c) => console.log(c));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser console এ লাল রঙে দেখাবে:"
+    },
+    {
+      "type": "code",
+      "code": "Uncaught (in promise) Error: কাস্টমার নেই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এ আরো কড়া: এমন error এ পুরো program থেমে যায়। তাই প্রতিটা শিকলের শেষে একটা catch রাখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৩১-৫-একসাথে-অনেকগুলো",
+      "level": 2,
+      "text": "৩১.৫ একসাথে অনেকগুলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের শেষে চারটা সূক্ষ্ম নিয়ম মেনে একসাথে অনেক কাজ চালিয়েছিলে: গণনা, ক্রম, একবারের error, খালি তালিকা। Promise এ এর জন্য তৈরি মন্ত্র আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-promise-all-সবগুলো-সফল-হতে-হবে",
+      "level": 3,
+      "text": "Promise.all : সবগুলো সফল হতে হবে"
+    },
+    {
+      "type": "code",
+      "code": "Promise.all([getPondo(1), getPondo(2), getPondo(3)])\n  .then((pondogulo) => {\n    console.log(pondogulo.map((p) => p.naam)); // মূল ক্রমেই\n  })\n  .catch((error) => console.log(\"একটা ব্যর্থ:\", error.message));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা promise এর array নেয়, একটা promise দেয়। সবগুলো সফল হলে সেটা সফল হয়, সবার ফলাফল মূল ক্রমে একটা array তে। যেকোনো একটা ব্যর্থ হলে সাথে সাথে পুরোটা ব্যর্থ, প্রথম error নিয়ে। খালি array দিলে সাথে সাথে খালি array নিয়ে সফল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের ২৫ লাইনের shobPondoAno , সবগুলো নিয়ম সহ, এক লাইনে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-promise-allsettled-সবার-খবর-চাই",
+      "level": 3,
+      "text": "Promise.allSettled : সবার খবর চাই"
+    },
+    {
+      "type": "code",
+      "code": "Promise.allSettled([getPondo(1), getPondo(999), getPondo(3)]).then((folgulo) => {\n  for (const f of folgulo) {\n    if (f.status === \"fulfilled\") console.log(\"✅\", f.value.naam);\n    else console.log(\"❌\", f.reason.message);\n  }\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেউ ব্যর্থ হলেও থামে না, সবগুলো শেষ হওয়ার অপেক্ষা করে। প্রতিটার জন্য একটা object: { status: \"fulfilled\", value } বা { status: \"rejected\", reason } । ১০টা SMS পাঠাচ্ছ, দুটো ব্যর্থ হলেও বাকি আটটার খবর চাই, আর কোন দুটো ব্যর্থ সেটাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-promise-race-যে-আগে",
+      "level": 3,
+      "text": "Promise.race : যে আগে"
+    },
+    {
+      "type": "code",
+      "code": "Promise.race([dhirServer(), drutoServer()])\n  .then((fol) => console.log(\"আগে এলো:\", fol));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে promise আগে settled হয় (সফল বা ব্যর্থ), তার ফলাফল। সবচেয়ে বড় ব্যবহার: সময়সীমা।"
+    },
+    {
+      "type": "code",
+      "code": "function somoySima(promise, ms) {\n  const ghori = new Promise((_, reject) =>\n    setTimeout(() => reject(new Error(\"সময় শেষ\" )), ms)\n  );\n  return Promise.race([promise, ghori]);\n}\n\nsomoySima(getCustomer(phone), 3000)\n  .then((c) => console.log(c))\n  .catch((e) => console.log(e.message)); // ৩ সেকেন্ডে না এলে: সময় শেষ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আসল কাজ আর একটা ঘড়ির দৌড়। ঘড়ি আগে বাজলে ব্যর্থ। আগের অধ্যায়ের \"callback কখনো না ডাকা\" সমস্যার সমাধান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-promise-any-যেকোনো-একটা-সফল",
+      "level": 3,
+      "text": "Promise.any : যেকোনো একটা সফল"
+    },
+    {
+      "type": "code",
+      "code": "Promise.any([serverDhaka(), serverSingapore(), serverMumbai()])\n  .then((fol) => console.log(\"প্রথম সফল উত্তর:\", fol));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম সফল ফলাফল, ব্যর্থগুলো উপেক্ষা করে। সবগুলো ব্যর্থ হলে তবেই ব্যর্থ, একটা বিশেষ AggregateError দিয়ে যার ভেতরে সব কারণ। একই data কয়েকটা server এ থাকলে, যেটা আগে উত্তর দেয় সেটা নাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মন্ত্র সফল হয় যখন ব্যর্থ হয় যখন"
+    },
+    {
+      "type": "paragraph",
+      "text": "all সবগুলো সফলযেকোনো একটা ব্যর্থ"
+    },
+    {
+      "type": "paragraph",
+      "text": "allSettled সবগুলো শেষ (সবসময় সফল) কখনো না"
+    },
+    {
+      "type": "paragraph",
+      "text": "race প্রথম settled টা সফল প্রথম settled টা ব্যর্থ"
+    },
+    {
+      "type": "paragraph",
+      "text": "any যেকোনো একটা সফল সবগুলো ব্যর্থ"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "আধুনিক web এর প্রায় প্রতিটা async কাজ promise ফেরত দেয়: fetch , file.text() , navigator.clipboard.writeText() , dynamic import() , Node এর fs/promises । তাই promise না জানলে কোনো framework এ server থেকে data আনা যায় না।",
+        "React এ server এর data আনার সবচেয়ে জনপ্রিয় library TanStack Query (আগের নাম React Query)। তুমি তাকে শুধু একটা function দাও যা promise ফেরত দেয়, বাকি সব সে সামলায়: loading অবস্থা, error, cache, আবার চেষ্টা:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const { data, isPending, error } = useQuery({ queryKey: [\"pondo\", id], queryFn:\n () => fetch(`/api/pondo/${id}`).then((r) => r.json()), });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে একই কাজের জন্য আছে Pinia Colada, আর Vue এর জন্য TanStack Query এর সংস্করণও। Angular এর পথ একটু আলাদা: তার HttpClient promise এর বদলে Observable (RxJS library) ফেরত দেয়, যা promise এর বড় ভাইয়ের মতো। Promise একবার একটা মান দেয়, Observable সময়ের সাথে অনেকগুলো মান দিতে পারে। শেখার জন্য আরেকটা পাহাড়, কিন্তু promise বুঝলে প্রথম ধাপ পার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "then এর ভেতরে return ভুলে যাওয়া। পরের ধাপ undefined পায়, আর ভেতরের promise শিকল থেকে বিচ্ছিন্ন।",
+        "শিকলের ভেতরে শিকল। সমতল রাখো।",
+        "শেষে catch না রাখা। \"Uncaught (in promise)\" error।",
+        "Executor এর ভেতরের কোডকে async ভাবা। new Promise এর function সাথে সাথে চলে।",
+        "resolve / reject ডাকতে ভুলে যাওয়া। Promise চিরকাল pending।",
+        "reject এ সাধারণ লেখা দেওয়া। সবসময় new Error(...) দাও (অধ্যায় ১১)।",
+        "একসাথে চালানো যায় এমন কাজ শিকলে একটার পর একটা। অকারণে ধীর। Promise.all ব্যবহার করো।",
+        "Promise.all এ একটা ব্যর্থ হলে বাকিগুলোর ফল চাওয়া। allSettled ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Promise হলো ভবিষ্যৎ ফলাফলের রসিদ। তিন অবস্থা: pending, fulfilled, rejected। একবার settled হলে আর বদলায় না।",
+        ".then সফলের জন্য, .catch ব্যর্থের জন্য, .finally সবসময়।",
+        "Promise callback সবসময় async (microtask), তাই ক্রম অনুমেয়।",
+        "new Promise((resolve, reject) => ...) দিয়ে নিজের promise। Executor সাথে সাথে চলে।",
+        "then নতুন promise দেয়, তাই শিকল বানানো যায়। Callback এর ফেরত দেওয়া মান (বা promise এর ভেতরের মান) পরের ধাপ পায়।",
+        "Error শিকল বেয়ে প্রথম catch পর্যন্ত ভেসে যায়।",
+        "Promise.all , allSettled , race , any দিয়ে একসাথে অনেকগুলো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ৩০ এর অনুশীলন ১ এর countdown (৩, ২, ১, 🚀) এবার opekkha আর then এর শিকল দিয়ে লেখো। কোনটা পড়তে সহজ?",
+        "একটা chhokkaMaro() function বানাও, যা এক সেকেন্ড পরে ১ থেকে ৬ এর মধ্যে একটা এলোমেলো সংখ্যা দিয়ে resolve করে, কিন্তু ৬ এলে \"ছক্কা পড়ে গেল টেবিলের নিচে!\" বলে reject করে। তারপর পাঁচবার ডাকো Promise.allSettled দিয়ে, আর কয়টা সফল কয়টা ব্যর্থ দেখাও।",
+        "চালানোর আগে লেখো কী দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "Promise.resolve(1)\n  .then((x) => x + 1)\n  .then((x) => {\n    throw new Error(`ভুল ${x}`);\n  })\n  .then((x) => x * 100)\n  .catch((e) => {\n    console.log(e.message);\n    return 10;\n  })\n  .then((x) => console.log(\"শেষে:\" , x));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ৩০ এর getOrders আর getPondo দুটোকেও promise ফেরত দেওয়ার মতো করে লেখো, তারপর ৩১.৪ এর সমতল শিকলটা চালাও। ভুল phone number দিয়েও চালাও, error কোথায় ধরা পড়ল?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. নিজের promisify",
+        "promisify(fn) লেখো, যা যেকোনো error-first callback ওয়ালা function নেয় আর একটা নতুন function ফেরত দেয়, যা একই argument নেয় কিন্তু callback এর বদলে promise ফেরত দেয়:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function puronoApi(x, callback) {\n  setTimeout(() => callback(null, x * 2), 100);\n}\n\nconst notunApi = promisify(puronoApi);\nnotunApi(21).then((v) => console.log(v)); // → 42",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: অধ্যায় ১৪ এর once এর মতো, rest আর spread দুটোই লাগবে। নতুন function এর ভেতরে একটা new Promise , আর তার ভেতরে মূল fn কে ডাকো, argument গুলোর শেষে নিজের একটা callback জুড়ে দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(Node এ এটা তৈরি আছে: require(\"util\").promisify । নিজেরটা বানিয়ে আসলটার সাথে মিলিয়ে দেখো।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. নিজের Promise.all"
+    },
+    {
+      "type": "paragraph",
+      "text": "amarAll(promiseGulo) লেখো, যা আসল Promise.all এর মতো কাজ করে। অধ্যায় ৩০.৫ এর চারটা নিয়ম মনে রাখো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ফলাফল মূল ক্রমে",
+        "একটা ব্যর্থ হলে সাথে সাথে পুরোটা ব্যর্থ",
+        "খালি array দিলে সাথে সাথে []",
+        "আর নতুন একটা: array তে সাধারণ মানও থাকতে পারে, promise না (যেমন amarAll([getPondo(1), 7]) )। আসল Promise.all সেগুলোকে সাথে সাথে সফল promise হিসেবে ধরে। (ইঙ্গিত: Promise.resolve(x) যেকোনো কিছুকে promise বানায়, আর x আগে থেকেই promise হলে সেটাই ফেরত দেয়।)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩০ এর shobPondoAno এর সাথে তোমার amarAll এর তুলনা করো। নিয়ম একই, কিন্তু একটা বড় পার্থক্য আছে: দ্বিতীয় নিয়মের জন্য sheshHoyeche এর মতো কোনো বাক্স কি লাগল? কেন লাগল না? (ইঙ্গিত: ৩১.১ এর \"একবারই\" নিয়ম।)"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "id": "ch-40",
+  "slug": "ch-40",
+  "partId": "part-10",
+  "label": "অধ্যায় ৪০",
+  "title": "কেন framework",
+  "pageStart": 425,
+  "pageEnd": 431,
+  "codeCount": 2,
+  "partTitle": "পাশের শহরগুলো",
+  "prevSlug": "ch-39",
+  "nextSlug": "ch-41",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নয়টা পর্ব জুড়ে তুমি JavaScript এর শহরের প্রতিটা রাস্তা হেঁটেছ। বাক্স থেকে শুরু করে ঘড়িঘর পর্যন্ত। তিনটা আসল app বানিয়েছ, framework ছাড়া, শুধু ভাষা আর browser এর নিজের ক্ষমতা দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর পুরো পথে প্রায় প্রতিটা অধ্যায়ের শেষে একটা ছোট জানালা ছিল: \"🪟 পাশের শহরের জানালা\"। সেখান দিয়ে React, Vue, Angular আর HTMX এর দিকে উঁকি দিয়েছ। এবার জানালা ছেড়ে দরজা দিয়ে বাইরে যাওয়ার সময়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা প্রশ্ন আগে: তুমি তো framework ছাড়াই তিনটা app বানিয়ে ফেলেছ। তাহলে framework লাগবে কেন?"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪০-১-একটা-ছোট-app-ছয়-রূপে",
+      "level": 2,
+      "text": "৪০.১ একটা ছোট app, ছয় রূপে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পর্বের প্রতিটা অধ্যায়ে একই ছোট app বানাব, প্রতিবার আলাদা একটা পথে। এতে পাশাপাশি রেখে তুলনা করা সহজ হবে। App টার নাম জাদুর তালিকা, আর তিনটা কাজ করে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চারটা পণ্যের তালিকা দেখায়, নাম আর দাম সহ",
+        "একটা search box, লিখলে তালিকা ছোট হয়",
+        "প্রতিটা পণ্যের পাশে \"কিনুন\", আর নিচে cart এর সংখ্যা আর মোট দাম। Cart খালি হলে \"cart খালি\" লেখা, আর কিছু থাকলে একটা \"cart খালি করুন\" বোতাম।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট, কিন্তু প্রতিটা UI এর মূল চারটা সমস্যাই আছে: state (search এর লেখা, cart), ঘটনা (লেখা, click), তালিকা দেখানো , আর শর্তে দেখানো (খালি না ভরা)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো কোড projects/pasher-shohor/ folder এ, প্রতিটা রূপ আলাদা folder এ। সবাই একই products.js থেকে তথ্য নেয়:"
+    },
+    {
+      "type": "code",
+      "code": "export const PRODUCTS = [\n  { id: 1, naam: \"শার্ট\", dam: 850 },\n  { id: 2, naam: \"টুপি\", dam: 250 },\n  { id: 3, naam: \"জিন্স\", dam: 1450 },\n  { id: 4, naam: \"মোজা\" , dam: 120 },\n];\n\nexport const taka = (n) => n.toLocaleString(\"bn-BD\") + \" টাকা\";\nexport const bangla = (n) => n.toLocaleString(\"bn-BD\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-প্রথম-রূপ-framework-ছাড়া",
+      "level": 3,
+      "text": "প্রথম রূপ: framework ছাড়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ের পদ্ধতিতে, অধ্যায় ২৫ আর ২৮ এর ধারায়:"
+    },
+    {
+      "type": "code",
+      "code": "import { PRODUCTS, taka, bangla } from \"../products.js\";\n\nlet state = { khoj: \"\", cart: [] };\n\nfunction stateBodlao(bodol) {\n  state = { ...state, ...bodol };\n  render();\n}\n\nconst khojBox = document.querySelector(\"#khoj\");\nconst talika = document.querySelector(\"#talika\");\nconst cartLekha = document.querySelector(\"#cart\");\nconst khaliBtn = document.querySelector(\"#khali-koro\");\n\nfunction render() {\n  const dekhano = PRODUCTS.filter((p) => p.naam.includes(state.khoj));\n\n  talika.replaceChildren(\n    ...dekhano.map((p) => {\n      const li = document.createElement(\"li\");\n      li.dataset.id = p.id;\n      li.append(`${p.naam}: ${taka(p.dam)} `);\n      const btn = document.createElement(\"button\");\n      btn.className = \"kinun\";\n      btn.textContent = \"কিনুন\";\n      li.append(btn);\n      return li;\n    })\n  );\n\n  const mot = state.cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0)\n;\n  cartLekha.textContent =\n    state.cart.length === 0 ? \"cart খালি\" : `cart এ ${bangla(state.cart.length)} টা,  মোট $\n{taka(mot)}`;\n  khaliBtn.hidden = state.cart.length === 0;\n}\n\nkhojBox.addEventListener(\"input\", (e) => stateBodlao({ khoj: e.target.value.trim() }));\n\ntalika.addEventListener(\"click\", (e) => {\n  if (!e.target.closest(\".kinun\")) return;\n  const id = Number(e.target.closest(\"li\").dataset.id);\n  stateBodlao({ cart: [...state.cart, id] });\n});\n\nkhaliBtn.addEventListener(\"click\", () => stateBodlao({ cart: [] }));\n\nrender();",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিষ্কার, পড়া যায়, আর তুমি এর প্রতিটা লাইন বোঝো। State একটা জায়গায়, একটা দরজা দিয়ে বদল, render state থেকে ছবি আঁকে, delegation দিয়ে ঘটনা। এই app এর জন্য এটা যথেষ্টের চেয়েও বেশি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে সমস্যা কোথায়?"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৪০-২-app-যখন-বড়-হয়",
+      "level": 2,
+      "text": "৪০.২ App যখন বড় হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাবো তোমার দোকান সফল। এখন আছে পণ্যের page, পণ্যের বিস্তারিত page, cart, checkout, অর্ডারের ইতিহাস, profile, admin panel, review, chat। পঞ্চাশটা screen। আর কোড লিখছে দশজন developer।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পথে কয়েকটা সমস্যা দেখা দিতে শুরু করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-সমস্যা-১-পুরোটা-নতুন-করে-আঁকার-দাম",
+      "level": 3,
+      "text": "সমস্যা ১: পুরোটা নতুন করে আঁকার দাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫.৭ এ বলেছিলাম, render() প্রতিবার পুরো ছবি নতুন করে আঁকে, আর শত শত element এ এটা চোখের পলকে হয়। হাজারো element এ হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু গতির চেয়েও লুকানো একটা সমস্যা আছে। ধরো search box টা তালিকার ভেতরে একটা অংশ, যা render() নতুন করে বানায়। কাস্টমার একটা অক্ষর লিখল, input event ঘটল, state বদলাল, render() পুরনো search box মুছে নতুন একটা বসাল। নতুন box এ focus নেই! কাস্টমার পরের অক্ষর লিখতে গিয়ে দেখে কিছুই লেখা হচ্ছে না। একই কারণে scroll এর অবস্থান হারায়, অর্ধেক লেখা form মুছে যায়, চলতে থাকা animation থেমে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এজন্যই অধ্যায় ২৮ এর জাদুর খাতায় edit এর অংশে সরাসরি DOM ছুঁতে হয়েছিল, আর focusout এর দুবার চলার ঝামেলা হয়েছিল। \"পুরোটা মুছে নতুন বানাও\" সহজ, কিন্তু DOM এর অনেক অদৃশ্য অবস্থা (focus, scroll, নির্বাচিত লেখা) তাতে হারিয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান হলো: নতুন ছবি আর পুরনো ছবি তুলনা করে শুধু যা বদলেছে সেটুকু DOM এ বসানো। কিন্তু সেটা নিজে লেখা কঠিন। তালিকার মাঝখানে একটা পণ্য যোগ হলে, কোন <li> পুরনো কোনটা নতুন? অধ্যায় ১০ এর জানালায় দেখেছিলে framework গুলো কেন key চায়, এটাই কারণ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-সমস্যা-২-হাতে-হাতে-dom-এর-হিসাব",
+      "level": 3,
+      "text": "সমস্যা ২: হাতে হাতে DOM এর হিসাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "যারা render() পদ্ধতি না মেনে সরাসরি DOM বদলায় (\"এই button চাপলে ওই সংখ্যাটা এক বাড়াও, আর যদি শূন্য হয় তাহলে ওই বার্তাটা দেখাও\"), তাদের সমস্যা উল্টো। প্রতিটা ঘটনার জন্য মনে রাখতে হয় DOM এর কোন কোন অংশ বদলাতে হবে। একটা ভুলে গেলে screen আর state আলাদা কথা বলে। Cart এ তিনটা পণ্য, অথচ উপরের icon এ লেখা দুই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫.৭ এর জানালায় এর নাম দিয়েছিলাম: imperative (ধাপে ধাপে হু কুম) বনাম declarative (শুধু বলো কেমন দেখানো উচিত)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-সমস্যা-৩-ভাগ-করার-কোনো-নিয়ম-নেই",
+      "level": 3,
+      "text": "সমস্যা ৩: ভাগ করার কোনো নিয়ম নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "পঞ্চাশটা screen এ পণ্যের card টা দশ জায়গায় লাগে। Card টা একটা function বানালে (অধ্যায় ২৫ এর cardBanao ), তার নিজের state কোথায় থাকবে (যেমন \"ছবিতে zoom করা আছে কিনা\")? তার ঘটনা কে শুনবে? Card টা মুছে গেলে তার timer আর listener কে পরিষ্কার করবে (অধ্যায় ৩৬.৬ এর লিক)? প্রতিটা developer নিজের মতো একটা উত্তর বের করবে, আর দশজনের দশ রকম ধারা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সমস্যা-৪-প্রতিবার-চাকা-আবিষ্কার",
+      "level": 3,
+      "text": "সমস্যা ৪: প্রতিবার চাকা আবিষ্কার"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় app এ লাগে: URL অনুযায়ী আলাদা page দেখানো (routing), লম্বা form এর যাচাই, server এর data এর cache (অধ্যায় ৩৪), অনেক component এর মধ্যে ভাগের state, পরীক্ষা (testing)। এর প্রতিটা নিজে বানানো যায়। কিন্তু প্রতিটা প্রজেক্টে? আর প্রতিটা নিজে বানানো সমাধানে এমন bug থাকবে, যা লাখো মানুষের ব্যবহৃত কোনো library অনেক আগেই ঠিক করে ফেলেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৪০-৩-framework-আসলে-কী-দেয়",
+      "level": 2,
+      "text": "৪০.৩ Framework আসলে কী দেয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা framework নিজের মতো করে এই সমস্যাগুলোর সমাধান দেয়, কিন্তু মূল উপহারগুলো প্রায় একই:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Declarative UI। তুমি লেখো \"state এমন হলে screen এমন দেখাবে\", আর framework নিজে বের করে DOM এর কোন অংশ কীভাবে বদলাতে হবে। অধ্যায় ২৫.৭ এর render() এর ধারণা, কিন্তু focus আর scroll না হারিয়ে, শুধু দরকারি অংশ বদলে।",
+        "Component। UI কে ছোট ছোট, নিজের state আর নিজের নিয়ম সহ, পুনর্ব্যবহারযোগ্য টুকরোয় ভাগ করার একটা র্নিদিষ্ট ধারা। অধ্যায় ১২ এর \"এক মন্ত্র এক কাজ\", UI এর জন্য।",
+        "Reactivity। State বদলালে framework কীভাবে টের পায় , আর কোন অংশ আবার আঁকতে হবে বোঝে। এখানেই framework গুলোর মধ্যে সবচেয়ে বড় পার্থক্য:"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Framework কীভাবে টের পায় বইয়ের কোন অধ্যায়ের ধারণা"
+    },
+    {
+      "type": "paragraph",
+      "text": "React setState ডাকলে component আবার চালায়, নতুন আর পুরনো ছবিে ২৫.৭ (render), ১৮ (নতুন মলায় object)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue Proxy দিয়ে প্রতিটা পড়া আর লেখা দেখে ৩৫.৫ (Proxy)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular Signal, একটা বিশেষ বাক্স যা বদলালে খবর দেয় ১৪ (closure), ২২ (class)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMXটের পাওয়ার দরকারই নেই, state server এ ৩৩ (fetch), ৩৮ (server)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা পুরো ইকোসিস্টেম। Router, state এর library, form এর library, testing এর tool, আর হাজারো তৈরি component (বোতাম, dialog, calendar), সবাই একই ধারা মেনে বানানো।",
+        "একটা ভাগের ভাষা। দশজন developer একটা framework জানলে, একে অপরের কোড পড়তে পারে। নতুন কেউ যোগ দিলে প্রথম দিন থেকেই বোঝে কোথায় কী আছে। চাকরির বাজারে \"React জানি\" একটা স্পষ্ট দক্ষতা, \"আমার নিজের একটা পদ্ধতি আছে\" না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৪০-৪-আর-framework-এর-দাম",
+      "level": 2,
+      "text": "৪০.৪ আর framework এর দাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু কোনো কিছুই বিনামূল্যে না। অধ্যায় ১৮ থেকে প্রায় প্রতিটা জানালায় একটা কথা বারবার এসেছে: \"দামাদামি\"।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "শেখার খরচ। প্রতিটা framework এর নিজস্ব ধারণা, নিজস্ব নিয়ম, নিজস্ব ফাঁদ। React এর hooks এর নিয়ম, Vue এর .value , Angular এর dependency injection।",
+        "JavaScript এর বোঝা। অধ্যায় ৩৬.৫: প্রতিটা KB JavaScript ধীর ফোনে দামি। Framework নিজেই কয়েক ডজন KB, তোমার কোড লেখার আগেই।",
+        "Build এর ধাপ। অধ্যায় ৩৮.৬ এর Vite, node_modules , package.json । একটা ছোট page এর জন্য বিশাল কারখানা।",
+        "পরিবর্তনের গতি। Framework গুলো দ্রুত বদলায়। পাঁচ বছর আগের \"সেরা পদ্ধতি\" আজ পুরনো। React এর class component থেকে hooks, Angular এর NgModule থেকে standalone, Vue এর Options API থেকে Composition API।",
+        "বিমূর্ততার ফুটো। Framework অনেক কিছু লুকায়, কিন্তু সব সময় পুরোপুরি না। কিছু ভাঙলে (অধ্যায় ১৪ এর stale closure, অধ্যায় ১৮ এর Vue destructuring এর ফাঁদ), নিচের JavaScript না জানলে বোঝাই যায় না কী হচ্ছে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষেরটাই এই বইয়ের মূল কথা, অধ্যায় ১ এর জানালা থেকে যা বলে এসেছি: আগে JavaScript, তারপর framework। তুমি এখন এমন জায়গায় আছ, যেখানে প্রতিটা framework এর প্রতিটা \"জাদু\" এর পেছনে কোন JavaScript এর নিয়ম কাজ করছে, সেটা চিনতে পারবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৪০-৫-দুই-পরিবার",
+      "level": 2,
+      "text": "৪০.৫ দুই পরিবার"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরের অধ্যায়গুলোর আগে একটা বড় ছবি। Web app বানানোর দুটো মূল দর্শন আছে, আর অধ্যায় ১ এর কঠিন ধাঁধায় এদের নাম শুনেছিলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server বানায় HTML (server-side rendering, আর তার আধুনিক রূপ hypermedia): Server পুরো page বা page এর টুকরো HTML হিসেবে পাঠায়। Browser প্রায় শুধু দেখায়। এটা web এর আদি পদ্ধতি, আর HTMX এর আধুনিক উত্তরসূরি। State আর নিয়ম থাকে server এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser বানায় HTML (client-side rendering, SPA বা Single Page Application): Server পাঠায় একটা প্রায় ফাঁকা page আর অনেক JavaScript, তারপর শুধু JSON। Browser এর JavaScript পুরো UI বানায়। React, Vue, Angular এর মূল ধারা। State আর অনেক নিয়ম থাকে browser এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর মাঝখানে একটা মিশ্র পরিবার, যা আজকাল খুব জনপ্রিয়: Next.js (React এর উপর), Nuxt (Vue এর উপর), আর এমন আরো কিছু। এরা প্রথমবার server এ HTML বানায় (দ্রুত প্রথম দেখা, search engine এর জন্য ভালো), তারপর browser এ React বা Vue চালু হয়ে বাকি কাজ নেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এর আগে, এই দুই পরিবারের জন্মেরও আগে, ছিল এক দাদা, যে web কে interactive বানানোর পথ দেখিয়েছিল। পরের অধ্যায় তার গল্প।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "\"Framework ছাড়া বড় app বানানো যায় না\" ভাবা। যায়, আর অনেকে বানায়ও। প্রশ্নটা খরচ আর সুবিধার হিসাব।",
+        "\"Framework মানেই ভালো\" ভাবা। ছোট একটা page এ React আনা অধ্যায় ৩৬ এর ভাষায় অকারণ বোঝা।",
+        "JavaScript না জেনে framework শেখা। প্রতিটা ফাঁদে আটকে যাবে।",
+        "Framework এর জনপ্রিয়তা দেখে বেছে নেওয়া, প্রজেক্টের প্রয়োজন দেখে না। অধ্যায় ৪৬ এ এই সিদ্ধান্তের পুরো আলোচনা।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Framework ছাড়াও ভালো app বানানো যায়। কিন্তু app বড় হলে পুরোটা নতুন করে আঁকা, হাতে হাতে DOM এর হিসাব, ভাগ করার নিয়মের অভাব, আর বারবার চাকা আবিষ্কারের সমস্যা দেখা দেয়।",
+        "Framework দেয় declarative UI, component, reactivity, ইকোসিস্টেম, আর একটা ভাগের ভাষা।",
+        "দাম: শেখার খরচ, JavaScript এর বোঝা, build এর ধাপ, দ্রুত পরিবর্তন, আর বিমূর্ততার ফুটো।",
+        "দুই পরিবার: server বানায় HTML (HTMX), browser বানায় HTML (React, Vue, Angular)। মাঝখানে মিশ্র (Next.js, Nuxt)।",
+        "পরের ছয় অধ্যায়ে একই \"জাদুর তালিকা\" app দেখব jQuery, HTMX, Vue, React আর Angular এ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "projects/pasher-shohor/vanilla/ এর app টা চালাও। তারপর HTML বদলে search box টা <ul id=\"talika\"> এর ভেতরে প্রথম <li> হিসেবে সরিয়ে দাও, আর render() এ সেটাও প্রতিবার নতুন করে বানাও। এবার search box এ লেখার চেষ্টা করো। কী হয়? ৪০.২ এর সমস্যা ১ নিজের চোখে দেখো।",
+        "App এ একটা নতুন feature যোগ করো: cart এ একই পণ্য কয়বার আছে সেটা \"শার্ট × ২\" ভাবে দেখানো, আর প্রতিটার পাশে একটা \"−\" বোতাম। কোড কতটা বাড়ল? কয়টা জায়গায় হাত দিতে হলো?",
+        "তোমার পছন্দের তিনটা বড় website খোলো, আর browser এর Wappalyzer বা এমন কোনো extension দিয়ে দেখো তারা কোন framework ব্যবহার করে। না পেলে, DevTools এর Console এ window.React , window.Vue , window.ng , window.htmx , window.jQuery লিখে দেখো কোনটা আছে (সবসময় কাজ করে না, কারণ bundling এ অনেক কিছু লুকিয়ে যায়)।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "নিজের ছোট্ট framework",
+        "Framework এর রহস্য ভাঙার সবচেয়ে ভালো উপায়, নিজে একটা ছোট বানানো। মাত্র ত্রিশ-চল্লিশ লাইনে।",
+        "ক. Store",
+        "storeBanao(shuruState) লেখো, যা একটা object ফেরত দেয়:",
+        "• get() : এখনকার state",
+        "• set(bodol) : state বদলাও (spread দিয়ে নতুন object, অধ্যায় ১৮), তারপর যারা শুনছে সবাইকে জানাও",
+        "• subscribe(fn) : state বদলালে fn ডাকা হবে। একটা function ফেরত দেবে, যা ডাকলে শোনা বন্ধ হয় (অধ্যায় ৩৬.৬ এর লিক এড়াতে)",
+        "State টা closure এর ভেতরে (অধ্যায় ১৪), বাইরে থেকে সরাসরি বদলানো যাবে না।",
+        "খ. শুধু যা বদলেছে",
+        "এবার জাদুর তালিকার render টা এমনভাবে লেখো, যেন পণ্যের তালিকা প্রতিবার পুরো মুছে নতুন না বানায়:",
+        "1.প্রতিটা পণ্যের <li> একবারই বানাও, আর একটা Map এ রাখো, key হলো পণ্যের id (অধ্যায় ১৯)",
+        "2.Render এর সময়: যে পণ্য দেখানো দরকার কিন্তু DOM এ নেই, সেটা বসাও। যে DOM এ আছে কিন্তু আর দরকার নেই, সরাও। বাকিগুলো যেমন আছে থাকুক।",
+        "3.ক্রম ঠিক রাখো (ইঙ্গিত: talika.append(li) একটা আগে থেকে DOM এ থাকা element এ ডাকলে সেটা সরে শেষে চলে যায়, কপি হয় না)",
+        "তারপর অনুশীলন ১ এর মতো search box টা তালিকার ভেতরে রেখে, সেটাকেও Map এ একটা স্থায়ী element হিসেবে রাখো। এবার লেখা যাচ্ছে? Focus থাকছে?",
+        "তুমি এইমাত্র যা বানালে, তার নাম keyed reconciliation, আর React, Vue, Angular সবার ভেতরে এর একটা অনেক উন্নত সংস্করণ চলছে। এই কারণেই তারা তালিকার প্রতিটা জিনিসের জন্য key চায়: Map এর key ছাড়া তুমিও জানতে না কোন <li> কোন পণ্যের।"
+      ]
+    }
+  ]
+}
