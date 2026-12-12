@@ -16,13 +16,14 @@ const EXPECTED_COURSES: CourseId[] = [
   'js',
   'typescript',
   'linux',
+  'networking',
   'algorithm',
   'git-github',
   'git-cheat-sheet',
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 6 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 7 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -161,7 +162,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 6 courses (137 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 7 courses (157 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -170,7 +171,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(137);
+    expect(expectedTotal).toBe(157);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -275,6 +276,68 @@ describe('extracted multi-course JSON integrity', () => {
     }
 
     expect(bashBlockCount).toBeGreaterThanOrEqual(40);
+    expect(bashSyntaxErrors).toEqual([]);
+  });
+
+  it('validates networking course structure (6 parts, 20 chapters, hasRunnableJs: true), JS syntax, and bash -n', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const netCourse = manifest.courses.find((c) => c.id === 'networking');
+    expect(netCourse).toBeDefined();
+    expect(netCourse?.hasRunnableJs).toBe(true);
+    expect(netCourse?.totalParts).toBe(6);
+    expect(netCourse?.totalChapters).toBe(20);
+
+    const netToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'networking', 'toc.json'), 'utf8')
+    );
+    expect(netToc.parts.length).toBe(6);
+    expect(netToc.totalChapters).toBe(20);
+
+    const allChapters = netToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(20);
+
+    let jsBlockCount = 0;
+    let bashBlockCount = 0;
+    const jsErrors: string[] = [];
+    const bashSyntaxErrors: string[] = [];
+
+    for (const ch of allChapters) {
+      const parsed: ChapterData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', 'networking', 'chapters', `${ch.slug}.json`), 'utf8')
+      );
+      const headingIds = new Set<string>();
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          expect(block.id.endsWith('-'), `Trailing hyphen in heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'code' && block.language === 'javascript') {
+          jsBlockCount++;
+          try {
+            new Function(block.code);
+          } catch (err) {
+            jsErrors.push(`${ch.slug}: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+        if (block.type === 'code' && block.language === 'bash') {
+          bashBlockCount++;
+          const res = spawnSync('bash', ['-n'], {
+            input: block.code,
+            encoding: 'utf8',
+          });
+          if (res.status !== 0) {
+            bashSyntaxErrors.push(`${ch.slug}: ${res.stderr || res.stdout || 'unknown error'}`);
+          }
+        }
+      }
+    }
+
+    expect(jsBlockCount).toBeGreaterThanOrEqual(8);
+    expect(bashBlockCount).toBeGreaterThanOrEqual(3);
+    expect(jsErrors).toEqual([]);
     expect(bashSyntaxErrors).toEqual([]);
   });
 });

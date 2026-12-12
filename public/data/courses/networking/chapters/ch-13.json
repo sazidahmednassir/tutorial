@@ -1,0 +1,111 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৩",
+  "title": "Random Access: ALOHA, CSMA/CD ও CSMA/CA",
+  "pageStart": 61,
+  "pageEnd": 65,
+  "codeCount": 0,
+  "partTitle": "MAC প্রোটোকল ও Switching",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো একটা রুমে ১০ জন মানুষ আছে এবং সবার কথা বলার জন্য মাধ্যম একটাই—ঘরের বাতাস! যদি দুজন একসাথে কথা বলে, তবে কারো কথাই বোঝা যাবে না (Collision)। নেটওয়ার্কে যখন একাধিক ডিভাইস একটি শেয়ার্ড লিংক (যেমন Wi-Fi বা Ethernet বাস) ব্যবহার করে, তখন কে কখন ডেটা পাঠাবে তা ঠিক করে MAC (Medium Access Control) প্রোটোকল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৩১-pure-aloha-ও-slotted-aloha",
+      "level": 2,
+      "text": "১৩.১ Pure ALOHA ও Slotted ALOHA"
+    },
+    {
+      "type": "paragraph",
+      "text": "১৯৭০-এর দশকে হাওয়াই বিশ্ববিদ্যালয়ে তৈরি ALOHA ছিল প্রথম Random Access প্রোটোকল—যার মূল কথা ছিল: \"ডেটা থাকলেই পাঠিয়ে দাও; কলিশন হলে একটু অপেক্ষা করে আবার পাঠাও!\""
+    },
+    {
+      "type": "table",
+      "headers": [
+        "প্রোটোকল",
+        "পাঠানোর নিয়ম",
+        "Vulnerable Time",
+        "সর্বোচ্চ দক্ষতা (Throughput)"
+      ],
+      "rows": [
+        [
+          "Pure ALOHA",
+          "যেকোনো মুহূর্তে ফ্রেম পাঠানো যায়",
+          "2 × Tfr",
+          "1 / (2e) ≈ 18.4%"
+        ],
+        [
+          "Slotted ALOHA",
+          "সময়কে সমান স্লটে ভাগ করে শুধু স্লটের শুরুতে পাঠানো যায়",
+          "1 × Tfr",
+          "1 / e ≈ 36.8%"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৩২-csmacd-wired-ethernet-এর-প্রাণ",
+      "level": 2,
+      "text": "১৩.২ CSMA/CD (Wired Ethernet-এর প্রাণ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ALOHA-তে পাঠানোর আগে কেউ শুনত না চ্যানেল খালি আছে কি না। CSMA (Carrier Sense Multiple Access) বলে: \"কথা বলার আগে শোনো (Listen before talk)!\" আর তারযুক্ত Ethernet (IEEE 802.3)-এ ব্যবহৃত হয় CSMA/CD (Collision Detection):"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "পাঠানোর আগে চ্যানেল খালি কি না শোনো (Carrier Sense)।",
+        "পাঠানোর সময়ও শুনতে থাকো—অন্য কারো সিগন্যালের সাথে সংঘর্ষ (Collision) হলো কি না!",
+        "কলিশন ধরা পড়লে সঙ্গে সঙ্গে পাঠানো বন্ধ করো এবং একটি Jam Signal পাঠিয়ে সবাইকে জানিয়ে দাও।",
+        "Binary Exponential Backoff: `k`-তম কলিশনের পর `[0, 2^k - 1]` থেকে একটি র‍্যান্ডম সংখ্যা বেছে ততগুলো টাইম-স্লট অপেক্ষা করে আবার চেষ্টা করো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কলিশন নিশ্চিতভাবে ধরতে হলে ফ্রেমটি পুরোটা পাঠানো শেষ হওয়ার আগেই কলিশনের সিগন্যাল প্রেরকের কাছে ফিরে আসতে হবে—অর্থাৎ `Tt ≥ 2 × Tp` (Minimum Frame Size শর্ত; Ethernet-এ তাই ন্যূনতম ফ্রেম সাইজ 64 Bytes)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৩৩-csmaca-wi-fi-ieee-80211",
+      "level": 2,
+      "text": "১৩.৩ CSMA/CA (Wi-Fi / IEEE 802.11)"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারবিহীন Wi-Fi নেটওয়ার্কে নিজের শক্তিশালী ট্রান্সমিটারের কারণে পাঠানোর সময় দুর্বল কলিশন সিগন্যাল শোনা যায় না! তাছাড়া Hidden Terminal Problem-ও থাকে (A ও C দুজনেই B-কে পায়, কিন্তু একে অপরকে শুনতে পায় না)। তাই Wi-Fi কলিশন ঘটার পর ধরার বদলে কলিশন এড়িয়ে চলে—একে বলে CSMA/CA (Collision Avoidance):"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Interframe Space (IFS) ও Contention Window: চ্যানেল খালি পেলেও নির্দিষ্ট সময় অপেক্ষা করে পাঠায়।",
+        "RTS / CTS (Request to Send / Clear to Send): বড় ফ্রেম পাঠানোর আগে হ্যান্ডশেক করে চ্যানেল রিজার্ভ করে নেয় যাতে Hidden Node নীরব থাকে।",
+        "প্রতিটি সফল ফ্রেমের জন্য Receiver একটি ACK পাঠায়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: আধুনিক Switched Ethernet-এ কলিশন কি এখনও হয়?",
+      "content": [
+        "আধুনিক Full-Duplex Switch-এ প্রতিটি ডিভাইসের জন্য আলাদা ডেডিকেটেড কেবল ও কলিশন ডোমেইন থাকে, ফলে সেখানে আর কলিশন হয় না! কিন্তু Wi-Fi-তে বাতাস শেয়ার্ড মাধ্যম বলে CSMA/CA আজও পুরোদমে ব্যবহৃত হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: CSMA/CD আর CSMA/CA গুলিয়ে ফেলো না!",
+      "content": [
+        "মনে রাখার সহজ উপায়: Wired Ethernet = CD (Collision Detection—তারে ভোল্টেজ স্পাইক মাপা যায়), আর Wireless Wi-Fi = CA (Collision Avoidance—বাতাসে কলিশন শোনা যায় না, তাই আগে থেকে এড়াতে হয়)।"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-3",
+  "label": "অধ্যায় ৯",
+  "title": "Error Detection: Parity ও Hamming Distance",
+  "pageStart": 41,
+  "pageEnd": 45,
+  "codeCount": 1,
+  "partTitle": "Error Control ও Flow Control",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ডেটা যখন তার বা বাতাসের মধ্য দিয়ে ইলেকট্রিক বা রেডিও সিগন্যাল হিসেবে ভ্রমণ করে, তখন ইলেকট্রোম্যাগনেটিক নয়েজ বা সিগন্যাল দুর্বল হওয়ার কারণে `0` হয়ে যেতে পারে `1`, বা `1` হয়ে যেতে পারে `0`! প্রাপক কীভাবে বুঝবে যে পথে ডেটা বদলে গেছে? এখানেই আসে Error Detection!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯১-single-bit-error-বনাম-burst-error",
+      "level": 2,
+      "text": "৯.১ Single-Bit Error বনাম Burst Error"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Single-Bit Error: পুরো ডেটা ইউনিটে মাত্র ১টি বিট বদলে গেছে (`0 → 1` বা `1 → 0`)।",
+        "Burst Error: ২ বা ততোধিক বিট বদলে গেছে। Burst-এর দৈর্ঘ্য মাপা হয় প্রথম বদলানো বিট থেকে শেষ বদলানো বিট পর্যন্ত (মাঝের বিটগুলো অক্ষত থাকলেও)। উচ্চগতির নেটওয়ার্কে Burst Error-ই বেশি ঘটে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯২-hamming-distance-d_min",
+      "level": 2,
+      "text": "৯.২ Hamming Distance (`d_min`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমান দৈর্ঘ্যের দুটি বাইনারি স্ট্রিংয়ের যতগুলো অবস্থানে বিট ভিন্ন, সেই সংখ্যাকে বলে তাদের Hamming Distance। সহজে বলতে গেলে: দুটি স্ট্রিংকে XOR করে ফলাফলে কয়টি `1` আছে তা গুনলেই Hamming Distance পাওয়া যায়!"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`s`টি পর্যন্ত বিট এরর শনাক্ত (Detect) করতে কোডিং স্কিমের ন্যূনতম হ্যামিং ডিস্ট্যান্স হতে হবে: `d_min ≥ s + 1`।",
+        "`t`টি পর্যন্ত বিট এরর সংশোধন (Correct) করতে ন্যূনতম হ্যামিং ডিস্ট্যান্স হতে হবে: `d_min ≥ 2t + 1`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৯৩-evenodd-parity-ও-2d-parity",
+      "level": 2,
+      "text": "৯.৩ Even/Odd Parity ও 2D Parity"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে সহজ এরর ডিটেকশন হলো Parity Bit। Even Parity-তে ডেটার সাথে এমন ১টি অতিরিক্ত বিট (`0` বা `1`) যোগ করা হয় যাতে পুরো কোডওয়ার্ডে মোট `1`-এর সংখ্যা জোড় (Even) হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে সাধারণ ১-বিট Parity শুধু বিজোড় সংখ্যক (1, 3, 5...) বিট এরর ধরতে পারে—২টি বিট একসাথে বদলে গেলে মোট `1`-এর সংখ্যা আবার জোড় হয়ে যায়, ফলে এরর ধরা পড়ে না! 2D Parity-তে সারি ও কলাম দুই দিকেই প্যারিটি বিট যোগ করে অনেক Burst Error-ও ধরা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৯৪-parity-ও-hamming-distance-ক্যালকুলেটর-js-ডেমো",
+      "level": 2,
+      "text": "৯.৪ Parity ও Hamming Distance ক্যালকুলেটর (JS ডেমো)"
+    },
+    {
+      "type": "code",
+      "code": "function hammingDistance(a, b) {\n  if (a.length !== b.length) throw new Error('Equal lengths required');\n  let diff = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] !== b[i]) diff++;\n  }\n  return diff;\n}\n\nfunction addEvenParity(dataBits) {\n  const ones = [...dataBits].filter((b) => b === '1').length;\n  const parityBit = ones % 2 === 0 ? '0' : '1';\n  return dataBits + parityBit;\n}\n\nfunction checkEvenParity(codeword) {\n  const ones = [...codeword].filter((b) => b === '1').length;\n  return ones % 2 === 0;\n}\n\nconst data = '1011001';\nconst sent = addEvenParity(data);\nconst corrupted1Bit = '10100010';\nconst corrupted2Bit = '10000010';\n\nconsole.log('Sent codeword (even parity):', sent);\nconsole.log('Hamming distance (sent vs 1-bit err):', hammingDistance(sent, corrupted1Bit), '| Parity valid?', checkEvenParity(corrupted1Bit));\nconsole.log('Hamming distance (sent vs 2-bit err):', hammingDistance(sent, corrupted2Bit), '| Parity valid?', checkEvenParity(corrupted2Bit));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: Redundancy-ই এরর ধরার মূল চাবিকাঠি",
+      "content": [
+        "এরর ধরতে গেলে আসল ডেটার সাথে কিছু অতিরিক্ত (Redundant) বিট পাঠাতেই হয়। প্রাপক সেই অতিরিক্ত বিট যাচাই করেই বুঝে নেয় ডেটা পথে অক্ষত ছিল কি না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Even Parity ২-বিট এররে নীরবে ব্যর্থ হয়!",
+      "content": [
+        "ওপরের ডেমোতেই দেখতে পাবে: ২টি বিট ফ্লিপ হওয়ার পরও `checkEvenParity` রিটার্ন করেছে `true`! তাই বাস্তব নেটওয়ার্কে (Ethernet, TCP/IP) শুধু Parity নয়, CRC ও Checksum ব্যবহার করা হয়।"
+      ]
+    }
+  ]
+}

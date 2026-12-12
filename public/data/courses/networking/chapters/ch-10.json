@@ -1,0 +1,77 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-3",
+  "label": "অধ্যায় ১০",
+  "title": "CRC ও Checksum অ্যালগরিদম",
+  "pageStart": 46,
+  "pageEnd": 50,
+  "codeCount": 1,
+  "partTitle": "Error Control ও Flow Control",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Parity বিটের দুর্বলতা কাটিয়ে বাস্তব নেটওয়ার্কে সবচেয়ে বেশি ব্যবহৃত দুটি শক্তিশালী Error Detection কৌশল হলো CRC (Cyclic Redundancy Check) এবং Internet Checksum। Ethernet ফ্রেমে ব্যবহৃত হয় CRC, আর IP, TCP, UDP হেডারে ব্যবহৃত হয় Checksum!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১০১-crc-cyclic-redundancy-check-কীভাবে-কাজ-করে",
+      "level": 2,
+      "text": "১০.১ CRC (Cyclic Redundancy Check) কীভাবে কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "CRC-তে ডেটা বিটকে একটি বিশাল বাইনারি সংখ্যা ধরে নিয়ে প্রেরক ও প্রাপকের পূর্বনির্ধারিত একটি Generator Polynomial (`G`, দৈর্ঘ্য `r + 1` বিট) দিয়ে মডিউলো-২ ভাগ (অর্থাৎ Carry ছাড়া XOR ভাগ) করা হয়:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ধাপ ১: আসল ডেটার শেষে `r`টি শূন্য (`0`) যোগ করো (যেখানে `r = G.length - 1`)।",
+        "ধাপ ২: এই বর্ধিত ডেটাকে Generator `G` দিয়ে XOR ভাগ করে `r` বিটের ভাগশেষ (Remainder) বের করো—এটাই CRC বিট।",
+        "ধাপ ৩: আসল ডেটার শেষে সেই `r`টি `0`-এর জায়গায় CRC বিটগুলো বসিয়ে পাঠিয়ে দাও।",
+        "ধাপ ৪: প্রাপক পুরো কোডওয়ার্ডটিকে একই `G` দিয়ে XOR ভাগ করবে। ভাগশেষ সব `0` হলে ডেটা নির্ভুল, নইলে এরর হয়েছে!"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১০২-internet-checksum-ones-complement-sum",
+      "level": 2,
+      "text": "১০.২ Internet Checksum (One's Complement Sum)"
+    },
+    {
+      "type": "paragraph",
+      "text": "IPv4, TCP এবং UDP-তে ব্যবহৃত Internet Checksum আরও সহজ: ডেটাকে ১৬-বিট (বা উদাহরণে ৮-বিট) খণ্ডে ভাগ করে যোগ করা হয়। যোগফলে ক্যারি (Carry) থাকলে সেটি নিচে ঘুরিয়ে (Wrap-around) যোগ করা হয়, এবং শেষে সব বিট উল্টে (1's Complement) Checksum হিসেবে পাঠানো হয়। প্রাপক সব খণ্ড + Checksum যোগ করে উল্টে দিলে সব `0` পাবে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১০৩-crc-ও-checksum-রানযোগ্য-ডেমো-javascript",
+      "level": 2,
+      "text": "১০.৩ CRC ও Checksum রানযোগ্য ডেমো (JavaScript)"
+    },
+    {
+      "type": "code",
+      "code": "function xorSlice(a, b) {\n  let out = '';\n  for (let i = 1; i < b.length; i++) {\n    out += a[i] === b[i] ? '0' : '1';\n  }\n  return out;\n}\n\nfunction crcRemainder(dividend, divisor) {\n  const n = divisor.length;\n  let tmp = dividend.slice(0, n);\n  for (let i = n; i < dividend.length; i++) {\n    tmp = (tmp[0] === '1' ? xorSlice(tmp, divisor) : tmp.slice(1)) + dividend[i];\n  }\n  return tmp[0] === '1' ? xorSlice(tmp, divisor) : tmp.slice(1);\n}\n\n// CRC Demo: Data = 100100, Generator = 1101 (x^3 + x^2 + 1)\nconst data = '100100';\nconst gen = '1101';\nconst crc = crcRemainder(data + '0'.repeat(gen.length - 1), gen);\nconst transmitted = data + crc;\nconsole.log('CRC bits:', crc, '| Transmitted:', transmitted);\nconsole.log('Receiver check (clean):', crcRemainder(transmitted, gen));\nconsole.log('Receiver check (1-bit flip):', crcRemainder('101100' + crc, gen));\n\n// 8-bit 1's Complement Checksum Demo\nfunction checksum8(bytes) {\n  let sum = bytes.reduce((acc, b) => acc + b, 0);\n  while (sum > 0xff) {\n    sum = (sum & 0xff) + (sum >> 8);\n  }\n  return (~sum) & 0xff;\n}\n\nconst payload = [0x45, 0x00, 0x00, 0x3c];\nconst csum = checksum8(payload);\nconst verify = checksum8([...payload, csum]);\nconsole.log('Checksum:', '0x' + csum.toString(16), '| Verify (0 = valid):', verify);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: CRC হার্ডওয়্যারে অবিশ্বাস্য দ্রুত!",
+      "content": [
+        "CRC-তে কোনো যোগ-বিয়োগ বা ক্যারি প্রোপাগেশন নেই—শুধু XOR আর Shift রেজিস্টার! তাই নেটওয়ার্ক কার্ড (NIC) গিগাবিট গতিতে হার্ডওয়্যারেই CRC-32 যাচাই করে ফেলতে পারে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Checksum কিন্তু TCP/IP-তে একাই ১০০% নিখুঁত নয়",
+      "content": [
+        "দুটো আলাদা খণ্ডে এমনভাবে বিট বদলালে যাতে মোট যোগফল আগের মতোই থাকে, Checksum সেটা ধরতে পারে না। তবু সফটওয়্যারে গণনা করা সহজ বলেই TCP/UDP-তে এটি ব্যবহৃত হয়, আর নিচে Ethernet লেয়ারে শক্তিশালী CRC-32 সুরক্ষা দেয়।"
+      ]
+    }
+  ]
+}

@@ -34,6 +34,17 @@
       "totalParts": 4
     },
     {
+      "id": "networking",
+      "shortLabel": "Networking",
+      "title": "জাদুর শহর Networking",
+      "subtitle": "OSI থেকে Subnetting, TCP/UDP ও DNS — freeCodeCamp কোর্স বাংলায়",
+      "author": "freeCodeCamp (Kshitij Sharma) ভিত্তিক বাংলা টিউটোরিয়াল",
+      "icon": "🌐",
+      "hasRunnableJs": true,
+      "totalChapters": 20,
+      "totalParts": 6
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

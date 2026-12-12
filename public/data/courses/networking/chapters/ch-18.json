@@ -1,0 +1,118 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৮",
+  "title": "DHCP, ARP, ICMP, FTP ও SMTP",
+  "pageStart": 86,
+  "pageEnd": 90,
+  "codeCount": 1,
+  "partTitle": "Transport ও Application Layer",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "HTTP আর DNS ছাড়াও পর্দার আড়ালে আরও কয়েকটি নীরব নায়ক আছে যারা ছাড়া তোমার ল্যাপটপ Wi-Fi-তে যুক্তই হতে পারবে না, রাউটারকে চিনতে পারবে না, কিংবা ইমেইল পাঠাতে পারবে না! চলো তাদের সাথে পরিচিত হই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৮১-dhcp-dynamic-host-configuration-protocol-dor",
+      "level": 2,
+      "text": "১৮.১ DHCP (Dynamic Host Configuration Protocol) — DORA প্রক্রিয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন কোনো Wi-Fi-তে যুক্ত হলেই তোমার ফোন কীভাবে নিজে নিজে একটা IP অ্যাড্রেস, Subnet Mask, Default Gateway আর DNS সার্ভার পেয়ে যায়? এর পেছনে আছে DHCP-এর ৪ ধাপের DORA প্রক্রিয়া:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Discover (Client → Broadcast): \"হ্যালো! এই নেটওয়ার্কে কোনো DHCP সার্ভার আছে? আমার একটা IP লাগবে!\"",
+        "Offer (Server → Client): \"হ্যাঁ, আমি আছি! তুমি চাইলে `192.168.1.42` নিতে পারো।\"",
+        "Request (Client → Broadcast): \"দারুণ! আমি `192.168.1.42` ঠিকানাটা গ্রহণ করছি।\"",
+        "Acknowledge (Server → Client): \"ডান! এই নাও তোমার IP, Subnet Mask, Gateway ও Lease Time।\""
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৮২-arp-address-resolution-protocol-ip-থেকে-mac",
+      "level": 2,
+      "text": "১৮.২ ARP (Address Resolution Protocol): IP থেকে MAC খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই LAN-এর ভেতরে প্যাকেট ফ্রেম করে পাঠাতে হলে প্রাপকের IP অ্যাড্রেস জানলেই চলে না—তার ৪৮-বিট ফিজিক্যাল MAC অ্যাড্রেসও জানতে হয়! ARP তখন পুরো LAN-এ ব্রডকাস্ট করে জিজ্ঞেস করে: \"কার IP `192.168.1.1`? দয়া করে নিজের MAC অ্যাড্রেস বলো!\" উত্তর পেয়ে সেটি নিজের ARP Cache-এ জমা রাখে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৮৩-icmp-ftp-ও-ইমেইল-প্রোটোকল-smtp-imap-pop3",
+      "level": 2,
+      "text": "১৮.৩ ICMP, FTP ও ইমেইল প্রোটোকল (SMTP, IMAP, POP3)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "প্রোটোকল",
+        "পোর্ট / লেয়ার",
+        "মূল কাজ"
+      ],
+      "rows": [
+        [
+          "ICMP",
+          "Layer 3 (পোর্ট নেই)",
+          "নেটওয়ার্ক ডায়াগনস্টিক ও এরর রিপোর্টিং—`ping` (Echo Request/Reply) ও `traceroute` (TTL Exceeded) এর ওপর চলে"
+        ],
+        [
+          "FTP",
+          "TCP 21 (Control), 20 (Data)",
+          "ক্লায়েন্ট ও সার্ভারের মধ্যে ফাইল আপলোড ও ডাউনলোড (নিরাপদ বিকল্প: SFTP, পোর্ট 22)"
+        ],
+        [
+          "SMTP",
+          "TCP 25 / 587",
+          "ইমেইল পাঠানোর (Push) প্রোটোকল—ক্লায়েন্ট থেকে মেইল সার্ভার এবং সার্ভার থেকে সার্ভারে"
+        ],
+        [
+          "IMAP",
+          "TCP 143 / 993 (SSL)",
+          "সার্ভারেই ইমেইল রেখে একাধিক ডিভাইসে সিঙ্ক করে পড়ার প্রোটোকল"
+        ],
+        [
+          "POP3",
+          "TCP 110 / 995 (SSL)",
+          "সার্ভার থেকে ইমেইল ডাউনলোড করে সাধারণত সার্ভার থেকে মুছে ফেলার পুরোনো প্রোটোকল"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৮৪-linux-এ-arp-ping-ও-traceroute-কমান্ড",
+      "level": 2,
+      "text": "১৮.৪ Linux-এ ARP, Ping ও Traceroute কমান্ড"
+    },
+    {
+      "type": "code",
+      "code": "# তোমার লোকাল নেটওয়ার্কের ARP টেবিল (IP -> MAC ম্যাপিং) দেখতে\narp -a\n\n# ICMP Echo পাঠিয়ে কানেক্টিভিটি ও RTT ল্যাটেন্সি মাপতে (-c 4 মানে ৪টি প্যাকেট)\nping -c 4 8.8.8.8\n\n# তোমার কম্পিউটার থেকে গন্তব্য পর্যন্ত মাঝের প্রতিটি রাউটার (Hop) দেখতে\ntraceroute example.com",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: DORA মনে রাখো, DHCP ভুলবে না!",
+      "content": [
+        "D = Discover, O = Offer, R = Request, A = Acknowledge। DHCP চলে UDP পোর্ট `67` (সার্ভার) ও `68` (ক্লায়েন্ট)-এ।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: সাধারণ FTP কিন্তু পাসওয়ার্ড প্লেইন-টেক্সটে পাঠায়!",
+      "content": [
+        "সাধারণ FTP-তে কোনো এনক্রিপশন নেই—একই Wi-Fi-তে বসে কেউ Wireshark দিয়ে তোমার ইউজারনেম ও পাসওয়ার্ড পড়ে ফেলতে পারবে! তাই প্রোডাকশনে সবসময় SFTP (SSH-এর ওপর) বা FTPS ব্যবহার করো।"
+      ]
+    }
+  ]
+}

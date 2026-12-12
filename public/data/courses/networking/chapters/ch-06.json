@@ -1,0 +1,86 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "Classless অ্যাড্রেসিং (CIDR) ও সাবনেট মাস্ক",
+  "pageStart": 26,
+  "pageEnd": 30,
+  "codeCount": 1,
+  "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Classful অ্যাড্রেসিংয়ের অপচয় দূর করতে এসেছিল CIDR (Classless Inter-Domain Routing)। এখানে কোনো ধরাবাঁধা Class A/B/C নেই—তুমি `/n` প্রিফিক্স নোটেশন দিয়ে ঠিক যতগুলো বিট দরকার, ততগুলো বিট নেটওয়ার্কের জন্য নির্ধারণ করতে পারো!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৬১-slash-notation-n-ও-subnet-mask",
+      "level": 2,
+      "text": "৬.১ Slash Notation (`/n`) ও Subnet Mask"
+    },
+    {
+      "type": "paragraph",
+      "text": "`192.168.10.25/26` লেখার অর্থ হলো: প্রথম `26`টি বিট হলো Network Prefix (মাস্কে সব `1`), আর বাকি `32 - 26 = 6`টি বিট হলো Host ID (মাস্কে সব `0`)।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "মোট IP সংখ্যা = `2^(32 - n)`। যেমন `/26`-এর জন্য `2^6 = 64`টি IP।",
+        "ব্যবহারযোগ্য হোস্ট = `2^(32 - n) - 2`। যেমন `/26`-এর জন্য `64 - 2 = 62`টি হোস্ট।",
+        "Network Address (First IP) = `IP AND SubnetMask` (বিটওয়াইজ AND অপারেশন)।",
+        "Broadcast Address (Last IP) = `Network Address OR (~SubnetMask)`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৬২-একটি-বৈধ-cidr-ব্লকের-৩টি-নিয়ম",
+      "level": 2,
+      "text": "৬.২ একটি বৈধ CIDR ব্লকের ৩টি নিয়ম"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ব্লকের সব অ্যাড্রেস পরপর (Contiguous) হতে হবে।",
+        "ব্লকের আকার অবশ্যই `2`-এর ঘাত (`2^k`) হতে হবে (যেমন 4, 8, 16, 32, 64, 128, 256...)।",
+        "ব্লকের প্রথম অ্যাড্রেসটি অবশ্যই ব্লকের আকার দিয়ে নিঃশেষে বিভাজ্য হতে হবে! (যেমন 64 সাইজের ব্লক `0`, `64`, `128`, `192` থেকে শুরু হতে পারে, `32` থেকে নয়।)"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৬৩-cidr-সাবনেট-ক্যালকুলেটর-রানযোগ্য-js-ডেমো",
+      "level": 2,
+      "text": "৬.৩ CIDR সাবনেট ক্যালকুলেটর (রানযোগ্য JS ডেমো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের কোডটি যেকোনো CIDR ইনপুট নিয়ে সাবনেট মাস্ক, Network ID, Broadcast Address, প্রথম-শেষ ব্যবহারযোগ্য হোস্ট এবং মোট হোস্ট সংখ্যা বের করে দেয়—চালিয়ে পরীক্ষা করে দেখো!"
+    },
+    {
+      "type": "code",
+      "code": "function ipToInt(ip) {\n  return ip.split('.').reduce((acc, oct) => ((acc << 8) | Number(oct)) >>> 0, 0);\n}\n\nfunction intToIp(num) {\n  return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join('.');\n}\n\nfunction analyzeCidr(cidr) {\n  const [ip, prefixStr] = cidr.split('/');\n  const prefix = Number(prefixStr);\n  const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;\n  const ipInt = ipToInt(ip);\n  const network = (ipInt & mask) >>> 0;\n  const broadcast = (network | (~mask >>> 0)) >>> 0;\n  const totalIps = 2 ** (32 - prefix);\n  const usableHosts = prefix >= 31 ? 0 : totalIps - 2;\n\n  return {\n    cidr,\n    mask: intToIp(mask),\n    network: intToIp(network),\n    broadcast: intToIp(broadcast),\n    firstHost: usableHosts > 0 ? intToIp(network + 1) : 'N/A',\n    lastHost: usableHosts > 0 ? intToIp(broadcast - 1) : 'N/A',\n    usableHosts,\n  };\n}\n\nfor (const sample of ['192.168.10.25/26', '10.20.30.40/20', '172.16.5.130/28']) {\n  const r = analyzeCidr(sample);\n  console.log(`${r.cidr} | Mask: ${r.mask} | Net: ${r.network} | Bcast: ${r.broadcast} | Hosts: ${r.firstHost} - ${r.lastHost} (${r.usableHosts})`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: JavaScript-এ `>>> 0` কেন ব্যবহার করা হলো?",
+      "content": [
+        "JavaScript-এর বিটওয়াইজ অপারেটরগুলো ৩২-বিট সাইনড ইন্টিজার নিয়ে কাজ করে, তাই প্রথম বিট `1` হলে সংখ্যা ঋণাত্মক হয়ে যায়। শেষে `>>> 0` (unsigned right shift by 0) দিলে সেটি নিখুঁত 32-bit unsigned integer হয়ে যায়!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: যেকোনো IP থেকে সাবনেট শুরু করা যায় না!",
+      "content": [
+        "ধরো কেউ বলল `192.168.1.32/26` হলো একটি নেটওয়ার্ক আইডি। ভুল! `/26`-এর ব্লক সাইজ `64`, আর `32` সংখ্যাটি `64` দিয়ে বিভাজ্য নয়। এর আসল নেটওয়ার্ক আইডি হলো `192.168.1.0/26`।"
+      ]
+    }
+  ]
+}

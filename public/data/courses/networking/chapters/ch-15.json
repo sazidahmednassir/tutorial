@@ -1,0 +1,132 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৫",
+  "title": "Switching ও Routing অ্যালগরিদম (RIP, OSPF)",
+  "pageStart": 71,
+  "pageEnd": 75,
+  "codeCount": 1,
+  "partTitle": "MAC প্রোটোকল ও Switching",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার কম্পিউটার থেকে গুগলের সার্ভার পর্যন্ত কোনো সরাসরি একটানা তার নেই! মাঝখানে আছে অসংখ্য রাউটার ও সুইচের জাল। এই জালের মধ্য দিয়ে ডেটা কীভাবে এক প্রান্ত থেকে আরেক প্রান্তে পৌঁছায়, তা নির্ধারণ করে Switching এবং Routing অ্যালগরিদম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫১-circuit-switching-বনাম-packet-switching",
+      "level": 2,
+      "text": "১৫.১ Circuit Switching বনাম Packet Switching"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "Circuit Switching",
+        "Packet Switching"
+      ],
+      "rows": [
+        [
+          "পথ নির্ধারণ",
+          "যোগাযোগের আগেই পুরো ডেডিকেটেড পথ রিজার্ভ করা হয়",
+          "কোনো পূর্ব-রিজার্ভেশন নেই; প্রতিটি প্যাকেট স্বাধীনভাবে পথ খোঁজে"
+        ],
+        [
+          "রিসোর্স ব্যবহার",
+          "কথা না বললেও লাইন দখল থাকে (অপচয় বেশি)",
+          "চাহিদা অনুযায়ী শেয়ার্ড লিংক ব্যবহার হয় (অত্যন্ত দক্ষ)"
+        ],
+        [
+          "ডিলে ও অর্ডার",
+          "কানেকশন সেটআপের পর ডিলে স্থির ও ক্রমানুযায়ী",
+          "প্যাকেট ভিন্ন পথে গিয়ে আগে-পরে পৌঁছাতে পারে"
+        ],
+        [
+          "উদাহরণ",
+          "ঐতিহ্যবাহী ল্যান্ডলাইন টেলিফোন (PSTN)",
+          "আধুনিক ইন্টারনেট (IP নেটওয়ার্ক)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৫২-routing-অ্যালগরিদম-rip-distance-vector-বনাম",
+      "level": 2,
+      "text": "১৫.২ Routing অ্যালগরিদম: RIP (Distance Vector) বনাম OSPF (Link State)"
+    },
+    {
+      "type": "paragraph",
+      "text": "রাউটারগুলো কীভাবে জানে কোন গন্তব্যে যাওয়ার সবচেয়ে ছোট বা দ্রুত পথ কোনটি? এর দুটি ক্লাসিক ডায়নামিক রাউটিং পরিবার আছে:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "Distance Vector (যেমন RIP)",
+        "Link State (যেমন OSPF)"
+      ],
+      "rows": [
+        [
+          "মূল অ্যালগরিদম",
+          "Bellman-Ford Algorithm",
+          "Dijkstra Shortest Path First (SPF)"
+        ],
+        [
+          "তথ্য শেয়ারিং",
+          "শুধু সরাসরি প্রতিবেশীর সাথে নিজের পুরো রাউটিং টেবিল শেয়ার করে",
+          "পুরো নেটওয়ার্কের সব রাউটারের সাথে নিজের লিংক-স্টেট ফ্লাড করে"
+        ],
+        [
+          "নেটওয়ার্ক জ্ঞান",
+          "প্রতিবেশীর ওপর নির্ভরশীল (\"গুজব শুনে পথ চেনা\")",
+          "প্রতিটি রাউটারের কাছে পুরো নেটওয়ার্কের সম্পূর্ণ মানচিত্র থাকে"
+        ],
+        [
+          "মেট্রিক (Cost)",
+          "Hop Count (সর্বোচ্চ ১৫ হপ)",
+          "লিংকের Bandwidth-ভিত্তিক Cost"
+        ],
+        [
+          "কনভার্জেন্স গতি",
+          "ধীর (Count-to-Infinity সমস্যা হতে পারে)",
+          "খুব দ্রুত ও লুপ-মুক্ত"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৫৩-ospf-এর-প্রাণ-dijkstra-shortest-path-রানযোগ্",
+      "level": 2,
+      "text": "১৫.৩ OSPF-এর প্রাণ: Dijkstra Shortest Path (রানযোগ্য JS ডেমো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি রাউটার নেটওয়ার্কে সোর্স `R1` থেকে বাকি সব রাউটারে যাওয়ার সর্বনিম্ন খরচের (Cost) পথ বের করে দেখো Dijkstra অ্যালগরিদম দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const graph = {\n  R1: { R2: 2, R3: 5 },\n  R2: { R1: 2, R3: 1, R4: 4 },\n  R3: { R1: 5, R2: 1, R4: 2, R5: 6 },\n  R4: { R2: 4, R3: 2, R5: 1 },\n  R5: { R3: 6, R4: 1 },\n};\n\nfunction dijkstra(adj, start) {\n  const dist = {};\n  const prev = {};\n  const unvisited = new Set(Object.keys(adj));\n  for (const node of unvisited) dist[node] = Infinity;\n  dist[start] = 0;\n\n  while (unvisited.size > 0) {\n    let curr = null;\n    for (const node of unvisited) {\n      if (curr === null || dist[node] < dist[curr]) curr = node;\n    }\n    if (dist[curr] === Infinity) break;\n    unvisited.delete(curr);\n\n    for (const [neighbor, weight] of Object.entries(adj[curr])) {\n      const alt = dist[curr] + weight;\n      if (alt < dist[neighbor]) {\n        dist[neighbor] = alt;\n        prev[neighbor] = curr;\n      }\n    }\n  }\n  return { dist, prev };\n}\n\nconst { dist, prev } = dijkstra(graph, 'R1');\nfor (const node of Object.keys(graph)) {\n  const path = [];\n  for (let cur = node; cur; cur = prev[cur]) path.unshift(cur);\n  console.log(`R1 -> ${node}: cost = ${dist[node]} | path = ${path.join(' -> ')}`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ইন্টারনেটের বাইরের রাউটিং কে করে? BGP!",
+      "content": [
+        "RIP ও OSPF হলো Intra-AS (একই প্রতিষ্ঠান বা ISP-র ভেতরের) রাউটিং প্রোটোকল। আর দুটি ভিন্ন ISP বা Autonomous System-এর মধ্যে ইন্টারনেট-ব্যাপী রাউটিং করে BGP (Border Gateway Protocol)—যাকে ইন্টারনেটের আঠা বলা হয়!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: কম Hop Count মানেই সবসময় দ্রুত পথ নয়!",
+      "content": [
+        "RIP শুধু হপ সংখ্যা গোনে—তাই ১ হপের ধীরগতির 10 Mbps লিংক আর ২ হপের সুপারফাস্ট 10 Gbps ফাইবার লিংকের মধ্যে RIP ধীর লিংকটাকেই বেছে নেবে! OSPF ব্যান্ডউইথ-ভিত্তিক Cost ব্যবহার করে এই সমস্যার সমাধান করে।"
+      ]
+    }
+  ]
+}
