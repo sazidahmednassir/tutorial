@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { transform } from 'sucrase';
 import type {
   CoursesManifest,
@@ -14,13 +15,14 @@ const DATA_DIR = path.resolve(process.cwd(), 'public/data');
 const EXPECTED_COURSES: CourseId[] = [
   'js',
   'typescript',
+  'linux',
   'algorithm',
   'git-github',
   'git-cheat-sheet',
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 5 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 6 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -47,7 +49,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(jsToc.totalChapters).toBeGreaterThanOrEqual(46);
   });
 
-  it('generates valid non-empty chapter JSON files with zero license leaks and clean prev/next links across all 4 courses', () => {
+  it('generates valid non-empty chapter JSON files with zero license leaks and clean prev/next links across all courses', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -72,7 +74,7 @@ describe('extracted multi-course JSON integrity', () => {
     }
   });
 
-  it('has zero title-only callouts, zero pre-base-before-bullet artifacts, zero undecoded glyphs, and zero leftover code badges across all 4 courses', () => {
+  it('has zero title-only callouts, zero pre-base-before-bullet artifacts, zero undecoded glyphs, and zero leftover code badges across all courses', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -159,7 +161,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 5 courses (117 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 6 courses (137 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -168,7 +170,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(117);
+    expect(expectedTotal).toBe(137);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -224,5 +226,55 @@ describe('extracted multi-course JSON integrity', () => {
 
     expect(tsBlockCount).toBeGreaterThanOrEqual(40);
     expect(transpileErrors).toEqual([]);
+  });
+
+  it('validates linux course structure (4 parts, 20 chapters, hasRunnableJs: false) and checks all bash blocks with bash -n', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const linuxCourse = manifest.courses.find((c) => c.id === 'linux');
+    expect(linuxCourse).toBeDefined();
+    expect(linuxCourse?.hasRunnableJs).toBe(false);
+    expect(linuxCourse?.totalParts).toBe(4);
+    expect(linuxCourse?.totalChapters).toBe(20);
+
+    const linuxToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'linux', 'toc.json'), 'utf8')
+    );
+    expect(linuxToc.parts.length).toBe(4);
+    expect(linuxToc.totalChapters).toBe(20);
+
+    const allChapters = linuxToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(20);
+
+    let bashBlockCount = 0;
+    const bashSyntaxErrors: string[] = [];
+
+    for (const ch of allChapters) {
+      const parsed: ChapterData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', 'linux', 'chapters', `${ch.slug}.json`), 'utf8')
+      );
+      const headingIds = new Set<string>();
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          expect(block.id.endsWith('-'), `Trailing hyphen in heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'code' && block.language === 'bash') {
+          bashBlockCount++;
+          const res = spawnSync('bash', ['-n'], {
+            input: block.code,
+            encoding: 'utf8',
+          });
+          if (res.status !== 0) {
+            bashSyntaxErrors.push(`${ch.slug}: ${res.stderr || res.stdout || 'unknown error'}`);
+          }
+        }
+      }
+    }
+
+    expect(bashBlockCount).toBeGreaterThanOrEqual(40);
+    expect(bashSyntaxErrors).toEqual([]);
   });
 });

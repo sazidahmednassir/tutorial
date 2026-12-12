@@ -18,6 +18,20 @@ declare module 'node:path' {
   export default path;
 }
 
+declare module 'node:child_process' {
+  export interface SpawnSyncReturns {
+    status: number | null;
+    stdout: string;
+    stderr: string;
+    error?: Error;
+  }
+  export function spawnSync(
+    command: string,
+    args: readonly string[],
+    options?: { input?: string; encoding?: 'utf8' }
+  ): SpawnSyncReturns;
+}
+
 declare const process: {
   cwd(): string;
 };

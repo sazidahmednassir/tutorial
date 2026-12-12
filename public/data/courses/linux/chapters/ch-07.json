@@ -1,0 +1,83 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "সার্চ ও ফিল্টারিং (grep, find & Text Tools)",
+  "pageStart": 31,
+  "pageEnd": 35,
+  "codeCount": 3,
+  "partTitle": "পারমিশন, পাইপ ও টেক্সট প্রসেসিং",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো তোমার সার্ভারে ৫০,০০০ লাইনের একটা লগ ফাইল আছে, অথবা একটা প্রজেক্টে ৫০০টা ফাইল আছে—তার মধ্যে নির্দিষ্ট একটা এরর মেসেজ বা নির্দিষ্ট একটা ফাইল কীভাবে মুহূর্তের মধ্যে খুঁজে বের করবে? এখানেই Linux-এর সুপারহিরো কমান্ড `grep` আর `find` কাজে লাগে!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭১-ফাইলের-ভেতর-টেক্সট-খোঁজা-grep",
+      "level": 2,
+      "text": "৭.১ ফাইলের ভেতর টেক্সট খোঁজা (`grep`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`grep` (Global Regular Expression Print) ফাইলের ভেতর থেকে নির্দিষ্ট প্যাটার্ন বা শব্দযুক্ত লাইনগুলো খুঁজে বের করে।"
+    },
+    {
+      "type": "code",
+      "code": "# কোনো ফাইলে নির্দিষ্ট শব্দ খোঁজা\ngrep \"ERROR\" app.log\n\n# বড়-ছোট হাতের অক্ষর উপেক্ষা করে খোঁজা (-i = ignore case)\ngrep -i \"warning\" app.log\n\n# পুরো ফোল্ডারের সব ফাইলে লাইন নম্বরসহ রিকার্সিভ সার্চ (-r, -n)\ngrep -rn \"TODO\" ./src\n\n# যেসব লাইনে শব্দটি নেই সেগুলো দেখতে (-v = invert match)\ngrep -v \"^#\" /etc/ssh/sshd_config\n\n# কতগুলো লাইন মিলেছে শুধু সেই সংখ্যা দেখতে (-c = count)\ngrep -c \"404\" access.log",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৭২-ফাইল-ও-ফোল্ডার-খোঁজা-find",
+      "level": 2,
+      "text": "৭.২ ফাইল ও ফোল্ডার খোঁজা (`find`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`grep` খোঁজে ফাইলের *ভেতরের লেখা*, আর `find` খোঁজে *ফাইল বা ফোল্ডারকে* (নাম, সাইজ, ধরন বা তারিখ অনুযায়ী)।"
+    },
+    {
+      "type": "code",
+      "code": "# বর্তমান ফোল্ডারে সব .log ফাইল খোঁজা\nfind . -type f -name \"*.log\"\n\n# বড়-ছোট হাতের অক্ষর উপেক্ষা করে ফাইল খোঁজা (-iname)\nfind . -iname \"readme*\"\n\n# ১০ মেগাবাইটের বড় ফাইল খুঁজে বের করা\nfind /var/log -type f -size +10M\n\n# গত ৭ দিনের মধ্যে পরিবর্তিত হওয়া ফাইল খোঁজা\nfind ./src -type f -mtime -7\n\n# শুধু ডিরেক্টরি খোঁজা\nfind . -type d -name \"node_modules\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭৩-টেক্সট-সাজানো-গোনা-ও-কাটা-wc-sort-uniq-cut",
+      "level": 2,
+      "text": "৭.৩ টেক্সট সাজানো, গোনা ও কাটা (`wc`, `sort`, `uniq`, `cut`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাইপের সাথে নিচের ছোট টুলগুলো মিলিয়ে ডেটা বিশ্লেষণ করা খুব মজার:"
+    },
+    {
+      "type": "code",
+      "code": "# ফাইলে কত লাইন, শব্দ ও বাইট আছে তা দেখতে\nwc -l -w -c notes.txt\n\n# বর্ণানুক্রমে সাজানো ও ডুপ্লিকেট বাদ দেওয়া (uniq-এর আগে sort জরুরি!)\nsort names.txt | uniq\n\n# প্রতিটি ইউনিক লাইন কতবার এসেছে তা গুনে সবচেয়ে বেশি থেকে কম সাজানো\nsort ips.txt | uniq -c | sort -rn | head -n 5\n\n# কোলন (:) দিয়ে ভাগ করা টেক্সটের ১ম ও ৭ম কলাম কেটে বের করা\ncut -d ':' -f 1,7 /etc/passwd | head -n 5",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: লগ অ্যানালাইসিসের ক্লাসিক পাইপলাইন",
+      "content": [
+        "`sort file | uniq -c | sort -rn`—এই তিন কমান্ডের জুটিটা মনে রেখো! ওয়েব সার্ভারের লগ থেকে কোন IP সবচেয়ে বেশি রিকোয়েস্ট পাঠাচ্ছে বা কোন এরর সবচেয়ে বেশি হচ্ছে, তা ২ সেকেন্ডেই বের করে ফেলা যায়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `uniq` শুধু পাশাপাশি থাকা ডুপ্লিকেট বাদ দেয়",
+      "content": [
+        "ফাইল আগে `sort` না করে সরাসরি `uniq` চালালে দূরে থাকা ডুপ্লিকেট লাইনগুলো বাদ যাবে না। তাই প্রায় সবসময়ই `sort | uniq` একসাথে ব্যবহার করতে হয়।"
+      ]
+    }
+  ]
+}

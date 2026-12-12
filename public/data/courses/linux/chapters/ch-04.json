@@ -1,0 +1,99 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-1",
+  "label": "অধ্যায় ৪",
+  "title": "ফাইল ও ফোল্ডার ম্যানেজমেন্ট (Files & Folders)",
+  "pageStart": 16,
+  "pageEnd": 20,
+  "codeCount": 4,
+  "partTitle": "Linux ও Bash পরিচিতি",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ফোল্ডারে ঘোরাঘুরি তো শিখলে, এবার শিখবো কীভাবে টার্মিনাল থেকেই নতুন ফাইল-ফোল্ডার বানানো, কপি করা, সরানো, নাম বদলানো, মুছে ফেলা এবং ফাইলের ভেতরের লেখা পড়া যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪১-ফাইল-ও-ফোল্ডার-তৈরি-করা-touch-mkdir",
+      "level": 2,
+      "text": "৪.১ ফাইল ও ফোল্ডার তৈরি করা (`touch`, `mkdir`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন খালি ফাইল তৈরি করতে `touch` এবং নতুন ফোল্ডার তৈরি করতে `mkdir` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "code",
+      "code": "# একটি বা একাধিক খালি ফাইল তৈরি করতে\ntouch notes.txt todo.md\n\n# একটি নতুন ফোল্ডার তৈরি করতে\nmkdir practice\n\n# একসাথে নেস্টেড (ভেতরে ভেতরে) ফোল্ডার তৈরি করতে (-p ফ্ল্যাগ)\nmkdir -p projects/web/assets/images",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪২-কপি-মুভ-ও-রিনেম-cp-mv",
+      "level": 2,
+      "text": "৪.২ কপি, মুভ ও রিনেম (`cp`, `mv`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজার ব্যাপার হলো, Linux-এ রিনেম (নাম বদলানো)-এর জন্য আলাদা কোনো কমান্ড নেই—`mv` কমান্ড দিয়েই ফাইল সরানো এবং নাম বদলানো দুটোই করা হয়!"
+    },
+    {
+      "type": "code",
+      "code": "# একটি ফাইল কপি করতে\ncp notes.txt notes-backup.txt\n\n# পুরো ফোল্ডার তার ভেতরের সবকিছুসহ কপি করতে (-r = recursive)\ncp -r projects projects-backup\n\n# ফাইলের নাম বদলাতে (Rename)\nmv notes.txt study-notes.txt\n\n# ফাইলকে অন্য ফোল্ডারে সরাতে (Move)\nmv study-notes.txt practice/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৪৩-ফাইল-ও-ফোল্ডার-মুছে-ফেলা-rm-rmdir",
+      "level": 2,
+      "text": "৪.৩ ফাইল ও ফোল্ডার মুছে ফেলা (`rm`, `rmdir`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "টার্মিনালে `rm` দিয়ে কিছু মুছলে তা Recycle Bin বা Trash-এ যায় না—একেবারে চিরতরে মুছে যায়! তাই `rm` চালানোর সময় সবসময় সতর্ক থাকতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "# একটি ফাইল মুছতে\nrm todo.md\n\n# মুছার আগে নিশ্চিতকরণ প্রশ্ন চাইলে (-i = interactive)\nrm -i notes-backup.txt\n\n# শুধু খালি ফোল্ডার মুছতে\nrmdir empty-folder\n\n# ফোল্ডার ও তার ভেতরের সব ফাইল মুছতে\nrm -r projects-backup",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৪৪-ফাইলের-ভেতরের-লেখা-পড়া-cat-head-tail-less",
+      "level": 2,
+      "text": "৪.৪ ফাইলের ভেতরের লেখা পড়া (`cat`, `head`, `tail`, `less`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট ফাইল পড়তে `cat`, বড় ফাইলের শুধু শুরু বা শেষ দেখতে `head`/`tail`, আর বিশাল লগ ফাইল আরামে স্ক্রল করে পড়তে `less` ব্যবহার করো:"
+    },
+    {
+      "type": "code",
+      "code": "# পুরো ফাইলের লেখা একসাথে দেখতে\ncat /etc/hostname\n\n# ফাইলের প্রথম ৫ লাইন দেখতে\nhead -n 5 /etc/passwd\n\n# ফাইলের শেষ ১০ লাইন দেখতে\ntail -n 10 /etc/passwd\n\n# লাইভ লগ ফাইল রিয়েল-টাইমে ফলো করতে (থামাতে Ctrl+C)\ntail -f /var/log/syslog\n\n# বড় ফাইল পেজ বাই পেজ পড়তে (সার্চ করতে '/', বের হতে 'q')\nless /etc/services",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `rm -rf` নিয়ে চরম সাবধানতা!",
+      "content": [
+        "`rm -rf` কোনো প্রশ্ন না করেই ফোল্ডার ও তার ভেতরের সবকিছু স্থায়ীভাবে মুছে ফেলে। কখনোই ভুলে `rm -rf /` বা ভ্যারিয়েবল খালি থাকা অবস্থায় `rm -rf \"$DIR/\"` চালাবে না—এতে পুরো সিস্টেমের ফাইল মুছে যেতে পারে! সন্দেহ থাকলে আগে `ls` দিয়ে দেখে নাও কোন ফাইলগুলো মুছতে যাচ্ছো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এক কমান্ডে অনেকগুলো ফাইল তৈরি (Brace Expansion)",
+      "content": [
+        "Bash-এ `touch day-{1..5}.txt` লিখলে একসাথে `day-1.txt` থেকে `day-5.txt` পর্যন্ত ৫টি ফাইল তৈরি হয়ে যাবে! একইভাবে `mkdir -p app/{src,tests,docs}` দিয়ে এক কমান্ডেই ৩টি সাব-ফোল্ডার বানানো যায়।"
+      ]
+    }
+  ]
+}

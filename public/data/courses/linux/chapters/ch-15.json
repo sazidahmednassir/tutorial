@@ -1,0 +1,59 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৫",
+  "title": "Case স্টেটমেন্ট (case ... esac)",
+  "pageStart": 71,
+  "pageEnd": 75,
+  "codeCount": 2,
+  "partTitle": "Bash স্ক্রিপ্টিং বেসিকস",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "যখন একই ভ্যারিয়েবলের অনেকগুলো সম্ভাব্য মানের ওপর ভিত্তি করে আলাদা কাজ করতে হয় (যেমন CLI মেনু বা ফাইল এক্সটেনশন চেক), তখন লম্বা `if / elif / elif / else` লেখার চেয়ে `case ... esac` অনেক বেশি পরিষ্কার ও সহজপাঠ্য!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫১-case-esac-এর-গঠন",
+      "level": 2,
+      "text": "১৫.১ `case ... esac` এর গঠন"
+    },
+    {
+      "type": "paragraph",
+      "text": "`if` যেমন শেষ হয় `fi` দিয়ে, তেমনি `case` শেষ হয় উল্টো বানানে `esac` দিয়ে! প্রতিটি প্যাটার্নের শেষে `)` এবং প্রতিটি ব্লকের শেষে দুটো সেমিকোলন (`;;`) দিতে হয়। আর ডিফল্ট কেস হিসেবে ব্যবহার করা হয় `*)`।"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\naction=\"start\"\n\ncase \"$action\" in\n  start)\n    echo \"সার্ভার চালু করা হচ্ছে...\"\n    ;;\n  stop)\n    echo \"সার্ভার বন্ধ করা হচ্ছে...\"\n    ;;\n  restart|reload)\n    echo \"সার্ভার পুনরায় চালু করা হচ্ছে...\"\n    ;;\n  *)\n    echo \"ব্যবহারবিধি: $0 {start|stop|restart|reload}\"\n    ;;\nesac",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৫২-ওয়াইল্ডকার্ড-প্যাটার্ন-ও-ইন্টারঅ্যাকটিভ-cli",
+      "level": 2,
+      "text": "১৫.২ ওয়াইল্ডকার্ড প্যাটার্ন ও ইন্টারঅ্যাকটিভ CLI মেনু"
+    },
+    {
+      "type": "paragraph",
+      "text": "`case` স্টেটমেন্টে `*`, `?`, `[a-z]`-এর মতো গ্লব ওয়াইল্ডকার্ড এবং `|` দিয়ে একাধিক প্যাটার্ন একসাথে মেলানো যায়!"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nfilename=\"archive-2026.tar.gz\"\n\ncase \"$filename\" in\n  *.tar.gz|*.tgz)\n    echo \"এটি একটি Gzip-কম্প্রেসড tar আর্কাইভ।\"\n    ;;\n  *.zip)\n    echo \"এটি একটি ZIP ফাইল।\"\n    ;;\n  *.sh)\n    echo \"এটি একটি Bash স্ক্রিপ্ট।\"\n    ;;\n  *)\n    echo \"অজানা ফাইল ফরম্যাট: $filename\"\n    ;;\nesac",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: বড় ও ছোট হাতের অক্ষর একসাথে মেলানো",
+      "content": [
+        "ইউজারের কাছ থেকে হ্যাঁ/না উত্তর নেওয়ার সময় `y|Y|yes|YES)` লিখলে ইউজার যেভাবেই টাইপ করুক না কেন, তোমার স্ক্রিপ্ট সঠিকভাবে বুঝতে পারবে!"
+      ]
+    }
+  ]
+}

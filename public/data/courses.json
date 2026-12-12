@@ -23,6 +23,17 @@
       "totalParts": 4
     },
     {
+      "id": "linux",
+      "shortLabel": "Linux & Bash",
+      "title": "জাদুর শহর Linux & Bash",
+      "subtitle": "Linux টার্মিনাল ও Bash স্ক্রিপ্টিং — W3Schools গাইড বাংলায়",
+      "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
+      "icon": "🐧",
+      "hasRunnableJs": false,
+      "totalChapters": 20,
+      "totalParts": 4
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

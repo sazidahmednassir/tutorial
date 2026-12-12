@@ -1,0 +1,127 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-4",
+  "label": "অধ্যায় ২০",
+  "title": "অনুশীলন ও ৫টি বাস্তব Bash প্রজেক্ট (Exercises & Projects)",
+  "pageStart": 96,
+  "pageEnd": 100,
+  "codeCount": 5,
+  "partTitle": "লুপ, ফাংশন, অ্যারে ও অটোমেশন",
+  "prevSlug": "ch-19",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অভিনন্দন! তুমি Linux টার্মিনাল থেকে শুরু করে স্ট্রিক্ট মোড ও Cron পর্যন্ত পুরো জাদুর শহর ঘুরে ফেলেছো। এখন সময় হয়েছে সব জ্ঞান একত্র করে ৫টি বাস্তবধর্মী Bash অটোমেশন প্রজেক্ট বানানোর! প্রতিটি চ্যালেঞ্জের আগে নিজে ভাবো, তারপর সমাধানটি দেখে মিলিয়ে নাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২০১-প্রজেক্ট-১-অটোমেটিক-তারিখযুক্ত-ব্যাকআপ-স্ক্র",
+      "level": 2,
+      "text": "২০.১ প্রজেক্ট ১: অটোমেটিক তারিখযুক্ত ব্যাকআপ স্ক্রিপ্ট"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: চ্যালেঞ্জ ১: স্মার্ট ব্যাকআপ টুল",
+      "content": [
+        "এমন একটি Bash স্ক্রিপ্ট লেখো যা আর্গুমেন্ট হিসেবে একটি সোর্স ফোল্ডারের নাম নেবে, ফোল্ডারটি আছে কিনা চেক করবে এবং `backup-YYYY-MM-DD.tar.gz` নামে সেটিকে একটি ব্যাকআপ ডিরেক্টরিতে কম্প্রেস করে সংরক্ষণ করবে। ইঙ্গিত: `date +%Y-%m-%d`, `[[ -d ... ]]` এবং `tar -czf` ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nset -euo pipefail\n\nsource_dir=\"${1:-}\"\nbackup_root=\"./backups\"\ntimestamp=$(date +%Y-%m-%d_%H-%M-%S)\n\nif [[ -z \"$source_dir\" || ! -d \"$source_dir\" ]]; then\n  echo \"ব্যবহারবিধি: $0 <সোর্স-ফোল্ডার>\"\n  exit 1\nfi\n\nmkdir -p \"$backup_root\"\nfolder_name=$(basename \"$source_dir\")\narchive_path=\"$backup_root/${folder_name}-${timestamp}.tar.gz\"\n\ntar -czf \"$archive_path\" \"$source_dir\"\necho \"ব্যাকআপ সফলভাবে তৈরি হয়েছে: $archive_path\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২০২-প্রজেক্ট-২-লগ-ফাইল-এরর-কাউন্টার-ও-রিপোর্ট",
+      "level": 2,
+      "text": "২০.২ প্রজেক্ট ২: লগ ফাইল এরর কাউন্টার ও রিপোর্ট"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: চ্যালেঞ্জ ২: লগ অ্যানালাইজার",
+      "content": [
+        "একটি লগ ফাইল ইনপুট হিসেবে নিয়ে তাতে মোট কতটি `ERROR`, `WARN` এবং `INFO` লাইন আছে তা গুনে পরিষ্কার সারাংশ দেখাও এবং শেষ ৩টি `ERROR` লাইন প্রিন্ট করো। ইঙ্গিত: `grep -c` ব্যবহার করো এবং ০ ম্যাচ হলে `|| true` দাও যাতে `set -e`-এ স্ক্রিপ্ট না থামে।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nset -euo pipefail\n\nlog_file=\"${1:-app.log}\"\n\nif [[ ! -f \"$log_file\" ]]; then\n  echo \"এরর: লগ ফাইল পাওয়া যায়নি -> $log_file\"\n  exit 1\nfi\n\nerror_count=$(grep -c \"ERROR\" \"$log_file\" || true)\nwarn_count=$(grep -c \"WARN\" \"$log_file\" || true)\ninfo_count=$(grep -c \"INFO\" \"$log_file\" || true)\n\necho \"=== লগ রিপোর্ট: $log_file ===\"\necho \"INFO  : $info_count\"\necho \"WARN  : $warn_count\"\necho \"ERROR : $error_count\"\n\nif [[ $error_count -gt 0 ]]; then\n  echo \"--- সর্বশেষ ৩টি ERROR ---\"\n  grep \"ERROR\" \"$log_file\" | tail -n 3\nfi",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২০৩-প্রজেক্ট-৩-ডিস্ক-স্পেস-অ্যালার্ট-মনিটর",
+      "level": 2,
+      "text": "২০.৩ প্রজেক্ট ৩: ডিস্ক স্পেস অ্যালার্ট মনিটর"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: চ্যালেঞ্জ ৩: সার্ভার ডিস্ক মনিটর",
+      "content": [
+        "রুট পার্টিশন (`/`)-এর বর্তমান ডিস্ক ব্যবহারের শতাংশ বের করো। যদি ব্যবহার ৮০%-এর বেশি হয় তবে সতর্কবার্তা দেখাও, নাহলে \"ডিস্ক নিরাপদ আছে\" প্রিন্ট করো। ইঙ্গিত: `df -P /`, `awk` এবং `tr -d \"%\"` ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nset -euo pipefail\n\nthreshold=80\nusage=$(df -P / | awk 'NR==2 {print $5}' | tr -d '%')\n\necho \"বর্তমান রুট (/) ডিস্ক ব্যবহার: ${usage}%\"\n\nif [[ $usage -ge $threshold ]]; then\n  echo \"সতর্কতা! ডিস্ক ${usage}% ভরে গেছে (সীমা: ${threshold}%)। দ্রুত ক্লিনআপ করুন!\"\n  exit 1\nelse\n  echo \"সব ঠিক আছে — ডিস্ক স্পেস নিরাপদ সীমার মধ্যে আছে।\"\nfi",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২০৪-প্রজেক্ট-৪-বাল্ক-ফাইল-রিনেমার-bulk-renamer",
+      "level": 2,
+      "text": "২০.৪ প্রজেক্ট ৪: বাল্ক ফাইল রিনেমার (Bulk Renamer)"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: চ্যালেঞ্জ ৪: এক ক্লিকে অনেক ফাইলের নাম বদলানো",
+      "content": [
+        "কোনো ফোল্ডারের সব `.txt` ফাইলের নামের শুরুতে একটি প্রিফিক্স (যেমন `2026-`) যোগ করো, তবে ফাইলের নামে স্পেস থাকলেও যেন ভেঙে না যায়! ইঙ্গিত: `shopt -s nullglob` এবং কোটেড গ্লব লুপ ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nset -euo pipefail\nshopt -s nullglob\n\nprefix=\"${1:-2026-}\"\nrenamed=0\n\nfor file in *.txt; do\n  # আগে থেকেই প্রিফিক্স থাকলে বাদ দাও\n  if [[ \"$file\" == \"${prefix}\"* ]]; then\n    continue\n  fi\n  mv -- \"$file\" \"${prefix}${file}\"\n  echo \"রিনেম হয়েছে: $file -> ${prefix}${file}\"\n  ((renamed++)) || true\ndone\n\necho \"মোট $renamed টি ফাইলের নাম পরিবর্তন করা হয়েছে।\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২০৫-প্রজেক্ট-৫-সিস্টেম-ইনফো-ড্যাশবোর্ড-স্ক্রিপ্ট",
+      "level": 2,
+      "text": "২০.৫ প্রজেক্ট ৫: সিস্টেম ইনফো ড্যাশবোর্ড স্ক্রিপ্ট"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: চ্যালেঞ্জ ৫: এক নজরে সার্ভার হেলথ ড্যাশবোর্ড",
+      "content": [
+        "একটি পরিষ্কার সিস্টেম ড্যাশবোর্ড স্ক্রিপ্ট লেখো যা হোস্টনেম, বর্তমান ইউজার, আপটাইম, মেমরি ব্যবহার এবং ডিস্ক স্ট্যাটাস সুন্দর ফরম্যাটে দেখাবে।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nset -euo pipefail\n\nprint_header() {\n  echo \"==========================================\"\n  echo \"   Linux সিস্টেম হেলথ ড্যাশবোর্ড\"\n  echo \"==========================================\"\n}\n\nprint_header\necho \"হোস্টনেম   : $(hostname)\"\necho \"ইউজার      : $(whoami)\"\necho \"কার্নেল    : $(uname -r)\"\necho \"তারিখ      : $(date '+%Y-%m-%d %H:%M:%S')\"\necho \"আপটাইম     : $(uptime -p 2>/dev/null || uptime)\"\necho \"\"\necho \"--- মেমরি স্ট্যাটাস ---\"\nfree -h\necho \"\"\necho \"--- ডিস্ক স্ট্যাটাস (/) ---\"\ndf -h /",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: পরবর্তী ধাপ কী?",
+      "content": [
+        "এই ৫টি প্রজেক্ট নিজের কম্পিউটারে একটি `scripts/` ফোল্ডারে সেভ করে `chmod +x` দিয়ে চালিয়ে দেখো। এরপর তোমার প্রতিদিনের কোনো বিরক্তিকর পুনরাবৃত্তিমূলক কাজ বেছে নিয়ে সেটার জন্য নিজেই একটা Bash স্ক্রিপ্ট লিখে ফেলো—সেখান থেকেই তোমার আসল Linux দক্ষতা শুরু!"
+      ]
+    }
+  ]
+}

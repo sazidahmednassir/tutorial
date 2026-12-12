@@ -1,0 +1,75 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৮",
+  "title": "অ্যারে ও স্ট্রিং ম্যানিপুলেশন (Arrays & Strings)",
+  "pageStart": 86,
+  "pageEnd": 90,
+  "codeCount": 3,
+  "partTitle": "লুপ, ফাংশন, অ্যারে ও অটোমেশন",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একসাথে অনেকগুলো সার্ভারের নাম, ফাইলের তালিকা বা কী-ভ্যালু কনফিগারেশন রাখতে Bash-এ আছে ইন্ডেক্সড অ্যারে ও অ্যাসোসিয়েটিভ অ্যারে। আর আলাদা `sed`/`awk` না চালিয়েই Bash-এর ভেতরেই দারুণ সব স্ট্রিং অপারেশন করা যায়!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৮১-ইন্ডেক্সড-অ্যারে-indexed-arrays",
+      "level": 2,
+      "text": "১৮.১ ইন্ডেক্সড অ্যারে (Indexed Arrays)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash অ্যারে ০-ভিত্তিক (0-indexed) এবং আইটেমগুলো কমা নয়, **স্পেস** দিয়ে আলাদা করা হয়!"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\nservers=(\"web-01\" \"web-02\" \"db-01\")\n\n# নতুন আইটেম যোগ করা\nservers+=(\"cache-01\")\n\necho \"প্রথম সার্ভার: ${servers[0]}\"\necho \"সব সার্ভার: ${servers[*]}\"\necho \"মোট সার্ভার সংখ্যা: ${#servers[@]}\"\n\n# নিরাপদে অ্যারের ওপর লুপ চালানো\nfor srv in \"${servers[@]}\"; do\n  echo \"চেক করা হচ্ছে: $srv\"\ndone",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৮২-অ্যাসোসিয়েটিভ-অ্যারে-key-value-map-declare",
+      "level": 2,
+      "text": "১৮.২ অ্যাসোসিয়েটিভ অ্যারে (Key-Value Map: `declare -A`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash 4.0+ ভার্সনে JavaScript অবজেক্ট বা Python ডিকশনারির মতো কী-ভ্যালু অ্যারে বানানো যায় `declare -A` দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\ndeclare -A ports\nports[http]=80\nports[https]=443\nports[ssh]=22\n\necho \"HTTPS পোর্ট: ${ports[https]}\"\n\n# সব কী ও ভ্যালু লুপ করে দেখানো\nfor service in \"${!ports[@]}\"; do\n  echo \"$service -> পোর্ট ${ports[$service]}\"\ndone",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৮৩-স্ট্রিং-ম্যানিপুলেশন-parameter-expansion",
+      "level": 2,
+      "text": "১৮.৩ স্ট্রিং ম্যানিপুলেশন (Parameter Expansion)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bash-এর বিল্ট-ইন প্যারামিটার এক্সপ্যানশন ব্যবহার করে খুব দ্রুত স্ট্রিংয়ের দৈর্ঘ্য, সাবস্ট্রিং ও রিপ্লেসমেন্ট করা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "#!/bin/bash\ntext=\"hello-linux-world\"\n\n# স্ট্রিংয়ের দৈর্ঘ্য\necho \"দৈর্ঘ্য: ${#text}\"\n\n# সাবস্ট্রিং (ইনডেক্স ৬ থেকে ৫টি অক্ষর)\necho \"সাবস্ট্রিং: ${text:6:5}\"\n\n# প্রথম ম্যাচ রিপ্লেস করা (/) বনাম সব ম্যাচ রিপ্লেস করা (//)\necho \"একটি বদলানো: ${text/-/ }\"\necho \"সব বদলানো: ${text//-/ }\"\n\n# বড় হাতের (^^) ও ছোট হাতের (,,) অক্ষরে রূপান্তর (Bash 4+)\necho \"বড় হাতের: ${text^^}\"\n\n# ফাইলের এক্সটেনশন বাদ দেওয়া (%)\nfile=\"report.2026.tar.gz\"\necho \"শেষের .gz বাদে: ${file%.gz}\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: অ্যারেতে কমা (`,`) দিও না!",
+      "content": [
+        "`arr=(\"a\", \"b\")` লিখলে কমাটাও প্রথম আইটেমের অংশ (`\"a,\"`) হয়ে যাবে! Bash অ্যারেতে সবসময় স্পেস দিয়ে আইটেম আলাদা করতে হয়: `arr=(\"a\" \"b\")`।"
+      ]
+    }
+  ]
+}
