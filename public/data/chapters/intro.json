@@ -1,0 +1,178 @@
+{
+  "id": "intro",
+  "slug": "intro",
+  "partId": "part-0",
+  "label": "ভূমিকা",
+  "title": "শুরুর কথা",
+  "pageStart": 2,
+  "pageEnd": 3,
+  "codeCount": 0,
+  "partTitle": "শুরুর কথা",
+  "prevSlug": null,
+  "nextSlug": "ch-01",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-লেখকের-কথা",
+      "level": 2,
+      "text": "লেখকের কথা"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম যখন একটা web page এ button চেপে দেখেছিলাম লেখা বদলে যাচ্ছে, page reload হচ্ছে না, মনে হয়েছিল জাদু। পরে বুঝলাম, জাদু না, পেছনে ছোট্ট কয়েক লাইন JavaScript কাজ করছে। আর সেই কয়েক লাইন বুঝে ফেলার পর web আর কখনো আগের মতো লাগেনি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইটা সেই অনুভূতিটা তোমাকে দেওয়ার চেষ্টা। JavaScript কে আমি এখানে একটা শহর হিসেবে দেখিয়েছি: জাদুর শহর। শহরের বাক্সে জিনিস রাখা হয় (variable), রাস্তায় মোড়ে মোড়ে সিদ্ধান্ত নিতে হয় (condition), মন্ত্র পড়ে কাজ করানো হয় (function), দালানকোঠা বদলানো যায় (DOM), আর একটা ঘড়িঘর ঠিক করে দেয় কোন কাজ কখন হবে (event loop)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বইটা মুখস্থ করার জন্য না। প্রতিটা অধ্যায় শুরু হবে একটা সমস্যা দিয়ে, কারণ সমস্যা না বুঝে সমাধান শিখলে সেটা মনে থাকে না। তারপর আসবে কেন, কোথায়, কীভাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর একটা কথা পরিষ্কার বলে রাখি: শুধু পড়ে কেউ প্রোগ্রামার হয় না। প্রতিটা উদাহরণ নিজে টাইপ করবে, ভাঙবে, আবার ঠিক করবে। জাদু শিখতে হলে হাত নোংরা করতেই হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-বইটা-কার-জন্য",
+      "level": 2,
+      "text": "বইটা কার জন্য"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "যে একদম শূন্য থেকে JavaScript শিখতে চায়। HTML এর সামান্য ধারণা থাকলে ভালো, না থাকলেও চলবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•য আগে কিছুটা JS লিখেছে, কিন্তু this , closure, Promise বা event loop এ এসে আটকে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•য React, Vue বা HTMX শিখতে চায়, কিন্তু বুঝতে পারছে না আগে কী শেখা দরকার আর কোনটা কোন কাজে লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-শহরের-মানচিত্র",
+      "level": 2,
+      "text": "শহরের মানচিত্র"
+    },
+    {
+      "type": "paragraph",
+      "text": "পর্ব এলাকা কী শিখবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "১ শহরের দরজা JS কী, কোথায় চলে, প্রথম program"
+    },
+    {
+      "type": "paragraph",
+      "text": "২ জাদুর বাক্স variable, data type, string, number"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩ শহরের রাস্তা condition, loop, error"
+    },
+    {
+      "type": "paragraph",
+      "text": "৪ মন্ত্রের বই function, scope, closure"
+    },
+    {
+      "type": "paragraph",
+      "text": "৫ শহরের গু দাম array, object, Map, Set"
+    },
+    {
+      "type": "paragraph",
+      "text": "৬ শহরের নাগরিক this, prototype, class, module"
+    },
+    {
+      "type": "paragraph",
+      "text": "৭ শহরের দালানকোঠা DOM, event, browser storage"
+    },
+    {
+      "type": "paragraph",
+      "text": "৮ ঘড়িঘর ও ডাকঘর event loop, Promise, async/await, AJAX"
+    },
+    {
+      "type": "paragraph",
+      "text": "৯ শহরের গোপন কৌশল advanced feature, performance, নিরাপত্তা, Node পর্ব এলাকা কী শিখবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "১০ পাশের শহরগুলো jQuery, HTMX, Vue, React, Angular"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-বইটা-কীভাবে-পড়বে",
+      "level": 2,
+      "text": "বইটা কীভাবে পড়বে"
+    },
+    {
+      "type": "paragraph",
+      "text": "পর্বগুলো ক্রম অনুযায়ী সাজানো। প্রথম ছয়টা পর্ব ভিত, এগুলো বাদ দিয়ে সামনে গেলে পরে আটকে যাবে। যদি আগে থেকে JS জানো, পর্ব ২ আর ৩ দ্রু ত পড়ে যেতে পারো, কিন্তু পর্ব ৪ থেকে মন দিয়ে পড়ো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা অধ্যায়ে কয়েকটা বিশেষ বক্স পাবে:"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "ছোট টিপস, শর্টকাট বা ভালো অভ্যাস।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "যেখানে প্রায় সবাই একবার না একবার পড়ে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "এই অধ্যায়ের বিষয়টা React, Vue, Angular বা HTMX এ কীভাবে দেখা যায়। এখনই",
+        "বুঝতে না পারলে চিন্তা নেই, পর্ব ১০ এ গিয়ে সব মিলে যাবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা অধ্যায়ের শেষে থাকবে ভুলের তালিকা, অনুশীলন, আর একটা 🔥 কঠিন ধাঁধা। কঠিন ধাঁধা সমাধান করতে না পারলে মন খারাপ করবে না। কয়েকদিন পরে আবার চেষ্টা করো, দেখবে নিজেই অবাক হয়ে যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-কোড-চালানোর-নিয়ম",
+      "level": 3,
+      "text": "কোড চালানোর নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "বইয়ের কোডের উপরে ছোট করে লেখা থাকবে কোথায় চালাতে হবে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "// 🌐 browser : শুধু browser এ চলবে (কারণ web page লাগবে)",
+        "// 🟢 node : Node.js এ চালাও",
+        "চিহ্ন না থাকলে দুই জায়গাতেই চলবে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কোডের পাশে // → দিয়ে দেখানো থাকবে output কী আসবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলো, শহরের দরজা খুলি।"
+    }
+  ]
+}

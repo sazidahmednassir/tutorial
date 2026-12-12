@@ -1,0 +1,567 @@
+{
+  "id": "ch-32",
+  "slug": "ch-32",
+  "partId": "part-8",
+  "label": "অধ্যায় ৩২",
+  "title": "অপেক্ষার মন্ত্র",
+  "pageStart": 327,
+  "pageEnd": 335,
+  "codeCount": 17,
+  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "prevSlug": "ch-31",
+  "nextSlug": "ch-33",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ে promise এর শিকল দিয়ে callback এর পিরামিড ভেঙেছিলে:"
+    },
+    {
+      "type": "code",
+      "code": "getCustomer(phone)\n  .then((customer) => getOrders(customer.id))\n  .then((orders) => getPondo(orders[0].pondoId))\n  .then((pondo) => console.log(pondo.naam))\n  .catch((error) => console.log(error.message));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক ভালো। কিন্তু দুটো সমস্যা থেকে গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমত, শেষ ধাপে যদি কাস্টমারের নাম আর পণ্যের নাম দুটোই দেখাতে হয়? customer আছে প্রথম then এ, pondo আছে তৃতীয়তে। প্রতিটা then শুধু আগেরটার ফল পায়। customer কে শিকলের নিচে পৌঁছাতে হয় বাইরে একটা let বাক্স রেখে (অধ্যায় ১৩ এর global এর ঝুঁকি), নয়তো শিকলের ভেতরে শিকল (আবার পিরামিড)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়ত, একটা শর্ত যোগ করো: কাস্টমারের কোনো অর্ডার না থাকলে \"এখনো কিছু কেনেননি\" দেখাও, আর থামো। শিকলের মাঝখানে \"এখানে থামো\" বলা বেশ কষ্টকর। Loop দিয়ে প্রতিটা অর্ডারের পণ্য আনা? আরো কষ্টকর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যার মূলে একটা কথা: তুমি প্রথম পর্ব থেকে যে ধারায় কোড লিখতে শিখেছ, উপর থেকে নিচে, বাক্সে রাখো, if দিয়ে সিদ্ধান্ত নাও, for দিয়ে ঘোরো, সেই ধারা async কাজে খাটছে না। Async কোড দেখতে আলাদা একটা ভাষার মতো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যদি async কোড ঠিক sync কোডের মতো লেখা যেত?"
+    },
+    {
+      "type": "code",
+      "code": "const customer = getCustomer(phone);\nconst orders = getOrders(customer.id);\nconst pondo = getPondo(orders[0].pondoId);\nconsole.log(`${customer.naam} কিনেছেন ${pondo.naam}`);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা এভাবে কাজ করে না, কারণ প্রতিটা function promise দেয়, আসল data না। কিন্তু প্রায় এভাবেই লেখা যায়, দুটো ছোট শব্দ যোগ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩২-১-async-আর-await",
+      "level": 2,
+      "text": "৩২.১ async আর await"
+    },
+    {
+      "type": "code",
+      "code": "async function dekhao(phone) {\n  const customer = await getCustomer(phone);\n  const orders = await getOrders(customer.id);\n  const pondo = await getPondo(orders[0].pondoId);\n\n  console.log(`${customer.naam} কিনেছেন ${pondo.naam}`);\n}\ndekhao(\"01711111111\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের স্বপ্নের কোডের সাথে পার্থক্য শুধু দুই জায়গায়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "async function এর আগে: \"এই function এর ভেতরে অপেক্ষা করা হবে।\"",
+        "await promise এর আগে: \"এই promise শেষ না হওয়া পর্যন্ত এখানে দাঁড়াও, তারপর তার ভেতরের মানটা দাও।\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "await getCustomer(phone) promise দেয় না, সরাসরি { id: 7, naam: \"রিহম\" } দেয়। তাই সাধারণ বাক্সে রাখা যায়, আর পরের লাইনে customer.id লেখা যায়। আর শেষ লাইনে customer আর pondo দুটোই হাতের কাছে, কারণ দুটোই একই function এর সাধারণ বাক্স। প্রথম সমস্যা শেষ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-await-কাকে-আটকায়",
+      "level": 3,
+      "text": "await কাকে আটকায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"দাঁড়াও\" শুনে ভয় পেও না। অধ্যায় ২৯ এর ঘড়িঘর মনে করো। await কেরানিকে আটকায় না, শুধু এই function টাকে থামিয়ে রাখে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "রেস্টুরেন্টের একজন রাঁধুনির কথা ভাবো। একটা রান্নায় ভাত সেদ্ধ হতে ২০ মিনিট লাগবে। রাঁধুনি চুলার সামনে ২০ মিনিট দাঁড়িয়ে থাকে না। সে এই রান্নাটার কাজ এক পাশে রেখে (কোথায় থেমেছিল মনে রেখে) অন্য অর্ডারের কাজ ধরে। ভাত হয়ে গেলে ফিরে এসে ঠিক যেখানে থেমেছিল সেখান থেকে শুরু করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "await ঠিক এটাই করে। Function টা থেমে যায়, কেরানি অন্য কাজে যায় (click সামলায়, screen আঁকে, অন্য function চালায়)। Promise শেষ হলে function এর বাকি অংশ microtask হিসেবে সারিতে যায় (অধ্যায় ২৯), আর থেমে যাওয়া জায়গা থেকে আবার চলে। Page কখনো জমে যায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রমাণ:"
+    },
+    {
+      "type": "code",
+      "code": "async function kaj() {\n  console.log(\"২. kaj  শুরু\" );\n  await opekkha(1000);\n  console.log(\"৪. এক সেকেন্ড পরে\" );\n}\n\nconsole.log(\"১.  শুরু\" );\nkaj();\nconsole.log(\"৩. kaj  থেমে আছে, কিন্তু আমি চলছি\" );\n১.  শুরু\n২. kaj  শুরু\n৩. kaj  থেমে আছে, কিন্তু আমি চলছি\n৪. এক সেকেন্ড পরে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "await এর আগ পর্যন্ত kaj সাধারণভাবে sync চলে। await এ এসে থামে, আর বাইরের কোড চলতে থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-async-function-সবসময়-promise-দেয়",
+      "level": 3,
+      "text": "async function সবসময় promise দেয়"
+    },
+    {
+      "type": "code",
+      "code": "async function panch() {\n  return 5;\n}\n\nconsole.log(panch()); // → Promise { 5 }\npanch().then((x) => console.log(x)); // → 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "return 5 লিখলেও ফেরত যায় একটা promise, যা 5 দিয়ে fulfilled। এটা যুক্তিসঙ্গত: function টা ভেতরে অপেক্ষা করতে পারে, তাই ডাকার সাথে সাথে ফলাফল দেওয়ার উপায় নেই, রসিদই দিতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই একটা async function কে ডাকলে ফলাফল পেতে হয় await করে (অন্য async function এর ভেতর থেকে), বা .then দিয়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩২-২-error-পুরনো-বন্ধু-try-catch-ফিরে-এলো",
+      "level": 2,
+      "text": "৩২.২ Error: পুরনো বন্ধু try...catch ফিরে এলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩০ এ দেখেছিলে, async কাজের error বাইরের try...catch দিয়ে ধরা যায় না। await এর সাথে যায়:"
+    },
+    {
+      "type": "code",
+      "code": "async function dekhao(phone) {\n  try {\n    const customer = await getCustomer(phone);\n    const orders = await getOrders(customer.id);\n    console.log(`${customer.naam} এর ${orders.length} টা অর্ডার`);\n  } catch (error) {\n    console.log(\"❌\", error.message);\n  }\n}\n\ndekhao(\"ভুল নম্বর\"); // → ❌ কাস্টমার নেই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "await করা promise rejected হলে, await লাইনটা ঠিক throw এর মতো আচরণ করে। তাই অধ্যায় ১১ এর সব কিছু আবার কাজ করে: try , catch , finally , এমনকি অধ্যায় ২২ এর instanceof দিয়ে error এর জাত চেনা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Loading spinner এর পুরো ধারা:"
+    },
+    {
+      "type": "code",
+      "code": "async function pondoDekhao(id) {\n  spinnerDekhao();\n  try {\n    const pondo = await getPondo(id);\n    render(pondo);\n  } catch (error) {\n    errorDekhao(error.message);\n  } finally {\n    spinnerLukao();\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সফল হোক বা ব্যর্থ, spinner লুকাবেই। Frontend এ এই ধারা প্রতিদিন লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-দ্বিতীয়-সমস্যা-শর্ত-আর-loop",
+      "level": 3,
+      "text": "দ্বিতীয় সমস্যা: শর্ত আর loop"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর দ্বিতীয় সমস্যা, যা শিকলে কষ্টকর ছিল:"
+    },
+    {
+      "type": "code",
+      "code": "async function sobOrderDekhao(phone) {\n  const customer = await getCustomer(phone);\n  const orders = await getOrders(customer.id);\n\n  if (orders.length === 0) {\n    console.log(`${customer.naam}, আপনি এখনো কিছু কেনেননি` );\n    return;\n  }\n\n  for (const order of orders) {\n    const pondo = await getPondo(order.pondoId);\n    console.log(`অর্ডার #${order.id}: ${pondo.naam}`);\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ if , সাধারণ return , সাধারণ for...of । প্রথম পর্ব থেকে যা শিখেছ, সব আবার কাজ করছে। Async কোড আর আলাদা ভাষা না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৩২-৩-সবচেয়ে-বড়-ফাঁদ-অকারণে-একটার-পর-একটা",
+      "level": 2,
+      "text": "৩২.৩ ⚠ সবচেয়ে বড় ফাঁদ: অকারণে একটার পর একটা"
+    },
+    {
+      "type": "paragraph",
+      "text": "await এত সহজ যে এর সবচেয়ে বড় ফাঁদটাও সহজে পড়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "async function duiJon() {\n  const rahim = await getUser(1); // ১ সেকেন্ড\n  const karim = await getUser(2); // আরো ১ সেকেন্ড\n  return [rahim, karim];\n}\n//  মোট: ২ সেকেন্ড",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "karim কে আনার জন্য rahim এর তথ্যের কোনো দরকার নেই। দুটো সম্পূর্ণ স্বাধীন কাজ। অথচ await এর কারণে দ্বিতীয় চিঠি পাঠানো হচ্ছে প্রথম উত্তর আসার পরে। ডাকঘরে দুটো চিঠি একসাথে পাঠানো যেত, কিন্তু আমরা প্রথমটার উত্তরের অপেক্ষায় বসে থাকলাম।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: আগের অধ্যায়ের Promise.all , আর তার ফলাফলে await :"
+    },
+    {
+      "type": "code",
+      "code": "async function duiJon() {\n  const [rahim, karim] = await Promise.all([getUser(1), getUser(2)]);\n  return [rahim, karim];\n}\n//  মোট: ১ সেকেন্ড",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো চিঠি একসাথে গেল, দুটোর উত্তর একসাথে এলো। Destructuring (অধ্যায় ১৮) দিয়ে সরাসরি দুটো বাক্সে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: প্রতিটা await এর আগে নিজেকে জিজ্ঞেস করো, \"পরের কাজটার কি এই ফলাফল লাগবে?\" না লাগলে একসাথে চালাও। এক পাতায় ১০টা await থাকলে, আর সবগুলো স্বাধীন হলে, Promise.all দিয়ে সেটা ১০ গু ণ দ্রু ত হতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-foreach-এর-ভেতরে-await",
+      "level": 3,
+      "text": "⚠ forEach এর ভেতরে await"
+    },
+    {
+      "type": "code",
+      "code": "const idGulo = [1, 2, 3];\nconst namgulo = [];\n\nidGulo.forEach(async (id) => {\n  const user = await getUser(id);\n  namgulo.push(user.naam);\n});\n\nconsole.log(namgulo); // → [] 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খালি! কারণ forEach প্রতিটা element এর জন্য তোমার async function ডাকে, কিন্তু তার ফেরত দেওয়া promiseগু লোর দিকে তাকায়ও না। তিনটা function শুরু হয়ে প্রথম await এ থেমে যায়, forEach শেষ, আর console.log চলে যায় কোনো নাম আসার অনেক আগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "forEach async জানে না। দুটো সঠিক উপায়:"
+    },
+    {
+      "type": "code",
+      "code": "// একটার পর একটা দরকার হলে: for...of\nfor (const id of idGulo) {\n  const user = await getUser(id);\n  namgulo.push(user.naam);\n}\n\n// একসাথে চালানো গেলে: map + Promise.all\nconst userGulo = await Promise.all(idGulo.map((id) => getUser(id)));\nconst namgulo2 = userGulo.map((u) => u.naam);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টা অধ্যায় ১৭ আর ৩১ এর সুন্দর মিলন। map প্রতিটা id থেকে একটা promise বানায় (সব চিঠি একসাথে যায়), Promise.all সবগুলোর অপেক্ষা করে, ফলাফল মূল ক্রমে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "map , filter , reduce এর callback এও একই সতর্কতা। এরা কেউ promise এর অপেক্ষা করে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৩২-৪-কোথায়-await-লেখা-যায়",
+      "level": 2,
+      "text": "৩২.৪ কোথায় await লেখা যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "await সাধারণত শুধু async function এর ভেতরে:"
+    },
+    {
+      "type": "code",
+      "code": "function sadharon() {\n  const x = await getUser(1);\n  // → SyntaxError: await is only valid in async functions\n  // and the top level bodies of modules\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error বার্তাটাই বলে দিচ্ছে ব্যতিক্রমটা: module এর উপরের স্তরে await লেখা যায় (অধ্যায় ২৩.৬ এর dynamic import এ এটাই দেখেছিলে):"
+    },
+    {
+      "type": "code",
+      "code": "// main.js (module)\nconst data = await fetch(\"/api/setting\").then((r) => r.json());\nconsole.log(data);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একে বলে top-level await। কিন্তু সাবধানে ব্যবহার করো: এই module যতক্ষণ অপেক্ষা করবে, যারা একে import করেছে তারাও ততক্ষণ অপেক্ষা করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "async arrow function আর method ও লেখা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const ano = async (id) => {\n  const r = await fetch(`/api/pondo/${id}`);\n  return r.json();\n};\n\nclass Dokan {\n  async pondoAno(id) {\n    return await getPondo(id);\n  }\n}\n\nbutton.addEventListener(\"click\", async () => {\n  const data = await ano(1);\n  render(data);\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৩২-৫-promise-আর-async-একই-জিনিস",
+      "level": 2,
+      "text": "৩২.৫ Promise আর async একই জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা গু রুত্বপূর্ণ বোঝাপড়া: async / await নতুন কোনো জাদু না। এটা promise এর উপর একটা সুন্দর মোড়ক, অধ্যায় ২২ এ class যেমন prototype এর মোড়ক ছিল। ভেতরে সেই একই promise, একই microtask, একই ঘড়িঘর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই দুটো মেশানো যায়, আর প্রায়ই মেশানো হয়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "async function সবসময় promise দেয়, তাই তাকে .then দিয়ে ব্যবহার করা যায়",
+        "await যেকোনো promise এর সাথে কাজ করে, Promise.all সহ",
+        "পুরনো promise ভিত্তিক library এর সাথে await দিব্যি চলে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কখন কোনটা? এই বইয়ের নিয়ম: বেশিরভাগ জায়গায় async / await , পড়তে সহজ আর try...catch চলে। .then রাখো ছোট এক লাইনের কাজে ( fetch(url).then(r => r.json()) ), আর Promise.all , race এর মতো combinator সবসময় লাগবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ component লোড হওয়ার সময় data আনার কাজ হয় useEffect এর ভেতরে। কিন্তু একটা অদ্ভুত নিয়ম আছে: useEffect এর function নিজে async হতে পারে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx // ❌ কাজ কের না useEffect(async () => { const data = await getPondo(id);"
+    },
+    {
+      "type": "code",
+      "code": " setPondo(data); }, [id]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ async function promise ফেরত দেয়, আর React আশা করে useEffect এর function হয় কিছুই না, নয়তো একটা \"পরিষ্কারের function\" ফেরত দেবে। সমাধান, ভেতরে একটা async function বানিয়ে ডাকা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "```jsx useEffect(() => { let batil = false;"
+    },
+    {
+      "type": "paragraph",
+      "text": "async function ano() { const data = await getPondo(id); if (!batil) setPondo(data); } ano();"
+    },
+    {
+      "type": "paragraph",
+      "text": "return () => { batil = true; }; }, [id]); ```"
+    },
+    {
+      "type": "paragraph",
+      "text": "batil বাক্সটা খেয়াল করো। কাস্টমার দ্রু ত পণ্য ১ থেকে পণ্য ২ এ গেল। পণ্য ১ এর request টা ধীর, পণ্য ২ এরদ্রু ত। পণ্য ২ এর তথ্য আগে এসে দেখাল, তারপর পণ্য ১ এর দেরিতে আসা তথ্য এসে সেটা মুছে দিল! কাস্টমার দেখছে পণ্য ২ এর page, কিন্তু তথ্য পণ্য ১ এর। এই bug এর নাম race condition, আর এটা frontend এর সবচেয়ে সাধারণ async bug গু লোর একটা। পরিষ্কারের function পুরনো request এর ফলাফল বাতিল করে দেয়। (পরের অধ্যায়ে এর আরো ভালো সমাধান দেখবে: request টাই বাতিল করে দেওয়া।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই জটিলতার জন্যই আগের অধ্যায়ের TanStack Query এর মতো library এত জনপ্রিয়। Vue তে onMounted(async () => { ... }) সরাসরি লেখা যায়, কিন্তু race condition এর সমস্যা সেখানেও আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "async function এর ফল await ছাড়া ব্যবহার। Promise পাবে, data না।",
+        "async ছাড়া function এ await । SyntaxError।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3.স্বাধীন কাজগুলো একটার পর একটা await । অকারণে ধীর। Promise.all ব্যবহার করো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "forEach , map , filter এর ভেতরে await দিয়ে অপেক্ষার আশা। for...of বা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Promise.all(arr.map(...)) ব্যবহার করো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "try...catch ছাড়া await । Error ধরা না পড়লে \"Uncaught (in promise)\"।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Loading spinner লুকানো finally তে না রেখে শুধু সফলের পথে রাখা। Error হলে spinner চিরকাল ঘোরে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "await কে পুরো program আটকানো ভাবা। শুধু এই function থামে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "8.দ্রুত বদলানো অবস্থায় পুরনো request এর ফলাফল দেখানো (race condition)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "async function এর ভেতরে await লিখে async কোড sync কোডের মতো লেখা যায়।",
+        "await promise শেষ হওয়া পর্যন্ত এই function থামায়, ভেতরের মানটা দেয়। Page চলতে থাকে।",
+        "async function সবসময় promise ফেরত দেয়।",
+        "Rejected promise এ await করলে throw এর মতো আচরণ, তাই try...catch...finally কাজ করে।",
+        "সাধারণ if , for...of , return async কোডেও চলে।",
+        "স্বাধীন কাজ একসাথে চালাও: await Promise.all([...]) ।",
+        "forEach এর ভেতরে await কাজ করে না।",
+        "Module এর উপরের স্তরে await চলে (top-level await)।",
+        "async / await হলো promise এর মোড়ক, দুটো মেশানো যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ৩১ এর countdown এবার async / await আর for loop দিয়ে লেখো। তিন সংস্করণ (callback, then,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "await) পাশাপাশি রাখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তিনটা নকল function বানাও: getDam() (৫০০ms), getStock() (৮০০ms), getReview() (৩০০ms),"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রত্যেকে একটা মান দেয়। প্রথমে একটার পর একটা await করো, আর Date.now() দিয়ে মোট সময় মাপো। তারপর Promise.all দিয়ে। সময়ের পার্থক্য কত? কেন ঠিক এই সংখ্যাগুলো?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোডে তিনটা ভুল আছে, খুঁজে ঠিক করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function cartHisab(idGulo) {\n  let mot = 0;\n  idGulo.forEach(async (id) => {\n    const pondo = getPondo(id);\n    mot += pondo.dam;\n  });\n  return mot;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা async function লেখো nirapodAno(id) , যা পণ্য আনে, ৩ সেকেন্ডের বেশি লাগলে \"সময় শেষ\" error দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(অধ্যায় ৩১ এর somoySima ), আর যেকোনো error এ null ফেরত দেয় (throw না করে)।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. আবার চেষ্টা, বুদ্ধি খাটিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server মাঝে মাঝে ব্যস্ত থাকে, প্রথম চেষ্টায় ব্যর্থ হয়, একটু পরে আবার চাইলে কাজ করে। abarCheshta(kaj, { bar = 3, shuruOpekkha = 500 }) লেখো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "kaj হলো একটা function যা promise দেয়",
+        "ব্যর্থ হলে একটু অপেক্ষা করে আবার চেষ্টা, সর্বোচ্চ bar বার",
+        "প্রতিবার অপেক্ষার সময় দ্বিগুণ হবে: ৫০০ms, ১০০০ms, ২০০০ms... (একে বলে exponential backoff। কেন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিগুণ? কারণ server সত্যিই ব্যস্ত হলে, হাজারো ব্যবহারকারী সবাই সাথে সাথে বারবার চেষ্টা করলে সে আরো ডুবে যাবে।)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "সব চেষ্টা ব্যর্থ হলে শেষ error টা throw করো",
+        "প্রতিটা চেষ্টার আগে console এ দেখাও: \"চেষ্টা ২/৩, ১০০০ms অপেক্ষার পরে...\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পরীক্ষার জন্য একটা নকল kaj বানাও, যা প্রথম দুইবার ব্যর্থ হয়, তৃতীয়বার সফল। (ইঙ্গিত: closure এ একটা counter।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাড়তি চ্যালেঞ্জ: অপেক্ষার সময়ে একটু এলোমেলো যোগ করো (যেমন ০ থেকে ২০০ms)। একে বলে jitter। কেন এটা দরকার হতে পারে? ভাবো: server এক মুহূর্তের জন্য বন্ধ হলো, এক হাজার ব্যবহারকারী একই সাথে ব্যর্থ হলো। Jitter ছাড়া তারা সবাই ঠিক একই মুহূর্তে আবার চেষ্টা করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. সীমিত একসাথে, আবার"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩০ এর কঠিন ধাঁধা (খ) মনে আছে? ১০০টা কাজ, একসাথে সর্বোচ্চ ৩টা। Callback দিয়ে লিখতে গিয়ে অনেক বাক্স আর অনেক ভুল হয়েছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার async / await দিয়ে লেখো: simitEkshathe(kajgulo, sorbochcho) , যেখানে kajgulo হলো promise দেয় এমন function এর array। ফলাফল মূল ক্রমে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: sorbochcho সংখ্যক \"কর্মী\" বানাও, প্রতিটা একটা async function যা একটা while loop এ ঘোরে: \"তালিকায় পরের কাজ আছে? নাও, await করো, ফল রাখো, আবার দেখো।\" তারপর সব কর্মীকে Promise.all দিয়ে একসাথে চালাও। সব কর্মী একই porerIndex বাক্স ভাগাভাগি করবে (closure)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"দুজন কর্মী কি একই কাজ একসাথে নিয়ে ফেলতে পারে?\" অধ্যায় ২৯ এর একজন কেরানির কথা মনে করো। porerIndex++ লাইনটা কি কখনো দুই কর্মীর মাঝখানে ভাগ হয়ে যেতে পারে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোডটা লিখে অধ্যায় ৩০ এর সংস্করণের সাথে তুলনা করো। কতগুলো লাইন কম লাগল? কতগুলো বাক্স কম?"
+    }
+  ]
+}

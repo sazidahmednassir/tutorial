@@ -1,0 +1,163 @@
+import { normalizeBengaliText } from './bengali-normalizer.mjs';
+
+export function detectRuntime(code) {
+  if (/\/\/\s*🌐\s*browser/i.test(code) || /document\.(querySelector|getElementById|body|createElement)/.test(code)) {
+    return 'browser';
+  }
+  if (/\/\/\s*🟢\s*node/i.test(code) || /\brequire\(['"](fs|path|http|os)['"]\)/.test(code)) {
+    return 'node';
+  }
+  return 'both';
+}
+
+export function detectCodeLanguage(code) {
+  const trimmed = code.trim();
+  if (/^<!doctype\s+html|^<html|^<div|^<button|^<script|^<p[\s>]/i.test(trimmed)) {
+    return 'html';
+  }
+  if (/^[.#a-z][\w-]*\s*\{[^}]*:[^}]*\}/im.test(trimmed) && !/\b(const|let|var|function)\b/.test(trimmed)) {
+    return 'css';
+  }
+  return 'javascript';
+}
+
+export function detectCalloutVariant(text) {
+  const clean = text.trim();
+  if (/^(?:🪄|জাদুর\s+কৌশল)/.test(clean) && /জাদুর\s+কৌশল/.test(clean)) {
+    return { variant: 'tip', title: '🪄 জাদুর কৌশল' };
+  }
+  if (/^(?:⚠|⚠️|ফাঁদ)/.test(clean) && /ফাঁদ/.test(clean)) {
+    return { variant: 'trap', title: '⚠ ফাঁদ' };
+  }
+  if (/^(?:🪟|পাশের\s+শহরের\s+জানালা)/.test(clean) && /পাশের\s+শহরের\s+জানালা/.test(clean)) {
+    return { variant: 'framework', title: '🪟 পাশের শহরের জানালা' };
+  }
+  if (/^(?:🔥|কঠিন\s+ধাঁধা)/.test(clean) && /কঠিন\s+ধাঁধা/.test(clean)) {
+    return { variant: 'puzzle', title: '🔥 কঠিন ধাঁধা' };
+  }
+  return null;
+}
+
+function slugifyHeading(text, index) {
+  const ascii = text
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0980-\u09FF]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48);
+  return ascii ? `sec-${index}-${ascii}` : `sec-${index}`;
+}
+
+export function classifyLinesToBlocks(lines) {
+  const blocks = [];
+  let i = 0;
+  let headingIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const rawText = (line.text || '').trim();
+    if (!rawText) {
+      i++;
+      continue;
+    }
+
+    // 1. Code block
+    if (line.isCode) {
+      const codeLines = [];
+      while (i < lines.length && lines[i].isCode) {
+        codeLines.push(lines[i].rawText ?? lines[i].text);
+        i++;
+      }
+      const code = codeLines.join('\n').trimEnd();
+      if (code.trim()) {
+        blocks.push({
+          type: 'code',
+          code,
+          language: detectCodeLanguage(code),
+          runtime: detectRuntime(code),
+        });
+      }
+      continue;
+    }
+
+    const text = normalizeBengaliText(rawText);
+
+    // 2. Callout box
+    const callout = detectCalloutVariant(text);
+    if (callout) {
+      const content = [];
+      const remainder = text.replace(/^(?:🪄|⚠|⚠️|🪟|🔥)?\s*(?:জাদুর\s+কৌশল|ফাঁদ|পাশের\s+শহরের\s+জানালা|কঠিন\s+ধাঁধা)\s*[:：]?\s*/, '').trim();
+      if (remainder) content.push(remainder);
+      i++;
+      while (
+        i < lines.length &&
+        !lines[i].isCode &&
+        !lines[i].isHeading &&
+        !detectCalloutVariant(normalizeBengaliText(lines[i].text)) &&
+        !/^[•▪▸\-]\s+/.test(lines[i].text.trim()) &&
+        !lines[i].paragraphBreakAfterPrevious
+      ) {
+        const nextNorm = normalizeBengaliText(lines[i].text);
+        if (nextNorm) content.push(nextNorm);
+        i++;
+        if (content.length >= 6) break;
+      }
+      blocks.push({
+        type: 'callout',
+        variant: callout.variant,
+        title: callout.title,
+        content: content.length ? content : [text],
+      });
+      continue;
+    }
+
+    // 3. Heading
+    if (line.isHeading) {
+      headingIdx++;
+      blocks.push({
+        type: 'heading',
+        id: slugifyHeading(text, headingIdx),
+        level: line.fontSize >= 15 ? 2 : 3,
+        text,
+      });
+      i++;
+      continue;
+    }
+
+    // 4. Unordered or ordered list
+    if (/^[•▪▸]\s*/.test(text) || /^[\d০-৯]+[.)]\s+/.test(text)) {
+      const ordered = /^[\d০-৯]+[.)]\s+/.test(text);
+      const items = [];
+      while (i < lines.length && !lines[i].isCode && !lines[i].isHeading) {
+        const t = normalizeBengaliText(lines[i].text);
+        const isBullet = ordered ? /^[\d০-৯]+[.)]\s+/.test(t) : /^[•▪▸]\s*/.test(t);
+        if (!isBullet) break;
+        items.push(t.replace(/^(?:[•▪▸]\s*|[\d০-৯]+[.)]\s+)/, '').trim());
+        i++;
+      }
+      if (items.length) {
+        blocks.push({ type: 'list', ordered, items });
+      }
+      continue;
+    }
+
+    // 5. Paragraph (merge consecutive body lines until a blank/gap or different block type)
+    const paraParts = [text];
+    i++;
+    while (
+      i < lines.length &&
+      !lines[i].isCode &&
+      !lines[i].isHeading &&
+      !lines[i].paragraphBreakAfterPrevious &&
+      !detectCalloutVariant(normalizeBengaliText(lines[i].text)) &&
+      !/^[•▪▸]\s*/.test(normalizeBengaliText(lines[i].text)) &&
+      !/^[\d০-৯]+[.)]\s+/.test(normalizeBengaliText(lines[i].text))
+    ) {
+      const nextText = normalizeBengaliText(lines[i].text);
+      if (nextText) paraParts.push(nextText);
+      i++;
+    }
+    blocks.push({ type: 'paragraph', text: paraParts.join(' ') });
+  }
+
+  return blocks;
+}

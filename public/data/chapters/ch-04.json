@@ -1,0 +1,641 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-2",
+  "label": "অধ্যায় ৪",
+  "title": "বাক্সে জিনিস রাখা",
+  "pageStart": 34,
+  "pageEnd": 42,
+  "codeCount": 23,
+  "partTitle": "জাদুর বাক্স",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো তুমি একটা ছোট অনলাইন দোকানের জন্য হিসাবের কোড লিখছ। একটা টি-শার্টের দাম ৪৫০ টাকা:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"১টার দাম:\", 450);\nconsole.log(\"২টার দাম:\", 450 * 2);\nconsole.log(\"৩টার দাম:\", 450 * 3);\nconsole.log(\"৫% ছাড়ে:\", 450 - 450 * 0.05);\nconsole.log(\"delivery সহ:\", 450 + 60);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলছে ঠিকঠাক। পরদিন দোকানের মালিক ফোন দিলেন, \"দাম বাড়িয়ে ৪৯০ করো।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন তোমাকে পাঁচটা জায়গায় ৪৫০ খুঁজে বদলাতে হবে। একটা বাদ পড়লেই ভুল হিসাব, আর ভুল হিসাব মানে কাস্টমারের সাথে ঝামেলা। আসল প্রজেক্টে একই মান পঞ্চাশটা file এ ছড়িয়ে থাকতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর চেয়ে ভালো হতো যদি ৪৫০ সংখ্যাটা একটা বাক্সে রেখে বাক্সের গায়ে লিখে দিতাম \"dam\", আর সব জায়গায় সংখ্যার বদলে বাক্সের নাম ব্যবহার করতাম। দাম বদলালে শুধু বাক্সের ভেতরের জিনিসটা বদলাব, বাকি সব নিজে নিজে ঠিক হয়ে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ এই বাক্সের নাম variable।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪-১-বাক্স-বানানো",
+      "level": 2,
+      "text": "৪.১ বাক্স বানানো"
+    },
+    {
+      "type": "code",
+      "code": "let dam = 450;\n\nconsole.log(\"১টার দাম:\", dam);\nconsole.log(\"২টার দাম:\", dam * 2);\nconsole.log(\"৩টার দাম:\", dam * 3);\nconsole.log(\"৫% ছাড়ে:\", dam - dam * 0.05);\nconsole.log(\"delivery সহ:\", dam + 60);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন দাম বদলাতে হলে শুধু প্রথম লাইনে 450 কে 490 করলেই হলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "let dam = 450; লাইনটা ভেঙে দেখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "let \"একটা নতুন বাক্স বানাও\""
+    },
+    {
+      "type": "paragraph",
+      "text": "dam বাক্সের গায়ের লেবেল, মানে নাম অংশ মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "= \"ভেতরে রাখো\""
+    },
+    {
+      "type": "paragraph",
+      "text": "450 যে জিনিসটা রাখা হলো, মানে মান (value)"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "গণিতে = মানে \"সমান\"। JavaScript এ = মানে \"ডান পাশের মানটা বাম পাশের বাক্সে রাখো।\" তাই",
+        "dam = dam + 10 গণিতে অসম্ভব, কিন্তু JavaScript এ একদম স্বাভাবিক: \"dam এর এখনকার মানের সাথে ১০",
+        "যোগ করে আবার dam এ রাখো।\" দুটো জিনিস সমান কিনা পরীক্ষা করতে ব্যবহার হয় === , অধ্যায় ৬ এ দেখবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ভালো মানসিক ছবি: শহরের একটা বিশাল গু দাম আছে, যার নাম memory। let বললে গু দামে একটা খালি বাক্স বের করে তার গায়ে লেবেল লাগানো হয়। = দিয়ে ভেতরে জিনিস রাখা হয়। পরে যখনই লেবেলের নাম ধরে ডাকবে, engineগু দামে গিয়ে বাক্সটা খুলে ভেতরের জিনিসটা এনে দেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪-২-let-যে-বাক্সের-জিনিস-বদলানো-যায়",
+      "level": 2,
+      "text": "৪.২ let : যে বাক্সের জিনিস বদলানো যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "let দিয়ে বানানো বাক্সের ভেতরের জিনিস পরে বদলানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "let stock = 20;\nconsole.log(stock); // → 20\n\nstock = 18; // দুটো বিক্রি হলো\nconsole.log(stock); // → 18\n\nstock = stock - 5; // আরো পাঁচটা\nconsole.log(stock); // → 13",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো, মান বদলানোর সময় আবার let লিখিনি। let একবারই লাগে, বাক্স বানানোর সময়। পরে শুধু নাম আর = ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাক্স বানিয়ে ভেতরে কিছু না রাখলেও চলে:"
+    },
+    {
+      "type": "code",
+      "code": "let khali;\nconsole.log(khali); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined মানে \"বাক্স আছে, কিন্তু ভেতরে এখনো কেউ কিছু রাখেনি।\" পরের অধ্যায়ে এটা নিয়ে বিস্তারিত কথা হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই নামে দ্বিতীয়বার let দিয়ে বাক্স বানাতে গেলে JavaScript আপত্তি করবে:"
+    },
+    {
+      "type": "code",
+      "code": "let dam = 450;\nlet dam = 490;\n// → SyntaxError: Identifier 'dam' has already been declared",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই গু দামে একই লেবেলের দুটো বাক্স থাকলে কোনটা খুলবে? তাই এটা নিষেধ। এই নিয়মটা আসলে তোমাকে রক্ষা করে: ভুলে পুরনো বাক্সের নাম আবার ব্যবহার করে ফেললে সাথে সাথে ধরা পড়বে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-একসাথে-কয়েকটা-বাক্স",
+      "level": 3,
+      "text": "একসাথে কয়েকটা বাক্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "কমা দিয়ে এক লাইনে কয়েকটা বাক্স বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "let dam = 450, delivery = 60, poriman = 2;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলে, কিন্তু এই বইয়ে আমরা প্রতিটা বাক্স আলাদা লাইনে বানাব। পড়তে সহজ, আর পরে একটা মুছতে বা বদলাতে সুবিধা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৪-৩-const-তালাবদ্ধ-বাক্স",
+      "level": 2,
+      "text": "৪.৩ const : তালাবদ্ধ বাক্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু মান কখনো বদলানো উচিত না। Delivery charge ঢাকার ভেতরে ৬০ টাকা, VAT এর হার, দোকানের নাম। এগুলোর জন্য আছে const (constant থেকে):"
+    },
+    {
+      "type": "code",
+      "code": "const deliveryCharge = 60;\nconst dokanerNaam = \"জাদুর দোকান\" ;\n\ndeliveryCharge = 100;\n// → TypeError: Assignment to constant variable.",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "const দিয়ে বানানো বাক্সে একবার জিনিস রেখে তালা মেরে দেওয়া হয়। আর খোলা যায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তালা যেহেতু বানানোর সাথে সাথেই লাগে, তাই const এ শুরুতেই মান দিতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "const vat;\n// → SyntaxError: Missing initializer in const declaration",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-তালা-লেবেলে-ভেতরের-জিনিসে-না",
+      "level": 3,
+      "text": "তালা লেবেলে, ভেতরের জিনিসে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে একটা সূক্ষ্ম কিন্তু গু রুত্বপূর্ণ ব্যাপার আছে। const দিয়ে বানানো বাক্সে যদি একটা object রাখো (অধ্যায় ১৮ তে বিস্তারিত), তাহলে object এর ভেতরের জিনিস বদলানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const product = { dam: 450 };\nproduct.dam = 490;\n\nconsole.log(product); // → { dam: 490 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা কীভাবে সম্ভব? কারণ const এর তালা লাগে বাক্সের উপর, মানে \"এই লেবেলে সবসময় এই জিনিসটাই থাকবে।\" বাক্সে একটা ট্রাংক রাখা আছে, সেই ট্রাংক বদলে অন্য ট্রাংক রাখা যাবে না। কিন্তু ট্রাংকের ভেতরে কী আছে তা বদলানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরের অধ্যায়ে primitive আর reference নিয়ে কথা বলার সময় এটা পুরোপুরি পরিষ্কার হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৪-৪-var-পুরনো-শহরের-বাক্স",
+      "level": 2,
+      "text": "৪.৪ var : পুরনো শহরের বাক্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০১৫ সালের আগে JavaScript এ let বা const ছিল না। বাক্স বানানোর একটাই উপায় ছিল: var ।"
+    },
+    {
+      "type": "code",
+      "code": "var shohor = \"ঢাকা\";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে let এর মতোই। তাহলে নতুন কিছু আনার দরকার হলো কেন? কারণ var এর তিনটা অদ্ভুত স্বভাব আছে, যা বছরের পর বছর developer দের ভুগিয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্বভাব ১: একই নামে বারবার বানানো যায়।"
+    },
+    {
+      "type": "code",
+      "code": "var shohor = \"ঢাকা\";\nvar shohor = \"খুলনা\";\nconsole.log(shohor); // → খুলনা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো error নেই। বড় file এ তুমি হয়তো জানোই না যে উপরে কোথাও একই নামের বাক্স আছে, আর তুমি চুপচাপ সেটার জিনিস বদলে দিলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্বভাব ২: পাড়ার দেয়াল মানে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩ এ দেখেছ, { } দিয়ে একটা block বা পাড়া তৈরি হয়। let আর const পাড়ার ভেতরেই থাকে। var দেয়াল টপকে বাইরে চলে আসে:"
+    },
+    {
+      "type": "code",
+      "code": "if (true) {\n  var gopon = \"ফাঁস\";\n  let lukano = \"গোপন\" ;\n}\n\nconsole.log(gopon); // → ফাঁস\nconsole.log(lukano); // → ReferenceError: lukano is not defined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে জিনিস পাড়ার ভেতরে থাকার কথা, var সেটা পুরো এলাকায় ফাঁস করে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্বভাব ৩: বানানোর আগেই ব্যবহার করা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(boyosh); // → undefined\nvar boyosh = 25;\nconsole.log(boyosh); // → 25",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাক্স বানানোর আগেই ডাকলাম, error আসার কথা। কিন্তু এলো undefined । কারণ engine কোড চালানোর আগে সব var বাক্স খুঁজে ফাইলের একদম উপরে তুলে নিয়ে যায় (খালি অবস্থায়), আর মান রাখে পরে যেখানে লেখা আছে সেখানে। একে বলে hoisting।"
+    },
+    {
+      "type": "paragraph",
+      "text": "let দিয়ে একই কাজ করলে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(boyosh);\nlet boyosh = 25;\n// → ReferenceError: Cannot access 'boyosh' before initialization",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার engine স্পষ্ট জানিয়ে দিল, \"বানানোর আগে ব্যবহার করা যাবে না।\" চুপচাপ ভুল ফলাফলের চেয়ে স্পষ্ট error সবসময় ভালো। Hoisting এর পুরো রহস্য অধ্যায় ১৩ তে খোলা হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৪-৫-কোনটা-কখন",
+      "level": 2,
+      "text": "৪.৫ কোনটা কখন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়মটা সহজ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.সবসময় const দিয়ে শুরু করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.পরে যদি দেখো মান বদলাতে হবে, তখন let এ বদলাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "var ব্যবহার করবে না। শুধু পুরনো কোড পড়ার জন্য চিনে রাখো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "const দিয়ে শুরু করলে যে কেউ তোমার কোড পড়ে বুঝবে, \"এই মান কোথাও বদলাবে না, মাথা ঘামানোর দরকার নেই।\" আর let দেখলে বুঝবে, \"সাবধান, এটা পরে বদলাতে পারে।\" মানে, কোনটা ব্যবহার করলে সেটাই একটা বার্তা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাস্তবে দেখবে, তোমার কোডের বেশিরভাগ বাক্সই const ।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "নিশ্চিত না হলে const দাও। ভুল করে মান বদলাতে গেলে engine error দিয়ে জানিয়ে দেবে,",
+        "আর তখন let এ বদলে নিলেই হলো। উল্টোটা, মানে দরকার ছাড়া let দিলে, কেউ কখনো জানাবে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৪-৬-ভালো-লেবেল-লেখা",
+      "level": 2,
+      "text": "৪.৬ ভালো লেবেল লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩ এ নাম রাখার বাধ্যতামূলক নিয়ম দেখেছ। কিন্তু নিয়ম মানলেই ভালো নাম হয় না। এই দুটো কোড তুলনা করো:"
+    },
+    {
+      "type": "code",
+      "code": "const x = 450;\nconst y = 2;\nconst z = 60;\nconsole.log(x * y + z);\nconst dam = 450;\nconst poriman = 2;\nconst deliveryCharge = 60;\nconsole.log(dam * poriman + deliveryCharge);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোর ফলাফল একই। কিন্তু দ্বিতীয়টা দেখে যে কেউ বুঝবে কী হিসাব হচ্ছে। প্রথমটা বুঝতে হলে পুরো প্রজেক্ট ঘাঁটতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো নামের কয়েকটা নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "নাম দেখে বোঝা যাবে ভেতরে কী আছে। data , info , temp , x প্রায় কিছুই বলে না।",
+        "হঁ্যা/না ধরনের বাক্সের নাম প্রশ্নের মতো। isLoggedIn , hasStock , isPaid দেখলেই বোঝা যায় উত্তর হবে সত্য"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অথবা মিথ্যা।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একক (unit) নামে রাখো, যদি বিভ্রান্তি হতে পারে। delay এর চেয়ে delayInSeconds ভালো। weight এর চেয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "weightKg ।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "এক ধারা মেনে চলো। একই প্রজেক্টে একবার dam আরেকবার price লিখলে পড়তে ধাঁধা লাগে। হয় সব বাংলা শব্দ"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ইংরেজি হরফে, নয়তো সব ইংরেজি।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "খুব লম্বাও না। theTotalPriceOfAllProductsInTheCartIncludingDelivery এর চেয়ে cartTotal"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যথেষ্ট।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে উদাহরণ সহজ রাখার জন্য অনেক জায়গায় বাংলা শব্দ ইংরেজি হরফে লিখব ( dam , shohor , naam )। আসল প্রজেক্টে টিম যে ধারা মানে, সেটাই মানবে। অনেক টিমেই সেটা পুরো ইংরেজি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৪-৭-দুটো-বাক্সের-জিনিস-অদলবদল",
+      "level": 2,
+      "text": "৪.৭ দুটো বাক্সের জিনিস অদলবদল"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট ধাঁধা দিয়ে অধ্যায়টা পাকা করি। দুটো বাক্সের জিনিস অদলবদল করতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "let a = 1;\nlet b = 2;\n// এখন a  তে 2 আর b  তে 1 রাখতে চাই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম চেষ্টা:"
+    },
+    {
+      "type": "code",
+      "code": "a = b; // a  তে 2\nb = a; // b  তে... a এর এখনকার মান, মানে 2!\nconsole.log(a, b); // → 2 2",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "a এর পুরনো মান হারিয়ে গেছে। বাস্তব জীবনেও দুই গ্লাসের পানি অদলবদল করতে তৃতীয় একটা খালি গ্লাস লাগে:"
+    },
+    {
+      "type": "code",
+      "code": "let a = 1;\nlet b = 2;\n\nlet temp = a; // a এর মান আলাদা করে রাখো\na = b;\nb = temp;\n\nconsole.log(a, b); // → 2 1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮ তে destructuring শেখার পরে এটা এক লাইনে করতে পারবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ তুমি এরকম লাইন অনেক দেখবে:"
+    },
+    {
+      "type": "code",
+      "code": " jsx const [count, setCount] = useState(0);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মান বদলানো যায় এমন জিনিস const এ কেন? কারণ React এ মান বদলাতে তুমি নিজে count = 5 লেখো না, setCount(5) ডাকো। তারপর React পুরো component টা আবার চালায়, আর নতুন করে একটা নতুন count বাক্স তৈরি হয়। প্রতিটা বাক্স তার নিজের জীবনে কখনো বদলায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে:"
+    },
+    {
+      "type": "code",
+      "code": " js const count = ref(0); count.value++;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে ৪.৩ এর ব্যাপারটাই ঘটছে: count বাক্সে তালা, কিন্তু ভেতরের ট্রাংকের value বদলানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই const এর তালা কোথায় লাগে, এটা বুঝে রাখা framework এ গিয়ে খুব কাজে লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.মান বদলানোর সময় আবার let লেখা। let stock = 18; দ্বিতীয়বার লিখলে SyntaxError ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "const এর মান বদলানোর চেষ্টা। TypeError: Assignment to constant variable.",
+        "const বানিয়ে মান না দেওয়া। SyntaxError: Missing initializer ।",
+        "= কে \"সমান\" ভাবা। = মানে রাখো, সমান পরীক্ষার জন্য === ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "5.নতুন কোডে var ব্যবহার। Block মানে না, একই নামে বারবার বানানো যায়, hoisting এ চুপচাপ undefined ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.অর্থহীন নাম। x , data , a1 ছয় মাস পরে তোমাকেই বিপদে ফেলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Variable হলো লেবেল লাগানো বাক্স, যেখানে একটা মান রাখা হয়।",
+        "let দিয়ে বানানো বাক্সের মান বদলানো যায়। const এর বাক্সে একবার রেখে তালা।",
+        "const এর তালা লাগে বাক্সে, বাক্সের ভেতরের object এর ভেতরে না।",
+        "var পুরনো পদ্ধতি: block মানে না, আবার বানানো যায়, hoisting এ undefined দেয়।",
+        "নিয়ম: আগে const , দরকার হলে let , var কখনো না।",
+        "ভালো নাম দেখে বোঝা যায় ভেতরে কী আছে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা মোবাইল রিচার্জে র হিসাব করো। rechargeAmount (৫০০), cashbackPercent (২) আর cashback নামে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা বাক্স বানাও, cashback এর পরিমাণ হিসাব করে দেখাও। কোনটা const আর কোনটা let হওয়া উচিত, কেন?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা ক্রিকেট খেলার রান রাখো। const আর let যেটা ঠিক মনে হয় সেটা দিয়ে teamName আর run বানাও।শু"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "রুতে run ০। তারপর তিন বলে ৪, ১ আর ৬ রান যোগ করো, প্রতিবার console এ দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই নামগুলো আরো ভালো করো: n (কাস্টমারের নাম), flag (payment হয়েছে কিনা), t (সেকেন্ডে সময়), arr2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(অর্ডারের তালিকা)।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তিনটা বাক্স a = 1 , b = 2 , c = 3 । এমনভাবে অদলবদল করো যেন শেষে a = 2 , b = 3 , c = 1 হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের প্রতিটা কোড চালানোর আগে খাতায় লেখো কী হবে। তারপর চালিয়ে মেলাও, আর যেখানে ভুল হয়েছে সেখানে কেন হয়েছে ব্যাখ্যা করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক."
+    },
+    {
+      "type": "code",
+      "code": "let jadu = \"আলো\";\njadu = jadu + \" আর ছায়া\";\nconst shesh = jadu;\njadu = \"অন্ধকার\";\nconsole.log(shesh);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ."
+    },
+    {
+      "type": "code",
+      "code": "for (var i = 0; i < 3; i++) {\n  // কিছুই করছি না\n}\nconsole.log(i);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( for loop অধ্যায় ১০ এ শিখবে। এখানে শুধু জানো যে এটা i কে ০ থেকে শুরু করে প্রতিবার ১ বাড়ায়, যতক্ষণ i < 3 ।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. উপরের কোডে var এর বদলে let দিলে কী হবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘ."
+    },
+    {
+      "type": "code",
+      "code": "const bag = { item: \"বই\" };\nbag.item = \"খাতা\";\nbag = { item: \"কলম\" };\nconsole.log(bag.item);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে কোন লাইনে কী হবে? console.log কি আদৌ চলবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: ক তে ভাবো, shesh বাক্সে কী রাখা হয়েছিল: jadu বাক্সটা নিজে, নাকি সেই মুহূর্তে তার ভেতরের জিনিসের একটা কপি?"
+    }
+  ]
+}

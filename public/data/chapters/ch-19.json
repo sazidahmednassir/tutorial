@@ -1,0 +1,752 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৯",
+  "title": "বিশেষ সিন্দুক",
+  "pageStart": 193,
+  "pageEnd": 203,
+  "codeCount": 27,
+  "partTitle": "শহরের গুদাম",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ঈদের campaign এর জন্য তোমার কাছে তিনটা আলাদা জায়গা থেকে কাস্টমারের phone number এর তালিকা এসেছে: website এর অর্ডার, Facebook page এর message, আর দোকানের খাতা। মোট ১২,০০০ নম্বর। কিন্তু একই কাস্টমার তিন জায়গাতেই থাকতে পারে। একজনকে তিনবার SMS পাঠালে টাকাও তিনগুণ খরচ, আর কাস্টমারও বিরক্ত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম চেষ্টা, আগের অধ্যায়গুলোর জ্ঞান দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const ononno = [];\nfor (const phone of shobNombor) {\n  if (!ononno.includes(phone)) {\n    ononno.push(phone);\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ করে। কিন্তু প্রতিটা নম্বরের জন্য includes পুরো ononno তালিকা শুরু থেকে খুঁজে দেখে। ১২,০০০ নম্বরে সেটা কোটির কাছাকাছি তুলনা। Browser হাঁপিয়ে ওঠে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা সমস্যা। আগের অধ্যায়ের কঠিন ধাঁধায় object দিয়ে প্রতিটা পণ্যের বিক্রি গু নেছিলে। কিন্তু যদি key হিসেবে সংখ্যা বা অন্য কোনো object রাখতে চাও? দেখো কী হয়:"
+    },
+    {
+      "type": "code",
+      "code": "const hisab = {};\nhisab[1] = \"এক\";\nhisab[\"1\"] = \"এক (লেখা)\" ;\n\nconsole.log(hisab); // → { '1': 'এক (লেখা)' } 😕",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যা 1 আর লেখা \"1\" একই খোপে গিয়ে পড়েছে, দ্বিতীয়টা প্রথমটাকে মুছে দিয়েছে। কারণ object এর key সবসময় string হয়ে যায়। আরো খারাপ:"
+    },
+    {
+      "type": "code",
+      "code": "hisab[{ id: 1 }] = \"প্রথম object\";\nhisab[{ id: 2 }] = \"দ্বিতীয় object\";\n\nconsole.log(Object.keys(hisab)); // → [ '1', '[object Object]' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো আলাদা object, অথচ দুটোই \"[object Object]\" নামের একই খোপে। Object কে string বানালে সবসময় এই অর্থহীন লেখাটাই হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ array আর object দিয়ে সব কাজ ভালো হয় না। কিছু কাজের জন্য JavaScript এ বিশেষ সিন্দুক আছে: Set আর Map। আর অধ্যায়ের শেষে দেখব JSON, যা দিয়ে এই সব সিন্দুক শহরের বাইরে পাঠানো হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৯-১-set-প্রতিটা-একবারই",
+      "level": 2,
+      "text": "১৯.১ Set: প্রতিটা একবারই"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set হলো এমন একটা সংগ্রহ, যেখানে প্রতিটা মান একবারের বেশি থাকতে পারে না। একই জিনিস আবার রাখতে গেলে সে চুপচাপ উপেক্ষা করে।"
+    },
+    {
+      "type": "code",
+      "code": "const phones = [\"017\", \"018\", \"017\", \"019\", \"018\"];\nconst ononno = new Set(phones);\n\nconsole.log(ononno); // → Set(3) { '017', '018', '019' }\nconsole.log(ononno.size); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাঁচটা থেকে তিনটা, পুনরাবৃত্তি নিজে থেকে বাদ। শুরুর সমস্যার সমাধান এক লাইনে। আর এটা শুধু ছোট না, অনেক দ্রু ত । Set ভেতরে এমনভাবে সাজানো যে কোনো মান আছে কিনা দেখতে পুরো তালিকা খুঁজতে হয় না, প্রায় সাথে সাথে জানা যায়। ১২,০০০ নম্বরে চোখের পলক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ক্লাবের সদস্য তালিকার মতো ভাবো। একজন আবার র্ভিত হতে এলে দারোয়ান বলে, \"আপনি তো আগেই সদস্য।\" কতবার এল সেটা গোনা হয় না, শুধু সদস্য কিনা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-set-এর-মন্ত্র",
+      "level": 3,
+      "text": "Set এর মন্ত্র"
+    },
+    {
+      "type": "code",
+      "code": "const sodossho = new Set();\n\nsodossho.add(\"রহিম\");\nsodossho.add(\"করিম\");\nsodossho.add(\"রহিম\"); // উপেক্ষিত\n\nconsole.log(sodossho.has(\"রহিম\")); // → true\nconsole.log(sodossho.size); // → 2\n\nsodossho.delete(\"করিম\");\nconsole.log(sodossho.has(\"করিম\")); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মন্ত্র কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "add(x) যোগ করো (থাকলে কিছুই হয় না)"
+    },
+    {
+      "type": "paragraph",
+      "text": "has(x) আছে কিনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "delete(x) সরাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "size কয়টা আছে (বন্ধনী ছাড়া, array এর length এর মতো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "clear() সব মুছে ফেলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set এর কোনো index নেই। sodossho[0] কাজ করবে না। Set এ \"প্রথম\" বা \"তৃতীয়\" বলে কিছু নেই, শুধু আছে কি নেই। (যদিও for...of চালালে যোগ করার ক্রমেই জিনিসগুলো আসে।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-set-আর-array",
+      "level": 3,
+      "text": "Set আর array"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set কে for...of দিয়ে ঘোরা যায়, আর spread দিয়ে array বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "for (const naam of sodossho) {\n  console.log(naam);\n}\n\nconst tolika = [...sodossho];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই array থেকে পুনরাবৃত্তি সরানোর সবচেয়ে প্রচলিত কৌশল:"
+    },
+    {
+      "type": "code",
+      "code": "const ononno = [...new Set(phones)];\nconsole.log(ononno); // → [ '017', '018', '019' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array → Set (পুনরাবৃত্তি বাদ) → আবার array (যাতে map , filter ব্যবহার করা যায়)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-দুই-দলের-হিসাব",
+      "level": 3,
+      "text": "দুই দলের হিসাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো তালিকার মধ্যে সম্পর্ক বের করা Set এর আরেকটা শক্তি। ঈদে কারা কিনেছে, আর পহেলা বৈশাখে কারা:"
+    },
+    {
+      "type": "code",
+      "code": "const eid = new Set([\"রহিম\", \"করিম\", \"সালমা\"]);\nconst boishakh = new Set([\"করিম\", \"সালমা\", \"জরিনা\"]);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন browser আর Node এ (২০২৪ থেকে) এর জন্য তৈরি মন্ত্র আছে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([...eid.union(boishakh)]); // → দুটো উৎসবের সব কাস্টমার\nconsole.log([...eid.intersection(boishakh)]); // → দুটোতেই কিনেছে: করিম, সালমা\nconsole.log([...eid.difference(boishakh)]); // →  শুধু ঈদে: রহিম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো পরিবেশে একই কাজ আগের অধ্যায়ের মন্ত্র দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const duitotei = [...eid].filter(naam => boishakh.has(naam));\nconst shob = [...new Set([...eid, ...boishakh])];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে boishakh.has দ্রুত, তাই filter এর ভেতরে ব্যবহার করতে কোনো ভয় নেই। includes দিয়ে করলে প্রতিবার পুরো তালিকা খুঁজত।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Set primitive মান ঠিকঠাক চেনে, কিন্তু object এর বেলায় অধ্যায় ৫ এর নিয়ম:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " js const s = new Set([{ a: 1 }, { a: 1 }]); console.log(s.size); // → 2",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো object দেখতে একই, কিন্তু আলাদা ঠিকানা, তাই Set এর চোখে দুটো আলাদা জিনিস। Object এর তালিকা থেকে পুনরাবৃত্তি সরাতে হলে কোনো অনন্য key (যেমন id বা phone ) ধরে কাজ করতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৯-২-map-যেকোনো-চাবির-সিন্দুক",
+      "level": 2,
+      "text": "১৯.২ Map: যেকোনো চাবির সিন্দুক"
+    },
+    {
+      "type": "paragraph",
+      "text": "Map হলো object এর মতোই key-value এর সংগ্রহ, কিন্তু আসল পার্থক্য: key যেকোনো কিছু হতে পারে , আর যেমন দেওয়া হয় তেমনই থাকে।"
+    },
+    {
+      "type": "code",
+      "code": "const m = new Map();\n\nm.set(\"রহিম\", 3);\nm.set(42, \"সংখ্যা key\");\n\nconst vipCustomer = { id: 1 };\nm.set(vipCustomer, \"object key\");\n\nconsole.log(m.get(\"রহিম\")); // → 3\nconsole.log(m.get(42)); // → সংখ্যা key\nconsole.log(m.get(vipCustomer)); // → object key\nconsole.log(m.get({ id: 1 })); // → undefined (আলাদা object)\nconsole.log(m.size); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যা সংখ্যাই থাকল, object object ই। শুরুর দুটো সমস্যাই নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মন্ত্র কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "set(key, value) রাখো বা বদলাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "get(key) মান দাও (না থাকলে undefined )"
+    },
+    {
+      "type": "paragraph",
+      "text": "has(key) আছে কিনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "delete(key) সরাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "size কয়টা"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-map-এ-ঘোরা",
+      "level": 3,
+      "text": "Map এ ঘোরা"
+    },
+    {
+      "type": "paragraph",
+      "text": "for...of দিলে প্রতিবার একটা [key, value] জোড়া আসে, destructuring দিয়ে সরাসরি খোলা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "for (const [chabi, man] of m) {\n  console.log(chabi, \"→\", man);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object এর মতো Object.entries লাগে না, Map নিজেই জোড়া দেয়। আর ক্রম সবসময় যোগ করার ক্রম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-গণনার-জন্য-আদর্শ",
+      "level": 3,
+      "text": "গণনার জন্য আদর্শ"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা লেখায় কোন শব্দ কতবার এসেছে:"
+    },
+    {
+      "type": "code",
+      "code": "const lekha = \"আমি জাদু শিখি আমি জাদু ভালোবাসি আমি\";\nconst gonona = new Map();\n\nfor (const shobdo of lekha.split(\" \")) {\n  gonona.set(shobdo, (gonona.get(shobdo) ?? 0) + 1);\n}\n\nconsole.log(gonona);\n// → Map(4) { 'আমি' => 3, 'জাদু' => 2, 'শিখি' => 1, 'ভালোবাসি' => 1 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "gonona.get(shobdo) ?? 0 মানে \"আগের গণনা দাও, না থাকলে ০\" (অধ্যায় ৯ এর ?? , || না, কারণ ০ একটা বৈধ গণনা)। তারপর এক যোগ করে আবার রাখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে বেশিবার আসা শব্দ:"
+    },
+    {
+      "type": "code",
+      "code": "const [sheraShobdo, kotobar] = [...gonona].sort((a, b) => b[1] - a[1])[0];\nconsole.log(`${sheraShobdo}: ${kotobar} বার`); // → আমি: 3 বার",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Map → array of জোড়া → দ্বিতীয় জিনিস (গণনা) দিয়ে বড় থেকে ছোট সাজাও → প্রথমটা নাও → destructure।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-map-আর-object-এর-মধ্যে-যাতায়াত",
+      "level": 3,
+      "text": "Map আর object এর মধ্যে যাতায়াত"
+    },
+    {
+      "type": "code",
+      "code": "const obj = Object.fromEntries(gonona); // Map → object\nconst map = new Map(Object.entries(obj)); // object → Map",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৯-৩-object-নাকি-map-array-নাকি-set",
+      "level": 2,
+      "text": "১৯.৩ Object নাকি Map? Array নাকি Set?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রয়োজনবেছে নাও"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জিনিসের বর্ণনা (পণ্য, কাস্টমার), key আগে থেকে জানা Object"
+    },
+    {
+      "type": "paragraph",
+      "text": "Key কী হবে আগে জানা নেই, চলার সময় যোগ-বিয়োগ হয় (গণনা, cache) Map"
+    },
+    {
+      "type": "paragraph",
+      "text": "Key হিসেবে সংখ্যা বা object লাগবে Map"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক্রম গু রুত্বপূর্ণ, একই জিনিস একাধিকবার থাকতে পারে Array"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু আছে কিনা, প্রতিটা একবার Set"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক বড় তালিকায় বারবার \"আছে কিনা\" দেখতে হবে Set"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাস্তবে object আর array ই সবচেয়ে বেশি লাগবে। কিন্তু উপরের পরিস্থিতিগুলোয় Map আর Set কোড ছোট, পরিষ্কার আরদ্রু ত করে। অধ্যায় ১৫ এর fibonacci memoization এর mone object টাও আসলে একটা Map হলে আরো মানাত।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-দুর্বল-স্মৃতির-সিন্দুক-weakmap-weakset",
+      "level": 3,
+      "text": "দুর্বল স্মৃতির সিন্দুক: WeakMap, WeakSet"
+    },
+    {
+      "type": "paragraph",
+      "text": "এদের চাচাতো ভাই আছে, WeakMap আর WeakSet , যাদের key শুধু object হতে পারে। বিশেষত্ব হলো, key object টা আর কোথাও ব্যবহার না হলে সেটা memory থেকে মুছে যায়, WeakMap তাকে আটকে রাখে না। কোনো object এর সাথে গোপনে কিছু বাড়তি তথ্য জুড়ে রাখতে এরা কাজে লাগে। নিয়মিত কাজে কম লাগে, অধ্যায় ৩৬ এ memory নিয়ে কথা বলার সময় আবার আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-১৯-৪-json-শহরের-বাইরে-চিঠি-পাঠানো",
+      "level": 2,
+      "text": "১৯.৪ JSON: শহরের বাইরে চিঠি পাঠানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত তোমার object আর array থাকে তোমার program এর memory তে। কিন্তু:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Server কে অর্ডারের তথ্য পাঠাতে হবে",
+        "Server থেকে পণ্যের তালিকা আনতে হবে",
+        "Browser বন্ধ করলেও cart মনে রাখতে হবে (অধ্যায় ২৭)",
+        "একটা Python বা PHP server এর সাথে কথা বলতে হবে, যে JavaScript বোঝেই না"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Memory এর object সরাসরি পাঠানো যায় না। পাঠানো যায় শুধু লেখা । তাই object কে একটা র্নিদিষ্ট ধারার লেখায় রূপান্তর করতে হয়, যা যেকোনো ভাষা পড়তে পারে। সেই ধারার নাম JSON (JavaScript Object Notation)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "জিনিসপত্র ডাকে পাঠানোর মতো। একটা আসবাব সরাসরি পাঠানো যায় না, খুলে টুকরো করে বাক্সে ভরতে হয়, সাথে জোড়া লাগানোর নির্দে শনা। প্রাপক বাক্স খুলে নির্দে শনা মেনে আবার জোড়া লাগায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-প্যাক-করা-json-stringify",
+      "level": 3,
+      "text": "প্যাক করা: JSON.stringify"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = {\n  naam: \"শার্ট\",\n  dam: 850,\n  sizes: [\"M\", \"L\"],\n  isAvailable: true,\n};\n\nconst json = JSON.stringify(pondo);\nconsole.log(json);\n// → {\"naam\":\"শার্ট\",\"dam\":850,\"sizes\":[\"M\",\"L\"],\"isAvailable\":true}\nconsole.log(typeof json); // → string",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে প্রায় object এর মতো, কিন্তু এটা একটা লেখা। মানুষের পড়ার জন্য সাজাতে চাইলে তৃতীয় argument এ কত space দিয়ে ভেতরে সরাবে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(JSON.stringify({ a: 1, b: [1, 2] }, null, 2));\n{\n  \"a\": 1,\n  \"b\": [\n    1,\n\n  ]\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-খোলা-json-parse",
+      "level": 3,
+      "text": "খোলা: JSON.parse"
+    },
+    {
+      "type": "code",
+      "code": "const serverTheke = '{\"naam\":\"শার্ট\",\"dam\":850}';\nconst pondo = JSON.parse(serverTheke);\n\nconsole.log(pondo.dam + 100); // → 950",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখা থেকে আবার আসল object, যার সাথে সব কিছু করা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-json-এর-কড়া-নিয়ম",
+      "level": 3,
+      "text": "JSON এর কড়া নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON দেখতে JavaScript object এর মতো, কিন্তু নিয়ম অনেক কড়া:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Key সবসময় জোড়া উদ্ধৃতিচিহ্নে : \"naam\" , naam না"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.String ও শুধু জোড়া উদ্ধৃতিচিহ্নে: \"শাট⢟\" , 'শাট⢟' না"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে3.শষে কমা নিষেধ: [1, 2,] চলবে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Comment নিষেধ"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.মান হতে পারে শুধু: string, number, true , false , null , object, array"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর যেকোনোটা ভাঙলে JSON.parse ব্যর্থ:"
+    },
+    {
+      "type": "code",
+      "code": "JSON.parse(\"{'a': 1}\"); // ❌ SyntaxError (একক উদ্ধৃতি)\nJSON.parse('{\"a\": 1,}'); // ❌ SyntaxError (শেষে কমা)\nJSON.parse('{a: 1}'); // ❌ SyntaxError (key এ উদ্ধৃতি নেই)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই অধ্যায় ১১ তে বলেছিলাম, বাইরে থেকে আসা JSON সবসময় try...catch এর ভেতরে পড়বে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-যা-প্যাক-হয়-না",
+      "level": 3,
+      "text": "যা প্যাক হয় না"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = {\n  naam: \"শার্ট\",\n  rong: undefined,\n  kinun() {},\n  tarikh: new Date(\"2026-09-21\"),\n  dam: NaN,\n};\nconsole.log(JSON.stringify(pondo));\n// → {\"naam\":\"শার্ট\",\"tarikh\":\"2026-09-21T00:00:00.000Z\",\"dam\":null}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "undefined আর function চুপচাপ বাদ পড়েছে",
+        "Date লেখায় রূপান্তরিত হয়েছে। আবার parse করলে সেটা লেখাই থাকবে, Date হবে না",
+        "NaN আর Infinity হয়ে গেছে null"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর Map, Set?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(JSON.stringify(new Map([[\"a\", 1]]))); // → {} 😱\nconsole.log(JSON.stringify(new Set([1, 2]))); // → {} 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খালি object! সব data হারিয়ে গেছে, কোনো error ছাড়া। Map আর Set পাঠানোর আগে নিজে রূপান্তর করতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "JSON.stringify(Object.fromEntries(map)); // Map → object → JSON\nJSON.stringify([...set]); // Set → array → JSON",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-json-দিয়ে-কপি-করার-পুরনো-কৌশল",
+      "level": 3,
+      "text": "⚠ JSON দিয়ে কপি করার পুরনো কৌশল"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোডে গভীর কপির জন্য এটা দেখবে:"
+    },
+    {
+      "type": "code",
+      "code": "const kopi = JSON.parse(JSON.stringify(mul));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "structuredClone আসার আগে এটাই প্রচলিত ছিল। কিন্তু উপরে দেখলে, এতে undefined , function, Date, Map, Set সব নষ্ট হয়। নতুন কোডে সবসময় আগের অধ্যায়ের structuredClone ।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React, Vue বা Angular দিয়ে বানানো app এর server এর সাথে কথা বলার ভাষা প্রায় সবসময় JSON। Server পাঠায় পণ্যের তালিকা JSON এ, app সেটা parse করে map দিয়ে screen এ দেখায়। App পাঠায় অর্ডার, stringify করে। অধ্যায় ৩৩ এ fetch শিখলে এটা নিজে হাতে করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এখানে একদম আলাদা পথে হাঁটে, আর এটাই তার দর্শনের মূল কথা। HTMX এ server JSON পাঠায় না, পাঠায় সরাসরি HTML। যেমন Django নিজেই পণ্যের তালিকার HTML বানিয়ে পাঠায়, আর HTMX সেটা page এ বসিয়ে দেয়। Browser এ JSON parse করা নেই, map দিয়ে HTML বানানো নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই পথেরই সুবিধা আছে। JSON পাঠালে একই server থেকে website, mobile app, অন্য কোম্পানির সফটওয়্যার, সবাই data নিতে পারে। HTML পাঠালে browser এর কোড অনেক কম, আর সব logic এক জায়গায়, server এ। কোনটা কখন বেছে নেবে, পর্ব ১০ এর শেষ অধ্যায়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.বড় তালিকায় includes দিয়ে পুনরাবৃত্তি খোঁজা। ধীর। Set ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Set এ index দিয়ে খোঁজা। set[0] কাজ করে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Set কে object এর পুনরাবৃত্তি সরাবে ভাবা। শুধু ঠিকানা মেলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Object এর key সংখ্যা থাকবে ভাবা। সব key string হয়ে যায়। দরকারে Map।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Map এ বর্গ বন্ধনী ব্যবহার। map[\"key\"] না, map.get(\"key\") ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "size কে function ভাবা। set.size , set.size() না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "7.JSON এ একক উদ্ধৃতি, শেষে কমা, বা comment।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.বাইরের JSON try...catch ছাড়া parse।"
+    },
+    {
+      "type": "paragraph",
+      "text": "9.Map বা Set সরাসরি stringify । {} হয়ে যায়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "JSON.parse(JSON.stringify()) দিয়ে কপি। structuredClone ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Set এ প্রতিটা মান একবারই থাকে। add , has , delete , size । পুনরাবৃত্তি সরাতে [...new Set(arr)] ।",
+        "Set এ \"আছে কিনা\" দেখা খুব দ্রু ত, বড় তালিকায় array এর includes এর চেয়ে অনেক ভালো।",
+        "Map এ key যেকোনো কিছু হতে পারে, আর যেমন ছিল তেমনই থাকে। set , get , has , delete , size ।",
+        "Object এর key সবসময় string হয়ে যায়।",
+        "কাঠামো জানা জিনিসে object, চলার সময় বদলানো key তে Map। ক্রম লাগলে array, অনন্যতা লাগলে Set।",
+        "JSON হলো data কে লেখায় পাঠানোর ধারা। JSON.stringify প্যাক করে, JSON.parse খোলে।",
+        "JSON এর নিয়ম কড়া: জোড়া উদ্ধৃতি, শেষে কমা না, comment না।",
+        "undefined , function বাদ পড়ে, Date লেখা হয়ে যায়, Map/Set খালি হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "\"জাদুর শহের জাদু আর জাদু\" লেখায় কয়টা আলাদা শব্দ আছে, Set দিয়ে বের করো। তারপর কয়টা আলাদা অক্ষর আছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(কারচিহ্ন সহ টুকরোগুলো)।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "দুটো ক্লাসের শিক্ষার্থীর তালিকা আছে। কারা দুটো ক্লাসেই আছে, আর কারা শুধু প্রথম ক্লাসে, বের করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const classA = [\"রহিম\", \"করিম\", \"সালমা\", \"জরিনা\"];\nconst classB = [\"সালমা\", \"বিলকিস\", \"রহিম\"];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Map দিয়ে একটা phonebook বানাও। তিনজনের নাম আর নম্বর রাখো, একজনের নম্বর বদলাও, একজনকে মুছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ফেলো, তারপর সবার তালিকা নাম: ন⥪র আকারে দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই object কে JSON বানিয়ে আবার parse করো, তারপর দুটো তুলনা করো। কোন কোন খোপ হারিয়েছে বা বদলে গেছে?"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const test = {\n  naam: \"পরীক্ষা\",\n  shonkha: 42,\n  khali: null,\n  nei: undefined,\n  tarikh: new Date(),\n  kaj() { return 1; },\n  tag: new Set([\"ক\", \"খ\"]),\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা function লেখো nirapodParse(lekha, default_man) , যা JSON parse করার চেষ্টা করে, ব্যর্থ হলে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "error দেওয়ার বদলে default_man ফেরত দেয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা server থেকে গত সপ্তাহের অর্ডারগুলো JSON লেখা হিসেবে এসেছে:"
+    },
+    {
+      "type": "code",
+      "code": "const serverTheke = `[\n  {\"id\": 101, \"phone\": \"01711111111\", \"shohor\": \"ঢাকা\", \"pondo\": [\"শার্ট\", \"টুপি\"], \"mot\":\n1100},\n  {\"id\": 102, \"phone\": \"01822222222\", \"shohor\": \"খুলনা\", \"pondo\": [\"জিন্স\"], \"mot\": 1450},\n  {\"id\": 103, \"phone\": \"01711111111\", \"shohor\": \"ঢাকা\", \"pondo\": [\"মোজা\", \"শার্ট\"], \"mot\":\n970},\n  {\"id\": 104, \"phone\": \"01933333333\", \"shohor\": \"সিলেট\", \"pondo\": [\"টুপি\"], \"mot\": 250},\n  {\"id\": 105, \"phone\": \"01822222222\", \"shohor\": \"খুলনা\", \"pondo\": [\"শার্ট\", \"মোজা\", \"টুপি\"],\n\"mot\": 1220},\n  {\"id\": 106, \"phone\": \"01544444444\", \"shohor\": \"ঢাকা\", \"pondo\": [\"জিন্স\", \"শার্ট\"], \"mot\":\n2300}\n]`;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায় আর আগের সব অধ্যায়ের অস্ত্র দিয়ে একটা সাপ্তাহিক রিপোর্ট বানাও:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "try...catch দিয়ে নিরাপদে parse করো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে2.মাট কতজন আলাদা কাস্টমার (phone number ধরে), Set দিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.প্রতিটা শহরের মোট বিক্রি, একটা Map এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.প্রতিটা পণ্য কতবার বিক্রি হয়েছে, আরেকটা Map এ (ইঙ্গিত: flatMap )"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.সবচেয়ে বেশি টাকার কেনাকাটা করেছে কোন কাস্টমার (সব অর্ডার মিলিয়ে), আর কত 6.যে কাস্টমাররা একাধিকবার অর্ডার দিয়েছে, তাদের phone number এর তালিকা (ঈদের \"বিশ্বস্ত কাস্টমার\" offer এর জন্য)"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে পুরো রিপোর্ট একটা object এ রাখো, আর JSON.stringify(..., null, 2) দিয়ে সুন্দর করে দেখাও, যেন এটা আবার অন্য কোনো server এ পাঠানো যায়। রিপোর্টে Map গু লো সরাসরি রাখলে কী হবে, মনে আছে তো? আগে রূপান্তর করে নিও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাড়তি চ্যালেঞ্জ: phone number গু লো রিপোর্টে সরাসরি দেখানো নিরাপদ না। অধ্যায় ৭ এর maskPhone দিয়ে লুকিয়ে দেখাও: 017****1111 ।"
+    }
+  ]
+}

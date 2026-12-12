@@ -4,9 +4,10 @@ const CONS = '[\\u0995-\\u09B9\\u09DC\\u09DD\\u09DF]';
 const CLUSTER = `(?:${CONS}(?:\\u09CD${CONS})*)`;
 
 // Matches a pre-base matra (ি \u09BF, ে \u09C7, ৈ \u09C8) placed BEFORE a cluster
-// when it is NOT already preceded by a consonant or virama (i.e. visually misplaced)
+// when it is NOT already preceded by a consonant, virama, or nukta (i.e. visually misplaced).
+// Note: Unicode NFC decomposes ড়/ঢ়/য় into ড/ঢ/য + nukta (\u09BC), so \u09BC must be excluded.
 const PREBASE_BEFORE_CLUSTER = new RegExp(
-  `(^|[^\\u0995-\\u09B9\\u09DC\\u09DD\\u09DF\\u09CD])([\\u09BF\\u09C7\\u09C8])(${CLUSTER})`,
+  `(^|[^\\u0995-\\u09B9\\u09DC\\u09DD\\u09DF\\u09CD\\u09BC])([\\u09BF\\u09C7\\u09C8])(${CLUSTER})`,
   'g'
 );
 

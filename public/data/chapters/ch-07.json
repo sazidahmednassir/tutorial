@@ -1,0 +1,723 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "কথার জাদু",
+  "pageStart": 60,
+  "pageEnd": 68,
+  "codeCount": 32,
+  "partTitle": "জাদুর বাক্স",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার অনলাইন দোকানে প্রতিটা অর্ডারের পর কাস্টমারকে একটা SMS যায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রিয় রহিম, আপনার অর্ডার #1023 নিশ্চিত হয়েছে। মোট: 960 টাকা। ৩ দিনের মধ্যে পৌঁছাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম, অর্ডার নম্বর, দাম, দিন, সব বদলায় প্রতি কাস্টমারে। এখন পর্যন্ত যা জানো তা দিয়ে লিখলে:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"রহিম\";\nconst orderId = 1023;\nconst mot = 960;\nconst din = 3;\n\nconst sms = \"প্রিয় \" + naam + \", আপনার অর্ডার #\" + orderId + \" নিশ্চিত হয়েছে। মোট: \" + mot + \" টাকা।\n\" + din + \" দিনের মধ্যে পৌঁছাবে।\" ;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলে, কিন্তু দেখতে কেমন ভয়ংকর! কোথায় space দিতে হবে, কোথায় উদ্ধৃতিচিহ্ন শেষ হবে, একটা ভুল হলেই SMS এ \"রহিম,আপনার\" জোড়া লেগে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আবার কাস্টমার যখন email লেখে \" Rahim@Gmail.COM \" , দুই পাশে ফাঁকা আর বড় হাতের অক্ষর নিয়ে। Database এ আগে থেকে rahim@gmail.com আছে। দুটো কি একই মানুষ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখা নিয়ে এরকম কাজ প্রতিটা প্রজেক্টে প্রতিদিন হয়। এই অধ্যায়ে শিখব লেখার সাথে জাদু করা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭-১-লেখা-বানানোর-তিন-উপায়",
+      "level": 2,
+      "text": "৭.১ লেখা বানানোর তিন উপায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "String বানানো যায় তিন রকম উদ্ধৃতিচিহ্ন দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const ek = \"জোড়া উদ্ধৃতি\" ;\nconst dui = 'একক উদ্ধৃতি';\nconst tin = `backtick`;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম দুটো হু বহু একই কাজ করে। কোনটা ব্যবহার করবে, সেটা রুচির ব্যাপার, শুধু একটা প্রজেক্টে একটাই মেনে চলো। এই বইয়ে আমরা \" ব্যবহার করব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তৃতীয়টা, backtick (কিবোর্ডে সাধারণত Esc এর নিচে, 1 এর বাম পাশে), আলাদা ক্ষমতা রাখে। ৭.২ এ দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-উদ্ধৃতির-ভেতরে-উদ্ধৃতি",
+      "level": 3,
+      "text": "উদ্ধৃতির ভেতরে উদ্ধৃতি"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখার ভেতরেই যদি উদ্ধৃতিচিহ্ন লাগে?"
+    },
+    {
+      "type": "code",
+      "code": "const vul = \"তার নাম \"লিনু\"\";\n// → SyntaxError",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine প্রথম \" থেকে দ্বিতীয় \" পর্যন্ত একটা string ধরে, তারপরিলনু দেখে বিভ্রান্ত। সমাধান দুটো:"
+    },
+    {
+      "type": "code",
+      "code": "// ১. বাইরে অন্য ধরনের উদ্ধৃতি\nconst thik1 = 'তার নাম \"লিনু\"';\n\n// ২. backslash দিয়ে বিশেষ চিহ্নকে সাধারণ বানাও\nconst thik2 = \"তার নাম \\\"লিনু\\\"\";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\\ কে বলে escape character। এর পরের চিহ্নটা তার বিশেষ ক্ষমতা হারায়। আরো কয়েকটা দরকারি:"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখো মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "\\\" উদ্ধৃতিচিহ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "\\n নতুন লাইন"
+    },
+    {
+      "type": "paragraph",
+      "text": "\\t tab"
+    },
+    {
+      "type": "paragraph",
+      "text": "\\\\ একটা backslash"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"লাইন ১\\nলাইন ২\");\n// → লাইন ১\n// → লাইন ২\n\nconsole.log(\"C:\\\\folder\");\n// → C:\\folder",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭-২-ছাঁচে-ঢালা-লেখা-template-literal",
+      "level": 2,
+      "text": "৭.২ ছাঁচে ঢালা লেখা: template literal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর SMS টা backtick দিয়ে লেখো:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"রহিম\";\nconst orderId = 1023;\nconst mot = 960;\nconst din = 3;\n\nconst sms = `প্রিয় ${naam}, আপনার অর্ডার #${orderId} নিশ্চিত হয়েছে। মোট: ${mot} টাকা। ${din} দিনের মধ্যে\nপৌঁছাবে।` ;\n\nconsole.log(sms);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটাকে বলে template literal। একটা ছাঁচ বানাও, আর যেখানে বদলানো মান বসবে সেখানে ${ } দিয়ে একটা গর্ত রাখো। পুরো বাক্যটা দেখতে প্রায় আসল SMS এর মতোই, পড়তে কোনো কষ্ট নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "${ } এর ভেতরে যেকোনো expression বসানো যায় (অধ্যায় ৩ মনে আছে?):"
+    },
+    {
+      "type": "code",
+      "code": "const dam = 450;\nconst poriman = 2;\n\nconsole.log(`মোট: ${dam * poriman + 60} টাকা`);\n// →  মোট: 960 টাকা\n\nconsole.log(`নামে ${naam.length} টা অক্ষর`);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-কয়েক-লাইনের-লেখা",
+      "level": 3,
+      "text": "কয়েক লাইনের লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Backtick এর আরেকটা সুবিধা, নতুন লাইন সরাসরি লেখা যায়, \\n লাগে না:"
+    },
+    {
+      "type": "code",
+      "code": "const receipt = `",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "জাদুর দোকান"
+    },
+    {
+      "type": "code",
+      "code": "------------\nপণ্য: টি-শার্ট\nমোট: 960 টাকা\n`;\nconsole.log(receipt);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "লেখার ভেতরে কোনো বাক্সের মান বসাতে হলে সবসময় template literal ব্যবহার করো। +",
+        "দিয়ে জোড়া লাগানো শুধু খুব ছোট কাজের জন্য রেখে দাও।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৭-৩-লেখার-দৈর্ঘ্য-আর-অক্ষর",
+      "level": 2,
+      "text": "৭.৩ লেখার দৈর্ঘ্য আর অক্ষর"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা string এর একটা length আছে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"JavaScript\".length); // → 10",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর বর্গ বন্ধনী [ ] দিয়ে যেকোনো অবস্থানের অক্ষর নেওয়া যায়। গণনা শুরু হয় ০ থেকে:"
+    },
+    {
+      "type": "code",
+      "code": "const bhasha = \"JavaScript\";\nconsole.log(bhasha[0]); // → J\nconsole.log(bhasha[4]); // → S\nconsole.log(bhasha[bhasha.length - 1]); // → t (শেষ অক্ষর)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ অক্ষর নেওয়ার আধুনিক উপায় at() , যেখানে ঋণাত্মক সংখ্যা দিলে পেছন থেকে গোনে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(bhasha.at(-1)); // → t\nconsole.log(bhasha.at(-2)); // → p",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-বাংলা-লেখার-গোপন-রহস্য",
+      "level": 3,
+      "text": "⚠ বাংলা লেখার গোপন রহস্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার বাংলায় একই কাজ করো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"জাদু\".length); // → 4",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"জাদু\" তো দুই অক্ষর, জা আর দু। চার কেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ কম্পিউটারের চোখে \"জাদু\" হলো চারটা আলাদা টুকরো: জ , ◌া , দ , ◌ু । আমরা যেটাকে একটা অক্ষর দেখি, সেটা আসলে ব্যঞ্জনবর্ণ আর কারচিহ্ন জোড়া লেগে তৈরি।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"জাদু\"[1]); // → ◌া",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যুক্তাক্ষরে আরো মজা:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"ক্ষ\".length); // → 3 (ক + ◌্ + ষ)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর emoji:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"😀\".length); // → 2",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর মানে, বাংলা বা emoji সহ লেখায় length দিয়ে \"কয়টা অক্ষর\" গোনা যায় না। Facebook post এর মতো অক্ষর সীমা বানাতে গেলে এটা সমস্যা করবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "মানুষের চোখে যা একটা অক্ষর, সেটা গু নতে JavaScript এ একটা বিশেষ যন্ত্র আছে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " js const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log([...segmenter.segment(\"জাদু\")].length); // → 2"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log([...segmenter.segment(\"⣗মা\")].length); // → 2"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর প্রতিটা অংশ এখনই বোঝার দরকার নেই ( [...] অধ্যায় ১৮ তে শিখবে)। শুধু জেনে রাখো সমাধান আছে, আর বাংলা নিয়ে কাজ করলে এটা একদিন লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-string-বদলানো-যায়-না",
+      "level": 3,
+      "text": "String বদলানো যায় না"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ এ দেখেছ, string immutable:"
+    },
+    {
+      "type": "code",
+      "code": "let shobdo = \"জাদু\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → জাদু",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে লেখা বদলাব কীভাবে? উত্তর: বদলাবে না, নতুন লেখা বানাবে। নিচের সব method পুরনো string ছুঁয়েও দেখে না, একটা নতুন string ফেরত দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৭-৪-লেখার-মন্ত্র-string-method",
+      "level": 2,
+      "text": "৭.৪ লেখার মন্ত্র: string method"
+    },
+    {
+      "type": "paragraph",
+      "text": "String এর সাথে কাজ করার জন্য JavaScript এ প্রচুর তৈরি মন্ত্র আছে, যাদের বলে method। Method ডাকা হয় বিন্দু দিয়ে: lekha.methodNaam() ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-বড়-হাত-ছোট-হাত",
+      "level": 3,
+      "text": "বড় হাত, ছোট হাত"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"JavaScript\".toUpperCase()); // → JAVASCRIPT\nconsole.log(\"Hello\".toLowerCase()); // → hello",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাংলার বড়-ছোট হাত নেই, তাই বাংলা লেখায় এরা কিছুই করে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-দুই-পাশের-ফাঁকা-ছাঁটা",
+      "level": 3,
+      "text": "দুই পাশের ফাঁকা ছাঁটা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\" rahim@gmail.com \".trim()); // → \"rahim@gmail.com\"",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "trimStart() শুধু বাম পাশ, trimEnd() শুধু ডান পাশ ছাঁটে। Form থেকে আসা যেকোনো লেখায় আগে trim() চালানো একটা খুব ভালো অভ্যাস। মানুষ ভুলে space দেয়, আর তারপর \"password ভুল\" দেখে রাগ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-খোঁজাখুঁজি",
+      "level": 3,
+      "text": "খোঁজাখুঁজি"
+    },
+    {
+      "type": "code",
+      "code": "const thikana = \"মিরপুর ১০, ঢাকা\";\n\nconsole.log(thikana.includes(\"ঢাকা\")); // → true\nconsole.log(thikana.startsWith(\"মিরপুর\")); // → true\nconsole.log(thikana.endsWith(\"খুলনা\")); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই true অথবা false দেয়। কাজে লাগে সিদ্ধান্ত নিতে: ঠিকানায় \"ঢাকা\" থাকলে delivery ৬০ টাকা, নইলে ১২০ (অধ্যায় ৯)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোথায় আছে সেটা জানতে indexOf :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"JavaScript\".indexOf(\"S\")); // → 4\nconsole.log(\"JavaScript\".indexOf(\"x\")); // → -1 (নেই)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "না পেলে -1 দেয়। পুরনো কোডে indexOf(...) !== -1 দেখবে, যেটা আসলে includes এর পুরনো রূপ।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"01712345678\".startsWith(\"017\")); // → true (Grameenphone)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-কেটে-নেওয়া-slice",
+      "level": 3,
+      "text": "কেটে নেওয়া: slice"
+    },
+    {
+      "type": "code",
+      "code": "const phone = \"01712345678\";\n\nconsole.log(phone.slice(0, 3)); // → 017\nconsole.log(phone.slice(3, 7)); // → 1234\nconsole.log(phone.slice(-4)); // → 5678",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "slice(⥳র⦂, ⢝শষ) শুরুর অবস্থান থেকে কাটে, শেষের অবস্থানের ঠিক আগ পর্যন্ত । শেষ না দিলে একদম শেষ পর্যন্ত। ঋণাত্মক দিলে পেছন থেকে গোনে।শু"
+    },
+    {
+      "type": "paragraph",
+      "text": "রু থেকে শেষ বাদ দিয়ে দেখায় কেন? একটা কেক কাটার কথা ভাবো, ছুরি বসাও ৩ নম্বর দাগে আর ৭ নম্বর দাগে। মাঝের টুকরোটা পাবে: দাগ ৩ থেকে ৭ পর্যন্ত, মোট ৪ টুকরো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোডে substring() আর substr() দেখতে পারো, প্রায় একই কাজ। নতুন কোডে slice ই যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-বদলানো-replace-ও-replaceall",
+      "level": 3,
+      "text": "বদলানো: replace ও replaceAll"
+    },
+    {
+      "type": "code",
+      "code": "const phone = \"01712-345678\";\nconsole.log(phone.replace(\"-\", \"\")); // → 01712345678\n\nconsole.log(\"a-b-c\".replace(\"-\", \"+\")); // → a+b-c (শুধু প্রথমটা)\nconsole.log(\"a-b-c\".replaceAll(\"-\", \"+\")); // → a+b+c (সবগুলো)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "replace শুধু প্রথম যেটা পায় সেটা বদলায়, এই ফাঁদে অনেকে পড়ে। সব বদলাতে replaceAll ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-ভাগ-করা-split",
+      "level": 3,
+      "text": "ভাগ করা: split"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"jadur-shohor-js\".split(\"-\"));\n// → [ 'jadur', 'shohor', 'js' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা লেখাকে চিহ্ন ধরে টুকরো টুকরো করে একটা তালিকা (array) বানায়। Array পর্ব ৫ এ শিখবে, এখন শুধু চিনে রাখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভরাট-করা-padstart-padend-repeat",
+      "level": 3,
+      "text": "ভরাট করা: padStart , padEnd , repeat"
+    },
+    {
+      "type": "paragraph",
+      "text": "অর্ডার নম্বর সবসময় পাঁচ অঙ্কের দেখাতে চাও, যেমন 00023 :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"23\".padStart(5, \"0\")); // → 00023\nconsole.log(\"7\".padStart(3, \"0\")); // → 007",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Receipt এ সুন্দর লাইন টানতে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"-\".repeat(20)); // → --------------------\nconsole.log(\"মোট\" .padEnd(6, \".\") + \"৯৬০\"); // →  মোট...৯৬০",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-মন্ত্রের-শিকল",
+      "level": 3,
+      "text": "মন্ত্রের শিকল"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা method একটা নতুন string দেয়, তাই তার উপর আবার method চালানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const input = \" Rahim@Gmail.COM \";\nconst email = input.trim().toLowerCase();\n\nconsole.log(email); // → rahim@gmail.com\nconsole.log(email === \"rahim@gmail.com\"); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর সমস্যার সমাধান হয়ে গেল। বাম থেকে ডানে পড়ো: আগে ফাঁকা ছাঁটো, তারপর ছোট হাতে আনো। একে বলে method chaining।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-৭-৫-লেখার-তুলনা",
+      "level": 2,
+      "text": "৭.৫ লেখার তুলনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬ এ দেখেছ, string তুলনা হয় অভিধানের মতো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"apple\" < \"banana\"); // → true\nconsole.log(\"ক\" < \"খ\"); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা ফাঁদ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"Zebra\" < \"apple\"); // → true 😲",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটারের কাছে সব বড় হাতের অক্ষর ছোট হাতের অক্ষরের আগে আসে। তাই মানুষের মতো করে সাজাতে localeCompare ব্যবহার করতে হয়, যা অধ্যায় ১৭ তে sort শেখার সময় কাজে লাগবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Template literal এর ${ } ধারণাটা প্রায় সব framework এ আছে, একটু ভিন্ন চেহারায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx // React (JSX) <p>পি⥾য় {naam}, আপনার অড⢟ারিনি⥇ত হেয়েছⷥ</p>"
+    },
+    {
+      "type": "paragraph",
+      "text": "html <!-- Vue আর Angular --> <p>পি⥾য় {{ naam }}, আপনার অড⢟ারিনি⥇ত হেয়েছⷥ</p>"
+    },
+    {
+      "type": "paragraph",
+      "text": "গর্ত রেখে মান বসানো, একই জাদু। আর তিনটা framework ই একটা গু রুত্বপূর্ণ কাজ নিজে করে দেয়: কাস্টমারের দেওয়া নামে যদি কোনো ক্ষতিকর HTML কোড থাকে, সেটা কোড হিসেবে না চালিয়ে সাধারণ লেখা হিসেবে দেখায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পর্ব ৭ এ যখন নিজে হাতে page এ লেখা বসাবে, তখন এই নিরাপত্তা নিজেকেই নিশ্চিত করতে হবে। কীভাবে, সেটা অধ্যায় ৩৭ এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.উদ্ধৃতির ভেতরে একই উদ্ধৃতি। Escape করো ( \\\" ) অথবা বাইরে অন্য ধরনের উদ্ধৃতি দাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Template literal এ backtick এর বদলে সাধারণ উদ্ধৃতি। \"⢝মাট: ${mot}\" লিখলে ${mot} হুবহু লেখা হিসেবেই দেখাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.বাংলা লেখায় length কে অক্ষর সংখ্যা ভাবা। \"জাদু\" এর length ৪।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Method কে মূল string বদলাবে ভাবা। naam.trim(); একা লিখলে কিছুই হয় না। ফলাফল একটা বাক্সে রাখতে হয়: naam = naam.trim();"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "replace দিয়ে সব বদলানোর আশা। শুধু প্রথমটা বদলায়। সবগুলোর জন্য replaceAll ।",
+        "slice এর শেষ অবস্থান অন্তর্ভুক্ত ভাবা। slice(0, 3) অবস্থান ০, ১, ২ নেয়, ৩ না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "7.Form এর লেখা trim না করে তুলনা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "String বানানো যায় \" , ' বা ` দিয়ে। \\ দিয়ে বিশেষ চিহ্ন লেখা হয়।",
+        "Template literal ( ` আর ${ } ) দিয়ে লেখার ভেতরে যেকোনো expression বসানো যায়, কয়েক লাইনও লেখা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যায়।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "length দৈর্ঘ্য দেয়, [ ] বা at() দিয়ে অক্ষর নেওয়া যায়। গণনা শুরু ০ থেকে।",
+        "বাংলা আর emoji তে length মানুষের গোনা অক্ষরের সাথে মেলে না।",
+        "String immutable। সব method নতুন string দেয়।",
+        "দরকারি method: trim , toLowerCase , includes , startsWith , indexOf , slice , replace ,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "replaceAll , split , padStart , repeat ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শুরুর SMS টা template literal দিয়ে বানাও, সাথে delivery এর ঠিকানা যোগ করো। Receipt টা কয়েক লাইনে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা phone number \"01812345678\" থেকে এভাবে দেখাও: 018****5678 (মাঝের চার অঙ্ক লুকানো)।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "slice আর repeat ব্যবহার করো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কাস্টমার নামের ঘরে লিখেছে \" md. rahim uddin \" । এটাকে পরিষ্কার করে \"MD. RAHIM UDDIN\" বানাও।",
+        "একটা file এর নাম \"invoice-2026.pdf\" । এটা PDF কিনা, আর নামে \"invoice\" আছে কিনা, দুটো আলাদা লাইনে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "\"জাদুর শহর\" এর length কত হবে, আগে অনুমান করো। তারপর চালিয়ে দেখো, আর split(\"\") দিয়ে টুকরোগুলোও"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখো।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬ এ দেখেছিলে, বাংলা অঙ্ক Number() চেনে না। এবার সমস্যাটার সমাধান করবে, শুধু এই অধ্যায়ের জ্ঞান দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একজন কাস্টমার form এ phone number লিখেছে বাংলায়, মাঝখানে একটা dash আর দুই পাশে ফাঁকা সহ:"
+    },
+    {
+      "type": "code",
+      "code": "const input = \" ০১৭১২-৩৪৫৬৭৮ \";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার কাজ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. এটাকে পরিষ্কার ইংরেজি অঙ্কের phone number বানাও: \"01712345678\" । (ইঙ্গিত: replaceAll কে শিকলের মতো কয়েকবার ডাকা যায়।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. যাচাই করো number টা ঠিক ১১ অঙ্কের কিনা, আর \"01\" দিয়ে শুরু কিনা। দুটো উত্তর true / false হিসেবে দেখাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. শেষে কাস্টমারকে দেখাও: \"আপনার ন⥪র: 017-1234-5678\" । slice আর template literal দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘ. ভাবার প্রশ্ন: তোমার (ক) এর সমাধানে কতবার replaceAll লিখতে হয়েছে? একই কাজ বারবার লিখতে হলে কেমন লাগে? পর্ব ৩ আর ৪ এ loop আর function শেখার পরে এই কোডটা আবার লিখবে, তখন তুলনা করে দেখবে।"
+    }
+  ]
+}

@@ -1,0 +1,863 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৮",
+  "title": "চাবিওয়ালা সিন্দুক",
+  "pageStart": 180,
+  "pageEnd": 192,
+  "codeCount": 46,
+  "partTitle": "শহরের গুদাম",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের দুই অধ্যায়ে array শেখার পর তুমি হয়তো পণ্যের তথ্য এভাবে রাখার কথা ভেবেছিলে:"
+    },
+    {
+      "type": "code",
+      "code": "const namgulo = [\"শার্ট\", \"টুপি\", \"জিন্স\"];\nconst damgulo = [850, 250, 1450];\nconst stockgulo = [12, 0, 5];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা আলাদা তাক, আর একই index এ একই পণ্যের তথ্য। namgulo[1] , damgulo[1] , stockgulo[1] মিলে টুপি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার দাম অনুযায়ী সাজাও:"
+    },
+    {
+      "type": "code",
+      "code": "damgulo.sort((a, b) => a - b); // [250, 850, 1450]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু দামের তাক সাজানো হলো, নামের তাক আগের মতোই। এখন namgulo[0] হলো \"শার্ট\" কিন্তু damgulo[0] হলো ২৫০। শার্টের দাম হয়ে গেল ২৫০ টাকা! একটা পণ্যের তথ্য তিন জায়গায় ছড়িয়ে আছে, আর তাদের একসাথে রাখার দায়িত্ব পুরোপুরি তোমার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আসলে যা দরকার, তা হলো একটা পণ্যের সব তথ্য একটা পাত্রে, প্রতিটা তথ্যের গায়ে একটা লেবেল। একটা সিন্দুক, যার ভেতরে কয়েকটা ছোট খোপ, আর প্রতিটা খোপের একটা চাবি: \"naam\" চাবির খোপে নাম, \"dam\" চাবির খোপে দাম।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সিন্দুকের নাম object। আগের অধ্যায়ে এটা ব্যবহার করেছ, এবার ভেতরে ঢুকে দেখার পালা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৮-১-সিন্দুক-বানানো",
+      "level": 2,
+      "text": "১৮.১ সিন্দুক বানানো"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = {\n  naam: \"শার্ট\",\n  dam: 850,\n  stock: 12,\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ } এর ভেতরে chabi: man জোড়া, কমা দিয়ে আলাদা। প্রতিটা জোড়াকে বলে property। বাম পাশেরটা key (চাবি), ডান পাশেরটা value (মান)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array এ খোপের পরিচয় ছিল নম্বর (০, ১, ২)। Object এ পরিচয় নাম। তাই array এ ক্রম গুরুত্বপূর্ণ (\"তৃতীয় পণ্য\"), আর object এ নাম গুরুত্বপূর্ণ (\"দামটা\")।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মান হিসেবে যা খুশি রাখা যায়, array বা আরেকটা object ও:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = {\n  naam: \"শার্ট\",\n  dam: 850,\n  sizeGulo: [\"M\", \"L\", \"XL\"],\n  isAvailable: true,\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Key এ space বা বিশেষ চিহ্ন দরকার হলে উদ্ধৃতিচিহ্ন দিতে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "const ajob = { \"size list\": [\"M\", \"L\"], \"rong-code\": \"#00f\" };",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু এড়িয়ে চলো। অধ্যায় ৩ এর নাম রাখার নিয়ম মেনে camelCase key রাখলে জীবন সহজ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৮-২-খোপ-খোলা-বিন্দু-আর-বর্গ-বন্ধনী",
+      "level": 2,
+      "text": "১৮.২ খোপ খোলা: বিন্দু আর বর্গ বন্ধনী"
+    },
+    {
+      "type": "paragraph",
+      "text": "মান পাওয়ার দুই উপায়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(pondo.naam); // → শার্ট (বিন্দু)\nconsole.log(pondo[\"dam\"]); // → 850 (বর্গ বন্ধনী)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ সময় বিন্দু ব্যবহার হয়, ছোট আর পড়তে সহজ। তাহলে বর্গ বন্ধনী কেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ ১: key এ বিশেষ চিহ্ন থাকলে।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(ajob[\"size list\"]); // ✅\nconsole.log(ajob.size list); // ❌ SyntaxError",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ ২, আর এটাই আসল কারণ: key যখন একটা বাক্সে থাকে।"
+    },
+    {
+      "type": "code",
+      "code": "const chabi = \"stock\";\n\nconsole.log(pondo[chabi]); // → 12 ✅ (বাক্সের ভেতরের \"stock\")\nconsole.log(pondo.chabi); // → undefined ❌ (\"chabi\" নামের খোপ খুঁজছে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিন্দুর পরে যা লেখো, JavaScript সেটাকে হু বহু key এর নাম ধরে। বর্গ বন্ধনীর ভেতরে যা লেখো, সেটা একটা expression, আগে তার মান বের হয়, তারপর সেই নামের খোপ খোঁজে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের কঠিন ধাঁধায় jomano[b.pondo] লিখতে হয়েছিল এই কারণেই। প্রতিবার পণ্যের নাম আলাদা, আর সেটা একটা বাক্সে ( b.pondo ) আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "না-থাকা key চাইলে undefined , কোনো error না:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(pondo.rong); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর ভেতরে ভেতরে গেলে, অধ্যায় ৯ এর ?. :"
+    },
+    {
+      "type": "code",
+      "code": "const customer = {\n  naam: \"রহিম\",\n  thikana: { shohor: \"ঢাকা\", elaka: \"মিরপুর\" },\n};\n\nconsole.log(customer.thikana.shohor); // → ঢাকা\nconsole.log(customer.phone?.nombor); // → undefined (error না)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৮-৩-খোপ-যোগ-বদল-মোছা",
+      "level": 2,
+      "text": "১৮.৩ খোপ যোগ, বদল, মোছা"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam: \"শার্ট\", dam: 850, stock: 12 };\n\npondo.rong = \"নীল\"; // নতুন খোপ\npondo.dam = 900; // পুরনো খোপ বদল\ndelete pondo.stock; //  খোপ মুছে ফেলা\n\nconsole.log(pondo); // → { naam: 'শার্ট', dam: 900, rong: 'নীল' }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোপ থাকলে বদলায়, না থাকলে তৈরি হয়। আর const object এ এগুলো সবই চলে, কারণ তালা চিরকুটে (অধ্যায় ৪)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-খোপ-আছে-কিনা",
+      "level": 3,
+      "text": "খোপ আছে কিনা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"rong\" in pondo); // → true\nconsole.log(Object.hasOwn(pondo, \"stock\")); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন pondo.rong !== undefined দিয়ে দেখি না? কারণ একটা খোপ থাকতে পারে যার মান ইচ্ছা করে undefined রাখা। তখন খোপ আছে, কিন্তু !== undefined বলবে নেই। in আর Object.hasOwn খোপের অস্তিত্ব দেখে, মান না। দুটোর পার্থক্য অধ্যায় ২১ এ prototype শেখার পর বুঝবে, এখন Object.hasOwn ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৮-৪-লেখার-শর্টকাট",
+      "level": 2,
+      "text": "১৮.৪ লেখার শর্টকাট"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-একই-নাম-হলে-একবার",
+      "level": 3,
+      "text": "একই নাম হলে একবার"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রায়ই বাক্সের নাম আর key এর নাম এক হয়:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"টুপি\";\nconst dam = 250;\nconst pondo = { naam: naam, dam: dam };",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর ছোট রূপ:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam, dam };\nconsole.log(pondo); // → { naam: 'টুপি', dam: 250 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ naam } মানে \" naam নামের key, আর মান হলো naam বাক্সের ভেতরেরটা।\" আধুনিক কোডে সব জায়গায় দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-হিসাব-করা-key",
+      "level": 3,
+      "text": "হিসাব করা key"
+    },
+    {
+      "type": "paragraph",
+      "text": "Key এর নাম যদি কোনো বাক্স থেকে আসে, বানানোর সময়ই বর্গ বন্ধনী:"
+    },
+    {
+      "type": "code",
+      "code": "const field = \"rong\";\n\nconst pondo = {\n  [field]: \"লাল\",\n  [`${field}Code`]: \"#f00\",\n};\n\nconsole.log(pondo); // → { rong: 'লাল', rongCode: '#f00' }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সিন্দুকের-ভেতরে-মন্ত্র-method",
+      "level": 3,
+      "text": "সিন্দুকের ভেতরে মন্ত্র: method"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object এর খোপে function রাখলে তাকে বলে method। console.log এর log , string এর toUpperCase , সবই method। নিজেও বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → জাদুর দোকান এ স্বাগতম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "swagotom() { ... } হলো swagotom: function () { ... } এর ছোট রূপ। অধ্যায় ১৪ এর wallet এ এটাই দেখেছিলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর this ? এটা method এর ভেতর থেকে নিজের object কে বোঝায়, \"এই সিন্দুকের\" নাম। কিন্তু this এর নিয়ম JavaScript এর সবচেয়ে বিভ্রান্তিকর অংশগুলোর একটা, তাই পুরো অধ্যায় ২০ এর জন্য রেখে দিলাম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৮-৫-সিন্দুকের-সব-খোপে",
+      "level": 2,
+      "text": "১৮.৫ সিন্দুকের সব খোপে"
+    },
+    {
+      "type": "paragraph",
+      "text": "for...in"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam: \"টুপি\", dam: 250 };\n\nfor (const chabi in pondo) {\n  console.log(chabi, pondo[chabi]);\n}\n// → naam টুপি\n// → dam 250",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "for...in প্রতিটা key দেয়, আর বর্গ বন্ধনী দিয়ে মান নেওয়া হয় (বিন্দু না, কারণ chabi একটা বাক্স)।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "অধ্যায় ১০ এ বলেছিলাম for...of আর for...in গুলিয়ো না। for...in object এর জন্য।",
+        "Array তে ব্যবহার করলে index গু লো string হিসেবে দেয় ( \"0\" , \"1\" ), আর কিছু অবস্থায় অপ্রত্যাশিত",
+        "জিনিসও দেখায়। Array তে সবসময় for...of ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-object-keys-values-entries",
+      "level": 3,
+      "text": "Object.keys , values , entries"
+    },
+    {
+      "type": "paragraph",
+      "text": "আধুনিক আর বেশি প্রচলিত উপায়, object থেকে array বানিয়ে নেওয়া, যাতে আগের অধ্যায়ের সব মন্ত্র ব্যবহার করা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam: \"টুপি\", dam: 250 };\n\nconsole.log(Object.keys(pondo)); // → [ 'naam', 'dam' ]\nconsole.log(Object.values(pondo)); // → [ 'টুপি', 250 ]\nconsole.log(Object.entries(pondo)); // → [ [ 'naam', 'টুপি' ], [ 'dam', 250 ] ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "entries প্রতিটা খোপকে একটা ছোট [key, value] array বানায়। এর সাথে for...of :"
+    },
+    {
+      "type": "code",
+      "code": "for (const [chabi, man] of Object.entries(pondo)) {\n  console.log(`${chabi} → ${man}`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "[chabi, man] লেখাটা কী? এটা destructuring, ঠিক পরের অংশ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "উল্টো দিকে যেতে Object.fromEntries । দুটো মিলিয়ে একটা object এর সব মান বদলানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const damgulo = { shirt: 850, cap: 250 };\n\nconst vatSoho = Object.fromEntries(\n  Object.entries(damgulo).map(([chabi, dam]) => [chabi, dam * 1.05])\n);\nconsole.log(vatSoho); // → { shirt: 892.5, cap: 262.5 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object → array → map → আবার object।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-১৮-৬-সিন্দুক-খুলে-জিনিস-বের-করা-destructuring",
+      "level": 2,
+      "text": "১৮.৬ সিন্দুক খুলে জিনিস বের করা: destructuring"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা object থেকে কয়েকটা মান আলাদা বাক্সে নিতে:"
+    },
+    {
+      "type": "code",
+      "code": "const pondo = { naam: \"জিন্স\", dam: 1450, stock: 5 };\n\nconst naam = pondo.naam;\nconst dam = pondo.dam;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর ছোট রূপ:"
+    },
+    {
+      "type": "code",
+      "code": "const { naam, dam } = pondo;\nconsole.log(naam, dam); // → জিন্স 1450",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ naam, dam } = pondo মানে \" pondo সিন্দুক খোলো, naam আর dam চাবির জিনিসগুলো বের করে একই নামের বাক্সে রাখো।\" ১৮.৪ এর শর্টকাটের ঠিক উল্টো দিক।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-নাম-বদলানো-ডিফল্ট-দেওয়া",
+      "level": 3,
+      "text": "নাম বদলানো, ডিফল্ট দেওয়া"
+    },
+    {
+      "type": "code",
+      "code": "const { naam: pondoNaam, rong = \"সাদা\" } = pondo;\n\nconsole.log(pondoNaam); // → জিন্স\nconsole.log(rong); // → সাদা (pondo  তে rong  নেই, তাই ডিফল্ট)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "naam: pondoNaam মানে \" naam চাবির জিনিস বের করো, কিন্তু pondoNaam নামের বাক্সে রাখো।\" ডিফল্ট অধ্যায় ১২ এর মতোই, শুধু undefined হলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-ভেতরের-সিন্দুক-থেকে",
+      "level": 3,
+      "text": "ভেতরের সিন্দুক থেকে"
+    },
+    {
+      "type": "code",
+      "code": "const customer = {\n  naam: \"রহিম\",\n  thikana: { shohor: \"ঢাকা\", elaka: \"মিরপুর\" },\n};\n\nconst { thikana: { shohor } } = customer;\nconsole.log(shohor); // → ঢাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-array-এর-destructuring",
+      "level": 3,
+      "text": "Array এর destructuring"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array তেও চলে, [ ] দিয়ে। এখানে নাম না, অবস্থান অনুযায়ী বের হয়:"
+    },
+    {
+      "type": "code",
+      "code": "const [prothom, ditiyo] = [\"ক\", \"খ\", \"গ\"];\nconsole.log(prothom, ditiyo); // → ক খ\n\nconst [ek, , tin = \"নেই\" ] = [\"ক\", \"খ\"];\nconsole.log(ek, tin); // → ক নেই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাঝে কমা দিয়ে খালি রাখলে সেই অবস্থান বাদ। আর rest দিয়ে বাকি সব:"
+    },
+    {
+      "type": "code",
+      "code": "const [prothomJon, ...bakira] = [\"রহিম\", \"করিম\", \"সালমা\"];\nconsole.log(prothomJon); // → রহিম\nconsole.log(bakira); // → [ 'করিম', 'সালমা' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-প্রতিশ্রুতি-পূরণ-এক-লাইনে-অদলবদল",
+      "level": 3,
+      "text": "প্রতিশ্রুতি পূরণ: এক লাইনে অদলবদল"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪ এ তৃতীয় গ্লাস দিয়ে দুটো বাক্সের মান অদলবদল করেছিলে, আর বলেছিলাম পরে এক লাইনে পারবে:"
+    },
+    {
+      "type": "code",
+      "code": "let a = 1;\nlet b = 2;\n\n[a, b] = [b, a];\n\nconsole.log(a, b); // → 2 1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডান পাশে একটা নতুন array বানানো হলো [2, 1] , তারপর বাম পাশে সেটা খুলে a আর b তে রাখা হলো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-function-এর-parameter-এ",
+      "level": 3,
+      "text": "Function এর parameter এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Destructuring এর সবচেয়ে বড় ব্যবহার এখানে। অনেক parameter ওয়ালা function এর বদলে একটা object পাঠাও:"
+    },
+    {
+      "type": "code",
+      "code": "function productCard({ naam, dam, chhar = 0 }) {\n  return `${naam}: ${dam - chhar} টাকা`;\n}\n\nconsole.log(productCard({ naam: \"শার্ট\", dam: 850, chhar: 50 }));\n// → শার্ট: 800 টাকা\n\nconsole.log(productCard({ dam: 250, naam: \"টুপি\" }));\n// → টুপি: 250 টাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন argument এর ক্রম আর গু রুত্বপূর্ণ না (দ্বিতীয় ডাকে ক্রম উল্টো, তবুও ঠিক)। অধ্যায় ১২ এর \"ক্রম উল্টে দেওয়া\" ফাঁদ শেষ। আর ডাকার জায়গা পড়লেই বোঝা যায় কোন মান কী। ৪-৫টার বেশি parameter হলে সবসময় এই ধারা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ এর জানালায় React এর function Swagotom({ naam }) দেখেছিলে। এখন বুঝলে সেই বাড়তি বন্ধনীর রহস্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-১৮-৭-সিন্দুক-ঢেলে-দেওয়া-spread",
+      "level": 2,
+      "text": "১৮.৭ সিন্দুক ঢেলে দেওয়া: spread"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৬ তে [...arr] দিয়ে array কপি করেছিলে। Object এও একই:"
+    },
+    {
+      "type": "code",
+      "code": "const mul = { dam: 850, stock: 12 };\nconst kopi = { ...mul };",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "...mul মানে \" mul এর সব খোপ এই নতুন সিন্দুকে ঢেলে দাও।\" আর সাথে কিছু বদলাতে চাইলে:"
+    },
+    {
+      "type": "code",
+      "code": "const notun = { ...mul, dam: 800 };\n\nconsole.log(mul); // → { dam: 850, stock: 12 } (অক্ষত)\nconsole.log(notun); // → { dam: 800, stock: 12 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোপগুলো বাম থেকে ডানে বসে। একই key দুবার এলে পরেরটা জেতে। তাই ক্রম গু রুত্বপূর্ণ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log({ dam: 1, ...mul }); // → { dam: 850, stock: 12 } (mul এর dam জিতল)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো object মেলানো:"
+    },
+    {
+      "type": "code",
+      "code": "const default_setting = { theme: \"light\", bhasha: \"bn\", font: 16 };\nconst user_setting = { theme: \"dark\" };\n\nconst setting = { ...default_setting, ...user_setting };\nconsole.log(setting); // → { theme: 'dark', bhasha: 'bn', font: 16 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর array মেলানো:"
+    },
+    {
+      "type": "code",
+      "code": "const cart1 = [\"শার্ট\"];\nconst cart2 = [\"টুপি\", \"মোজা\" ];\nconsole.log([...cart1, ...cart2]); // → [ 'শার্ট', 'টুপি', 'মোজা' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ অগভীর কপির ফাঁদ"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const mul = { naam: \"রহিম\", thikana: { shohor: \"ঢাকা\" } };\nconst kopi = { ...mul };\n\nkopi.thikana.shohor = \"খুলনা\";\n\nconsole.log(mul.thikana.shohor); // → খুলনা 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spread শুধু প্রথম স্তরের খোপগুলো কপি করে। thikana এর খোপে ছিল আরেকটা object এর ঠিকানার চিরকুট (অধ্যায় ৫), আর কপি হয়েছে সেই চিরকুটটা। তাই mul.thikana আর kopi.thikana একই সিন্দুক। একে বলে shallow copy, অগভীর কপি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব স্তরের পুরো কপি (deep copy) চাইলে structuredClone :"
+    },
+    {
+      "type": "code",
+      "code": "const mul = { naam: \"রহিম\", thikana: { shohor: \"ঢাকা\" } };\nconst kopi = structuredClone(mul);\n\nkopi.thikana.shohor = \"খুলনা\";\n\nconsole.log(mul.thikana.shohor); // → ঢাকা ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাহলে, শুধু যে অংশ বদলাচ্ছ সেটার পথ ধরে ধরে spread করো:"
+    },
+    {
+      "type": "code",
+      "code": "const notun = {\n  ...mul,\n  thikana: { ...mul.thikana, shohor: \"খুলনা\" },\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে একটু লম্বা, কিন্তু React এ nested state আপডেট ঠিক এভাবেই হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-১৮-৮-object-আর-function",
+      "level": 2,
+      "text": "১৮.৮ Object আর function"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৩ তে দেখেছিলে, parameter বদলালে বাইরের বাক্স বদলায় না। কিন্তু সেটা primitive এর বেলায়:"
+    },
+    {
+      "type": "code",
+      "code": "function daamBarao(pondo) {\n  pondo.dam += 100;\n}\n\nconst shirt = { dam: 850 };\ndaamBarao(shirt);\n\nconsole.log(shirt.dam); // → 950 😲",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Object পাঠানো মানে ঠিকানার চিরকুটের ফটোকপি পাঠানো। Function এর ভেতরে pondo আর বাইরের shirt একই সিন্দুকে পৌঁছায়। ভেতরে বদলালে বাইরেও বদলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা অধ্যায় ১২ এর pure function এর নিয়ম ভাঙে। Pure রাখতে চাইলে নতুন object ফেরত দাও:"
+    },
+    {
+      "type": "code",
+      "code": "function daamBarao(pondo) {\n  return { ...pondo, dam: pondo.dam + 100 };\n}\n\nconst shirt = { dam: 850 };\nconst notunShirt = daamBarao(shirt);\n\nconsole.log(shirt.dam); // → 850 (অক্ষত)\nconsole.log(notunShirt.dam); // → 950",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-জমাট-সিন্দুক-object-freeze",
+      "level": 3,
+      "text": "জমাট সিন্দুক: Object.freeze"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো object কেউ যেন কখনো বদলাতে না পারে, এমন করতে:"
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\";\n\nconst niyom = Object.freeze({ vat: 5, delivery: 60 });\nniyom.vat = 10;\n// → TypeError: Cannot assign to read only property 'vat' of object",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Strict mode ছাড়া error আসে না, চুপচাপ উপেক্ষা করে (আরেকটা কারণ \"use strict\" এর)। আর freeze ও spread এর মতো অগভীর, শুধু প্রথম স্তর জমায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের destructuring আর spread ছাড়া আধুনিক React কোডের একটা লাইনও পড়া যায় না:"
+    },
+    {
+      "type": "code",
+      "code": " jsx function ProductCard({ naam, dam, chhar = 0, onBuy }) { return ( <div>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "<h3>{naam}</h3> <p>{dam - chhar} টাকা</p> <button onClick={() => onBuy(naam)}>কিনুন</"
+    },
+    {
+      "type": "code",
+      "code": " button> </div> ); }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Props destructuring, ডিফল্ট মান, আর callback (অধ্যায় ১৫), সব একসাথে। আর state আপডেট:"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx setUser({ ...user, thikana: { ...user.thikana, shohor: \"খুলনা\" } });"
+    },
+    {
+      "type": "paragraph",
+      "text": "১৮.৭ এর পথ ধরে spread। এটা এত লম্বা হয় বলে অনেকে Immer নামের library ব্যবহার করে, যা দিয়ে \"বদলানোর মতো\" লেখা যায়, কিন্তু ভেতরে সে নতুন object বানায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর reactive({ ... }) এর নিয়ম আবার উল্টো। সরাসরি user.thikana.shohor = \"খুলনা\" লেখো, Vue টের পেয়ে যায়। কিন্তু সাবধান, Vue এর reactive object কে destructure করলে ( const { naam } = user ) সেই যোগাযোগিঁ ছড়ে যায়, naam আর আপডেট হয় না। Vue তে এর জন্য toRefs নামে বিশেষ ব্যবস্থা আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.বাক্সের key বিন্দু দিয়ে খোলা। obj.chabi না, obj[chabi] ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "!== undefined দিয়ে খোপের অস্তিত্ব দেখা। Object.hasOwn ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Array তে for...in । for...of ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Object destructuring এ ক্রমের উপর নির্ভর করা। Object এ নাম মেলে, array এ অবস্থান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Spread এ ক্রম উল্টো। { dam: 800, ...mul } দিলে পুরনো দাম জিতে যায়। বদলানোটা শেষে দাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Spread কে পুরো কপি ভাবা। ভেতরের object এখনো ভাগাভাগি। দরকারে structuredClone ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "7.Function এ পাঠানো object বদলে ফেলা। বাইরেরটাও বদলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.Strict mode ছাড়া freeze এর উপর ভরসা। চুপচাপ উপেক্ষা করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-21-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Object হলো নাম দেওয়া খোপের সিন্দুক: { key: value } । Array এ ক্রম, object এ নাম।",
+        "মান পাওয়া যায় বিন্দু ( obj.key ) বা বর্গ বন্ধনী ( obj[key] ) দিয়ে। Key বাক্সে থাকলে বর্গ বন্ধনী।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•খাপ যোগ, বদল, delete দিয়ে মোছা যায়। অস্তিত্ব দেখতে in বা Object.hasOwn ।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "শর্টকাট: { naam } , { [key]: man } , আর method swagotom() {} ।",
+        "Object.keys , values , entries দিয়ে object থেকে array। fromEntries দিয়ে ফেরত।",
+        "Destructuring দিয়ে object বা array থেকে সরাসরি বাক্সে মান বের করা যায়, ডিফল্ট আর নাম বদল সহ।",
+        "Function এর parameter এ destructuring দিলে argument এর ক্রমের ঝামেলা থাকে না।",
+        "Spread ( ... ) দিয়ে কপি আর মেলানো যায়, কিন্তু শুধু প্রথম স্তরে। পুরো কপির জন্য structuredClone ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-22-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তোমার নিজের একটা profile object বানাও: নাম, শহর, পছন্দের খাবারের array, আর একটা thikana object"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(এলাকা, পোস্ট কোড)। তারপর destructuring দিয়ে নাম, শহর আর পোস্ট কোড এক লাইনে বের করো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Object.entries আর for...of দিয়ে একটা object এর সব খোপ এভাবে দেখাও: naam: রিহম , boyosh: 25 ।",
+        "এই function টা এমনভাবে বদলাও যেন একটা object parameter নেয় (destructuring দিয়ে), আর shohor এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ডিফল্ট \"ঢাকা\" হয়:"
+    },
+    {
+      "type": "code",
+      "code": "function orderBarta(naam, poriman, pondo, shohor) {\n  return `${naam} ${shohor}  থেকে ${poriman} টা ${pondo} অর্ডার করেছেন`;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা settingMelao(defaultGulo, userGulo) লেখো, যা দুটো মিলিয়ে নতুন setting দেয়, user এর মান"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "জিতবে। কোনোটাই বদলাবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোড চালানোর আগে লেখো প্রতিটা console.log কী দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const a = { x: 1, inner: { y: 2 } };\nconst b = { ...a };\nconst c = structuredClone(a);\n\nb.x = 10;\nb.inner.y = 20;\nc.inner.y = 30;\n\nconsole.log(a.x, a.inner.y);\nconsole.log(b.x, b.inner.y);\nconsole.log(c.x, c.inner.y);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. গভীর তুলনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ থেকে জানো, { a: 1 } === { a: 1 } হলো false । অধ্যায় ১৬ এর অনুশীলনে দুটো array তুলনার function বানিয়েছিলে। এবার এমন একটা gobhirSoman(a, b) বানাও, যা যেকোনো দুটো মান ভেতরের সব স্তর পর্যন্ত তুলনা করবে:"
+    },
+    {
+      "type": "code",
+      "code": "gobhirSoman(1, 1); // true\ngobhirSoman(\"ক\", \"খ\"); // false\ngobhirSoman([1, [2, 3]], [1, [2, 3]]); // true\ngobhirSoman({ a: 1, b: { c: 2 } }, { b: { c: 2 }, a: 1 }); // true (ক্রম আলাদা হলেও)\ngobhirSoman({ a: 1 }, { a: 1, b: 2 }); // false\ngobhirSoman([1, 2], { 0: 1, 1: 2 }); // false (একটা array, একটা object)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: - দুটোই primitive হলে === দিয়ে দেখো। (আর null ? অধ্যায় ৫ এর typeof null মনে রাখো!) - একটা array আর আরেকটা না হলে, false । - দুটো object/array হলে: key এর সংখ্যা মেলাও, তারপর প্রতিটা key এর মানের জন্য নিজেকেই ডাকো। ভাঁজের ভেতরে ভাঁজ, মনে আছে অধ্যায় ১৫ তে recursion কখন ব্যবহার করতে বলেছিলাম?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. অপরিবর্তনীয় আপডেট"
+    },
+    {
+      "type": "code",
+      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  malik: { naam: \"ইফতে\", phone: \"01700000000\" },\n  shakha: [\n    { shohor: \"ঢাকা\", stock: { shirt: 12, tupi: 0 } },\n    { shohor: \"খুলনা\", stock: { shirt: 5, tupi: 8 } },\n  ],\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function লেখো stockBodlao(dokan, shohor, pondo, notunStock) , যা র্নিদিষ্ট শাখার র্নিদিষ্ট পণ্যের stock বদলে একটা নতুন dokan ফেরত দেবে। শর্ত:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.মূল dokan এর কোনো স্তরে কিছু বদলাবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "structuredClone ব্যবহার করবে না। শুধু spread আর array method।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3.যে অংশগুলো বদলায়নি, সেগুলো নতুন আর পুরনো dokan এ একই object হবে (নতুন কপি না)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ শর্তটা যাচাই করো:"
+    },
+    {
+      "type": "code",
+      "code": "const notun = stockBodlao(dokan, \"ঢাকা\", \"tupi\", 20);\n\nconsole.log(dokan.shakha[0].stock.tupi); // 0 (মূল অক্ষত)\nconsole.log(notun.shakha[0].stock.tupi); // 20\nconsole.log(notun.malik === dokan.malik); // true (বদলায়নি, তাই একই)\nconsole.log(notun.shakha[1] === dokan.shakha[1]); // true (খুলনা বদলায়নি)\nconsole.log(notun.shakha[0] === dokan.shakha[0]); // false (ঢাকা বদলেছে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ তিনটা লাইন কেন গু রুত্বপূর্ণ? React এর মতো framework ঠিক এই === তুলনা করে বোঝে screen এর কোন অংশ আবার আঁকতে হবে। structuredClone দিলে সব কিছু নতুন হয়ে যেত, আর React পুরো page আবার আঁকত, এমনকি যা বদলায়নি সেটাও।"
+    }
+  ]
+}

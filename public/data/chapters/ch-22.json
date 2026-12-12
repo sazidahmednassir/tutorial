@@ -1,0 +1,690 @@
+{
+  "id": "ch-22",
+  "slug": "ch-22",
+  "partId": "part-6",
+  "label": "অধ্যায় ২২",
+  "title": "কারখানার নকশা",
+  "pageStart": 223,
+  "pageEnd": 234,
+  "codeCount": 23,
+  "partTitle": "শহরের নাগরিক",
+  "prevSlug": "ch-21",
+  "nextSlug": "ch-23",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের constructor function আর prototype দিয়ে পণ্য বানানোর কারখানা তৈরি হয়েছিল:"
+    },
+    {
+      "type": "code",
+      "code": "function Pondo(naam, dam) {\n  this.naam = naam;\n  this.dam = dam;\n}\n\nPondo.prototype.dekhao = function () {\n  return `${this.naam}: ${this.dam} টাকা`;\n};\n\nPondo.prototype.vatSoho = function () {\n  return Math.round(this.dam * 1.05);\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ করে, কিন্তু সমস্যা অনেক:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কারখানার নকশা তিন টুকরো হয়ে ছড়িয়ে আছে। Constructor এক জায়গায়, প্রতিটা method আলাদা আলাদা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pondo.prototype. দিয়ে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "new ভুলে গেলে চুপচাপ ভুল কাজ (বা strict mode এ বিভ্রান্তিকর error)।",
+        "dam যে কেউ বদলে দিতে পারে: shirt.dam = -500 । ঋণাত্মক দাম!",
+        "ডিজিটাল পণ্যের (ebook) আলাদা কারখানা বানাতে চাইলে, যা সাধারণ পণ্যের সব কিছু নেবে আর কিছু যোগ করবে?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের পদ্ধতিতে সেটা বেশ জটিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০১৫ সালে ES6 এ এসবের সমাধান এল: class। নতুন কোনো জাদু না, ভেতরে ভেতরে সেই একই prototype। কিন্তু নকশাটা এক জায়গায়, পরিষ্কার, আর অনেক নিরাপদ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২২-১-প্রথম-class",
+      "level": 2,
+      "text": "২২.১ প্রথম class"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের পুরো কোডটা class দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  constructor(naam, dam) {\n    this.naam = naam;\n    this.dam = dam;\n  }\n\n  dekhao() {\n    return `${this.naam}: ${this.dam} টাকা`;\n  }\n\n  vatSoho() {\n    return Math.round(this.dam * 1.05);\n  }\n}\n\nconst shirt = new Pondo(\"শার্ট\", 850);\nconsole.log(shirt.dekhao()); // → শার্ট: 850 টাকা\nconsole.log(shirt.vatSoho()); // → 893",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব এক ছাদের নিচে। class Pondo { } এর ভেতরে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "constructor : new দিয়ে বানানোর সময় একবার চলে। নতুন object এর খোপ ভরার জায়গা। আগের"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "constructor function এর শরীর এটাই।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "বাকি method গু লো: এগুলো নিজে থেকে Pondo.prototype এ বসে যায়। আলাদা করে লিখতে হয় না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "class হলো একটা নকশা (blueprint), আর new Pondo(...) দিয়ে তৈরি প্রতিটা object হলো সেই নকশার একটা instance, একটা আসল জিনিস। একটা বাড়ির নকশা থেকে যেমন অনেকগুলো বাড়ি বানানো যায়, প্রতিটা বাড়ি আলাদা, কিন্তু সবার কাঠামো একই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রমাণ যে ভেতরে সেই পুরনো prototype:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof Pondo); // → function\nconsole.log(Object.getPrototypeOf(shirt) === Pondo.prototype); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Class আসলে একটা function, আগের অধ্যায়ের সেই কারখানাই, শুধু সুন্দর পোশাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-class-এর-নিরাপত্তা",
+      "level": 3,
+      "text": "class এর নিরাপত্তা"
+    },
+    {
+      "type": "paragraph",
+      "text": "class শুধু সাজানো না, কয়েকটা পুরনো ফাঁদও বন্ধ করে:"
+    },
+    {
+      "type": "code",
+      "code": "Pondo(\"শার্ট\", 850);\n// → TypeError: Class constructor Pondo cannot be invoked without 'new'",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "new ভুলে গেলে এবার সাথে সাথে পরিষ্কার error। আর class এর ভেতরের সব কোড নিজে থেকেই strict mode এ চলে (অধ্যায় ৩)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Class function declaration এর মতো hoist হয় না, let / const এর মতো TDZ তে থাকে (অধ্যায় ১৩):"
+    },
+    {
+      "type": "code",
+      "code": "new Porer(); // → ReferenceError: Cannot access 'Porer' before initialization\nclass Porer {}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২২-২-class-field-শুরুর-মান",
+      "level": 2,
+      "text": "২২.২ Class field: শুরুর মান"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা instance এ কিছু খোপ থাকবে যার শুরুর মান সবসময় একই। Constructor এ না লিখে সরাসরি class এর ভেতরে লেখা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  stock = 0;\n  isActive = true;\n\n  constructor(naam, dam) {\n    this.naam = naam;\n    this.dam = dam;\n  }\n}\n\nconst tupi = new Pondo(\"টুপি\", 250);\nconsole.log(tupi.stock, tupi.isActive); // → 0 true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এগুলোকে বলে class field। প্রতিটা নতুন instance এ নিজে থেকে বসে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২২-৩-গোপন-খোপ-private-field",
+      "level": 2,
+      "text": "২২.৩ গোপন খোপ: private field"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার shirt.dam = -500 এর সমস্যা। অধ্যায় ১৪ তে closure দিয়ে wallet এর balance লুকিয়েছিলে। Class এ এর জন্য তৈরি ব্যবস্থা আছে: নামের আগে # ।"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  #dam;\n\n  constructor(naam, dam) {\n    this.naam = naam;\n    this.#dam = dam;\n  }\n\n  dekhao() {\n    return `${this.naam}: ${this.#dam} টাকা`;\n  }\n}\n\nconst shirt = new Pondo(\"শার্ট\", 850);\nconsole.log(shirt.dekhao()); // → শার্ট: 850 টাকা\nconsole.log(shirt.dam); // → undefined\nshirt.#dam = -500;\n// → SyntaxError: Private field '#dam' must be declared in an enclosing class",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "#dam শুধু class এর ভেতর থেকে ছোঁয়া যায়। বাইরে থেকে পড়ার বা লেখার চেষ্টা করলে SyntaxError, মানে কোড চালানোর আগেই engine আটকে দেয়। অধ্যায় ১৪ এর closure এর চেয়েও কড়া পাহারা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "# নামেরই অংশ। #dam আর dam দুটো সম্পূর্ণ আলাদা খোপ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Private method ও বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "class Order {\n  #hisab() {\n    return \"ভেতরের হিসাব\" ;\n  }\n\n  nisshit() {\n    return this.#hisab(); //  ভেতর থেকে ডাকা যায়\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২২-৪-পাহারাদার-দরজা-getter-আর-setter",
+      "level": 2,
+      "text": "২২.৪ পাহারাদার দরজা: getter আর setter"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু দাম লুকিয়ে ফেললে তো দেখাও যায় না, বদলানোও যায় না। আমরা চাই: দেখা যাবে, বদলানোও যাবে, কিন্তু শুধু বৈধ মান দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর জন্য getter ( get ) আর setter ( set ):"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  #dam;\n\n  constructor(naam, dam) {\n    this.naam = naam;\n    this.dam = dam; // এটা setter  কে ডাকবে!\n  }\n\n  get dam() {\n    return this.#dam;\n  }\n\n  set dam(notun) {\n    if (typeof notun !== \"number\" || notun <= 0) {\n      throw new Error(`ভুল দাম: ${notun}`);\n    }\n    this.#dam = notun;\n  }\n}\n\nconst shirt = new Pondo(\"শার্ট\", 850);\n\nconsole.log(shirt.dam); // → 850 (getter চলল)\nshirt.dam = 900; // setter চলল,  বৈধ\nconsole.log(shirt.dam); // → 900\n\ntry {\n  shirt.dam = -500; // setter চলল, আটকে দিল\n} catch (error) {\n  console.log(error.message); // → ভুল দাম: -500\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাইরে থেকে দেখতে একদম সাধারণ খোপের মতো, shirt.dam পড়া আর shirt.dam = 900 লেখা। কিন্তু আসলে প্রতিবার একটা function চলছে। পড়লে getter, লিখলে setter। Setter এ তুমি পাহারাদার বসাতে পারো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর constructor এর this.dam = dam ও setter দিয়ে যায়, তাই new Pondo(\"ভুল\", -10) দিয়েও ঋণাত্মক দামের পণ্য বানানো যাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Getter দিয়ে হিসাব করা মানও দেখানো যায়, যেন সেটা একটা সাধারণ খোপ:"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  // ...\n  get vatSoho() {\n    return Math.round(this.#dam * 1.05);\n  }\n}\n\nconsole.log(shirt.vatSoho); // → 945 (বন্ধনী ছাড়া!)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২২-৫-কারখানার-নিজের-জিনিস-static",
+      "level": 2,
+      "text": "২২.৫ কারখানার নিজের জিনিস: static"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু জিনিস কোনো র্নিদিষ্ট পণ্যের না, পুরো কারখানার। যেমন \"এ পর্যন্ত মোট কয়টা পণ্য বানানো হয়েছে\", বা \"JSON থেকে পণ্য বানানোর একটা সহজ উপায়\"। এগুলোর জন্য static :"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  static mot = 0;\n\n  constructor(naam, dam) {\n    this.naam = naam;\n    this.dam = dam;\n    Pondo.mot++;\n  }\n\n  static fromJSON(json) {\n    const data = JSON.parse(json);\n    return new Pondo(data.naam, data.dam);\n  }\n}\n\nnew Pondo(\"শার্ট\", 850);\nconst tupi = Pondo.fromJSON('{\"naam\":\"টুপি\",\"dam\":250}');\n\nconsole.log(Pondo.mot); // → 2\nconsole.log(tupi.mot); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "static জিনিস থাকে class এর গায়ে ( Pondo.mot , Pondo.fromJSON ), কোনো instance এর গায়ে না। Math.round , Array.isArray , Object.keys , JSON.parse , এগুলো সব static method ছিল, খেয়াল করেছ? তুমি কখনো new Math() বানাওনি, সরাসরি Math.round ডেকেছ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২২-৬-বংশ-বাড়ানো-extends-আর-super",
+      "level": 2,
+      "text": "২২.৬ বংশ বাড়ানো: extends আর super"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার ডিজিটাল পণ্য। একটা ebook ও পণ্য, তার নাম আছে, দাম আছে, dekhao আছে। কিন্তু বাড়তি আছে file এর আকার, আর stock এর হিসাব অর্থহীন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব কিছু নতুন করে লেখার বদলে, Pondo থেকে উত্তরাধিকার নাও:"
+    },
+    {
+      "type": "code",
+      "code": "class DigitalPondo extends Pondo {\n  constructor(naam, dam, fileSize) {\n    super(naam, dam); // বাবার constructor ডাকো\n    this.fileSize = fileSize; // তারপর নিজের জিনিস\n  }\n\n  dekhao() {\n    return `${super.dekhao()} (ডাউনলোড, ${this.fileSize} MB)`;\n  }\n}\n\nconst ebook = new DigitalPondo(\"জাদুর শহর\", 99, 12);\n\nconsole.log(ebook.dekhao());\n// → জাদুর শহর: 99 টাকা (ডাউনলোড, 12 MB)\nconsole.log(ebook.vatSoho); // → 104 (বাবার কাছ থেকে পাওয়া)\nconsole.log(ebook instanceof DigitalPondo); // → true\nconsole.log(ebook instanceof Pondo); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কী কী ঘটল:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "extends Pondo : DigitalPondo.prototype এর পূর্বপুরুষ হলো Pondo.prototype । আগের অধ্যায়ের"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বংশতালিকা, এক লাইনে। তাই vatSoho এর মতো বাবার সব কিছু পাওয়া যায়।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "super(naam, dam) : constructor এর ভেতরে বাবার constructor ডাকা। বাবা নিজের কাজ করবে (নাম আর দাম"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বসাবে, দাম যাচাই করবে, গণনা বাড়াবে), ছেলেকে সেটা আবার লিখতে হবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "dekhao() আবার লেখা: ছেলের নিজের dekhao বাবারটাকে ঢেকে দিল (override), অধ্যায় ২১ এর shadowing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর মতো।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "super.dekhao() : ঢেকে দিলেও বাবার সংস্করণ ডাকা যায়। তারপর তার সাথে বাড়তি কথা যোগ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বংশতালিকা:"
+    },
+    {
+      "type": "code",
+      "code": "ebook → DigitalPondo.prototype → Pondo.prototype → Object.prototype → null",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "ছেলে class এর constructor এ super() ডাকার আগে this ছোঁয়া যায় না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " js class Vul extends Pondo { constructor(naam, dam) { this.x = 1; // ❌ super(naam,",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "dam); } } new Vul(\"ক\", 1); // → ReferenceError: Must call super constructor in"
+    },
+    {
+      "type": "code",
+      "code": " derived class // before accessing 'this' or returning from derived constructor",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ ছেলে class এ object টা আসলে বানায় বাবার constructor। super() ডাকার আগে কোনো object ই নেই যাকে this বলা যায়। প্রথম লাইনেই super(...) লেখার অভ্যাস করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-নিজের-error-এর-জাত",
+      "level": 3,
+      "text": "নিজের error এর জাত"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১ তে প্রতিশ্রুতি দিয়েছিলাম, class শিখে নিজের error বানাতে পারবে। Error নিজেও একটা class:"
+    },
+    {
+      "type": "code",
+      "code": "class PaymentError extends Error {\n  constructor(message, taka) {\n    super(message);\n    this.name = \"PaymentError\";\n    this.taka = taka;\n  }\n}\n\ntry {\n  throw new PaymentError(\"bKash  লেনদেন ব্যর্থ\" , 960);\n} catch (error) {\n  if (error instanceof PaymentError) {\n    console.log(`💳 ${error.message}, ${error.taka} টাকা কাটা হয়নি`);\n  } else {\n    throw error; // অন্য error হলে আবার ছুঁড়ে দাও\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন catch এর ভেতরে instanceof দিয়ে আলাদা আলাদা error আলাদাভাবে সামলানো যায়। payment এর error এ কাস্টমারকে আবার চেষ্টা করতে বলো, stock এর error এ অন্য পণ্য দেখাও, আর অচেনা error হলে আবার ছুঁড়ে দাও যেন লুকিয়ে না থাকে (অধ্যায় ১১ এর খালি catch এর ফাঁদ মনে আছে?)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-উত্তরাধিকার-নাকি-জোড়া-লাগানো",
+      "level": 3,
+      "text": "উত্তরাধিকার নাকি জোড়া লাগানো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "extends শক্তিশালী, কিন্তু সহজেই অপব্যবহার হয়। Pondo থেকে DigitalPondo , তার থেকে Ebook , তার থেকে BanglaEbook , তার থেকে... পাঁচ স্তরের বংশ হলে বাবার একটা ছোট বদল পুরো বংশে অপ্রত্যাশিত প্রভাব ফেলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ নিয়ম: \"X হলো এক ধরনের Y\" সত্যি হলে extends (ebook হলো এক ধরনের পণ্য)। \"X এর একটা Y আছে\" হলে সেটা একটা খোপে রাখো (একটা অর্ডারের একটা ঠিকানা আছে, তাই Order extends Thikana না, বরং this.thikana = new Thikana(...) )। বংশ এক-দুই স্তরে রাখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২২-৭-class-এ-আবার-সেই-this-এর-ফাঁদ",
+      "level": 2,
+      "text": "২২.৭ class এ আবার সেই this এর ফাঁদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২০ এর সমস্যা class এ ও আছে:"
+    },
+    {
+      "type": "code",
+      "code": "class Button {\n  count = 0;\n  click() {\n    this.count++;\n    return this.count;\n  }\n}\n\nconst b = new Button();\nconst f = b.click;\nf(); // → TypeError: Cannot read properties of undefined (reading 'count')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Method কে আলাদা করে ডাকলে this হারায়। অধ্যায় ২০ এর সমাধানগুলো কাজ করে, আর class এ একটা বাড়তি কৌশল আছে, arrow function কে class field বানানো :"
+    },
+    {
+      "type": "code",
+      "code": "class Button {\n  count = 0;\n  click = () => {\n    this.count++;\n    return this.count;\n  };\n}\n\nconst b = new Button();\nconst f = b.click;\nconsole.log(f()); // → 1 ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Class field তৈরি হয় প্রতিটা instance বানানোর সময়, constructor এর ভেতরের মতো। সেই মুহূর্তে বাইরের this হলো নতুন instance টাই। আর arrow সেটা চিরদিনের জন্য মনে রাখে (অধ্যায় ২০ এর নিয়ম)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দাম কী? এই arrow function টা প্রতিটা instance এ আলাদা কপি, prototype এ ভাগাভাগি না (অধ্যায় ২১ এর সুবিধা হারাল)। ১০টা button এ কিছু যায় আসে না, ১০ লাখ object এ যায় আসে। তাই শুধু যে method callback হিসেবে যাবে, সেটাকেই এভাবে লেখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-json-আর-private-field",
+      "level": 3,
+      "text": "JSON আর private field"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট কিন্তু ভোগানো ব্যাপার:"
+    },
+    {
+      "type": "code",
+      "code": "const shirt = new Pondo(\"শার্ট\", 850); // #dam private\nconsole.log(JSON.stringify(shirt)); // → {\"stock\":0,\"naam\":\"শার্ট\"}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দাম নেই! JSON.stringify শুধু সাধারণ খোপ দেখে, private field দেখতে পায় না। সমাধান হলো class এ একটা toJSON method রাখা। JSON.stringify কোনো object এ toJSON পেলে সেটার ফলাফলকেই JSON বানায়:"
+    },
+    {
+      "type": "code",
+      "code": "class Pondo {\n  // ...\n  toJSON() {\n    return { naam: this.naam, dam: this.#dam };\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এ প্রতিটা component, প্রতিটা service একটা TypeScript class:"
+    },
+    {
+      "type": "code",
+      "code": " ѵѵts @Component({ selector: \"app-cart\", template:",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোট: {{ mot }} টাকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "`, }) export class CartComponent { items: Pondo[] = [];"
+    },
+    {
+      "type": "paragraph",
+      "text": "get mot() { return this.items.reduce((j, p) => j + p.dam, 0); } } ```"
+    },
+    {
+      "type": "paragraph",
+      "text": "Class field ( items ), getter ( mot ), আর this , এই অধ্যায়ের সব কিছু। উপরের @Component(...) কে বলে decorator, TypeScript এর একটা বিশেষ বৈশিষ্ট্য যা class কে Angular এর কাছে পরিচয় করিয়ে দেয়। TypeScript এ private শব্দ দিয়েও খোপ লুকানো যায়, তবে সেটা শুধু লেখার সময়ের পাহারা, আর JavaScript এর # চলার সময়েরও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ ২০১৯ এর আগে component ছিল class, extends React.Component । এখন প্রায় সবাই function component লেখে, আর নতুন React কোডে class প্রায় দেখাই যায় না। তবু পুরনো প্রজেক্টে দেখবে, আর React এর Error Boundary (অধ্যায় ১১ এর জানালা) এখনো শুধু class দিয়েই বানানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর দৈনন্দিন কাজে class লাগে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "new ছাড়া class ডাকা। এবার অন্তত পরিষ্কার error দেয়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Method এর মাঝে কমা দেওয়া। Object literal এ কমা লাগে, class এ লাগে না। dekhao() {}, vatSoho() {} দিলে SyntaxError।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Constructor এ super() এর আগে this ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Getter কে বন্ধনী দিয়ে ডাকা। shirt.vatSoho লেখো, shirt.vatSoho() না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Getter আর একই নামের সাধারণ খোপ। get dam() এর ভেতরে return this.dam লিখলে getter নিজেকেই বারবার ডাকে, Maximum call stack size exceeded । ভেতরের মান অন্য নামে রাখো ( #dam )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Method কে callback হিসেবে পাঠানো। Arrow field বা bind ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "7.Private field সহ object এর JSON এ সব আসবে ভাবা। toJSON লেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.অনেক স্তরের উত্তরাধিকার। এক-দুই স্তর যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Class হলো object বানানোর নকশা। ভেতরে সেই পুরনো prototype, কিন্তু সব এক জায়গায়, পরিষ্কার।",
+        "constructor new এর সময় চলে। Method গু লো নিজে থেকে prototype এ বসে।",
+        "Class new ছাড়া ডাকা যায় না, নিজে থেকে strict mode, আর TDZ মানে।",
+        "Class field দিয়ে শুরুর মান। # দিয়ে private field আর method, শুধু ভেতর থেকে ছোঁয়া যায়।",
+        "Getter আর setter দেখতে সাধারণ খোপ, কিন্তু আসলে function। Setter এ যাচাই বসানো যায়।",
+        "static জিনিস থাকে class এর গায়ে, instance এ না।",
+        "extends দিয়ে উত্তরাধিকার, super() দিয়ে বাবার constructor, super.method() দিয়ে বাবার method।",
+        "Error কে extend করে নিজের error এর জাত বানানো যায়।",
+        "Callback হিসেবে যাবে এমন method arrow class field হিসেবে লেখা যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা Customer class বানাও: নাম আর phone। একটা method porichoy() , আর একটা getter"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "maskPhone , যা 017****1111 আকারে দেখায় (অধ্যায় ৭ এর কৌশল)। Phone number টা private রাখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Pondo class এ একটা setter যোগ করো stock এর জন্য, যা ঋণাত্মক stock আটকায়। আর দুটো method:"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "bikri(poriman) , যা stock কমায় (যথেষ্ট stock না থাকলে error), আর stockBarao(poriman) ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা static method Pondo.sobcheyeDami(...pondogulo) লেখো, যা যত পণ্য দেওয়া হবে তার মধ্যে সবচেয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দামিটা ফেরত দেয়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "StockError নামে একটা নিজস্ব error বানাও, যার ভেতরে থাকবে পণ্যের নাম আর কতটা stock বাকি। অনুশীলন ২"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর bikri তে সাধারণ Error এর বদলে এটা ছুঁড়ে দাও, আর catch এ instanceof দিয়ে ধরে আলাদা বার্তা দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোডে তিনটা ভুল আছে, খুঁজে বের করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "class Order {\n  #items = [];\n\n  constructor(customer) {\n    this.customer = customer;\n  },\n  get mot() {\n    return this.#items.reduce((j, p) => j + p.dam, 0);\n  }\n\n  jog(pondo) {\n    #items.push(pondo);\n  }\n}\n\nconst o = Order(\"রহিম\");\nconsole.log(o.mot());",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পর্বের সব কিছু মিলিয়ে তোমার দোকানের cart টা পুরোপুরি class দিয়ে বানাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. Cart class"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পণ্যগুলো থাকবে একটা private Map এ (অধ্যায় ১৯), যেখানে key হলো পণ্যের নাম আর value হলো { pondo,"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " poriman }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "jog(pondo, poriman = 1) : পণ্য যোগ করো। আগে থেকে থাকলে শুধু পরিমাণ বাড়াও।",
+        "komao(naam, poriman = 1) : পরিমাণ কমাও। শূন্যে নামলে cart থেকে সরিয়ে দাও।",
+        "get mot() : মোট দাম",
+        "get shonkha() : মোট কয়টা জিনিস (পরিমাণ সহ)",
+        "toJSON() : cart কে এমন আকারে দাও যেন JSON.stringify দিয়ে পাঠানো যায়",
+        "static fromJSON(json) : JSON লেখা থেকে আবার Cart বানাও"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যে জিনিস বাইরে থেকে বদলানো উচিত না, সেটা বাইরে থেকে বদলানো যাবে না। কোন ভুল অবস্থায় (ঋণাত্মক পরিমাণ, cart এ নেই এমন পণ্য কমানো) কোন error ছুঁড়বে, নিজে ঠিক করো, আর নিজস্ব error class বানাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. WholesaleCart extends Cart"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাইকারি কাস্টমারের জন্য একটা বিশেষ cart:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "১০টার বেশি একই পণ্য নিলে সেই পণ্যের দামে ১৫% ছাড়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•মাট ৫০০০ টাকার কম হলে অর্ডার দেওয়া যাবে না: একটা orderKoro() method, যা এই শর্তে error দেয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "mot getter টা override করতে হবে। কিন্তু বাবার #items Map তো private, ছেলে class সেটা দেখতে পায় না! (পরীক্ষা করে দেখো।) তাহলে ছেলে কীভাবে প্রতিটা পণ্যের পরিমাণ জানবে? বাবার class এ কী যোগ করলে ছেলে তথ্যটা পড়তে পারবে, কিন্তু বদলাতে পারবে না? এই নকশার সিদ্ধান্তটাই এই ধাঁধার আসল অংশ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে পরীক্ষা করো: একটা WholesaleCart বানাও, পণ্য যোগ করো, JSON.stringify করো, Cart.fromJSON দিয়ে আবার বানাও। আবার বানানো cart টা কি WholesaleCart নাকি সাধারণ Cart ? কেন? এটা ঠিক করতে চাইলে কী করতে হবে?"
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৭",
+  "title": "তাকের জাদু",
+  "pageStart": 169,
+  "pageEnd": 179,
+  "codeCount": 30,
+  "partTitle": "শহরের গুদাম",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানের পণ্যের তালিকা এখন একটা array। প্রতিটা পণ্য একটা ছোট object, যার ভেতরে নাম, দাম আর স্টক (object পুরোপুরি পরের অধ্যায়ে, এখন শুধু জানো p.naam দিয়ে একটা পণ্যের নাম পাওয়া যায়):"
+    },
+    {
+      "type": "code",
+      "code": "const products = [\n  { naam: \"শার্ট\", dam: 850, stock: 12 },\n  { naam: \"টুপি\", dam: 250, stock: 0 },\n  { naam: \"জিন্স\", dam: 1450, stock: 5 },\n  { naam: \"মোজা\" , dam: 120, stock: 40 },\n];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দোকানের মালিক পাঁচটা জিনিস চাইলেন:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.সব পণ্যের VAT সহ দামের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.৫০০ টাকার কম দামের পণ্যগুলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.সব পণ্যের মোট দাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.\"জিন্স\" নামের পণ্যটা"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.দাম অনুযায়ী সাজানো তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটার জন্য loop লিখতে হবে। প্রথমটা:"
+    },
+    {
+      "type": "code",
+      "code": "const vatSoho = [];\nfor (const p of products) {\n  vatSoho.push(Math.round(p.dam * 1.05));\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টা:"
+    },
+    {
+      "type": "code",
+      "code": "const sosta = [];\nfor (const p of products) {\n  if (p.dam < 500) {\n    sosta.push(p);\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখো একই কাঠামো বারবার: একটা খালি array বানাও, loop চালাও, কিছু একটা করো, push করো। অধ্যায় ১৫ তে শিখেছিলে, যখন কাঠামো একই আর শুধু \"কী কাজ\" বদলায়, তখন সেই কাজটা callback হিসেবে পাঠাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর array এ ঠিক এমন কয়েক ডজন তৈরি higher-order function আছে। এগুলো শিখলে দেখবে, array এর সাথে কাজের সময় loop লেখার দরকারই প্রায় পড়ে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭-১-প্রতিটায়-কিছু-করো-foreach",
+      "level": 2,
+      "text": "১৭.১ প্রতিটায় কিছু করো: forEach"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে সহজ:"
+    },
+    {
+      "type": "code",
+      "code": "products.forEach(p => {\n  console.log(`${p.naam}: ${p.dam} টাকা`);\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "forEach প্রতিটা element এর জন্য তোমার function ডাকে। এটা আসলে অধ্যায় ১৫ এর barbar বা prottekOkkhore এর মতোই, শুধু তৈরি করা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Callback আসলে তিনটা জিনিস পায়: element, তার index, আর পুরো array। দরকার হলে নাও:"
+    },
+    {
+      "type": "code",
+      "code": "products.forEach((p, i) => {\n  console.log(`${i + 1}. ${p.naam}`);\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "forEach কিছু ফেরত দেয় না ( undefined )। শুধু প্রতিটায় কিছু করার জন্য, যেমন দেখানো। আর এর মাঝে break দিয়ে থামা যায় না। থামার দরকার হলে for...of ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৭-২-রূপান্তর-map",
+      "level": 2,
+      "text": "১৭.২ রূপান্তর: map"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা element কে কিছু একটায় রূপান্তর করে একটা নতুন array বানাতে map :"
+    },
+    {
+      "type": "code",
+      "code": "const vatSoho = products.map(p => Math.round(p.dam * 1.05));\nconsole.log(vatSoho); // → [ 893, 263, 1523, 126 ]\n\nconst namgulo = products.map(p => p.naam);\nconsole.log(namgulo); // → [ 'শার্ট', 'টুপি', 'জিন্স', 'মোজা' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর চার লাইনের loop এক লাইনে। map প্রতিটা element এর জন্য callback ডাকে, আর callback যা ফেরত দেয় সেটা নতুন array তে বসায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা কারখানার conveyor belt ভাবো। একপাশে কাঁচা আম ঢুকছে, মেশিন প্রতিটাকে জুস বানাচ্ছে, অন্যপাশে জুসের বোতল বের হচ্ছে। সংখ্যা একই, চারটা ঢুকলে চারটা বের হয়, শুধু চেহারা বদলেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো গু রুত্বপূর্ণ ব্যাপার:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.মূল array অক্ষত। products এর কিছুই বদলায়নি। map সবসময় নতুন array দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Callback কে return করতেই হবে। অধ্যায় ১২ এর arrow ফাঁদ মনে আছে?"
+    },
+    {
+      "type": "code",
+      "code": "const vul = products.map(p => { p.naam });\nconsole.log(vul); // → [ undefined, undefined, undefined, undefined ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ } দিলে return লাগবে। ছোট কাজে { } বাদ দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭-৩-বাছাই-filter",
+      "level": 2,
+      "text": "১৭.৩ বাছাই: filter"
+    },
+    {
+      "type": "paragraph",
+      "text": "শর্ত মেনে কিছু element বেছে নিতে filter :"
+    },
+    {
+      "type": "code",
+      "code": "const sosta = products.filter(p => p.dam < 500);\nconsole.log(sosta.map(p => p.naam)); // → [ 'টুপি', 'মোজা' ]\n\nconst stockeAche = products.filter(p => p.stock > 0);\nconsole.log(stockeAche.length); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Callback true (বা truthy) ফেরত দিলে element টা নতুন array তে যায়, false দিলে বাদ। চালুনির মতো: যা শর্ত পার হয় তা থাকে, বাকিটা পড়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "map সবসময় সমান সংখ্যক জিনিস দেয়। filter দিতে পারে কম, সমান, বা একটাও না (খালি array)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-জোড়া-লাগানো",
+      "level": 3,
+      "text": "জোড়া লাগানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "filter আর map দুটোই নতুন array দেয়, তাই অধ্যায় ৭ এর মতো শিকল বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const sostaNamgulo = products\n  .filter(p => p.dam < 500)\n  .map(p => p.naam);\n\nconsole.log(sostaNamgulo); // → [ 'টুপি', 'মোজা' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপর থেকে নিচে পড়ো, যেন একটা বাক্য: \"products থেকে, ৫০০ এর কম দামেরগুলো বাছো, তারপর তাদের নাম নাও।\" এই পড়ার সহজতাই এই ধারার সবচেয়ে বড় শক্তি। প্রতিটা ধাপ আলাদা লাইনে লিখলে আরো পরিষ্কার হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৭-৪-সব-মিলিয়ে-একটা-reduce",
+      "level": 2,
+      "text": "১৭.৪ সব মিলিয়ে একটা: reduce"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের সবচেয়ে শক্তিশালী, আর প্রথমবার সবচেয়ে বিভ্রান্তিকর মন্ত্র। মোট দাম:"
+    },
+    {
+      "type": "code",
+      "code": "const mot = products.reduce((jomano, p) => jomano + p.dam, 0);\nconsole.log(mot); // → 2670",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "reduce একটা পুরো array কে একটা মাত্র মানে নামিয়ে আনে। দুটো জিনিস লাগে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.একটা callback, যা দুটো জিনিস পায়: এখন পর্যন্ত জমানো মান, আর বর্তমান element। ফেরত দেয় নতুন জমানো মান।শু"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.রুর জমানো মান (এখানে 0 )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপে ধাপে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "চক্কর jomano p.dam ফেরত দিল"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরু 0"
+    },
+    {
+      "type": "paragraph",
+      "text": "১ (শার্ট) 0 850 850"
+    },
+    {
+      "type": "paragraph",
+      "text": "২ (টুপি) 850 250 1100"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩ (জিন্স) 1100 1450 2550"
+    },
+    {
+      "type": "paragraph",
+      "text": "৪ (মোজা) 2550 120 2670"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতি চক্করে যা ফেরত দেওয়া হয়, সেটা পরের চক্করের jomano । শেষ চক্করের ফেরত দেওয়া মানটাই reduce এর ফলাফল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা মাটির ব্যাংকে পয়সা জমানোর মতো। শুরুতে খালি (০)। প্রতিদিন একটা কয়েন ফেলো, ব্যাংকের ভেতরের মোট বাড়ে। মাসের শেষে ভেঙে দেখো কত হলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা আসলে অধ্যায় ১০ এর এই কোডটাই:"
+    },
+    {
+      "type": "code",
+      "code": "let jomano = 0;\nfor (const p of products) {\n  jomano = jomano + p.dam;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-শুরুর-মান-ভুলো-না",
+      "level": 3,
+      "text": "শুরুর মান ভুলো না"
+    },
+    {
+      "type": "code",
+      "code": "[].reduce((a, b) => a + b);\n// → TypeError: Reduce of empty array with no initial value",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর মান না দিলে reduce প্রথম element কে শুরুর মান ধরে নেয়। কিন্তু array খালি হলে প্রথম element ই নেই, তাই error। আর খালি cart তো হতেই পারে। সবসময় শুরুর মান দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-শুধু-যোগ-না",
+      "level": 3,
+      "text": "শুধু যোগ না"
+    },
+    {
+      "type": "paragraph",
+      "text": "reduce দিয়ে যেকোনো কিছু জমানো যায়, সংখ্যা ছাড়াও। স্টকে আছে আর নেই এমন পণ্য গোনা, একটা object এ:"
+    },
+    {
+      "type": "code",
+      "code": "const hisab = products.reduce(\n  (jomano, p) => {\n    if (p.stock > 0) {\n      jomano.ache++;\n    } else {\n      jomano.nei++;\n    }\n    return jomano;\n  },\n  { ache: 0, nei: 0 }\n);\n\nconsole.log(hisab); // → { ache: 3, nei: 1 }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর মান একটা object, আর প্রতি চক্করে তার ভেতরের সংখ্যা বাড়ানো হচ্ছে। return jomano ভুলবে না, নইলে পরের চক্করে jomano হবে undefined ।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "reduce যেকোনো কিছু করতে পারে, তাই অনেকে সব কিছুতে reduce ব্যবহার করে কোড",
+        "দুর্বোধ্য বানিয়ে ফেলে। নিয়ম: যদি map বা filter দিয়ে কাজ হয়, সেগুলো ব্যবহার করো। reduce রাখো যখন",
+        "সত্যিই পুরো array কে একটা মানে নামাতে হবে। আর reduce এর callback খুব জটিল হয়ে গেলে, একটা সাধারণ",
+        "for...of loop প্রায়ই পড়তে সহজ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৭-৫-খোঁজাখুঁজি",
+      "level": 2,
+      "text": "১৭.৫ খোঁজাখুঁজি"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-একটা-খোঁজো-find",
+      "level": 3,
+      "text": "একটা খোঁজো: find"
+    },
+    {
+      "type": "code",
+      "code": "const jins = products.find(p => p.naam === \"জিন্স\");\nconsole.log(jins); // → { naam: 'জিন্স', dam: 1450, stock: 5 }\n\nconst ghori = products.find(p => p.naam === \"ঘড়ি\");\nconsole.log(ghori); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "filter সব মিলে যাওয়া জিনিসের array দেয়। find শুধু প্রথম মিলে যাওয়াটা দেয়, সরাসরি (array এর ভেতরে না), আর পাওয়ামাত্র খোঁজা থামায়। কিছু না পেলে undefined ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই find এর ফলাফল ব্যবহারের আগে দেখে নাও পাওয়া গেছে কিনা, নইলে অধ্যায় ১১ এর পরিচিত error:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(ghori.dam); // → TypeError: Cannot read properties of undefined\nconsole.log(ghori?.dam); // → undefined (অধ্যায় ৯ এর ?.)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-কোথায়-আছে-findindex",
+      "level": 3,
+      "text": "কোথায় আছে: findIndex"
+    },
+    {
+      "type": "code",
+      "code": "console.log(products.findIndex(p => p.naam === \"টুপি\")); // → 1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "না পেলে -1 , indexOf এর মতো। indexOf শুধু হু বহু মান খুঁজতে পারে, findIndex যেকোনো শর্তে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-কেউ-কি-আছে-সবাই-কি",
+      "level": 3,
+      "text": "কেউ কি আছে? সবাই কি?"
+    },
+    {
+      "type": "code",
+      "code": "// অন্তত একটা স্টক শেষ?\nconsole.log(products.some(p => p.stock === 0)); // → true\n\n// সবগুলোর দাম ১০০ এর বেশি?\nconsole.log(products.every(p => p.dam > 100)); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "some একটা সত্য পেলেই true , every একটা মিথ্যা পেলেই false । অধ্যায় ৯ এর || আর && এর মতো, পুরো array জুড়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-১৭-৬-সাজানো-sort",
+      "level": 2,
+      "text": "১৭.৬ সাজানো: sort"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে JavaScript এর একটা কুখ্যাত ফাঁদ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([10, 9, 1, 100].sort()); // → [ 1, 10, 100, 9 ] 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যা সাজাতে বললাম, এল এলোমেলো! কারণ sort কিছু না বললে সবকিছুকে string বানিয়ে অভিধানের ক্রমে সাজায়। আর অধ্যায় ৬ এ দেখেছিলে, string হিসেবে \"9\" আসে \"100\" এর পরে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যা সাজাতে একটা তুলনার function দিতে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([10, 9, 1, 100].sort((a, b) => a - b)); // → [ 1, 9, 10, 100 ]\nconsole.log([10, 9, 1, 100].sort((a, b) => b - a)); // → [ 100, 10, 9, 1 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুলনার function দুটো element ( a আর b ) পায়, আর বলে দেয় কে আগে যাবে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঋণাত্মক সংখ্যা ফেরত দিলে: a আগে",
+        "ধনাত্মক দিলে: b আগে",
+        "০ দিলে: ক্রম যেমন ছিল"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "a - b মানে ছোট থেকে বড়, b - a মানে বড় থেকে ছোট। মুখস্থ করে ফেলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পণ্য দাম অনুযায়ী সাজাতে:"
+    },
+    {
+      "type": "code",
+      "code": "products.sort((a, b) => a.dam - b.dam);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাংলা লেখা সাজাতে অধ্যায় ৭ এর localeCompare :"
+    },
+    {
+      "type": "code",
+      "code": "const shohor = [\"ঢাকা\", \"খুলনা\", \"বরিশাল\", \"চট্টগ্রাম\"];\nshohor.sort((a, b) => a.localeCompare(b, \"bn\"));\nconsole.log(shohor); // → [ 'খুলনা', 'চট্টগ্রাম', 'ঢাকা', 'বরিশাল' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-sort-মূল-array-বদলে-দেয়",
+      "level": 3,
+      "text": "⚠ sort মূল array বদলে দেয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "map আর filter এর বিপরীতে, sort নতুন array বানায় না, মূল array টাই এলোমেলো করে সাজায়:"
+    },
+    {
+      "type": "code",
+      "code": "const mul = [3, 1, 2];\nmul.sort();\nconsole.log(mul); // → [ 1, 2, 3 ] (মূলটাই বদলে গেছে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল তালিকা অক্ষত রাখতে চাইলে নতুন মন্ত্র toSorted (২০২৩ সালে যোগ হয়েছে):"
+    },
+    {
+      "type": "code",
+      "code": "const mul = [3, 1, 2];\nconst sajano = mul.toSorted((a, b) => a - b);\n\nconsole.log(mul); // → [ 3, 1, 2 ] ✅ অক্ষত\nconsole.log(sajano); // → [ 1, 2, 3 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই ধারায় reverse (মূল বদলায়) আর toReversed (নতুন দেয়)। পুরনো browser এ toSorted না থাকলে [...mul].sort(...) লেখো: আগে কপি, তারপর কপিটা সাজাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-১৭-৭-চেপ্টা-করা-flat-ও-flatmap",
+      "level": 2,
+      "text": "১৭.৭ চেপ্টা করা: flat ও flatMap"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array এর ভেতরে array থাকলে সব এক স্তরে আনতে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([[1, 2], [3, 4]].flat()); // → [ 1, 2, 3, 4 ]\nconsole.log([[1, 2], [3, [4]]].flat(Infinity)); // → [ 1, 2, 3, 4 ] (সব স্তর)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "flatMap হলো আগে map , তারপর এক স্তর flat । প্রতিটা element থেকে কয়েকটা জিনিস বের করতে কাজের:"
+    },
+    {
+      "type": "code",
+      "code": "const orderGulo = [\"শার্ট টুপি\", \"জিন্স\"];\nconsole.log(orderGulo.flatMap(o => o.split(\" \")));\n// → [ 'শার্ট', 'টুপি', 'জিন্স' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-১৭-৮-map-আর-parseint-এর-বিখ্যাত-ফাঁদ",
+      "level": 2,
+      "text": "১৭.৮ ⚠ map আর parseInt এর বিখ্যাত ফাঁদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা string এর array কে সংখ্যায় রূপান্তর করতে গিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log([\"1\", \"2\", \"3\"].map(parseInt)); // → [ 1, NaN, NaN ] 😵",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন? ১৭.১ এ বলেছিলাম, callback তিনটা জিনিস পায়: element, index, আর পুরো array। map আসলে ডাকছে parseInt(\"1\", 0) , parseInt(\"2\", 1) , parseInt(\"3\", 2) । আর parseInt এর দ্বিতীয় parameter আছে, যা বলে কোন সংখ্যা পদ্ধতিতে পড়বে (১০ ভিত্তিক, ২ ভিত্তিক, ইত্যাদি)। index টা সেখানে ঢুকে গোলমাল করে দিয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: যা পাঠাচ্ছ ঠিক সেটাই পাঠাও।"
+    },
+    {
+      "type": "code",
+      "code": "console.log([\"1\", \"2\", \"3\"].map(Number)); // → [ 1, 2, 3 ]\nconsole.log([\"1\", \"2\", \"3\"].map(s => parseInt(s))); // → [ 1, 2, 3 ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিক্ষা: কোনো তৈরি function সরাসরি callback হিসেবে পাঠানোর আগে ভাবো, সে কয়টা parameter নেয়, আর বাড়তি argument পেলে কী করবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-১৭-৯-কোনটা-কখন",
+      "level": 2,
+      "text": "১৭.৯ কোনটা কখন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "চাই মন্ত্রফেরত দেয় মূল বদলায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটায় কিছু করা forEach undefined না"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা রূপান্তর map নতুন array, সমান সংখ্যা না"
+    },
+    {
+      "type": "paragraph",
+      "text": "শর্তে বাছাই filter নতুন array, কম বা সমান না"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব মিলিয়ে এক মান reduce যেকোনো কিছু না"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম মিলটা find element বা undefined না"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম মিলের index findIndex সংখ্যা বা -1 না"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেউ কি মেলে? some true / false না"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবাই কি মেলে? every true / false না"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাজানো sort একই array হঁ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাজানো, কপিতে toSorted নতুন array না"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ কলামটা মনে রাখো। \"মূল বদলায় না\" এমন মন্ত্রগুলো অধ্যায় ১২ এর pure function এর মতো: নিরাপদ, অনুমেয়, আর React এর বন্ধু।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Framework এ কাজের সময় এই অধ্যায় সবচেয়ে বেশি লাগবে। React এর যেকোনো তালিকা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "```jsx function ProductList({ products, khoj }) { const dekhano = products .filter(p => p.naam.includes(khoj)) .toSorted((a, b) => a.dam - b.dam); const mot = dekhano.reduce((j, p) => j + p.dam, 0);"
+    },
+    {
+      "type": "paragraph",
+      "text": "return ("
+    },
+    {
+      "type": "paragraph",
+      "text": "{dekhano.map(p => ("
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "{p.naam}: {p.dam} টাকা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "))}"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোট: {mot} টাকা ); } ```"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোঁজার জন্য filter , সাজাতে toSorted , মোটের জন্য reduce , আর তালিকা দেখাতে map । খেয়াল করো, sort না, toSorted , কারণ products হলো props, আর props কখনো বদলানো যায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে এমন হিসাব সাধারণত computed এর ভেতরে থাকে, যা নিজে থেকে আবার হিসাব হয় যখন products বা khoj বদলায়। কিন্তু ভেতরের কোড হু বহু একই filter , map , reduce ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "map এর callback এ return না করা। সব undefined আসে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2.কিছু করার জন্য map , কিছু বানানোর জন্য না। শুধু দেখাতে চাইলে forEach । map এর ফলাফল ফেলে দিলে সেটা ভুল ব্যবহার।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "reduce এ শুরুর মান না দেওয়া। খালি array তে error।",
+        "reduce এর callback এ return ভুলে যাওয়া। পরের চক্করে jomano হয় undefined ।",
+        "find এর ফলাফল না দেখে ব্যবহার। না পেলে undefined ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "6.তুলনার function ছাড়া সংখ্যা sort । String হিসেবে সাজায়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "sort মূল array বদলায়, ভুলে যাওয়া। toSorted বা [...arr].sort() ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "8.তৈরি function সরাসরি callback হিসেবে পাঠানো। .map(parseInt) এর ফাঁদ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "9.সব কিছুতে reduce ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Array এর higher-order method গু লো loop এর বেশিরভাগ কাজ এক লাইনে করে।",
+        "forEach প্রতিটায় কিছু করে। map প্রতিটা রূপান্তর করে নতুন array দেয়। filter শর্তে বেছে নতুন array দেয়।",
+        "reduce পুরো array কে একটা মানে নামায়। সবসময় শুরুর মান দাও।",
+        "find প্রথম মিলটা, findIndex তার index, some আর every হঁ্যা/না দেয়।",
+        "sort কিছু না বললে string হিসেবে সাজায়। সংখ্যায় (a, b) => a - b । মূল বদলায়, toSorted বদলায় না।",
+        "Method গু লো শিকলের মতো জোড়া যায়: .filter().map() ।",
+        "Callback তিনটা জিনিস পায়: element, index, array।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অনুশীলনগুলোর জন্য products array টা ব্যবহার করো, আর কোনো loop লিখবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রতিটা পণ্যের নাম আর দাম মিলিয়ে একটা লেখার array বানাও: [ \"শাট⢟ (৳850)\", \"টুপি (৳250)\", ... ] । তারপর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "join দিয়ে এক লাইনে দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "স্টক আছে এমন পণ্যগুলোর মোট মূল্য বের করো, মানে প্রতিটার dam * stock যোগ করে। (উত্তর: 850×12 + 1450×5"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "+ 120×40 = 22250)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সবচেয়ে দামি পণ্যটা খুঁজে বের করো। দুইভাবে: একবার reduce দিয়ে, একবার toSorted দিয়ে। কোনটা পড়তে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সহজ?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কোনো পণ্যের দাম ১০০০ এর বেশি কিনা, আর সব পণ্যের স্টক আছে কিনা, দুটো প্রশ্নের উত্তর দাও।",
+        "এই কোডটা loop ছাড়া লেখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const fol = [];\nfor (let i = 1; i <= 10; i++) {\n  if (i % 2 === 0) {\n    fol.push(i * i);\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "(ইঙ্গিত: ১ থেকে ১০ এর array বানাতে Array.from({ length: 10 }, (_, i) => i + 1) ব্যবহার করতে পারো। _ মানে \"এই parameter টা লাগবে না\"।)"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. নিজের map , filter , reduce"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের তিনটা মূল মন্ত্র নিজে বানাও, শুধু loop দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function amarMap(arr, kaj) { /* ... */ }\nfunction amarFilter(arr, shorto) { /* ... */ }\nfunction amarReduce(arr, kaj, shuru) { /* ... */ }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শর্ত: - মূল array কখনো বদলাবে না - Callback কে তিনটা জিনিস পাঠাবে: element, index, আর পুরো array (আসলগুলোর মতো) - amarReduce এ shuru না দিলে প্রথম element কে শুরুর মান ধরবে, আর array খালি হলে আসলটার মতোই TypeError throw করবে তোমার তিনটা function দিয়ে এই অধ্যায়ের উদাহরণগুলো চালাও, আর আসলগুলোর সাথে ফলাফল মেলাও। amarMap([\"1\", \"2\", \"3\"], parseInt) কি আসলটার মতোই [1, NaN, NaN] দিচ্ছে? দিলে বুঝবে তুমি ঠিকঠাক বানিয়েছ, আর সেই ফাঁদের রহস্যটাও নিজের হাতে দেখলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. মাসের বিক্রির হিসাব"
+    },
+    {
+      "type": "code",
+      "code": "const bikri = [\n  { din: 1, pondo: \"শার্ট\", poriman: 3, dam: 850 },\n  { din: 1, pondo: \"মোজা\" , poriman: 10, dam: 120 },\n  { din: 2, pondo: \"জিন্স\", poriman: 1, dam: 1450 },\n  { din: 2, pondo: \"শার্ট\", poriman: 2, dam: 850 },\n  { din: 3, pondo: \"টুপি\", poriman: 4, dam: 250 },\n  { din: 3, pondo: \"মোজা\" , poriman: 5, dam: 120 },\n  { din: 3, pondo: \"শার্ট\", poriman: 1, dam: 850 },\n];",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু array method দিয়ে (কোনো for বা while না) বের করো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.মাসের মোট বিক্রি (টাকায়)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে2.কান দিন সবচেয়ে বেশি টাকার বিক্রি হয়েছে, আর কত"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.\"শার্ট\" মোট কয়টা বিক্রি হয়েছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.প্রতিটা পণ্য মোট কয়টা বিক্রি হয়েছে, একটা object এ: { শাট⢟: 6, ⢝মাজা: 15, ... }"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.একটা একক লাইনের রিপোর্ট: \"সবেচেয় ⢝বিশিবি⣅: ⢝মাজা (15 টা)\""
+    },
+    {
+      "type": "paragraph",
+      "text": "৪ নম্বরটা সবচেয়ে কঠিন। reduce এর শুরুর মান হিসেবে একটা খালি object {} নাও। প্রতিটা বিক্রির জন্য, object এ সেই পণ্যের নাম আগে থেকে থাকলে সংখ্যা যোগ করো, না থাকলে নতুন করে বসাও। Object এর ভেতরে একটা বাক্সের নাম দিয়ে পৌঁছাতে jomano[b.pondo] লিখতে হবে (বর্গ বন্ধনী), কেন তা পরের অধ্যায়ে পুরোপুরি বুঝবে।"
+    }
+  ]
+}

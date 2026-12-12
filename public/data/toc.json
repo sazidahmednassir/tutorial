@@ -1,0 +1,576 @@
+{
+  "bookTitle": "জাদুর শহর JS",
+  "subtitle": "JS কঠিন না, শুধু শহরটা চেনা হয়নি।",
+  "author": "Ifte Samul Ohy",
+  "totalChapters": 48,
+  "parts": [
+    {
+      "id": "part-0",
+      "number": "০",
+      "title": "শুরুর কথা",
+      "summary": "লেখকের কথা, বইটা কার জন্য এবং শহরের মানচিত্র",
+      "chapters": [
+        {
+          "id": "intro",
+          "slug": "intro",
+          "partId": "part-0",
+          "label": "ভূমিকা",
+          "title": "শুরুর কথা",
+          "pageStart": 2,
+          "pageEnd": 3,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "শহরের দরজা",
+      "summary": "JS কী, কোথায় চলে, প্রথম program",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "জাদুর শহরে স্বাগতম",
+          "pageStart": 7,
+          "pageEnd": 12,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "প্রথম মন্ত্র",
+          "pageStart": 13,
+          "pageEnd": 21,
+          "codeCount": 24
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "শহরের নিয়মকানুন",
+          "pageStart": 22,
+          "pageEnd": 32,
+          "codeCount": 30
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "জাদুর বাক্স",
+      "summary": "variable, data type, string, number",
+      "chapters": [
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-2",
+          "label": "অধ্যায় ৪",
+          "title": "বাক্সে জিনিস রাখা",
+          "pageStart": 34,
+          "pageEnd": 42,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "বাক্সের রকমফের",
+          "pageStart": 43,
+          "pageEnd": 50,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "চেহারা বদলের জাদু",
+          "pageStart": 51,
+          "pageEnd": 59,
+          "codeCount": 27
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "কথার জাদু",
+          "pageStart": 60,
+          "pageEnd": 68,
+          "codeCount": 32
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "সংখ্যার খেলা",
+          "pageStart": 69,
+          "pageEnd": 78,
+          "codeCount": 38
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "শহরের রাস্তা",
+      "summary": "condition, loop, error",
+      "chapters": [
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-3",
+          "label": "অধ্যায় ৯",
+          "title": "মোড়ে মোড়ে সিদ্ধান্ত",
+          "pageStart": 80,
+          "pageEnd": 91,
+          "codeCount": 32
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-3",
+          "label": "অধ্যায় ১০",
+          "title": "ঘুরে ফিরে আসা",
+          "pageStart": 92,
+          "pageEnd": 101,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "ভুলের ফাঁদ",
+          "pageStart": 102,
+          "pageEnd": 112,
+          "codeCount": 17
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "মন্ত্রের বই",
+      "summary": "function, scope, closure",
+      "chapters": [
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-4",
+          "label": "অধ্যায় ১২",
+          "title": "মন্ত্র বানানো",
+          "pageStart": 114,
+          "pageEnd": 125,
+          "codeCount": 29
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৩",
+          "title": "মন্ত্রের সীমানা",
+          "pageStart": 126,
+          "pageEnd": 135,
+          "codeCount": 19
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৪",
+          "title": "মন্ত্রের স্মৃতি",
+          "pageStart": 136,
+          "pageEnd": 145,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৫",
+          "title": "মন্ত্রের ভেতরে মন্ত্র",
+          "pageStart": 146,
+          "pageEnd": 157,
+          "codeCount": 24
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "শহরের গুদাম",
+      "summary": "array, object, Map, Set, JSON",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৬",
+          "title": "সারি সারি তাক",
+          "pageStart": 159,
+          "pageEnd": 168,
+          "codeCount": 28
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৭",
+          "title": "তাকের জাদু",
+          "pageStart": 169,
+          "pageEnd": 179,
+          "codeCount": 30
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৮",
+          "title": "চাবিওয়ালা সিন্দুক",
+          "pageStart": 180,
+          "pageEnd": 192,
+          "codeCount": 46
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৯",
+          "title": "বিশেষ সিন্দুক",
+          "pageStart": 193,
+          "pageEnd": 203,
+          "codeCount": 27
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "number": "৬",
+      "title": "শহরের নাগরিক",
+      "summary": "this, prototype, class, module",
+      "chapters": [
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-6",
+          "label": "অধ্যায় ২০",
+          "title": "this এর রহস্য",
+          "pageStart": 205,
+          "pageEnd": 213,
+          "codeCount": 17
+        },
+        {
+          "id": "ch-21",
+          "slug": "ch-21",
+          "partId": "part-6",
+          "label": "অধ্যায় ২১",
+          "title": "বংশের গল্প",
+          "pageStart": 214,
+          "pageEnd": 222,
+          "codeCount": 19
+        },
+        {
+          "id": "ch-22",
+          "slug": "ch-22",
+          "partId": "part-6",
+          "label": "অধ্যায় ২২",
+          "title": "কারখানার নকশা",
+          "pageStart": 223,
+          "pageEnd": 234,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-23",
+          "slug": "ch-23",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৩",
+          "title": "শহর ভাগ করা",
+          "pageStart": 235,
+          "pageEnd": 244,
+          "codeCount": 17
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "number": "৭",
+      "title": "শহরের দালানকোঠা",
+      "summary": "DOM, event, browser storage",
+      "chapters": [
+        {
+          "id": "ch-24",
+          "slug": "ch-24",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৪",
+          "title": "দালানের নকশা",
+          "pageStart": 246,
+          "pageEnd": 254,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-25",
+          "slug": "ch-25",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৫",
+          "title": "দালান বদলানো",
+          "pageStart": 255,
+          "pageEnd": 263,
+          "codeCount": 24
+        },
+        {
+          "id": "ch-26",
+          "slug": "ch-26",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৬",
+          "title": "শহরের ঘটনা",
+          "pageStart": 264,
+          "pageEnd": 274,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-27",
+          "slug": "ch-27",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৭",
+          "title": "শহরের স্মৃতিঘর",
+          "pageStart": 275,
+          "pageEnd": 284,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-28",
+          "slug": "ch-28",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৮",
+          "title": "🛠 প্রজেক্ট ১: জাদুর খাতা",
+          "pageStart": 285,
+          "pageEnd": 298,
+          "codeCount": 21
+        }
+      ]
+    },
+    {
+      "id": "part-8",
+      "number": "৮",
+      "title": "ঘড়িঘর ও ডাকঘর",
+      "summary": "event loop, Promise, async/await, AJAX",
+      "chapters": [
+        {
+          "id": "ch-29",
+          "slug": "ch-29",
+          "partId": "part-8",
+          "label": "অধ্যায় ২৯",
+          "title": "ঘড়িঘরের রহস্য",
+          "pageStart": 300,
+          "pageEnd": 307,
+          "codeCount": 9
+        },
+        {
+          "id": "ch-30",
+          "slug": "ch-30",
+          "partId": "part-8",
+          "label": "অধ্যায় ৩০",
+          "title": "ডাকঘরের চিঠি",
+          "pageStart": 308,
+          "pageEnd": 316,
+          "codeCount": 14
+        },
+        {
+          "id": "ch-31",
+          "slug": "ch-31",
+          "partId": "part-8",
+          "label": "অধ্যায় ৩১",
+          "title": "প্রতিশ্রুতির চিঠি",
+          "pageStart": 317,
+          "pageEnd": 326,
+          "codeCount": 25
+        },
+        {
+          "id": "ch-32",
+          "slug": "ch-32",
+          "partId": "part-8",
+          "label": "অধ্যায় ৩২",
+          "title": "অপেক্ষার মন্ত্র",
+          "pageStart": 327,
+          "pageEnd": 335,
+          "codeCount": 17
+        },
+        {
+          "id": "ch-33",
+          "slug": "ch-33",
+          "partId": "part-8",
+          "label": "অধ্যায় ৩৩",
+          "title": "দূর শহরে চিঠি",
+          "pageStart": 336,
+          "pageEnd": 347,
+          "codeCount": 14
+        },
+        {
+          "id": "ch-34",
+          "slug": "ch-34",
+          "partId": "part-8",
+          "label": "অধ্যায় ৩৪",
+          "title": "🛠 প্রজেক্ট ২: আবহাওয়ার জাদু",
+          "pageStart": 348,
+          "pageEnd": 359,
+          "codeCount": 17
+        }
+      ]
+    },
+    {
+      "id": "part-9",
+      "number": "৯",
+      "title": "শহরের গোপন কৌশল",
+      "summary": "আধুনিক feature, গতি, নিরাপত্তা, Node",
+      "chapters": [
+        {
+          "id": "ch-35",
+          "slug": "ch-35",
+          "partId": "part-9",
+          "label": "অধ্যায় ৩৫",
+          "title": "আধুনিক জাদু",
+          "pageStart": 361,
+          "pageEnd": 372,
+          "codeCount": 24
+        },
+        {
+          "id": "ch-36",
+          "slug": "ch-36",
+          "partId": "part-9",
+          "label": "অধ্যায় ৩৬",
+          "title": "শহরের গতি",
+          "pageStart": 373,
+          "pageEnd": 384,
+          "codeCount": 17
+        },
+        {
+          "id": "ch-37",
+          "slug": "ch-37",
+          "partId": "part-9",
+          "label": "অধ্যায় ৩৭",
+          "title": "শহরের পাহারাদার",
+          "pageStart": 385,
+          "pageEnd": 396,
+          "codeCount": 14
+        },
+        {
+          "id": "ch-38",
+          "slug": "ch-38",
+          "partId": "part-9",
+          "label": "অধ্যায় ৩৮",
+          "title": "শহরের বাইরে",
+          "pageStart": 397,
+          "pageEnd": 408,
+          "codeCount": 25
+        },
+        {
+          "id": "ch-39",
+          "slug": "ch-39",
+          "partId": "part-9",
+          "label": "অধ্যায় ৩৯",
+          "title": "🛠 প্রজেক্ট ৩: খরচের হিসাব",
+          "pageStart": 409,
+          "pageEnd": 423,
+          "codeCount": 21
+        }
+      ]
+    },
+    {
+      "id": "part-10",
+      "number": "১০",
+      "title": "পাশের শহরগুলো",
+      "summary": "jQuery, HTMX, Vue, React, Angular",
+      "chapters": [
+        {
+          "id": "ch-40",
+          "slug": "ch-40",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪০",
+          "title": "কেন framework",
+          "pageStart": 425,
+          "pageEnd": 431,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-41",
+          "slug": "ch-41",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪১",
+          "title": "jQuery: পুরনো শহরের গল্প",
+          "pageStart": 432,
+          "pageEnd": 438,
+          "codeCount": 8
+        },
+        {
+          "id": "ch-42",
+          "slug": "ch-42",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪২",
+          "title": "HTMX: HTML এর ভেতরেই জাদু",
+          "pageStart": 439,
+          "pageEnd": 448,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-43",
+          "slug": "ch-43",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪৩",
+          "title": "Vue",
+          "pageStart": 449,
+          "pageEnd": 457,
+          "codeCount": 19
+        },
+        {
+          "id": "ch-44",
+          "slug": "ch-44",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪৪",
+          "title": "React",
+          "pageStart": 458,
+          "pageEnd": 467,
+          "codeCount": 17
+        },
+        {
+          "id": "ch-45",
+          "slug": "ch-45",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪৫",
+          "title": "Angular",
+          "pageStart": 468,
+          "pageEnd": 477,
+          "codeCount": 16
+        },
+        {
+          "id": "ch-46",
+          "slug": "ch-46",
+          "partId": "part-10",
+          "label": "অধ্যায় ৪৬",
+          "title": "কোন শহরে যাবে",
+          "pageStart": 478,
+          "pageEnd": 484,
+          "codeCount": 3
+        },
+        {
+          "id": "author",
+          "slug": "author",
+          "partId": "part-10",
+          "label": "পরিশিষ্ট",
+          "title": "লেখক পরিচিতি",
+          "pageStart": 485,
+          "pageEnd": 485,
+          "codeCount": 0
+        }
+      ]
+    }
+  ]
+}

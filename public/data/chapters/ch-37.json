@@ -1,0 +1,765 @@
+{
+  "id": "ch-37",
+  "slug": "ch-37",
+  "partId": "part-9",
+  "label": "অধ্যায় ৩৭",
+  "title": "শহরের পাহারাদার",
+  "pageStart": 385,
+  "pageEnd": 396,
+  "codeCount": 14,
+  "partTitle": "শহরের গোপন কৌশল",
+  "prevSlug": "ch-36",
+  "nextSlug": "ch-38",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে বারবার একটা কথা বলে এসেছি, প্রতিবার একটু ভিন্ন রূপে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অধ্যায় ১৪: OTP limiter এর গণনা browser এ থাকলে কেউ page reload করে এড়াতে পারে",
+        "অধ্যায় ২৫: কাস্টমারের review innerHTML এ বসালে দুষ্টু কোড চলতে পারে",
+        "অধ্যায় ২৬: Browser এর form যাচাই যে কেউ DevTools দিয়ে মুছে দিতে পারে",
+        "অধ্যায় ২৭: localStorage এ দাম রাখলে কেউ শার্টের দাম ১ টাকা করে দিতে পারে",
+        "অধ্যায় ৩৩: গোপন API key browser এর কোডে থাকলে যে কেউ পড়তে পারে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সবগুলোর পেছনে একটাই মূল সত্য, আর এই অধ্যায় সেই সত্যের উপর দাঁড়িয়ে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser এ যা আছে, তা ব্যবহারকারীর হাতে। আর সব ব্যবহারকারী ভালো মানুষ না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার JavaScript কোড কাস্টমারের কম্পিউটারে যায়, তার browser এ চলে। সে এটা পড়তে পারে, বদলাতে পারে, থামাতে পারে, বা তোমার কোড একদম এড়িয়ে সরাসরি তোমার server এ যা খুশি পাঠাতে পারে। তোমার কোড একটা বাড়ির দরজায় লাগানো নোটিশের মতো, \"অনুগ্রহ করে জুতা খুলে ঢুকুন\"। ভদ্র মানুষ মানবে, চোর মানবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই frontend এর নিরাপত্তা দুটো প্রশ্নের উত্তর:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.আমার ব্যবহারকারীকে অন্যদের হাত থেকে কীভাবে রক্ষা করব? (যেমন XSS, যেখানে দুষ্টু একজন অন্য ব্যবহারকারীর browser এ কোড চালায়)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.কোন সিদ্ধান্ত কখনো browser এর হাতে দেব না? (দাম, অনুমতি, গোপন চাবি)"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা নিরাপত্তার পুরো বই না, সেটা আলাদা একটা বিশাল বিষয়। কিন্তু এই অধ্যায়ের নিয়মগুলো মানলে web এর সবচেয়ে সাধারণ আক্রমণগুলো থেকে বাঁচবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩৭-১-xss-অন্যের-browser-এ-অনুপ্রবেশ",
+      "level": 2,
+      "text": "৩৭.১ XSS: অন্যের browser এ অনুপ্রবেশ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫ এ XSS এর প্রথম পরিচয় পেয়েছ। এবার গভীরে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "XSS (Cross-Site Scripting) মানে একজন আক্রমণকারী তোমার website এর মধ্য দিয়ে অন্য ব্যবহারকারীর browser এ নিজের JavaScript চালাতে পারছে। আর সেই কোড চলে তোমার website এর নামে, তোমার origin থেকে (অধ্যায় ২৭.১)। তাই সে সব কিছু পারে যা তোমার নিজের কোড পারে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "localStorage এর সব কিছু পড়ে অন্য কোথাও পাঠানো",
+        "ব্যবহারকারীর নামে অর্ডার দেওয়া, ঠিকানা বদলানো, message পাঠানো",
+        "Page এ একটা নকল login form বসিয়ে password চুরি",
+        "সব কিবোর্ডের চাপ গোপনে রেকর্ড করা"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-তিন-রূপে",
+      "level": 3,
+      "text": "তিন রূপে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stored XSS: দুষ্টু কোড তোমার database এ জমা থাকে (যেমন একটা review, একটা পণ্যের নাম, একটা profile এর নাম), আর যে-ই সেটা দেখে তার browser এ চলে। সবচেয়ে বিপজ্জনক, কারণ একবার ঢোকালে হাজারো মানুষকে আক্রমণ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reflected XSS: দুষ্টু কোড থাকে URL এ। Page URL থেকে কিছু পড়ে দেখায়, যেমন \"‘শাট⢟’ খুঁজে পাওয়া ⢝গেছ\" :"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ URL: /search?q=<img src=x onerror=alert(1)>\nconst q = new URLSearchParams(location.search).get(\"q\");\nbarta.innerHTML = `‘${q}’ খুঁজে পাওয়া গেছে` ;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আক্রমণকারী এই দুষ্টু link টা Facebook এ ছড়িয়ে দেয়, \"দেখো জাদুর দোকানে কী অফার!\" যে ক্লিক করে, তার browser এ কোড চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "DOM-based XSS: সব কিছু browser এর ভেতরেই ঘটে, server জড়িত না। উপরের উদাহরণটা আসলে এই ধরনের।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-বিপজ্জনক-দরজাগুলো",
+      "level": 3,
+      "text": "বিপজ্জনক দরজাগুলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "XSS ঘটে যখন বাইরের লেখা এমন কোনো জায়গায় পৌঁছায় যা লেখাকে কোড হিসেবে বোঝে। এমন জায়গাগুলোকে বলে sink। মুখস্থ করে রাখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিপজ্জনককেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "innerHTML , outerHTML লেখাকে HTML হিসেবে বসায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "insertAdjacentHTML একই"
+    },
+    {
+      "type": "paragraph",
+      "text": "document.write একই, আর পুরনো"
+    },
+    {
+      "type": "paragraph",
+      "text": "eval(lekha) লেখাকে সরাসরি JavaScript হিসেবে চালায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "new Function(lekha) একই"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout(\"lekha\") string দিলে সেটাকে কোড হিসেবে চালায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "a.href = lekha javascript: দিয়ে শুরু হলে click এ কোড চলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "iframe.src , form.action একই"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর নিরাপদ দরজা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিরাপদকেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "textContent সবসময় সাধারণ লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "setAttribute(\"title\", ...) , .value সাধারণ attribute (href/src ছাড়া)"
+    },
+    {
+      "type": "paragraph",
+      "text": "createElement + textContent অধ্যায় ২৫ এর নিরাপদ পথ"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-eval-কখনো-না",
+      "level": 3,
+      "text": "eval কখনো না"
+    },
+    {
+      "type": "paragraph",
+      "text": "eval(\"2 + 3\") দেয় 5 । আকর্ষণীয় লাগতে পারে: কাস্টমার একটা হিসাব লিখবে, eval দিয়ে উত্তর দেখাবে। কিন্তু কাস্টমার যা খুশি লিখতে পারে, আর eval সেটা চালিয়ে দেবে, তোমার page এর সব ক্ষমতা নিয়ে। বাইরের কোনো লেখা কখনো eval , new Function বা string ওয়ালা setTimeout এ দেবে না। সত্যি বলতে, এই বইয়ের পুরো পরিসরে eval এর কোনো দরকার পড়বে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-link-এর-ফাঁদ",
+      "level": 3,
+      "text": "Link এর ফাঁদ"
+    },
+    {
+      "type": "code",
+      "code": "// কাস্টমার তার profile এ website এর link দিয়েছে\nlink.href = customer.website;\nlink.textContent = \"আমার দোকান\" ;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "textContent নিরাপদ, কিন্তু href ? কাস্টমার website হিসেবে লিখল javascript:alert(document.cookie) । কেউ link এ ক্লিক করলে কোড চলবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: link এর protocol যাচাই, অধ্যায় ৩৩ এর URL দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function nirapodLink(lekha) {\n  try {\n    const url = new URL(lekha, location.origin);\n    return [\"http:\", \"https:\"].includes(url.protocol) ? url.href : null;\n  } catch {\n    return null;\n  }\n}\n\nnirapodLink(\"https://facebook.com/jadurdokan\"); // → ঠিক আছে\nnirapodLink(\"/pondo/1\"); // → নিজের site এর link, ঠিক আছে\nnirapodLink(\"javascript:alert(1)\"); // → null\nnirapodLink(\" JaVaScRiPt:alert(1)\"); // → null\nnirapodLink(\"java\\tscript:alert(1)\"); // → null",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ দুটো খেয়াল করো। Browser বড়-ছোট হাত, শুরুর space, এমনকি মাঝের tab ও উপেক্ষা করে javascript: চিনে ফেলে। হাতে লেখা startsWith(\"javascript:\") এর মতো যাচাই এগুলো ধরতে পারত না। URL object browser যেভাবে পড়ে ঠিক সেভাবে পড়ে, তাই নির্ভরযোগ্য। আর তালিকাটা \"যা নিষেধ\" না, \"যা অনুমোদিত\": শুধু http আর https । অচেনা কিছু এলে সেটা বাদ। নিরাপত্তায় এটা একটা মূল নীতি: অনুমতির তালিকা (allowlist), নিষেধের তালিকা (blocklist) না। নিষেধের তালিকায় কিছু না কিছু বাদ পড়েই যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-html-যদি-লাগতেই-হয়",
+      "level": 3,
+      "text": "HTML যদি লাগতেই হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো কখনো ব্যবহারকারীর দেওয়া HTML সত্যিই দেখাতে হয়, যেমন একটা blog এর লেখা যেখানে লেখক মোটা আর বাঁকা অক্ষর ব্যবহার করতে পারে। তখন textContent দিয়ে হবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজে কখনো HTML \"পরিষ্কার\" করার চেষ্টা কোরো না ( <script> খুঁজে মুছে ফেলা)। আক্রমণকারীরা এমন শত শত কৌশল জানে যা তুমি ভাবতেও পারবে না। এর জন্য পরীক্ষিত library ব্যবহার করো, সবচেয়ে বিখ্যাত DOMPurify:"
+    },
+    {
+      "type": "code",
+      "code": "import DOMPurify from \"dompurify\";\nlekhaBox.innerHTML = DOMPurify.sanitize(blog.lekha);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা শুধু নিরাপদ tag আর attribute রাখে ( <b> , <i> , <p> ...), বাকি সব ( <script> , onerror , javascript: link) সরিয়ে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-শেষ-রক্ষাকবচ-csp",
+      "level": 3,
+      "text": "শেষ রক্ষাকবচ: CSP"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব সাবধানতার পরেও কোথাও একটা ভুল থেকে যেতে পারে। তাই একটা বাড়তি স্তর: Content Security Policy (CSP), server থেকে পাঠানো একটা header, যা browser কে বলে এই page এ কোথা থেকে কোন ধরনের কোড চলতে পারবে:"
+    },
+    {
+      "type": "code",
+      "code": "Content-Security-Policy: script-src 'self'",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে \"শুধু আমার নিজের site এর file থেকে আসা JavaScript চলবে।\" HTML এর ভেতরে লেখা script, onerror=\"...\" এর মতো attribute এর কোড, অন্য site থেকে আনা script, কিছুই চলবে না। কোথাও XSS এর ভুল থাকলেও, দুষ্টু কোড ঢুকলেও চলতে পারবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "CSP server এর দায়িত্ব (Django তে django-csp এর মতো package দিয়ে)। কিন্তু frontend developer হিসেবে জানতে হবে, কারণ CSP চালু থাকলে তোমার নিজের HTML এর ভেতরে লেখা onclick=\"...\" ও কাজ করবে না। অধ্যায় ২৬ এ যে addEventListener ব্যবহারের পরামর্শ দিয়েছিলাম, এটা তার আরেকটা কারণ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৩৭-২-browser-এর-হাতে-যা-কখনো-দেবে-না",
+      "level": 2,
+      "text": "৩৭.২ Browser এর হাতে যা কখনো দেবে না"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-দাম-আর-হিসাব",
+      "level": 3,
+      "text": "দাম আর হিসাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৭.৯ এ বলেছিলাম। কিন্তু এখানে আরো স্পষ্ট করি, কারণ এটা অবিশ্বাস্য রকম সাধারণ ভুল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার checkout page অর্ডার পাঠায় এভাবে:"
+    },
+    {
+      "type": "code",
+      "code": "postJSON(\"/api/orders\", {\n  pondoId: 1,\n  poriman: 2,\n  mot: 1700, // ❌ browser হিসাব করেছে\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আক্রমণকারী DevTools খুলে, বা সরাসরি একটা tool দিয়ে (তোমার page ছাড়াই), পাঠাল mot: 1 । Server যদি সেটা বিশ্বাস করে, দুটো শার্ট এক টাকায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: Browser শুধু বলবে \"কী চাই\" (কোন পণ্য, কয়টা, কোন coupon)। \"কত টাকা\" সবসময় server হিসাব করবে , নিজের database এর দাম দিয়ে। Browser এর হিসাবটা শুধু কাস্টমারকে দেখানোর জন্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কথা: ছাড় পাওয়ার যোগ্যতা, stock আছে কিনা, delivery charge, coupon বৈধ কিনা। সব server এ আবার যাচাই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুমতি",
+      "level": 3,
+      "text": "অনুমতি"
+    },
+    {
+      "type": "code",
+      "code": "// ❌ browser ঠিক করছে কে admin\nif (user.role === \"admin\") {\n  adminPanelDekhao();\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা শুধু দেখানো নিয়ন্ত্রণ করে, নিরাপত্তা না। কেউ console এ user.role = \"admin\" লিখলে admin panel দেখবে। দেখলে ক্ষতি নেই, যদি server প্রতিটা admin কাজের request এ নিজে যাচাই করে যে এই ব্যক্তি সত্যিই admin। না করলে সর্বনাশ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Frontend এর বোতাম লুকানো হলো সুবিধা, দরজায় তালা না। তালা থাকে server এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-গোপন-চাবি",
+      "level": 3,
+      "text": "গোপন চাবি"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩৩.৮ এর কথা আবার, কারণ এত বেশি ঘটে: bKash এর merchant secret, SMS gateway এর API key, OpenAI এর key, database এর password, কোনোটাই browser এর কোডে না । Build tool (পরের অধ্যায়) দিয়ে লুকানো মনে হলেও না। Browser এ পৌঁছানো সব কিছু, যেকোনো ধারায়, পড়া যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু চাবি \"প্রকাশ্য\" (publishable) হওয়ার জন্যই বানানো, যেমন Google Maps এর browser key বা Stripe এর pk_ দিয়ে শুরু key। এগুলো browser এ রাখা যায়, কারণ এদের ক্ষমতা সীমিত আর র্নিদিষ্ট website এ বাঁধা। Service এর documentation সবসময় বলে দেয় কোন চাবি কোথায় রাখা যায়। সন্দেহ হলে, server এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-এলোমেলো-সংখ্যা",
+      "level": 3,
+      "text": "এলোমেলো সংখ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৮ এ বলেছিলাম, Math.random() নিরাপত্তার কাজে না, কারণ এর ফলাফল অনুমান করা যায়, আর এই অধ্যায়ে বিকল্প দেখাব। এই যে:"
+    },
+    {
+      "type": "code",
+      "code": "// নিরাপদ অনন্য id\nconst id = crypto.randomUUID();\n// → \"3b241101-e2bb-4255-8caf-4136c566a962\"\n\n// নিরাপদ এলোমেলো সংখ্যা\nconst bucket = new Uint32Array(1);\ncrypto.getRandomValues(bucket);\nconst shonkha = bucket[0]; // ০ থেকে প্রায় ৪৩০ কোটি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "crypto এর সংখ্যাগুলো cryptographically secure, মানে আগের সংখ্যা দেখে পরেরটা অনুমান করা কার্যত অসম্ভব। Token, অনন্য id, এমন কিছুর জন্য সবসময় crypto ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে OTP? OTP কখনো browser এ তৈরি হবে না। Browser এ OTP বানালে browser জানে OTP কত, মানে ব্যবহারকারীও জানে। OTP বানায় server, পাঠায় SMS এ, আর যাচাইও করে server।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৩৭-৩-csrf-তোমার-নামে-অন্যের-চিঠি",
+      "level": 2,
+      "text": "৩৭.৩ CSRF: তোমার নামে অন্যের চিঠি"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৭.৮ এ দেখেছিলে, browser প্রতিটা request এর সাথে cookie নিজে থেকে পাঠায়। আর অধ্যায় ৩৩.৮ এর CORS দেখেছিলে, অন্য site তোমার data পড়তে পারে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু পাঠাতে? একটা দুষ্টু site এর ভেতরে একটা লুকানো form:"
+    },
+    {
+      "type": "code",
+      "code": "<!-- দুষ্টু-site.com এ -->\n<form action=\"https://jadurdokan.com/api/thikana-bodlao\" method=\"POST\">\n  <input name=\"thikana\" value=\"চোরের বাড়ি\" >\n</form>\n<script>document.forms[0].submit();</script>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি জাদুর দোকানে login করা অবস্থায় এই site খুললে, browser form টা জাদুর দোকানে পাঠাবে, তোমার login cookie সহ। জাদুর দোকান দেখবে একটা বৈধ login এর request, আর ঠিকানা বদলে দেবে। দুষ্টু site উত্তরটা পড়তে পারবে না (CORS), কিন্তু পড়ার দরকারও নেই, ক্ষতি তো হয়েই গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর নাম CSRF (Cross-Site Request Forgery), তোমার নামে জাল চিঠি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিরক্ষা মূলত server এর, দুটো স্তরে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "SameSite cookie: server cookie রাখার সময় SameSite=Lax বা Strict দিলে, অন্য site থেকে আসা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন request এর সাথে browser cookie পাঠায় না। আধুনিক browser এ অনেক ক্ষেত্রে এটা ডিফল্ট।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "CSRF token: server প্রতিটা page এর সাথে একটা গোপন এলোমেলো token দেয়। প্রতিটা বদলানোর request এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সাথে সেটা ফেরত পাঠাতে হয়। দুষ্টু site token টা জানে না (পড়তে পারে না), তাই জাল request ধরা পড়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Frontend এর কাজ: server যদি CSRF token দেয়, প্রতিটা POST/PUT/DELETE এ সেটা পাঠানো। Django তে এটা খুব পরিচিত: প্রতিটা form এ {% csrf_token %} , আর fetch দিয়ে পাঠালে X-CSRFToken header।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৩৭-৪-prototype-pollution-বংশের-বিষ",
+      "level": 2,
+      "text": "৩৭.৪ Prototype pollution: বংশের বিষ"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার একটা আক্রমণ যা সরাসরি অধ্যায় ২১ এর জ্ঞানের উপর দাঁড়িয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো ব্যবহারকারীর setting server থেকে বা URL থেকে আসে, আর তুমি সেটা ডিফল্ট setting এর সাথে মেলাও, একটা গভীর মেলানোর function দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function gobhirMelao(lokkho, utso) {\n  for (const key in utso) {\n    if (typeof utso[key] === \"object\" && utso[key] !== null) {\n      lokkho[key] ??= {};\n      gobhirMelao(lokkho[key], utso[key]);\n    } else {\n      lokkho[key] = utso[key];\n    }\n  }\n  return lokkho;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিরীহ দেখাচ্ছে। এবার আক্রমণকারী setting হিসেবে পাঠাল এই JSON:"
+    },
+    {
+      "type": "code",
+      "code": "const bishakto = JSON.parse('{\"theme\": \"dark\", \"__proto__\": {\"isAdmin\": true}}');\n\ngobhirMelao({}, bishakto);\n\nconst somPurnoNotun = {};\nconsole.log(somPurnoNotun.isAdmin); // → true 😱😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা একদম নতুন, খালি object, যার সাথে আক্রমণের কোনো সম্পর্কই নেই, সেও isAdmin: true বলছে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "কী ঘটল? JSON.parse \"__proto__\" কে একটা সাধারণ key হিসেবে রাখে। কিন্তু gobhirMelao এর ভেতরে lokkho[\"__proto__\"] লিখলে সেটা সাধারণ খোপ না, সেটা হলো lokkho এর পূর্বপুরুষ , মানে Object.prototype (অধ্যায় ২১.১)। তারপর তার ভেতরে isAdmin = true বসানো হলো। শহরের সব সাধারণ object এর আদি পুরুষের গায়ে বিষ মেশানো হলো। আর অধ্যায় ২১ এর নিয়মে, সব object নিজের কাছে না পেলে আদি পুরুষের কাছে খোঁজে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পুরো app এর যেকোনো জায়গায় if (user.isAdmin) লেখা থাকলে, আর user এর নিজের isAdmin খোপ না থাকলে, সেটা true । এর নাম prototype pollution, আর বড় বড় জনপ্রিয় library তে এই ত্রুটি পাওয়া গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিরক্ষা:"
+    },
+    {
+      "type": "code",
+      "code": "function nirapodMelao(lokkho, utso) {\n  for (const key of Object.keys(utso)) {\n    if (key === \"__proto__\" || key === \"constructor\" || key === \"prototype\") {\n      continue; // বিষাক্ত key, বাদ\n    }\n\n    const man = utso[key];\n    if (typeof man === \"object\" && man !== null && !Array.isArray(man)) {\n      if (!Object.hasOwn(lokkho, key) || typeof lokkho[key] !== \"object\") {\n        lokkho[key] = {};\n      }\n      nirapodMelao(lokkho[key], man);\n    } else {\n      lokkho[key] = man;\n    }\n  }\n  return lokkho;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা পরিবর্তন: বিষাক্ত key গু লো সরাসরি বাদ, for...in এর বদলে Object.keys (শুধু নিজের খোপ, অধ্যায় ২১.২), আর Object.hasOwn দিয়ে দেখা (পূর্বপুরুষের খোপকে নিজের ভাবা না)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য সহজ প্রতিরক্ষা: বাইরের data দিয়ে key-value এর সংগ্রহ বানাতে সাধারণ object এর বদলে Map (অধ্যায় ১৯), অথবা Object.create(null) (অধ্যায় ২১.৫), যার কোনো পূর্বপুরুষই নেই। আর structuredClone (অধ্যায় ১৮) এর উপর ভরসা করা যায়, সে __proto__ key কে বিপজ্জনক ভাবে ব্যবহার করে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-৩৭-৫-অন্যের-কোড-supply-chain",
+      "level": 2,
+      "text": "৩৭.৫ অন্যের কোড: supply chain"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানের কোড তুমি সাবধানে লিখলে। কিন্তু তুমি npm থেকে ২০টা package আনলে (পরের অধ্যায়), আর সেই ২০টা নিজেরা আরো ৩০০টা আনল। তোমার app এ এখন হাজারো মানুষের লেখা কোড, যাদের তুমি চেনো না, তোমার page এর পুরো ক্ষমতা নিয়ে চলছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা বাস্তব ঝুঁকি। জনপ্রিয় package এর মালিকের account হ্যাক হয়ে দুষ্টু সংস্করণ প্রকাশের ঘটনা ঘটেছে, প্রায় একই নামের নকল package বানিয়ে ভুল টাইপ করা মানুষকে ফাঁদে ফেলার ঘটনাও (যেমন lodash এর বদলে lodahs )। একে বলে supply chain attack, সরবরাহ শিকলে আক্রমণ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা নিরাপদ অভ্যাস:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কম package। যা নিজে দশ লাইনে লেখা যায় (অধ্যায় ২৬ এর debounce!), তার জন্য package না।",
+        "পরিচিত, সক্রিয় package। সাপ্তাহিক download সংখ্যা, শেষ আপডেট কবে, কতজন রক্ষণাবেক্ষণ করে, দেখে নাও।",
+        "নাম দুবার দেখো install এর আগে।",
+        "npm audit (পরের অধ্যায়): তোমার package গু লোতে জানা নিরাপত্তা ত্রুটি খোঁজে।",
+        "CDN থেকে script আনলে integrity:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<script\n  src=\"https://cdn.example.com/library.min.js\"\n  integrity=\"sha384-...\"\n  crossorigin=\"anonymous\"\n></script>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "integrity এ file টার একটা \"আঙুলের ছাপ\" (hash)। CDN হ্যাক হয়ে file বদলে গেলে ছাপ মিলবে না, browser চালাবে না। একে বলে SRI (Subresource Integrity)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-৩৭-৬-পাহারাদারের-চেকলিস্ট",
+      "level": 2,
+      "text": "৩৭.৬ পাহারাদারের চেকলিস্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা feature বানানোর পরে নিজেকে জিজ্ঞেস করো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.বাইরের কোনো লেখা (form, URL, API, localStorage ) কি HTML, href , বা কোডের কোনো sink এ পৌঁছাচ্ছে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.কোনো সিদ্ধান্ত (দাম, অনুমতি, যোগ্যতা) কি শুধু browser এ হচ্ছে, server এ আবার যাচাই ছাড়া?"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.কোনো গোপন কিছু (চাবি, password, token) কি browser এর কোডে বা localStorage এ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.বাইরের object কি কোনো গভীর মেলানো বা copy তে যাচ্ছে, __proto__ যাচাই ছাড়া?"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.নতুন কোনো package এলো? সেটা কে বানিয়েছে, কতটা পরিচিত?"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.নিরাপত্তার কাজে কি কোথাও Math.random() ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর সবার উপরে: HTTPS। Site সবসময় https:// এ চালাও, যাতে ব্যবহারকারী আর server এর মাঝের কেউ (একটা পাবলিক Wi-Fi এর মালিক, ধরো) চিঠি পড়তে বা বদলাতে না পারে। আজকাল Let's Encrypt বা Cloudflare এর মতো সেবা দিয়ে এটা বিনামূল্যে পাওয়া যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা বড় framework ই XSS এর বিরুদ্ধে ডিফল্ট সুরক্ষা দেয়: {naam} (React), {{ naam }} (Vue, Angular), সব সময় textContent এর মতো নিরাপদে বসে। বিপদের দরজা খুলতে হয় ইচ্ছা করে, আর নামগুলোই সতর্ক করে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "React: dangerouslySetInnerHTML={{ __html: lekha }} , নামেই \"বিপজ্জনকভাবে\"",
+        "Vue: v-html=\"lekha\" , আর Vue এর documentation এ এর পাশে বড় লাল সতর্কবাণী",
+        "Angular: [innerHTML] দিলে Angular নিজে থেকে একটা sanitizer চালায়, বিপজ্জনক অংশ সরিয়ে দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা ফাঁক তিনটাতেই থাকে: link। <a href={customer.website}> React এ দিলে javascript: link চলে যেতে পারে (নতুন React সংস্করণ এটা আটকানোর দিকে এগোচ্ছে আর সতর্কবার্তা দেয়)। ৩৭.১ এর nirapodLink framework এও লাগবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এ নিরাপত্তার দায়িত্ব বেশিরভাগ server এর, কারণ server এর পাঠানো HTML সরাসরি বসে। Django এর template নিজে থেকেই সব লেখা escape করে ( {{ naam }} ), তাই সেটা ঠিক থাকলে HTMX নিরাপদ। শুধু Django তে |safe filter দেখলে সতর্ক হও, সেটা React এর dangerouslySetInnerHTML এর সমতুল্য। আর CSRF: HTMX এর POST এর সাথে Django এর token পাঠাতে সবচেয়ে প্রচলিত উপায়, <body> এ একবার লিখে দেওয়া: hx-headers='{\"X-CSRFToken\": \"{{ csrf_token }}\"}' ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.বাইরের লেখা innerHTML , insertAdjacentHTML বা document.write এ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "eval , new Function , বা string দিয়ে setTimeout ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3.বাইরের link যাচাই ছাড়া href বা src এ। Protocol এর অনুমতি তালিকা দিয়ে যাচাই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.নিজে HTML পরিষ্কারের কোড লেখা। DOMPurify ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.নিষেধের তালিকা দিয়ে যাচাই। অনুমতির তালিকা ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.দাম, অনুমতি, যোগ্যতার সিদ্ধান্ত শুধু browser এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে7.গাপন চাবি browser এর কোডে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.নিরাপত্তার কাজে Math.random() , বা browser এ OTP তৈরি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "9.বাইরের object for...in দিয়ে গভীরভাবে মেলানো, __proto__ যাচাই ছাড়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "10.অচেনা বা অকারণ package।"
+    },
+    {
+      "type": "paragraph",
+      "text": "11.HTTP (HTTPS ছাড়া) এ আসল site।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Browser এ যা আছে, তা ব্যবহারকারীর হাতে। Frontend এর নিয়ম সুবিধার জন্য, নিরাপত্তা server এ।",
+        "XSS: বাইরের লেখা কোড হিসেবে চলা। Stored, reflected, DOM-based।",
+        "বিপজ্জনক sink: innerHTML , eval , href এ javascript: । নিরাপদ: textContent ।",
+        "Link যাচাই URL object দিয়ে, শুধু http: আর https: অনুমোদিত।",
+        "HTML দেখাতেই হলে DOMPurify। শেষ রক্ষাকবচ CSP।",
+        "দাম, অনুমতি, যোগ্যতা সবসময় server হিসাব আর যাচাই করবে। গোপন চাবি সবসময় server এ।",
+        "নিরাপদ এলোমেলো মানের জন্য crypto.randomUUID() আর crypto.getRandomValues() ।",
+        "CSRF: অন্য site থেকে তোমার cookie সহ জাল request। প্রতিরক্ষা SameSite cookie আর CSRF token।",
+        "Prototype pollution: __proto__ key দিয়ে সব object এর পূর্বপুরুষে বিষ। বিষাক্ত key বাদ দাও,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Object.keys আর Object.hasOwn ব্যবহার করো, বা Map।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অন্যের package ঝুঁকি আনে: কম রাখো, যাচাই করো, npm audit , CDN এ SRI।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা escapeHtml(lekha) function লেখো, যা & , < , > , \" , ' কে তাদের নিরাপদ HTML রূপে ( &amp; ,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "&lt; ...) বদলায়। & কেন সবার আগে বদলাতে হবে? উল্টো ক্রমে করে দেখো কী হয়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা search page বানাও, যা URL এর ?q=... থেকে লেখা পড়ে \"‘...’ এর জন্য খোঁজা হচ্ছে\" দেখায়। প্রথমে ইচ্ছা করে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "innerHTML দিয়ে লেখো, আর URL এ ?q=<img src=x onerror=alert('XSS')> দিয়ে আক্রমণটা নিজের চোখে দেখো। তারপর ঠিক করো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "৩৭.৪ এর gobhirMelao আর nirapodMelao দুটোই নিজে চালিয়ে দেখো। আক্রমণের পরে ({}).isAdmin কী"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখায়? পরীক্ষা শেষে delete Object.prototype.isAdmin দিয়ে পরিষ্কার করতে ভুলো না, নইলে পরের সব পরীক্ষা বিষাক্ত থাকবে!"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "crypto.getRandomValues দিয়ে একটা function লেখো যা ৮ অক্ষরের একটা এলোমেলো coupon code বানায়,শু"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ধু বড় হাতের ইংরেজি অক্ষর আর সংখ্যা দিয়ে, কিন্তু সহজে গু লিয়ে ফেলা যায় এমন অক্ষর বাদে ( 0 , O , 1 , I , L )।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার বন্ধু একটা \"পণ্যের review\" feature বানিয়েছে, আর তোমাকে নিরাপত্তা পরীক্ষা করতে বলেছে। কোডটা এই:"
+    },
+    {
+      "type": "code",
+      "code": "// review  দেখানো\nasync function reviewDekhao(pondoId) {\n  const params = new URLSearchParams(location.search);\n  const sort = params.get(\"sort\") || \"notun\";\n\n  const reviews = await fetch(`/api/reviews?pondo=${pondoId}&sort=${sort}`).then((r) =>\n    r.json()\n  );\n\n  const box = document.querySelector(\"#reviews\");\n  box.innerHTML = `<h3>${reviews.length} টা review (${sort} অনুযায়ী)</h3>`;\n\n  for (const r of reviews) {\n    box.innerHTML += `\n      <div class=\"review\">\n        <a href=\"${r.lekhokWebsite}\">${r.lekhokNaam}</a>\n        <span>${\"⭐\".repeat(r.rating)}</span>\n        <p>${r.lekha}</p>\n      </div>`;\n  }\n}\n\n// review পাঠানো\nasync function reviewPathao(form) {\n  const data = Object.fromEntries(new FormData(form));\n  const setting = JSON.parse(localStorage.getItem(\"setting\") || \"{}\");\n  const shob = gobhirMelao({ lekhokNaam: \"অতিথি\", verified: false }, { ...data, ...setti\nng });\n\n  if (shob.rating < 1 || shob.rating > 5) {\n    alert(\"রেটিং ১ থেকে ৫ এর মধ্যে দিন\" );\n    return;\n  }\n\n  await fetch(\"/api/reviews\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(shob),\n  });\n}",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. এই কোডে অন্তত সাতটা আলাদা নিরাপত্তা বা নির্ভরযোগ্যতার সমস্যা আছে। প্রতিটার জন্য লেখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে1.কান লাইনে"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.একজন আক্রমণকারী ঠিক কী পাঠিয়ে বা কী করে এটা কাজে লাগাবে (একটা র্নিদিষ্ট উদাহরণ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.এর ফলে কী ক্ষতি হতে পারে, আর কার"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: URL, API এর উত্তর, form, আর localStorage , চারটা দিক থেকেই বাইরের data ঢুকছে। প্রতিটার পথ অনুসরণ করো, কোথায় গিয়ে পৌঁছাচ্ছে। rating যদি সংখ্যা না হয়ে \"5000\" বা একটা লম্বা লেখা হয়, \"⭐\".repeat কী করবে? verified: false কি আসলেই false থাকছে? আর innerHTML += loop এর ভেতরে থাকার একটা গতির সমস্যাও আছে (অধ্যায় ৩৬), খুঁজে পাও কিনা দেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. পুরো কোডটা নিরাপদভাবে আবার লেখো। <template> (অধ্যায় ২৫), nirapodLink , nirapodMelao , URLSearchParams , আর rating এর কড়া যাচাই ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. তোমার সমাধান শেষে একটা প্রশ্নের উত্তর দাও: তুমি browser এর কোড যতই নিরাপদ করো, server এর দিকে কোন কোন যাচাই অবশ্যই থাকতে হবে, যা ছাড়া তোমার সব frontend এর সাবধানতা অর্থহীন? তালিকা করো।"
+    }
+  ]
+}

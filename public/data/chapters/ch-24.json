@@ -1,0 +1,649 @@
+{
+  "id": "ch-24",
+  "slug": "ch-24",
+  "partId": "part-7",
+  "label": "অধ্যায় ২৪",
+  "title": "দালানের নকশা",
+  "pageStart": 246,
+  "pageEnd": 254,
+  "codeCount": 18,
+  "partTitle": "শহরের দালানকোঠা",
+  "prevSlug": "ch-23",
+  "nextSlug": "ch-25",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১ এ একটা ছোট জাদু দেখিয়েছিলাম, button চাপলে \"ঘর অন্ধকার\" লেখাটা বদলে \"ঘর আলোকিত!\" হয়ে যায়। বলেছিলাম পর্ব ৭ এ গিয়ে প্রতিটা লাইন নিজে লিখতে পারবে। সেই পর্বে এসে গেছি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা প্রশ্ন আগে। এতদিন তুমি JavaScript দিয়ে বাক্স, তাক, সিন্দুক নিয়ে কাজ করেছ, সব কিছু ছিল JavaScript এর নিজের জিনিস। আর web page? সেটা তো HTML, একটা লেখা :"
+    },
+    {
+      "type": "code",
+      "code": "<h1>জাদুর দোকান </h1>\n<p>আজকের offer: ২০% ছাড়</p>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript কীভাবে এই লেখার ভেতরের একটা <p> কে ধরবে, বদলাবে? লেখার ভেতরে খুঁজে খুঁজে replace চালাবে? তাহলে তো পুরো page আবার বানাতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর হলো, browser যখন HTML পড়ে, সে শুধু page আঁকে না। সাথে প্রতিটা tag এর জন্য একটা করে JavaScript object বানায়, আর সেগুলো একটা বিশাল গাছের মতো সাজিয়ে রাখে। সেই object এর গাছটাই হলো DOM (Document Object Model)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর কাছে page মানে এই গাছ। গাছের কোনো object বদলালে, browser সাথে সাথে screen এ সেটা দেখায়। অধ্যায় ১ এর সেই জাদুর পুরো রহস্য এটাই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৪-১-html-থেকে-গাছ",
+      "level": 2,
+      "text": "২৪.১ HTML থেকে গাছ"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ছোট HTML টা দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>জাদুর দোকান </title>\n  </head>\n  <body>\n    <h1>জাদুর দোকান </h1>\n    <ul>\n      <li>শার্ট</li>\n      <li>টুপি</li>\n    </ul>\n  </body>\n</html>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser এটাকে এমন একটা গাছ বানায়:"
+    },
+    {
+      "type": "code",
+      "code": "document\n└── html\n    ├── head\n    │ └── title\n    │ └── \"জাদুর দোকান\"\n    └── body\n        ├── h1\n        │ └── \"জাদুর দোকান\"\n        └── ul\n            ├── li\n            │ └── \"শার্ট\"\n            └── li\n                └── \"টুপি\"",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "গাছের প্রতিটা বিন্দুকে বলে node। দুই ধরনের node সবচেয়ে বেশি দেখবে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Element node: প্রতিটা tag, যেমন <h1> , <ul> , <li>",
+        "Text node: tag এর ভেতরের লেখা, যেমন \"শাট⢟\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একদম উপরে document , পুরো page এর প্রতিনিধি, আর গাছের শিকড়। JavaScript এ document নামের একটা global object সবসময় পাওয়া যায় (browser এ, Node এ না, অধ্যায় ২ মনে আছে?)। সব খোঁজাখুঁজি শুরু হয় এখান থেকে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-পরিবারের-সম্পর্ক",
+      "level": 3,
+      "text": "পরিবারের সম্পর্ক"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২১ এর বংশতালিকার মতো, DOM এর node গু লোর মধ্যেও পারিবারিক সম্পর্ক আছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "<ul> হলো দুটো <li> এর parent (মা-বাবা)",
+        "দুটো <li> হলো <ul> এর children (সন্তান)",
+        "দুটো <li> একে অপরের sibling (ভাইবোন)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে সাবধান, এটা prototype এর বংশতালিকা না। Prototype হলো \"কার কাছ থেকে method ধার নেয়\"। DOM এর পরিবার হলো \"page এ কে কার ভেতরে বসানো\"। দুটো আলাদা জিনিস, শুধু দুটো বোঝাতেই পরিবারের উপমা কাজে লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-নিজের-চোখে-গাছ-দেখা",
+      "level": 3,
+      "text": "নিজের চোখে গাছ দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো website খুলে F12 চাপো, Elements tab এ যাও। যা দেখছ, সেটা আসলে HTML file না, DOM গাছটা। প্রমাণ: কোনো লেখার উপর double-click করে বদলে দাও, page এ সাথে সাথে বদলে যাবে। তুমি DOM বদলেছ, browser নতুন করে এঁকেছে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "Elements tab এ কোনো element এ ক্লিক করে select করো। তারপর Console tab এ গিয়ে",
+        "লেখো $0 । সেই element টা JavaScript object হিসেবে হাতে চলে আসবে।",
+        "$0.textContent = \"বদেল ⢝গল!\" লিখে দেখো। কোনো page এর কোড লেখার আগে পরীক্ষা করতে এটা দারুণ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৪-২-element-খুঁজে-বের-করা",
+      "level": 2,
+      "text": "২৪.২ Element খুঁজে বের করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "গাছ থেকে একটা র্নিদিষ্ট element ধরার কয়েকটা উপায় আছে। এই HTML দিয়ে পরীক্ষা করব:"
+    },
+    {
+      "type": "code",
+      "code": "<header>\n  <h1 id=\"shironam\">জাদুর দোকান </h1>\n</header>\n\n<ul id=\"talika\" class=\"pondo-talika\">\n  <li class=\"pondo\" data-id=\"101\" data-dam=\"850\">শার্ট</li>\n  <li class=\"pondo sesh\" data-id=\"102\" data-dam=\"250\">টুপি</li>\n  <li class=\"pondo\" data-id=\"103\" data-dam=\"1450\">\n    <span>জিন্স</span> <b>নতুন</b>\n  </li>\n</ul>\n\n<input id=\"khoj\" value=\"মোজা\" placeholder=\"খুঁজুন\">\n<a href=\"/cart\" title=\"কার্ট দেখুন\" >কার্ট</a>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-id-দিয়ে-getelementbyid",
+      "level": 3,
+      "text": "id দিয়ে: getElementById"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst shironam = document.getElementById(\"shironam\");\nconsole.log(shironam.textContent); // → জাদুর দোকান",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১ আর ২ এ এটাই ব্যবহার করেছিলে। id পুরো page এ অনন্য হওয়ার কথা, তাই এটা সবচেয়ে দ্রু ত আর নিশ্চিত। নামে # লাগে না, শুধু id টা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-css-selector-দিয়ে-queryselector",
+      "level": 3,
+      "text": "CSS selector দিয়ে: querySelector"
+    },
+    {
+      "type": "paragraph",
+      "text": "আধুনিক আর সবচেয়ে নমনীয় উপায়। CSS এ যেভাবে element বাছাই করো, হু বহু সেভাবে:"
+    },
+    {
+      "type": "code",
+      "code": "document.querySelector(\"#shironam\"); // id\ndocument.querySelector(\".pondo\"); // class, প্রথমটা\ndocument.querySelector(\"li\"); // tag, প্রথমটা\ndocument.querySelector(\"#talika li\"); // talika এর ভেতরের প্রথম li\ndocument.querySelector('[data-id=\"102\"]'); // attribute\ndocument.querySelector(\"#talika li:last-child\"); //  শেষ li",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "querySelector মিলে যাওয়া প্রথম element টা দেয়। CSS এর নিয়ম যদি জানো, তাহলে JavaScript এর খোঁজার নিয়মও জানো। অধ্যায় ১৭ এর find এর মতো ভাবো, পুরো গাছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সবগুলো-queryselectorall",
+      "level": 3,
+      "text": "সবগুলো: querySelectorAll"
+    },
+    {
+      "type": "code",
+      "code": "const pondogulo = document.querySelectorAll(\".pondo\");\nconsole.log(pondogulo.length); // → 3\npondogulo.forEach(li => console.log(li.textContent));",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা দেয় একটা NodeList, দেখতে array এর মতো, কিন্তু পুরোপুরি array না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "NodeList এ forEach আছে, কিন্তু map , filter , reduce নেই:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " js pondogulo.map(li => li.textContent); // → TypeError: pondogulo.map is not a\n function",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array বানিয়ে নাও, অধ্যায় ১৬ এর কৌশলে:"
+    },
+    {
+      "type": "code",
+      "code": " js const idGulo = [...pondogulo].map(li => li.dataset.id); console.log(idGulo); //\n → [ '101', '102', '103' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array.from(pondogulo) ও একই কাজ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-না-পেলে-null",
+      "level": 3,
+      "text": "না পেলে: null"
+    },
+    {
+      "type": "code",
+      "code": "console.log(document.querySelector(\".nei\")); // → null\nconsole.log(document.getElementById(\"nei\")); // → null",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error না, null । আর তারপর .textContent খুঁজতে গেলেই অধ্যায় ২ এর সেই পুরনো error: Cannot read properties of null । এর দুটো সাধারণ কারণ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Selector এ বানান ভুল ( #shironam এর বদলে #shiromam ), বা . আর # গুলিয়ে ফেলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Script টা element তৈরি হওয়ার আগে চলেছে (অধ্যায় ২ এর defer এর গল্প)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-পুরনো-পদ্ধতি",
+      "level": 3,
+      "text": "পুরনো পদ্ধতি"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোডে getElementsByClassName(\"pondo\") আর getElementsByTagName(\"li\") দেখবে। এরা একটা HTMLCollection দেয়, যার একটা অদ্ভুত স্বভাব: সে \"জীবন্ত\"। পরে page এ নতুন .pondo যোগ হলে, আগে নেওয়া collection নিজে থেকে বড় হয়ে যায়। querySelectorAll এর NodeList স্থির, নেওয়ার মুহূর্তের ছবি। জীবন্ত collection loop এর মাঝে অপ্রত্যাশিত আচরণ করে, তাই নতুন কোডে querySelector আর querySelectorAll ই যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২৪-৩-গাছে-ঘোরাফেরা",
+      "level": 2,
+      "text": "২৪.৩ গাছে ঘোরাফেরা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা element হাতে পেলে, তার আত্মীয়দের কাছে যাওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const tupi = document.querySelector(\".sesh\");\n\nconsole.log(tupi.parentElement.id); // → talika\nconsole.log(tupi.previousElementSibling.textContent); // → শার্ট\nconsole.log(tupi.nextElementSibling.dataset.id); // → 103\n\nconst talika = document.getElementById(\"talika\");\nconsole.log(talika.children.length); // → 3\nconsole.log(talika.firstElementChild.textContent); // → শার্ট",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোপকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "parentElement মা-বাবা"
+    },
+    {
+      "type": "paragraph",
+      "text": "children সব সন্তান element"
+    },
+    {
+      "type": "paragraph",
+      "text": "firstElementChild , lastElementChild প্রথম, শেষ সন্তান"
+    },
+    {
+      "type": "paragraph",
+      "text": "nextElementSibling , previousElementSibling পরের, আগের ভাইবোন"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ফাঁকা-জায়গার-লুকানো-node",
+      "level": 3,
+      "text": "⚠ ফাঁকা জায়গার লুকানো node"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামগুলোয় Element শব্দটা খেয়াল করো। এর কারণ:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(talika.childNodes.length); // → 7 😕\nconsole.log(talika.children.length); // → 3",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা <li> , তবুও childNodes বলছে সাতটা! কারণ HTML এ <li> গুলোর মাঝে যে নতুন লাইন আর space আছে, browser সেগুলোকেও text node বানিয়ে গাছে রেখেছে। childNodes , firstChild , nextSibling (নামে Element নেই) এগুলো সব ধরনের node দেয়, ফাঁকা জায়গা সহ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই সবসময় নামে Element আছে এমনগুলো ব্যবহার করো: children , firstElementChild , nextElementSibling ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-পূর্বপুরুষ-খোঁজা-closest",
+      "level": 3,
+      "text": "পূর্বপুরুষ খোঁজা: closest"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা খুব দরকারি মন্ত্র। কোনো element থেকে উপরের দিকে উঠতে থাকে, আর selector মেলে এমন প্রথম পূর্বপুরুষ (বা নিজে) দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "const notun = document.querySelector(\"b\"); // \"নতুন\"  লেখা\n\nconsole.log(notun.closest(\".pondo\").dataset.id); // → 103\nconsole.log(notun.closest(\"ul\").id); // → talika\nconsole.log(notun.closest(\"form\")); // → null",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "<b> এর নিজের কোনো id নেই, কিন্তু আমরা জানতে চাই সে কোন পণ্যের ভেতরে। closest(\".pondo\") উপরে উঠে উঠে সেই <li> খুঁজে দিল। অধ্যায় ২৬ এ event delegation শেখার সময় এটা হবে সবচেয়ে বড় অস্ত্র।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-২৪-৪-element-থেকে-তথ্য-পড়া",
+      "level": 2,
+      "text": "২৪.৪ Element থেকে তথ্য পড়া"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-লেখা-textcontent-আর-innerhtml",
+      "level": 3,
+      "text": "লেখা: textContent আর innerHTML"
+    },
+    {
+      "type": "code",
+      "code": "const jins = talika.children[2];\n\nconsole.log(jins.textContent); // → \"জিন্স নতুন\" (শুধু লেখা, tag বাদ)\nconsole.log(jins.innerHTML); // → <span>জিন্স</span> <b>নতুন</b> (HTML সহ)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "textContent ভেতরের সব লেখা দেয়, tag গু লো ফেলে দিয়ে। innerHTML ভেতরের HTML টা হু বহু লেখা হিসেবে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা আছে, innerText , প্রায় textContent এর মতো, কিন্তু সে screen এ যা দেখা যাচ্ছে তা দেয় (CSS দিয়ে লুকানো লেখা বাদ দেয়), আর তাই একটু ধীর। সাধারণ কাজে textContent ই যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-attribute",
+      "level": 3,
+      "text": "Attribute"
+    },
+    {
+      "type": "code",
+      "code": "const link = document.querySelector(\"a\");\n\nconsole.log(link.getAttribute(\"href\")); // → /cart\nconsole.log(link.title); // → কার্ট দেখুন",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ HTML attribute সরাসরি object এর খোপ হিসেবেও পাওয়া যায় ( link.title , link.id )। কয়েকটা ব্যতিক্রম: HTML এর class attribute JavaScript এ className , কারণ class তো অধ্যায় ৩ এর সংরক্ষিত শব্দ (React এর className এর রহস্যও এটাই)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-input-এর-মান",
+      "level": 3,
+      "text": "Input এর মান"
+    },
+    {
+      "type": "code",
+      "code": "const khoj = document.getElementById(\"khoj\");\nconsole.log(khoj.value); // →  মোজা",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যবহারকারী যা লেখে, সেটা থাকে value তে। আর আবার মনে করিয়ে দিই, অধ্যায় ৫ আর ৬ এর নিয়ম: value সবসময় string, <input type=\"number\"> হলেও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(একটা সূক্ষ্ম ব্যাপার: khoj.getAttribute(\"value\") দেয় HTML এ শুরুতে যা লেখা ছিল। আর khoj.value দেয় এখন ঘরে যা আছে। ব্যবহারকারী লেখা বদলালে দ্বিতীয়টা বদলায়, প্রথমটা না। Input এর বেলায় সবসময় .value ।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-নিজের-তথ্য-লুকিয়ে-রাখা-data",
+      "level": 3,
+      "text": "নিজের তথ্য লুকিয়ে রাখা: data-*"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের HTML এ data-id=\"101\" আর data-dam=\"850\" দেখেছ। data- দিয়ে শুরু যেকোনো attribute তুমি নিজের কাজের তথ্য রাখার জন্য বানাতে পারো, আর JavaScript এ সেগুলো পাওয়া যায় dataset দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const tupi = document.querySelector(\".sesh\");\n\nconsole.log(tupi.dataset.id); // → 102\nconsole.log(tupi.dataset.dam); // → 250\nconsole.log(typeof tupi.dataset.dam); // → string",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "data-dam হয়ে গেল dataset.dam । নামে dash থাকলে camelCase হয়: data-product-id হয় dataset.productId । আর মান, value এর মতোই, সবসময় string। হিসাবের আগে Number() ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "data-* হলো HTML আর JavaScript এর মধ্যে সেতু। একটা পণ্যের <li> এ তার id লুকিয়ে রাখো, পরে button চাপলে সেই id দিয়ে বোঝা যাবে কোন পণ্য। অধ্যায় ২৬ এ এর আসল ব্যবহার দেখবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React আর Vue তে এই অধ্যায়ের querySelector প্রায় কখনো লিখতে হয় না। তুমি DOM খুঁজে বদলাও না, বরং বলে দাও data অনুযায়ী page দেখতে কেমন হবে, আর framework নিজেই DOM খুঁজে বদলায় (পরের অধ্যায়ের জানালায় আরো বিস্তারিত)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবু মাঝে মাঝে সরাসরি একটা element লাগে, যেমন page খুলতেই একটা input এ cursor বসাতে। তখন React এ useRef , Vue তে template ref , যা আসলে এই অধ্যায়ের element object টাই হাতে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর HTMX এ এই অধ্যায়ের CSS selector সরাসরি HTML এ লেখা হয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "html <button hx-get=\"/pondo/102\" hx-target=\"#talika\">টুপি ⢝দখাও</button>"
+    },
+    {
+      "type": "paragraph",
+      "text": "hx-target=\"#talika\" মানে \"server থেকে যা আসবে, #talika element এ বসাও।\" querySelector এর নিয়ম জানলে HTMX এর target লেখাও জানো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "getElementById এ # দেওয়া। getElementById(\"#shironam\") না, getElementById(\"shironam\") ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "querySelector এ # লাগে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        ". আর # গুলিয়ে ফেলা। . মানে class, # মানে id।",
+        "querySelector থেকে সব পাওয়ার আশা। সে শুধু প্রথমটা দেয়। সবগুলোর জন্য querySelectorAll ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "4.NodeList এ map , filter । আগে [...nodeList] ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "null যাচাই না করা। Element নাও থাকতে পারে।",
+        "childNodes , firstChild ব্যবহার। ফাঁকা জায়গার text node আসে। নামে Element আছে এমনগুলো নাও।",
+        "dataset বা value কে সংখ্যা ভাবা। সবসময় string।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "8.Input এর বর্তমান মান getAttribute(\"value\") দিয়ে পড়া। .value ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Browser HTML পড়ে প্রতিটা tag এর জন্য একটা object বানায়, আর গাছের মতো সাজায়। এটাই DOM।",
+        "DOM এর object বদলালে browser screen এ সেটা দেখায়।",
+        "document গাছের শিকড়। Element খোঁজা হয় getElementById , querySelector , querySelectorAll"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দিয়ে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "querySelector CSS selector নেয়, প্রথম মিলটা দেয়। না পেলে null ।",
+        "querySelectorAll NodeList দেয়। map এর জন্য আগে array বানাও।",
+        "parentElement , children , nextElementSibling দিয়ে গাছে ঘোরা যায়। closest উপরে উঠে পূর্বপুরুষ"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "খোঁজে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "textContent শুধু লেখা, innerHTML HTML সহ। Input এর মান .value তে।",
+        "data-* attribute নিজের তথ্য রাখার জন্য, পাওয়া যায় dataset দিয়ে। সব মান string।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অনুশীলনগুলোর জন্য ২৪.২ এর HTML টা একটা index.html এ রাখো, আর আলাদা script.js (defer দিয়ে) এ কোড লেখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তিনটা আলাদা উপায়ে \"টুপি\" লেখা <li> টা ধরো: একবার class দিয়ে, একবার data-id দিয়ে, একবার #talika"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর দ্বিতীয় সন্তান হিসেবে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সব পণ্যের data-dam পড়ে মোট দাম বের করো। (NodeList → array → reduce , আর string থেকে সংখ্যা মনে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "রেখো।) উত্তর 2550 হওয়া উচিত।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "যে পণ্যগুলোর দাম ৫০০ এর বেশি, শুধু তাদের নাম console এ দেখাও। জিন্স এর নাম নেওয়ার সময় \"নতুন\" লেখাটা যেন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "না আসে, কীভাবে করবে?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "যেকোনো website (ধরো একটা খবরের site) খোলো। Console এ document.querySelectorAll(\"a\").length"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লিখে দেখো page এ কয়টা link আছে। তারপর document.querySelectorAll(\"img\").length দিয়ে কয়টা ছবি।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৫ তে বলেছিলাম, কিছু data নিজেই \"ভাঁজের ভেতরে ভাঁজ\", আর তখন recursion সবচেয়ে ভালো কাজ করে। DOM গাছ ঠিক এমন: প্রতিটা element এর ভেতরে element, তার ভেতরে আরো, কত গভীর আগে থেকে জানা নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. গাছ আঁকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function লেখো gachDekhao(element, gobhirota = 0) , যা যেকোনো element থেকে শুরু করে তার নিচের পুরো গাছ console এ এভাবে দেখায়, প্রতি স্তরে দুই space বেশি সরিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "body\n  header\n    h1\n  ul\n    li\n    li\n    li\n      span\n      b\n  input\n  a",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: শুধু element node, text node না। Recursion দিয়ে করো, loop এর ভেতরে নিজেকে ডেকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর এটা উন্নত করো: element এর id থাকলে #id , class থাকলে .class নামের পাশে দেখাও ( ul#talika.pondo-talika )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. গাছের পরিমাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো তিনটা recursive function লেখো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "mot(element) : element সহ তার নিচে মোট কয়টা element",
+        "gobhirota(element) : সবচেয়ে গভীর শাখা কত স্তর নিচে",
+        "khojo(element, shorto) : নিজের একটা querySelectorAll বানাও, যা গাছ ঘুরে ঘুরে যেসব element এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "জন্য shorto function true দেয়, তাদের array ফেরত দেয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "khojo(document.body, el => el.dataset.dam > 500) চালিয়ে দেখো (তুলনার সময় string থেকে সংখ্যা রূপান্তর কে করছে? অধ্যায় ৬ মনে করো)। তারপর আসল querySelectorAll এর ফলাফলের সাথে মেলাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে একটা বড় website (যেমন কোনো খবরের site) এর console এ তোমার mot(document.body) আর gobhirota(document.body) চালাও। একটা সাধারণ page এ কত হাজার element, আর কত স্তর গভীর? এই সংখ্যাগুলো পরের অধ্যায়ে গু রুত্বপূর্ণ হবে, যখন দেখবে DOM বদলানো কেন \"দামি\" কাজ।"
+    }
+  ]
+}

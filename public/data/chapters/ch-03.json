@@ -1,0 +1,806 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "শহরের নিয়মকানুন",
+  "pageStart": 22,
+  "pageEnd": 32,
+  "codeCount": 30,
+  "partTitle": "শহরের দরজা",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ঢাকার রাস্তায় নিয়ম ভাঙলেও অনেক সময় কিছু হয় না। ভুল লেনে গাড়ি চালালে হয়তো কেউ হর্ন দেবে, কিন্তু গাড়ি চলতেই থাকবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর শহর একটু অদ্ভুত। কিছু নিয়মে সে ভীষণ কড়া: একটা বন্ধনী ভুল জায়গায় পড়লেই পুরো script চলা বন্ধ, একটা লাইনও চলবে না। আবার কিছু নিয়মে সে অতিরিক্ত উদার: তুমি কোনো জিনিস ভুলে গেলে সে নিজেই অনুমান করে বসিয়ে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা হলো, তার অনুমান সবসময় তোমার মনের কথার সাথে মেলে না। এই অধ্যায়ের সবচেয়ে বিপজ্জনক উদাহরণটা দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "function dao() {\n  return\n  {\n    naam: \"জাদু\"\n  };\n}\n\nconsole.log(dao());\n// → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি চেয়েছিলে { naam: \"জাদু\" } ফেরত আসুক। এসেছে undefined , মানে কিছুই না। কোনো error নেই, কোনো সতর্কবার্তা নেই, চুপচাপ ভুল ফলাফল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন এমন হলো? এই অধ্যায় শেষে তুমি নিজেই ব্যাখ্যা করতে পারবে। তার আগে শহরের মূল নিয়মগুলো জানতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩-১-হুকুম-আর-মান-statement-ও-expression",
+      "level": 2,
+      "text": "৩.১ হুকুম আর মান: statement ও expression"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর কোড দুই ধরনের টুকরো দিয়ে তৈরি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Statement হলো একটা হু কুম, \"এটা করো।\" যেমন একটা বাক্স বানাও, একটা বার্তা দেখাও, একটা সিদ্ধান্ত নাও:"
+    },
+    {
+      "type": "code",
+      "code": "let shohor = \"ঢাকা\"; // একটা বাক্স বানাও\nconsole.log(shohor); //  দেখাও\nif (shohor === \"ঢাকা\") { } // সিদ্ধান্ত নাও",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Expression হলো এমন কিছু যা একটা মান তৈরি করে:"
+    },
+    {
+      "type": "code",
+      "code": "2 + 3 // মান: 5\n\"জাদুর\" + \" শহর\" // মান: \"জাদুর শহর\"\n10 > 5 // মান: true\nshohor // মান: বাক্সের ভেতরে যা আছে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সহজ পরীক্ষা: কোনো কিছুকে console.log( ) এর বন্ধনীর ভেতরে বসানো গেলে সেটা expression। console.log(2 + 3) চলে, কিন্তু console.log(let x = 5) চলে না, কারণ let x = 5 একটা statement।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পার্থক্য এখন ছোট মনে হলেও পরে কাজে লাগবে। React এর JSX এর ভেতরে শুধু expression বসানো যায়, statement না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩-২-বাক্যের-শেষে-দাঁড়ি-semicolon",
+      "level": 2,
+      "text": "৩.২ বাক্যের শেষে দাঁড়ি: semicolon"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাংলায় বাক্য শেষ হয় দাঁড়ি (।) দিয়ে। JavaScript এ statement শেষ হয় semicolon ( ; ) দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "let naam = \"ইফতে\";\nconsole.log(naam);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু মজার ব্যাপার, semicolon না দিলেও বেশিরভাগ সময় কোড চলে:"
+    },
+    {
+      "type": "code",
+      "code": "let naam = \"ইফতে\"\nconsole.log(naam)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ JavaScript এর একটা নিয়ম আছে, যার নাম Automatic Semicolon Insertion (ASI)। Engine কোড পড়ার সময় যেখানে মনে করে semicolon থাকা উচিত ছিল, সেখানে নিজেই বসিয়ে নেয়।শু"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতে সুবিধার মনে হচ্ছে? এবার শুরুর রহস্যটা খোলা যাক।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-রহস্য-১-হারিয়ে-যাওয়া-object",
+      "level": 3,
+      "text": "রহস্য ১: হারিয়ে যাওয়া object"
+    },
+    {
+      "type": "code",
+      "code": "function dao() {\n  return\n  {\n    naam: \"জাদু\"\n  };\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine যখন return এর পরে লাইন শেষ হতে দেখল, সে ভাবল, \" return এর পরে লাইন শেষ? নিশ্চয়ই এখানেই statement শেষ।\" তারপর নিজেই একটা semicolon বসিয়ে দিল:"
+    },
+    {
+      "type": "code",
+      "code": "return;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "return; মানে খালি হাতে ফেরত যাও, অর্থাৎ undefined । নিচের { naam: \"জাদু\" } অংশটা কখনো চলেই না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: return এর সাথে একই লাইনে মান শুরু করো।"
+    },
+    {
+      "type": "code",
+      "code": "function dao() {\n  return {\n    naam: \"জাদু\"\n  };\n}\n\nconsole.log(dao());\n// → { naam: 'জাদু' }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-রহস্য-২-উল্টো-সমস্যা",
+      "level": 3,
+      "text": "রহস্য ২: উল্টো সমস্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ASI শুধু ভুল জায়গায় semicolon বসায় না, কখনো কখনো দরকারি জায়গাতেও বসায় না:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"জাদু\"\nconst baki = naam\n(1 + 2)\nconsole.log(baki)\n// → TypeError: naam is not a function",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে engine দ্বিতীয় আর তৃতীয় লাইনকে আলাদা statement মনে করেনি। সে পড়েছে এভাবে:"
+    },
+    {
+      "type": "code",
+      "code": "const baki = naam(1 + 2)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "naam(...) দেখে সে ভাবল তুমি naam কে function হিসেবে ডাকছ। কিন্তু naam তো একটা লেখা, function না। তাই error।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়মটা মনে রাখো: কোনো লাইন যদি ( , [ বা ` দিয়ে শুরু হয়, আর আগের লাইনে semicolon না থাকে, engine দুটো লাইন জোড়া লাগিয়ে ফেলতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-তাহলে-semicolon-দেব-নাকি-দেব-না",
+      "level": 3,
+      "text": "তাহলে semicolon দেব, নাকি দেব না?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Developer দের মধ্যে এটা নিয়ে বহু পুরনো তর্ক আছে। দুই দলেই অভিজ্ঞ মানুষ আছেন, আর দুই পদ্ধতিতেই ভালো কোড লেখা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে আমরা সবসময় semicolon দেব । কারণটা সহজ: শুরুতে ASI এর সব নিয়ম মাথায় রাখা কঠিন, আর semicolon দিলে রহস্য ২ এর মতো ফাঁদে পড়ার সুযোগ কমে। তবে রহস্য ১ এর ফাঁদ semicolon দিলেও থাকে, তাই return এর নিয়মটা আলাদা করে মনে রাখতে হবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "আগের অধ্যায়ে যে Prettier install করেছ, সেটা save করার সময় নিজেই semicolon বসিয়ে",
+        "দিতে পারে। VS Code এর Settings এ গিয়ে \"Format On Save\" চালু করে দাও। তারপর কোড save করলেই",
+        "সুন্দর করে সাজানো হয়ে যাবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৩-৩-ছোট-হাত-বড়-হাত",
+      "level": 2,
+      "text": "৩.৩ ছোট হাত, বড় হাত"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর চোখে ছোট হাতের আর বড় হাতের অক্ষর সম্পূর্ণ আলাদা। একে বলে case-sensitive।"
+    },
+    {
+      "type": "code",
+      "code": "let naam = \"ইফতে\";\nlet Naam = \"ওহী\";\nlet NAAM = \"জাদুকর\";\n\nconsole.log(naam); // → ইফতে\nconsole.log(Naam); // → ওহী\nconsole.log(NAAM); // → জাদুকর",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে তিনটা আলাদা বাক্স, তিনটা আলাদা মান। শহরে \"রহিম\", \"Rahim\" আর \"RAHIM\" তিনজন আলাদা মানুষ, যদিও নাম শুনতে একই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই কারণেই আগের অধ্যায়ে Console.log কাজ করেনি। আসল নাম console , ছোট হাতের c দিয়ে। একইভাবে document.getElementById এর B আর I বড় হাতের, getelementbyid লিখলে কাজ করবে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৩-৪-ফাঁকা-জায়গা-আর-সাজানো-কোড",
+      "level": 2,
+      "text": "৩.৪ ফাঁকা জায়গা আর সাজানো কোড"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই দুটো কোড engine এর কাছে একই:"
+    },
+    {
+      "type": "code",
+      "code": "let dam=50;let poriman=3;console.log(dam*poriman);\nlet dam = 50;\nlet poriman = 3;\n\nconsole.log(dam * poriman);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript বেশিরভাগ ফাঁকা জায়গা (space, tab, নতুন লাইন) উপেক্ষা করে। কিন্তু মানুষের কাছে দ্বিতীয়টা অনেক সহজে পড়া যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মনে রাখো, কোড একবার লেখা হয়, কিন্তু পড়া হয় বহুবার। তুমি নিজেই ছয় মাস পরে এই কোড পড়বে, আর তখন অগোছালো কোড দেখে নিজেকেই গালি দেবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ের নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "প্রতিটা statement আলাদা লাইনে",
+        "= , + , * এর মতো চিহ্নের দুই পাশে একটা space",
+        "{ } এর ভেতরের কোড দুই space ভেতরে সরানো (indentation)"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "if (dam > 100) {\n  console.log(\"দাম বেশি\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৩-৫-নিজের-জন্য-চিরকুট-comment",
+      "level": 2,
+      "text": "৩.৫ নিজের জন্য চিরকুট: comment"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোডের ভেতরে এমন লেখা রাখা যায় যা engine পড়বে না, শুধু মানুষ পড়বে। একে বলে comment।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক লাইনের comment, // দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "// এটা engine পড়বে না\nlet dam = 50; // লাইনের শেষেও দেওয়া যায়",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েক লাইনের comment, /* আর */ এর মাঝে:"
+    },
+    {
+      "type": "code",
+      "code": "/*",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অংশটা পরে ঠিক করতে হবে। এখন শুধু পরীক্ষার জন্য রাখা।"
+    },
+    {
+      "type": "code",
+      "code": "*/",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "VS Code এ কোনো লাইন বা কয়েকটা লাইন select করে Ctrl + / চাপলে সেগুলো",
+        "একবারে comment হয়ে যায়। আবার চাপলে comment উঠে যায়। কোনো অংশ সাময়িক বন্ধ রেখে পরীক্ষা",
+        "করতে এটা খুব কাজের।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-ভালো-comment-কেমন",
+      "level": 3,
+      "text": "ভালো comment কেমন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খারাপ comment বলে কোড কী করছে, যা কোড দেখলেই বোঝা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "// dam  কে 2 দিয়ে গু ণ করো\nlet notunDam = dam * 2;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো comment বলে কেন করছে, যা কোড দেখে বোঝা যায় না:"
+    },
+    {
+      "type": "code",
+      "code": "// ঈদের সময় delivery charge দ্বিগুণ হয়\nlet notunDam = dam * 2;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৩-৬-বাক্সের-নাম-রাখার-নিয়ম-identifier",
+      "level": 2,
+      "text": "৩.৬ বাক্সের নাম রাখার নিয়ম: identifier"
+    },
+    {
+      "type": "paragraph",
+      "text": "Variable, function বা অন্য কিছুর যে নাম দাও, তাকে বলে identifier। নাম রাখার কিছু বাধ্যতামূলক নিয়ম আছে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.নাম শুরু হবে অক্ষর, _ বা $ দিয়ে। সংখ্যা দিয়ে শুরু করা যাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.প্রথম অক্ষরের পরে সংখ্যা থাকতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.নামের মধ্যে space বা - থাকতে পারবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.JavaScript এর নিজস্ব সংরক্ষিত শব্দ (reserved word) নাম হিসেবে দেওয়া যাবে না।"
+    },
+    {
+      "type": "code",
+      "code": "let shohor2 = \"খুলনা\"; // ✅\nlet _gopon = \"রহস্য\"; // ✅\nlet $dam = 100; // ✅\nlet Class = \"দশম\"; // ✅ (বড় হাতের C, তাই সংরক্ষিত শব্দ না)\n\nlet 2shohor = \"খুলনা\"; // ❌ সংখ্যা দিয়ে শুরু\nlet shohor-2 = \"খুলনা\"; // ❌ মাঝে -\nlet jadur shohor = \"JS\"; // ❌ মাঝে space\nlet class = \"দশম\"; // ❌ সংরক্ষিত শব্দ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু সংরক্ষিত শব্দ যেগুলো নাম হিসেবে দেওয়া যাবে না: let , const , var , if , else , for , while , function , return , class , new , this , true , false , null । এগুলোর প্রতিটা শহরের কোনো না কোনো সরকারি দপ্তরের নাম, সাধারণ নাগরিক এই নাম নিতে পারে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-বাংলায়-নাম",
+      "level": 3,
+      "text": "বাংলায় নাম?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা মজার তথ্য: JavaScript Unicode অক্ষর নাম হিসেবে গ্রহণ করে। তাই এটাও চলে:"
+    },
+    {
+      "type": "code",
+      "code": "let নাম = \"ইফতে\";\nconsole.log(নাম);\n// → ইফতে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু বাস্তবে এটা করবে না। টাইপ করতে কষ্ট, অন্য দেশের developer পড়তে পারবে না, আর কিছু tool এ ঝামেলা হতে পারে। এই বইয়ে নাম হবে ইংরেজি অক্ষরে, কখনো কখনো বাংলা শব্দ ইংরেজি হরফে ( naam , dam , shohor ), যাতে মানে বুঝতে সহজ হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-নাম-লেখার-রীতি-camelcase",
+      "level": 3,
+      "text": "নাম লেখার রীতি: camelCase"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার বইয়ের নামের রহস্য খোলার সময়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামে space দেওয়া যায় না। তাহলে কয়েকটা শব্দ মিলিয়ে নাম রাখবে কীভাবে? JavaScript developer রা একটা রীতি মানে: প্রথম শব্দ পুরো ছোট হাতে, তারপর প্রতিটা নতুন শব্দের প্রথম অক্ষর বড় হাতে।"
+    },
+    {
+      "type": "code",
+      "code": "let jadurShohor = \"JS\";\nlet userName = \"ifte\";\nlet totalDamWithDelivery = 150;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শব্দগুলোর মাঝে বড় হাতের অক্ষরগুলো উটের কুঁজের মতো উঁচু হয়ে থাকে, তাই এর নাম camelCase। আর এই বইয়ের নামটা jadurShohor সেই রীতিতেই লেখা, কারণ এই শহরে এভাবেই নাম রাখা হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো কয়েকটা রীতি পরে দেখবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "রীতি উদাহরণকোথায় ব্যবহার হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "camelCase jadurShohor variable, function (সবচেয়ে বেশি)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PascalCase JadurShohor class, React component"
+    },
+    {
+      "type": "paragraph",
+      "text": "UPPER_SNAKE_CASE MAX_DAM কখনো না বদলানো স্থির মান"
+    },
+    {
+      "type": "paragraph",
+      "text": "এগুলো engine এর বাধ্যতামূলক নিয়ম না, developer দের সম্মিলিত রীতি। কিন্তু রীতি মানলে তোমার কোড অন্য সবার কাছে পরিচিত লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৩-৭-কোডের-পাড়া-block",
+      "level": 2,
+      "text": "৩.৭ কোডের পাড়া: block"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ } দিয়ে ঘেরা কোডের অংশকে বলে block। একটা block কে শহরের একটা পাড়া ভাবো, ভেতরের সব statement একসাথে একটা দল।"
+    },
+    {
+      "type": "code",
+      "code": "if (dam > 100) {\n  console.log(\"দাম বেশি\" );\n  console.log(\"ছাড় খোঁজো\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে dam > 100 সত্য হলে block এর ভেতরের দুটো লাইনই চলবে, মিথ্যা হলে কোনোটাই চলবে না। if , loop, function, সবখানে block ব্যবহার হয়। অধ্যায় ১৩ তে দেখবে, block শুধু দল বাঁধার জন্য না, এর নিজস্ব সীমানাও আছে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "প্রতিটা { এর একটা } থাকতেই হবে। একটা বাদ পড়লে পুরো file এ SyntaxError আসবে, আর",
+        "error অনেক সময় দেখাবে file এর একদম শেষে, যেখানে আসলে ভুল নেই। VS Code এ কোনো { এর পাশে",
+        "cursor রাখলে তার জোড়া } টা হাইলাইট হয়, এটা দিয়ে খুঁজে বের করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৩-৮-কড়া-পুলিশ-strict-mode",
+      "level": 2,
+      "text": "৩.৮ কড়া পুলিশ: strict mode"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুতে বলেছিলাম JavaScript কিছু ব্যাপারে অতিরিক্ত উদার। আরেকটা উদাহরণ:"
+    },
+    {
+      "type": "code",
+      "code": "shohor = \"ঢাকা\";\nconsole.log(shohor);\n// → ঢাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে আমরা let দিয়ে কোনো বাক্স বানাইনি, সরাসরি shohor এ মান রেখেছি। JavaScript আপত্তি না করে নিজেই একটা বাক্স বানিয়ে নিয়েছে, তাও পুরো শহরের সবার জন্য খোলা একটা বাক্স (global)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা বিপজ্জনক। ধরো তুমি লিখতে চেয়েছিলে shohor , ভুলে লিখলে shohr । Error দেওয়ার বদলে JavaScript চুপচাপ একটা নতুন বাক্স বানিয়ে নেবে, আর তুমি ঘণ্টার পর ঘণ্টা খুঁজবে কেন তোমার মান বদলাচ্ছে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই উদারতা বন্ধ করতে ES5 এ এসেছিল strict mode। File এর একদম শুরুতে একটা লাইন লিখলেই চালু:"
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\";\n\nshohor = \"ঢাকা\";\n// → ReferenceError: shohor is not defined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার engine সাথে সাথে ধরিয়ে দিল। Strict mode এ শহরের পুলিশ কড়া হয়ে যায়: যে ভুলগুলো আগে চুপচাপ ঘটে যেত, সেগুলোয় এখন error দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুখবর হলো, আধুনিক JavaScript এ অনেক জায়গায় strict mode নিজে নিজেই চালু থাকে। Module (অধ্যায় ২৩) আর class (অধ্যায় ২২) এর ভেতরের কোড সবসময় strict mode এ চলে। React, Vue এর মতো framework এর প্রজেক্টও সাধারণত module দিয়ে চলে। তবুও সাধারণ .js file এ শেখার সময় \"use strict\"; দিয়ে শুরু করার অভ্যাস ভালো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-৩-৯-error-পড়তে-শেখা",
+      "level": 2,
+      "text": "৩.৯ Error পড়তে শেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে কয়েকটা error দেখেছ। নতুনরা error দেখলে ভয় পায়, কিন্তু error আসলে engine এর চিঠি: \"এখানে সমস্যা, এই কারণে।\" চিঠিটা পড়তে শিখলে অর্ধেক সমস্যা সমাধান হয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা error এর তিনটা অংশ খোঁজো:"
+    },
+    {
+      "type": "code",
+      "code": "ReferenceError: shohor is not defined\n    at file.js:3:1",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.ধরন: ReferenceError , কোন জাতের সমস্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.বার্তা: shohor is not defined , কী হয়েছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.ঠিকানা: file.js:3:1 , কোন file এর কত নম্বর লাইনে, কত নম্বর অক্ষরে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত যে তিন ধরন দেখেছ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরন মানে কখন ধরা পড়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "SyntaxError লেখার নিয়মই ভুল, engine বুঝতেই পারছে না চালানোর আগেই, একটা লাইনও চলে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "ReferenceError এমন নাম ব্যবহার করেছ যা শহরে নেই চালানোর সময়, ওই লাইনে এসে"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeError জিনিসটা আছে, কিন্তু ভুল কাজে ব্যবহার করছ চালানোর সময়, ওই লাইনে এসে"
+    },
+    {
+      "type": "paragraph",
+      "text": "SyntaxError আর বাকি দুটোর পার্থক্য গু রুত্বপূর্ণ। SyntaxError থাকলে file এর কোনো লাইন চলবে না, এমনকি error এর আগের লাইনগুলোও না। কারণ engine চালানোর আগে পুরো file একবার পড়ে দেখে, আর নিয়ম ভাঙা পেলেশু রুই করে না। বাকি error গু লোয় সমস্যার লাইন পর্যন্ত কোড চলে, তারপর থেমে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Error নিয়ে পুরো একটা অধ্যায় আছে সামনে (অধ্যায় ১১)।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ তুমি এমন কোড দেখবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx const button = <button className=\"boro\">চাপো</button>;"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর ভেতরে HTML? এটা আসলে সাধারণ JavaScript না, এর নাম JSX। Browser এটা সরাসরি বোঝে না। একটা build tool এটাকে চালানোর আগে সাধারণ JavaScript এ রূপান্তর করে। খেয়াল করো, এখানে class না লিখে className লেখা হয়েছে, কারণ class JavaScript এর সংরক্ষিত শব্দ, এই অধ্যায়েই দেখলে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এ কোড লেখা হয় TypeScript এ, যা JavaScript এর উপর type এর নিয়ম যোগ করা একটা ভাষা। Vue তে আলাদা একটা template ভাষা আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে আলাদা হলেও সবার নিচে এই অধ্যায়ের নিয়মগুলোই কাজ করে: case-sensitive নাম, camelCase, block, statement আর expression। React এ { } এর ভেতরে শুধু expression বসানো যায়, এই অধ্যায়ের ৩.১ অংশটা তখন কাজে লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "return এর পরে নতুন লাইনে মান লেখা। ASI সেখানে semicolon বসিয়ে undefined ফেরত দেয়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Semicolon ছাড়া ( বা [ দিয়ে লাইন শুরু। আগের লাইনের সাথে জোড়া লেগে যেতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.ছোট-বড় হাতের ভুল। Console , Document , getElementByID সবই ভুল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.নামে space, - বা শুরুতে সংখ্যা। SyntaxError ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.সংরক্ষিত শব্দ নাম হিসেবে। let class , let new , let return চলবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "{ বা } বাদ পড়া। Error এর লাইন নম্বর আসল ভুলের জায়গা না-ও হতে পারে।",
+        "let ছাড়া variable এ মান রাখা। Strict mode ছাড়া চুপচাপ global বাক্স তৈরি হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Statement হলো হু কুম, expression হলো যা একটা মান তৈরি করে।",
+        "Semicolon না দিলে ASI নিজে বসায়, কিন্তু সবসময় তোমার মনমতো না। এই বইয়ে আমরা সবসময় semicolon দেব।",
+        "return এর সাথে একই লাইনে মান শুরু করতে হবে।",
+        "JavaScript case-sensitive। naam আর Naam আলাদা।",
+        "নাম সংখ্যা দিয়ে শুরু হবে না, space বা - থাকবে না, সংরক্ষিত শব্দ হবে না।",
+        "Variable আর function এর নাম camelCase এ: jadurShohor ।",
+        "\"use strict\"; ভুলগুলোকে চুপচাপ ঘটতে না দিয়ে error দেয়।",
+        "Error এর তিন অংশ: ধরন, বার্তা, ঠিকানা।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের কোনগুলো statement আর কোনগুলো expression?"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "5 * 4\nlet dam = 20;\n\"ঢাকা\" + \" শহর\"\nconsole.log(\"হ্যালো\");\ndam > 10",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের নামগুলোর কোনগুলো বৈধ, কোনগুলো না? অবৈধ হলে কারণ লেখো। তারপর একটা .js file এ let দিয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা চালিয়ে উত্তর মিলিয়ে নাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "amarShohor , 3tala , _temp , total-dam , $taka , function , Function , my city , bikriMot2025"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের নামগুলো camelCase এ লেখো: \"delivery charge\", \"total product count\", \"is logged in\", \"jadur"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "shohor er map\"।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোডটা এলোমেলো। এই অধ্যায়ের নিয়ম মেনে সাজিয়ে লেখো, আর যেখানে দরকার \"কেন\" বলে দেয় এমন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "comment যোগ করো:"
+    },
+    {
+      "type": "code",
+      "code": "let dam=500;let chhar=50;let delivery=60;console.log(dam-chhar+delivery);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা file এ \"use strict\"; দিয়ে শুরু করে let ছাড়া একটা variable এ মান রাখো। তারপর \"use strict\";"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লাইনটা মুছে আবার চালাও। দুইবারের ফলাফলের পার্থক্য লেখো।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের কোডটা চালানোর আগে খাতায় লেখো, প্রতিটা অংশে কী ঘটবে বলে তোমার মনে হয়। তারপর আলাদা আলাদা file এ চালিয়ে মিলিয়ে দেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ ক:"
+    },
+    {
+      "type": "code",
+      "code": "function shohorerNaam() {\n  return\n    \"জাদুর শহর\";\n}\nconsole.log(shohorerNaam());",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ খ:"
+    },
+    {
+      "type": "code",
+      "code": "let shuru = \"জাদু\"\nlet shesh = shuru\n[0]\nconsole.log(shesh)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ গ:"
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\";\nconsole.log(\"প্রথম লাইন\");\nlet 1st = \"শুরু\" ;\nconsole.log(\"শেষ লাইন\" );",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটার জন্য তিনটা প্রশ্নের উত্তর দাও:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.কী output বা কোন error আসবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Engine কোডটা আসলে কীভাবে পড়েছে? (যেমন, কোথায় semicolon বসিয়েছে বা বসায়নি)"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.তুমি যা চেয়েছিলে সেটা পেতে কোডটা কীভাবে ঠিক করবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: অংশ খ তে [0] দিয়ে কোনো লেখার প্রথম অক্ষর পাওয়া যায় (অধ্যায় ৭ এ বিস্তারিত)। আর অংশ গ তে ভালো করে ভাবো, \"প্রথম লাইন\" কি আদৌ দেখাবে?"
+    }
+  ]
+}

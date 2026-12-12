@@ -1,0 +1,599 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৩",
+  "title": "মন্ত্রের সীমানা",
+  "pageStart": 126,
+  "pageEnd": 135,
+  "codeCount": 19,
+  "partTitle": "মন্ত্রের বই",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি আর তোমার বন্ধু একসাথে দোকানের কোড লিখছ। তুমি লিখলে cart এর হিসাব, বন্ধু লিখল ছাড়ের হিসাব। দুজনেই একটা বাক্সের নাম দিয়েছ mot ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব মিলিয়ে চালানোর পর দেখা গেল, cart এর মোট হঠাৎ হঠাৎ বদলে যাচ্ছে। কারণ বন্ধুর কোড তোমার mot এর মান বদলে দিচ্ছে, না জেনেই। একই নামের বাক্স, একই গু দাম।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় প্রজেক্টে হাজার হাজার বাক্স থাকে, দশজন মানুষ কোড লেখে, বাইরের library ও নিজের বাক্স আনে। সবাই যদি একই খোলা মাঠে বাক্স রাখে, সংঘর্ষ অবশ্যম্ভাবী।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর সমাধান হলো সীমানা। প্রতিটা মন্ত্রের নিজের একটা ঘর, যার ভেতরের বাক্স বাইরের কেউ দেখতে পায় না, ছুঁতেও পারে না। এই সীমানাকে বলে scope।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪ এ var আর let এর পার্থক্য দেখাতে গিয়ে scope এর প্রথম ঝলক দেখেছিলে। এবার পুরো ছবি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৩-১-তিন-স্তরের-সীমানা",
+      "level": 2,
+      "text": "১৩.১ তিন স্তরের সীমানা"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর শহরে বাক্স তিন ধরনের জায়গায় থাকতে পারে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Global scope: সব function এর বাইরে, file এর একদম উপরের স্তরে। শহরের খোলা ময়দান, সবাই দেখতে পায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function scope: একটা function এর ভেতরে। একটা বাড়ির ভেতর, শুধু বাড়ির লোকজন দেখে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Block scope: { } এর ভেতরে, যেমন if বা for এর block। বাড়ির ভেতরের একটা ঘর।"
+    },
+    {
+      "type": "code",
+      "code": "const dokan = \"জাদুর দোকান\" ; // global: ময়দান\n\nfunction hisab() {\n  const mot = 960; // function: বাড়ি\n\n  if (mot > 500) {\n    const chhar = 50; // block: ঘর\n    console.log(dokan, mot, chhar); // → জাদুর দোকান 960 50\n  }\n\n  console.log(chhar); // → ReferenceError: chhar is not defined\n}\n\nhisab();\nconsole.log(mot); // → ReferenceError: mot is not defined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘরের ভেতর থেকে ( if block) বাড়ির mot আর ময়দানের dokan দুটোই দেখা যাচ্ছে। কিন্তু বাড়ি থেকে ঘরের chhar দেখা যায় না, আর ময়দান থেকে বাড়ির mot দেখা যায় না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-একমুখী-কাচ",
+      "level": 3,
+      "text": "একমুখী কাচ"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়মটা মনে রাখার সহজ উপায়: প্রতিটা সীমানার দেয়াল হলো একমুখী কাচ, যেমনটা গাড়ির কালো কাচে থাকে। ভেতর থেকে বাইরের সব দেখা যায়, বাইরে থেকে ভেতরের কিছু না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•ভতরের কোড বাইরের বাক্স দেখতে ও ব্যবহার করতে পারে ✅"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "বাইরের কোড ভেতরের বাক্স দেখতে পারে না ❌"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর সমস্যার সমাধান এখানেই। তুমি আর তোমার বন্ধু যদি নিজের নিজের mot নিজের function এর ভেতরে রাখো, তাহলে দুটো আলাদা বাড়িতে দুটো আলাদা বাক্স, কোনো সংঘর্ষ নেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-var-এর-বেলায়",
+      "level": 3,
+      "text": "var এর বেলায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪ এ দেখেছিলে, var block এর দেয়াল মানে না। কিন্তু function এর দেয়াল মানে:"
+    },
+    {
+      "type": "code",
+      "code": "function test() {\n  if (true) {\n    var v = 1;\n  }\n  return v; // block  থেকে বের হয়ে এসেছে\n}\n\nconsole.log(test()); // → 1\nconsole.log(v); // → ReferenceError: v is not defined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "var এর জন্য সীমানা শুধু দুটো: global আর function। let আর const এর জন্য তিনটাই। আরেকটা কারণ var এড়িয়ে চলার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৩-২-বাক্স-খোঁজার-পথ-scope-chain",
+      "level": 2,
+      "text": "১৩.২ বাক্স খোঁজার পথ: scope chain"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো বাক্সের নাম ব্যবহার করলে engine সেটা কীভাবে খুঁজে বের করে?"
+    },
+    {
+      "type": "code",
+      "code": "const shohor = \"ঢাকা\";\n\nfunction bahir() {\n  const pondo = \"টি-শার্ট\";\n\n  function bhitor() {\n    const dam = 450;\n    console.log(`${shohor} এ ${pondo} ${dam} টাকা`);\n  }\n\n  bhitor();\n}\n\nbahir(); // → ঢাকা এ টি-শার্ট 450 টাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "bhitor এর ভেতরে shohor দেখে engine খোঁজে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.আগে bhitor এর নিজের ঘরে। নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.তারপর এক স্তর বাইরে, bahir এর ঘরে। নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.তারপর আরো বাইরে, global এ। পাওয়া গেছে: \"ঢাকা\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো পথ ঘুরে কোথাও না পেলে ReferenceError ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ভেতর থেকে বাইরের দিকে খোঁজার পথকে বলে scope chain। মনে রাখো, খোঁজা সবসময় ভেতর থেকে বাইরে , কখনো উল্টো না। আর কোন function কার ভেতরে, সেটা ঠিক হয় কোড কোথায় লেখা হয়েছে তা দিয়ে, কোথা থেকে ডাকা হয়েছে তা দিয়ে না। পরের অধ্যায়ে closure বোঝার জন্য এই শেষ কথাটা সবচেয়ে গু রুত্বপূর্ণ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৩-৩-একই-নামের-দুই-বাক্স-shadowing",
+      "level": 2,
+      "text": "১৩.৩ একই নামের দুই বাক্স: shadowing"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরের ঘরে বাইরের বাক্সের নামে আরেকটা বাক্স বানালে?"
+    },
+    {
+      "type": "code",
+      "code": "let naam = \"বাইরের রহিম\";\n\nfunction dekhao() {\n  let naam = \"ভেতরের করিম\" ;\n  return naam;\n}\n\nconsole.log(dekhao()); // →  ভেতরের করিম\nconsole.log(naam); // → বাইরের রহিম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো সম্পূর্ণ আলাদা বাক্স। Function এর ভেতরে naam খুঁজতে গিয়ে engine নিজের ঘরেই একটা পেয়ে গেছে, তাই বাইরে আর তাকায়নি। ভেতরের বাক্সটা বাইরেরটার উপর ছায়া ফেলেছে, তাই একে বলে shadowing।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parameter ও একই কাজ করে:"
+    },
+    {
+      "type": "code",
+      "code": "let mot = 100;\n\nfunction dwigun(mot) {\n  mot = mot * 2;\n  return mot;\n}\n\nconsole.log(dwigun(5)); // → 10\nconsole.log(mot); // → 100 (বাইরেরটা অক্ষত)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parameter mot হলো function এর নিজের বাক্স। তাকে বদলালে বাইরের mot এর কিছু হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shadowing বৈধ, কিন্তু বিভ্রান্তিকর। কোড পড়ার সময় কোন mot কোনটা, বুঝতে কষ্ট হয়। পারলে এড়িয়ে চলো, ভেতরে অন্য নাম দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৩-৪-ময়দানের-বিপদ-global-variable",
+      "level": 2,
+      "text": "১৩.৪ ময়দানের বিপদ: global variable"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function যদি বাইরের বাক্স বদলায়:"
+    },
+    {
+      "type": "code",
+      "code": "let count = 0;\n\nfunction barao() {\n  count++;\n}\n\nbarao();\nbarao();\nconsole.log(count); // → 2",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ করছে। কিন্তু count ময়দানে পড়ে আছে। File এর যেকোনো জায়গার যেকোনো কোড এটা বদলাতে পারে, ভুলেও। Bug হলে খুঁজতে হবে পুরো প্রজেক্টে, কে কখন count ছুঁয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ এর pure function এর কথা মনে আছে? এই barao pure না, কারণ বাইরের জিনিস বদলায়। আর যত বেশি function বাইরের জিনিস বদলায়, কোড তত অনিশ্চিত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: বাক্স যতটা সম্ভব ছোট সীমানায় রাখো। যে বাক্স শুধু একটা function এ লাগে, সেটা সেই function এর ভেতরে। যেটা শুধু একটা if এ লাগে, সেটা সেই if এর ভেতরে। Global এ রাখবে শুধু সত্যিকারের পুরো শহরের জিনিস, আর সেগুলোও প্রায়ই const ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে একটা counter যা বারবার ডাকার মধ্যে তার মান মনে রাখবে, অথচ ময়দানে থাকবে না, সেটা কীভাবে বানাবে? এর উত্তর পরের অধ্যায়ের নাম: closure।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "অধ্যায় ৩ এ দেখেছিলে, strict mode ছাড়া let / const না লিখে মান রাখলে চুপচাপ global বাক্স",
+        "তৈরি হয়। Function এর ভেতরে এটা আরো বিপজ্জনক:"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "js function hisab() { mot = 960; // let ভুলে ⢝গছ! } hisab(); console.log(mot); // →"
+    },
+    {
+      "type": "paragraph",
+      "text": "960 (ময়দানে ফাঁস হেয় ⢝গেছ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function এর ভেতরের বাক্স বাইরে বেরিয়ে এসেছে। \"use strict\" দিলে এখানে ReferenceError আসত।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৩-৫-উপরে-তুলে-নেওয়া-hoisting",
+      "level": 2,
+      "text": "১৩.৫ উপরে তুলে নেওয়া: hoisting"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪ এ var এর একটা অদ্ভুত স্বভাব দেখেছিলে: বানানোর আগেই ব্যবহার করলে undefined আসে। এর নাম hoisting। এবার পুরো রহস্যটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript engine কোনো সীমানার (global বা function) কোড চালানোর আগে একবার পুরোটা পড়ে নেয়, আর সব বাক্স আর function এর ঘোষণা খুঁজে বের করে। যেন কাজ শুরুর আগে সব বাক্সের নাম একটা খাতায় লিখে রাখে। তারপর আসল কাজ শুরু করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু বিভিন্ন ধরনের ঘোষণার সাথে সে আলাদা আচরণ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-function-declaration-পুরোটা-উপরে",
+      "level": 3,
+      "text": "Function declaration: পুরোটা উপরে"
+    },
+    {
+      "type": "code",
+      "code": "console.log(swagotom()); // → আগে ডাকলাম, তবুও কাজ করছে!\n\nfunction swagotom() {\n  return \"আগে ডাকলাম, তবুও কাজ করছে!\";\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function declaration পুরোটা, শরীর সহ, উপরে তুলে নেওয়া হয়। তাই file এর যেকোনো জায়গা থেকে ডাকা যায়। এটা আসলে কাজের: file এর উপরে মূল কাজের কোড রেখে, নিচে সাহায্যকারী function গু লো সাজিয়ে রাখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-var-নাম-উপরে-মান-পরে",
+      "level": 3,
+      "text": "var : নাম উপরে, মান পরে"
+    },
+    {
+      "type": "code",
+      "code": "console.log(boyosh); // → undefined\nvar boyosh = 25;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine এটাকে এভাবে দেখে:"
+    },
+    {
+      "type": "code",
+      "code": "var boyosh; // নামটা উপরে তুলে নেওয়া, খালি অবস্থায়\nconsole.log(boyosh); // → undefined\nboyosh = 25; // মান রাখা হয় যেখানে লেখা ছিল সেখানেই",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-let-আর-const-নাম-উপরে-কিন্তু-তালাবন্ধ",
+      "level": 3,
+      "text": "let আর const : নাম উপরে, কিন্তু তালাবন্ধ"
+    },
+    {
+      "type": "code",
+      "code": "console.log(dam);\nlet dam = 450;\n// → ReferenceError: Cannot access 'dam' before initialization",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "let আর const ও আসলে hoist হয়, engine জানে যে dam নামে একটা বাক্স আসছে। কিন্তু ঘোষণার লাইনে পৌঁছানোর আগ পর্যন্ত বাক্সটা তালাবন্ধ থাকে। ছুঁতে গেলেই error।শু"
+    },
+    {
+      "type": "paragraph",
+      "text": "রু থেকে ঘোষণার লাইন পর্যন্ত এই তালাবন্ধ অংশকে বলে Temporal Dead Zone (TDZ), সময়ের মৃত এলাকা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "TDZ এর আসল প্রমাণ এই উদাহরণে:"
+    },
+    {
+      "type": "code",
+      "code": "let x = 1;\n\n{\n  console.log(x); // → ReferenceError 😲\n  let x = 2;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Block এর ভেতরে console.log(x) লাইনে কেন বাইরের x = 1 দেখাল না? কারণ engine block টা আগে পড়ে জেনে গেছে যে এর ভেতরে নিজস্ব একটা x আছে (shadowing)। তাই সে বাইরে খুঁজতে যায়নি। কিন্তু ভেতরের x তখনো TDZ তে, তালাবন্ধ। ফলে error।"
+    },
+    {
+      "type": "paragraph",
+      "text": "let যদি hoist না-ই হতো, engine বাইরের x দেখাত। Error টাই প্রমাণ যে hoist হয়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-function-expression-আর-arrow",
+      "level": 3,
+      "text": "Function expression আর arrow"
+    },
+    {
+      "type": "paragraph",
+      "text": "এগুলো বাক্সে রাখা function, তাই বাক্সের নিয়মই মানে:"
+    },
+    {
+      "type": "code",
+      "code": "kaj1(); // → TypeError: kaj1 is not a function\nvar kaj1 = function () {};\n\nkaj2(); // → ReferenceError: Cannot access 'kaj2' before initialization\nconst kaj2 = () => {};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "var এর বাক্সে তখন undefined , আর undefined() ডাকলে \"is not a function\"। const এর বাক্স TDZ তে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সংক্ষেপে",
+      "level": 3,
+      "text": "সংক্ষেপে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘোষণা বানানোর আগে ব্যবহার করলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "function declaration পুরোপুরি কাজ করে"
+    },
+    {
+      "type": "code",
+      "code": "var undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "let , const ReferenceError (TDZ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "var এ রাখা function TypeError: ... is not a function"
+    },
+    {
+      "type": "paragraph",
+      "text": "const / let এ রাখা function/arrow ReferenceError (TDZ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "মুখস্থ করার দরকার নেই। শুধু একটা অভ্যাস রাখো: বাক্স ব্যবহারের আগে বানাও। তাহলে hoisting নিয়ে কখনো মাথা ঘামাতে হবে না। Function declaration এর সুবিধাটা ইচ্ছা করে ব্যবহার করতে পারো, বাকিগুলোর উপর নির্ভর করো না।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "আধুনিক প্রজেক্টে প্রতিটা file আসলে একটা module (অধ্যায় ২৩)। Module এর নিজস্ব একটা scope থাকে:",
+        "file এর উপরের স্তরে বানানো বাক্সও global না, শুধু সেই file এর। এক file এর mot আরেক file এর mot এর",
+        "সাথে কখনো সংঘর্ষ করে না। শুরুর সমস্যাটা এভাবেই বড় প্রজেক্টে সমাধান করা হয়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ প্রতিবার component function চলার সময় (render) নতুন একটা function scope তৈরি হয়, নতুন সব বাক্স নিয়ে। অধ্যায় ৪ এর useState এর const count কেন প্রতিবার নতুন, সেটা এখন আরো পরিষ্কার: প্রতিটা render আলাদা একটা function call, আলাদা বাড়ি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর Vue এর <script setup> এ উপরের স্তরে যা বানাবে, template (HTML অংশ) সেগুলো দেখতে পায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "```html"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-dokan",
+      "level": 2,
+      "text": "{{ dokan }}"
+    },
+    {
+      "type": "paragraph",
+      "text": "```"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue ভেতরে ভেতরে scope এর নিয়ম মেনেই template কে এই বাক্সগুলোর কাছে পৌঁছে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Block বা function এর ভেতরের বাক্স বাইরে ব্যবহার। ReferenceError ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.ভেতরে let ভুলে যাওয়া। Strict mode ছাড়া চুপচাপ global বাক্স তৈরি হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.অকারণে global বাক্স। যে বাক্স যেখানে লাগে, সেখানেই রাখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Shadowing দিয়ে বিভ্রান্তি। ভেতরে বাইরের নামে বাক্স বানিয়ে ভাবা যে বাইরেরটা বদলাচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Parameter বদলে বাইরের বাক্স বদলানোর আশা। Primitive এর বেলায় বাইরেরটা অক্ষত থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Hoisting এর উপর নির্ভর করা। var আর function expression বানানোর আগে ব্যবহার করো না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Scope হলো বাক্সের সীমানা: global, function, আর block।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•ভতর থেকে বাইরে দেখা যায়, বাইরে থেকে ভেতরে না।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "let / const block মানে, var শুধু function মানে।",
+        "বাক্স খোঁজা হয় ভেতর থেকে বাইরে (scope chain)। কোন scope কার ভেতরে, তা ঠিক হয় কোড কোথায় লেখা তা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে•ভতরে একই নামের বাক্স বাইরেরটাকে ঢেকে দেয় (shadowing)।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "বাক্স যতটা সম্ভব ছোট সীমানায় রাখো। Global কম।",
+        "Hoisting: function declaration পুরো উপরে যায়, var খালি অবস্থায়, let / const TDZ তে তালাবন্ধ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চালানোর আগে লেখো কী দেখাবে, বা কোথায় error হবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const a = \"ময়দান\";\n\nfunction one() {\n  const b = \"বাড়ি\";\n  if (true) {\n    const c = \"ঘর\";\n    console.log(a, b, c);\n  }\n  console.log(a, b);\n  console.log(c);\n}\n\none();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোডে একটা global বাক্স আছে যেটা থাকার দরকার নেই। খুঁজে বের করো, আর কোডটা এমনভাবে লেখো যেন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো বাক্স তার দরকারের চেয়ে বড় সীমানায় না থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "let fol;\nlet i;\n\nfunction jogfol(n) {\n  fol = 0;\n  for (i = 1; i <= n; i++) {\n    fol += i;\n  }\n  return fol;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের কোডে hoisting এর কারণে কোন লাইনগুলো কাজ করবে, আর কোনগুলো error দেবে?"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(ek());\nconsole.log(dui);\nconsole.log(tin());\n\nfunction ek() { return 1; }\nvar dui = 2;\nconst tin = () => 3;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা কোড চালানোর আগে খাতায় লেখো কী কী দেখাবে, আর কোথায় error হবে। প্রতিটা লাইনের জন্য engine কোন বাক্সটা খুঁজে পেল, সেটা scope chain এর ভাষায় ব্যাখ্যা করো। তারপর চালিয়ে মেলাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক."
+    },
+    {
+      "type": "code",
+      "code": "var a = 1;\n\nfunction test() {\n  console.log(a);\n  var a = 2;\n  console.log(a);\n}\n\ntest();\nconsole.log(a);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "(সাবধান! প্রথম console.log(a) কি বাইরের 1 দেখাবে?)"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ."
+    },
+    {
+      "type": "code",
+      "code": "let shohor = \"ঢাকা\";\n\nfunction ghuri() {\n  console.log(shohor);\n\n  if (true) {\n    let shohor = \"সিলেট\";\n    console.log(shohor);\n  }\n\n  shohor = \"খুলনা\";\n}\n\nghuri();\nconsole.log(shohor);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ."
+    },
+    {
+      "type": "code",
+      "code": "const x = \"global\";\n\nfunction ek() {\n  console.log(x);\n}\n\nfunction dui() {\n  const x = \"dui এর ভেতরে\" ;\n  ek();\n}\n\ndui();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে ek কে ডাকা হয়েছে dui এর ভেতর থেকে, যেখানে x = \"dui এর ⢝ভতের\" । তাহলে ek কোন x দেখাবে? ১৩.২ এর শেষ অনুচ্ছেদটা আবার পড়ো। এই ধাঁধার উত্তর ঠিকঠাক বুঝলে পরের অধ্যায়ের closure তোমার কাছে সহজ মনে হবে।"
+    }
+  ]
+}

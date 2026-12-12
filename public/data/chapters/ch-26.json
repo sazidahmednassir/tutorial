@@ -1,0 +1,793 @@
+{
+  "id": "ch-26",
+  "slug": "ch-26",
+  "partId": "part-7",
+  "label": "অধ্যায় ২৬",
+  "title": "শহরের ঘটনা",
+  "pageStart": 264,
+  "pageEnd": 274,
+  "codeCount": 23,
+  "partTitle": "শহরের দালানকোঠা",
+  "prevSlug": "ch-25",
+  "nextSlug": "ch-27",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের শেষে তোমার দোকানের page টা সুন্দর দাঁড়িয়েছে। পণ্যের card, দাম, ছাড়ের badge, \"cart এ যোগ করুন\" button। কিন্তু button চাপলে কিছুই হয় না। সাজানোর ক্রম বদলাতে কাস্টমারকে console খুলে কোড লিখতে হবে? অবশ্যই না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমাদের সব কোড চলেছে উপর থেকে নিচে, একবার, তারপর শেষ। কিন্তু একটা website এর আসল জীবনশু রু হয় page লোড হওয়ার পরে। কাস্টমার কখন button চাপবে, কখন কিছু লিখবে, কখন scroll করবে, কেউ জানে না। হয়তো এক সেকেন্ড পরে, হয়তো দশ মিনিট পরে, হয়তো কখনোই না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোডকে তাই অপেক্ষা করতে জানতে হবে। \"যখন এটা ঘটবে, তখন এই কাজ করো।\" শহরে কিছু ঘটলে (দরজায় টোকা, ঘণ্টা বাজা) কেউ একজন সাড়া দেবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের এই ঘটনাগুলোর নাম event।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৬-১-ঘটনার-অপেক্ষায়-addeventlistener",
+      "level": 2,
+      "text": "২৬.১ ঘটনার অপেক্ষায়: addEventListener"
+    },
+    {
+      "type": "code",
+      "code": "<button id=\"swagotom-btn\">চাপো</button>\n// 🌐 browser\nconst btn = document.querySelector(\"#swagotom-btn\");\n\nbtn.addEventListener(\"click\", () => {\n  console.log(\"জাদুর দোকানে স্বাগতম! 🎉\" );\n});",
+      "language": "html",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "addEventListener দুটো জিনিস নেয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ে1.কান ঘটনার জন্য অপেক্ষা ( \"click\" )"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.ঘটনা ঘটলে কী করবে, একটা function, অধ্যায় ১৫ এর callback"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই function এর নাম event listener বা event handler। এটা এখনই চলে না। Browser একে মনে রেখে দেয়, আর যতবার button এ click হবে, ততবার ডাকবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৫ এর ফাঁদটা এখানে সবচেয়ে বেশি কামড়ায়:"
+    },
+    {
+      "type": "code",
+      "code": "function swagotom() {\n  console.log(\"স্বাগতম!\");\n}\nbtn.addEventListener(\"click\", swagotom); // ✅ click হলে চলবে\nbtn.addEventListener(\"click\", swagotom()); // ❌ এখনই চলবে, click এ কিছু হবে না",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-পুরনো-পদ্ধতি",
+      "level": 3,
+      "text": "পুরনো পদ্ধতি"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোডে দেখবে:"
+    },
+    {
+      "type": "code",
+      "code": "<button onclick=\"swagotom()\">চাপো</button>\nbtn.onclick = swagotom;",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমটা HTML আর JavaScript মিশিয়ে ফেলে, আর function টা global হতে হয় (অধ্যায় ১৩ এর সমস্যা, আর module এর ভেতরের function এভাবে ডাকা যায় না)। দ্বিতীয়টায় একটা ঘটনার জন্য একটাই function রাখা যায়, আরেকটা দিলে আগেরটা মুছে যায়। addEventListener দিয়ে যত খুশি listener যোগ করা যায়, কেউ কাউকে মোছে না। নতুন কোডে সবসময় addEventListener ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৬-২-ঘটনার-খবর-event-object",
+      "level": 2,
+      "text": "২৬.২ ঘটনার খবর: event object"
+    },
+    {
+      "type": "paragraph",
+      "text": "Listener function ডাকার সময় browser তাকে একটা object দেয়, ঘটনার পুরো বিবরণ সহ:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nbtn.addEventListener(\"click\", (event) => {\n  console.log(event.type); // → click\n  console.log(event.target); // →  যে element এ click হয়েছে\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামটা যা খুশি হতে পারে, কিন্তু রীতি হলো event বা সংক্ষেপে e । এর ভেতরে ঘটনার ধরন অনুযায়ী অনেক তথ্য থাকে: mouse কোথায় ছিল, কোন key চাপা হয়েছে, Ctrl ধরা ছিল কিনা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৬-৩-শহরের-নানা-ঘটনা",
+      "level": 2,
+      "text": "২৬.৩ শহরের নানা ঘটনা"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-mouse-আর-touch",
+      "level": 3,
+      "text": "Mouse আর touch"
+    },
+    {
+      "type": "paragraph",
+      "text": "Event কখন"
+    },
+    {
+      "type": "paragraph",
+      "text": "click click বা tap (ফোনেও কাজ করে)"
+    },
+    {
+      "type": "paragraph",
+      "text": "dblclick double-click"
+    },
+    {
+      "type": "paragraph",
+      "text": "mouseenter / mouseleave mouse element এর উপরে এলো / চলে গেল"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-লেখার-ঘর",
+      "level": 3,
+      "text": "লেখার ঘর"
+    },
+    {
+      "type": "code",
+      "code": "<input id=\"khoj\" placeholder=\"পণ্য খুঁজুন...\">\n<p id=\"fol\"></p>\n// 🌐 browser\nconst khoj = document.querySelector(\"#khoj\");\nconst fol = document.querySelector(\"#fol\");\n\nkhoj.addEventListener(\"input\", (e) => {\n  fol.textContent = `খুঁজছেন: ${e.target.value}`;\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "input event প্রতিটা অক্ষর লেখা বা মোছার সাথে সাথে ঘটে। change ঘটে শুধু লেখা শেষ করে ঘর থেকে বের হলে (বা dropdown আর checkbox এর বেলায়, মান বদলালে)। Search box এ সাথে সাথে ফল দেখাতে input , আর dropdown বা checkbox এ change ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-কিবোর্ড",
+      "level": 3,
+      "text": "কিবোর্ড"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\ndocument.addEventListener(\"keydown\", (e) => {\n  if (e.key === \"/\") {\n    e.preventDefault();\n    khoj.focus(); // search box এ চলে যাও\n  }\n  if (e.key === \"Escape\") {\n    khoj.value = \"\";\n  }\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "e.key দেয় কোন key চাপা হলো: \"a\" , \"Enter\" , \"Escape\" , \"ArrowDown\" । আর e.ctrlKey , e.shiftKey বলে সাথে Ctrl বা Shift ধরা ছিল কিনা। অনেক বড় website এ / চাপলে search box এ চলে যায়, এখন তুমিও বানাতে পারো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-page-এর-ঘটনা",
+      "level": 3,
+      "text": "Page এর ঘটনা"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "DOMContentLoaded : HTML পড়া শেষ, DOM তৈরি (ছবি লোড হয়তো বাকি)",
+        "load : সব কিছু লোড শেষ, ছবি সহ",
+        "scroll : page scroll হচ্ছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "defer বা type=\"module\" দিলে script এমনিতেই DOM তৈরির পরে চলে (অধ্যায় ২ আর ২৩), তাই আজকাল DOMContentLoaded কম লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২৬-৪-form-ব্যবহারকারীর-কথা-শোনা",
+      "level": 2,
+      "text": "২৬.৪ Form: ব্যবহারকারীর কথা শোনা"
+    },
+    {
+      "type": "code",
+      "code": "<form id=\"order-form\">\n  <input name=\"naam\" placeholder=\"আপনার নাম\" required>\n  <input name=\"phone\" placeholder=\"01XXXXXXXXX\" required>\n  <input name=\"poriman\" type=\"number\" min=\"1\" max=\"10\" value=\"1\">\n  <button>অর্ডার করুন </button>\n</form>\n<p id=\"barta\"></p>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Form এর জন্য click না, submit event শোনো। এটা button চাপলেও ঘটে, আবার কোনো ঘরে Enter চাপলেও:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst form = document.querySelector(\"#order-form\");\nconst barta = document.querySelector(\"#barta\");\n\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n\n  const data = new FormData(form);\n  const naam = data.get(\"naam\").trim();\n  const poriman = Number(data.get(\"poriman\"));\n\n  barta.textContent = `ধন্যবাদ ${naam}, ${poriman} টা পণ্যের অর্ডার নেওয়া হয়েছে।` ;\n  form.reset();\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা গু রুত্বপূর্ণ জিনিস:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "e.preventDefault() : Form submit হলে browser এর নিজস্ব আচরণ হলো page টা reload করে server এ"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "data পাঠানো। সেটা ঘটলে তোমার সব JavaScript এর কাজ মুছে যাবে। preventDefault বলে, \"browser, তোমার নিজের কাজ করো না, আমি সামলাচ্ছি।\" Link এ click করলে অন্য page এ চলে যাওয়াও এভাবে থামানো যায়।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "FormData : form এর সব ঘর একবারে পড়ার উপায়। data.get(\"naam\") দেয় name=\"naam\" ওয়ালা ঘরের মান।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ঘরের জন্য আলাদা querySelector লাগে না। পুরোটা object বানাতে: Object.fromEntries(data) ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সব মান string: অধ্যায় ৬ থেকে বারবার বলে আসছি, এখানে আবার। data.get(\"poriman\") দেয় \"1\" , 1 না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "হিসাবের আগে Number() ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-যাচাই",
+      "level": 3,
+      "text": "যাচাই"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML নিজেও কিছু যাচাই করে দেয়: required দিলে ঘর খালি রেখে submit হবে না, min আর max সংখ্যার সীমা বসায়, type=\"email\" email এর ধারা দেখে। Browser নিজে সুন্দর করে বার্তা দেখায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু সব নিয়ম HTML এ বলা যায় না। Phone number ১১ অঙ্কের আর 01 দিয়ে শুরু কিনা, বাংলা অঙ্ক থাকলে রূপান্তর (তোমার পুরনো শত্রু!), এগুলো JavaScript এ:"
+    },
+    {
+      "type": "code",
+      "code": "form.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  const data = new FormData(form);\n  const phone = banglaToEnglish(data.get(\"phone\").trim());\n\n  if (phone.length !== 11 || !phone.startsWith(\"01\")) {\n    barta.textContent = \"❌ সঠিক phone number দিন (01XXXXXXXXX)\";\n    return;\n  }\n\n  // ... অর্ডার নাও\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Browser এর যাচাই শুধু ব্যবহারকারীর সুবিধার জন্য, নিরাপত্তার জন্য না। যে কেউ DevTools খুলে",
+        "required মুছে দিতে পারে, বা সরাসরি server এ ভুল data পাঠাতে পারে। অধ্যায় ১৪ এর শেষ প্রশ্নটা মনে আছে?",
+        "Browser এ চলা কোনো যাচাইয়ের উপর নিরাপত্তা নির্ভর করতে পারে না। Server কে সব কিছু আবার যাচাই",
+        "করতেই হবে। অধ্যায় ৩৭ এ এই নিয়মের পুরো গল্প।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-২৬-৫-ঘটনার-যাত্রা-bubbling",
+      "level": 2,
+      "text": "২৬.৫ ঘটনার যাত্রা: bubbling"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার event এর সবচেয়ে গু রুত্বপূর্ণ আর সবচেয়ে কম বোঝা রহস্য।"
+    },
+    {
+      "type": "code",
+      "code": "<div id=\"bahir\">\n  <div id=\"majh\">\n    <button id=\"bhitor\">চাপো</button>\n  </div>\n</div>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাতেই একটা করে click listener:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nfor (const id of [\"bahir\", \"majh\", \"bhitor\"]) {\n  document.getElementById(id).addEventListener(\"click\", () => {\n    console.log(`${id}  শুনল` );\n  });\n}",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Button এ click করলে কী দেখাবে?"
+    },
+    {
+      "type": "code",
+      "code": "bhitor  শুনল\nmajh  শুনল\nbahir  শুনল",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই! Button এ click হলো, কিন্তু খবরটা শুধু button এ থেমে থাকেনি। সে উপরের দিকে ভেসে উঠেছে , বাবার কাছে, দাদার কাছে, body , html , document পর্যন্ত। পানির নিচে ছাড়া বুদবুদের মতো, যে নিচ থেকে উপরে উঠে আসে। তাই এর নাম bubbling।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা আসলে বাস্তব জীবনেরও মতো। তুমি ঢাকার মিরপুরের একটা বাড়ির দরজায় টোকা দিলে। টোকাটা হলো দরজায়, কিন্তু একই সাথে সেটা বাড়িতেও, মিরপুরেও, ঢাকাতেও। প্রতিটা স্তরের কেউ চাইলে সাড়া দিতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-target-আর-currenttarget",
+      "level": 3,
+      "text": "target আর currentTarget"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা listener জানতে পারে দুটো জিনিস:"
+    },
+    {
+      "type": "code",
+      "code": "document.getElementById(\"bahir\").addEventListener(\"click\", (e) => {\n  console.log(e.target.id); // → bhitor (যেখানে আসলে click হয়েছে)\n  console.log(e.currentTarget.id); // → bahir (যার listener এখন চলছে)\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "e.target : ঘটনার আসল উৎস, যে element এ click পড়েছে। পুরো যাত্রায় একই থাকে।",
+        "e.currentTarget : এই মুহূর্তে কার listener চলছে। যাত্রার প্রতিটা ধাপে বদলায়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২০ তে বলেছিলাম, event listener এ সাধারণ function এর this হয় element টা নিজে। আসলে সেটা e.currentTarget এর সমান। Arrow function এ this কাজ করে না, কিন্তু e.currentTarget সবসময় করে। তাই এই বইয়ে this এর বদলে e.currentTarget ব্যবহার করব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-যাত্রা-থামানো",
+      "level": 3,
+      "text": "যাত্রা থামানো"
+    },
+    {
+      "type": "code",
+      "code": "document.getElementById(\"majh\").addEventListener(\"click\", (e) => {\n  e.stopPropagation();\n  console.log(\"majh এ থামলাম, আর উপরে যাবে না\");\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে সাবধান। Bubbling থামালে উপরের যেসব কোড এই ঘটনার উপর নির্ভর করে (analytics, dropdown বন্ধ করার কোড), সেগুলো আর খবর পায় না। খুব দরকার না হলে থামিও না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(Bubbling এর আগে আরেকটা যাত্রা হয়, উপর থেকে নিচে, যাকে বলে capturing। addEventListener(\"click\", fn, { capture: true }) দিয়ে সেই যাত্রায় শোনা যায়। প্রায় কখনো লাগে না, শুধু জেনে রাখো।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-২৬-৬-দলনেতার-কাছে-দায়িত্ব-event-delegation",
+      "level": 2,
+      "text": "২৬.৬ দলনেতার কাছে দায়িত্ব: event delegation"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার bubbling এর আসল শক্তি। তোমার দোকানে ১০০টা পণ্যের card, প্রতিটায় একটা \"কিনুন\" button। প্রথম চিন্তা:"
+    },
+    {
+      "type": "code",
+      "code": "document.querySelectorAll(\".kinun\").forEach(btn => {\n  btn.addEventListener(\"click\", () => { /* ... */ });\n});",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা সমস্যা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.১০০টা আলাদা listener, memory তে ১০০টা function।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.অধ্যায় ২৫ এর render() প্রতিবার সব card নতুন করে বানায়। পুরনো button এর listener গু লো পুরনো button এর সাথেই হারিয়ে যায়, নতুনগুলোতে কোনো listener নেই! প্রতিবার render এর পরে আবার সব listener লাগাতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.পরে নতুন পণ্য যোগ হলে তার button এও আলাদা করে লাগাতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bubbling জানা থাকলে সমাধান সহজ। প্রতিটা button এর click তো উপরে ভেসে পুরো grid এ যাবেই। তাহলে একটাই listener, grid এ বসাও, আর দেখো click টা আসলে কোথা থেকে এসেছে:"
+    },
+    {
+      "type": "code",
+      "code": "<div class=\"grid\">\n  <article class=\"card\" data-id=\"1\">\n    <h3>শার্ট</h3>\n    <button class=\"kinun\">কিনুন</button>\n  </article>\n  <article class=\"card\" data-id=\"2\">\n    <h3>টুপি</h3>\n    <button class=\"kinun\">কিনুন</button>\n  </article>\n</div>\n// 🌐 browser\nconst grid = document.querySelector(\".grid\");\n\ngrid.addEventListener(\"click\", (e) => {\n  const btn = e.target.closest(\".kinun\");\n  if (!btn) return; // button এ click না, কিছু করার নেই\n\n  const card = btn.closest(\".card\");\n  const id = Number(card.dataset.id);\n  console.log(`পণ্য ${id} cart এ যোগ হলো` );\n});",
+      "language": "html",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের দুই অধ্যায়ের দুটো জিনিস এখানে একসাথে কাজ করছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "closest (অধ্যায় ২৪): e.target হতে পারে button নিজে, বা button এর ভেতরের কোনো icon বা লেখা।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "closest(\".kinun\") নিজে থেকে শুরু করে উপরে উঠে button টা খুঁজে বের করে। Button এর বাইরে (যেমন শিরোনামে) click হলে null , তাই guard clause দিয়ে বিদায় (অধ্যায় ১২)।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "dataset (অধ্যায় ২৪): card এ data-id লিখে রেখেছিলাম, এখন জানা গেল কোন পণ্যের button।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর নাম event delegation, দায়িত্ব অর্পণ। প্রতিটা বাড়িতে আলাদা পাহারাদার না রেখে পাড়ার মোড়ে একজন দলনেতা, যে সব খবর পায় আর বুঝে নেয় কোন বাড়ি থেকে এসেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুবিধা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একটাই listener, যত পণ্যই থাকুক।",
+        "render() যতবার খুশি card নতুন করে বানাক, listener grid এ বসে আছে, grid তো বদলায় না। কখনো আবার"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লাগাতে হবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একই listener এ আলাদা আলাদা button সামলানো যায়: .kinun , .muchhe-felo , .poriman-barao , সব"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এক জায়গায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা frontend এর সবচেয়ে গু রুত্বপূর্ণ কৌশলগুলোর একটা। পরের দুই অধ্যায়ে প্রতিদিন লাগবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-২৬-৭-listener-সরানো-আর-একবারের-listener",
+      "level": 2,
+      "text": "২৬.৭ Listener সরানো আর একবারের listener"
+    },
+    {
+      "type": "code",
+      "code": "function swagotom() {\n  console.log(\"স্বাগতম!\");\n}\n\nbtn.addEventListener(\"click\", swagotom);\nbtn.removeEventListener(\"click\", swagotom);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সরাতে হলে হুবহু একই function দিতে হবে। Arrow দিয়ে সরাসরি লিখলে সেটা আর সরানো যায় না:"
+    },
+    {
+      "type": "code",
+      "code": "btn.addEventListener(\"click\", () => console.log(\"হ্যালো\"));\nbtn.removeEventListener(\"click\", () => console.log(\"হ্যালো\")); // ❌ কাজ করবে না",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে একই হলেও দুটো আলাদা function, আলাদা ঠিকানা (অধ্যায় ৫)। সরাতে চাইলে function টা একটা বাক্সে রাখো।শু"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধু একবার চলার listener, অধ্যায় ১৪ এর once এর তৈরি সংস্করণ:"
+    },
+    {
+      "type": "code",
+      "code": "orderBtn.addEventListener(\"click\", orderPathao, { once: true });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম click এর পরে listener নিজে থেকে সরে যায়। অধ্যায় ১৪ এর তিনবার চাপলে তিনটা অর্ডারের সমস্যার সমাধান, এক শব্দে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-২৬-৮-ধৈর্যের-মন্ত্র-debounce",
+      "level": 2,
+      "text": "২৬.৮ ধৈর্যের মন্ত্র: debounce"
+    },
+    {
+      "type": "paragraph",
+      "text": "Search box এ input event প্রতিটা অক্ষরে ঘটে। কাস্টমার \"শার্ট\" লিখতে পাঁচবার key চাপল, পাঁচবার খোঁজা হলো। খোঁজা যদি server এ যায় (অধ্যায় ৩৩), পাঁচটা request, যার চারটা অর্থহীন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো হতো যদি কাস্টমার লেখা থামানোর পরে একবার খোঁজা হতো। অধ্যায় ১৪ আর ১৫ এর closure আর higher-order function দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "function debounce(kaj, opekkha) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => kaj(...args), opekkha);\n  };\n}\n\nconst khojo = debounce((lekha) => {\n  console.log(\"খুঁজছি:\", lekha);\n}, 300);\n\nkhoj.addEventListener(\"input\", (e) => khojo(e.target.value));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিবার অক্ষর লেখার সাথে সাথে আগের অপেক্ষা বাতিল ( clearTimeout ), নতুন করে ৩০০ millisecond এর অপেক্ষা শুরু। কাস্টমার ৩০০ ms থেমে থাকলে তবেই অপেক্ষাটা শেষ হয় আর খোঁজা চলে। দ্রু ত \"শার্ট\" লিখলে শুধু একবার: খুঁজিছ: শাট⢟ ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "লিফটের দরজার মতো। কেউ ঢুকলেই দরজা বন্ধ হয় না, একটু অপেক্ষা করে। আরেকজন এলে আবার নতুন করে অপেক্ষা। সবাই ঢুকে থেমে গেলে তবেই বন্ধ হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "timer বাক্সটা closure এর ব্যাগে থাকে, প্রতিবারের ডাকে একই বাক্স, তাই আগেরটা বাতিল করা যায়। অধ্যায় ৩৬ এ এর ভাই throttle আর গতি নিয়ে আরো কথা হবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ event লেখা হয় JSX এর ভেতরে, camelCase নামে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx <button onClick={() => cartEJog(p.id)}>কিনুন</button> <form onSubmit={(e) =>"
+    },
+    {
+      "type": "code",
+      "code": " { e.preventDefault(); ... }}>",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে পুরনো onclick attribute এর মতো, কিন্তু ভেতরে React নিজেই event delegation করে: সব listener আসলে বসানো থাকে app এর মূল element এ, ঠিক ২৬.৬ এর মতো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে @click , আর সাথে ছোট ছোট সুবিধা (modifier):"
+    },
+    {
+      "type": "code",
+      "code": " html <form @submit.prevent=\"orderKoro\"> <input @keyup.enter=\"khojo\">",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": ".prevent মানে preventDefault নিজে থেকেই, .enter মানে শুধু Enter চাপলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এ (click)=\"kinun(p.id)\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর HTMX এ event আর debounce দুটোই HTML attribute এ:"
+    },
+    {
+      "type": "code",
+      "code": " html <input name=\"q\" hx-get=\"/search\" hx-trigger=\"keyup changed delay:300ms\" hx-\n target=\"#fol\">",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "hx-trigger বলে কোন ঘটনায় request যাবে, আর delay:300ms হলো ঠিক এই অধ্যায়ের debounce, একটা লাইনও JavaScript না লিখে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Listener দেওয়ার সময় function ডেকে ফেলা। addEventListener(\"click\", f()) না, f ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Form এ preventDefault ভুলে যাওয়া। Page reload হয়ে সব হারায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Form এর মান সংখ্যা ভাবা। সব string।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Browser এর যাচাইকে নিরাপত্তা ভাবা। Server এ আবার যাচাই বাধ্যতামূলক।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "e.target আর e.currentTarget গুলিয়ে ফেলা।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Delegation এ e.target সরাসরি ব্যবহার। Button এর ভেতরে icon থাকলে target হবে icon। সবসময় closest ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "7.Render এর পরে হারিয়ে যাওয়া listener। প্রতিটা element এ আলাদা listener না, পাত্রে একটা (delegation)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.Arrow দিয়ে লাগানো listener সরানোর চেষ্টা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "9.অকারণে stopPropagation ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Event হলো page এ ঘটা কিছু: click, লেখা, key চাপা, form submit।",
+        "addEventListener(ধরন, function) দিয়ে ঘটনার অপেক্ষা করা হয়। Function টা পাঠাও, ডেকো না।",
+        "Listener একটা event object পায়: type , target , key , আর আরো অনেক কিছু।",
+        "input প্রতিটা অক্ষরে, change লেখা শেষে, submit form পাঠানোর সময়।",
+        "Form এ preventDefault দাও, FormData দিয়ে পড়ো, সংখ্যায় রূপান্তর করো।",
+        "Event নিচ থেকে উপরে ভেসে ওঠে (bubbling)। target আসল উৎস, currentTarget এখনকার শ্রোতা।",
+        "Event delegation: পাত্রে একটা listener, closest আর dataset দিয়ে বোঝো কোথা থেকে এলো।",
+        "{ once: true } দিয়ে একবারের listener, debounce দিয়ে থামার পরে একবার।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা counter বানাও: একটা সংখ্যা, আর + , - , \"রিসেট\" তিনটা button। সংখ্যা কখনো শূন্যের নিচে যাবে না, শূন্যে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "থাকলে - button disabled ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা <input> আর একটা <p> বানাও। লেখার সাথে সাথে <p> তে দেখাও কয়টা অক্ষর লেখা হয়েছে আর কয়টা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বাকি (সীমা ১৬০, SMS এর মতো)। ১৪০ এর বেশি হলে লেখাটা কমলা, ১৬০ হলে লাল।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ২৬.৫ এর তিন স্তরের div বানাও, আর প্রতিটায় CSS দিয়ে আলাদা রং আর padding দাও যেন তিনটাই দেখা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যায়। প্রতিটায় click listener লাগাও, যা console এ target আর currentTarget দুটোর id দেখায়। মাঝের div এ click করলে কয়টা listener চলে? সবচেয়ে ভেতরে click করলে?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Keyboard shortcut বানাও: / চাপলে search box এ focus, Escape চাপলে search box খালি হয়ে focus চলে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যায় ( blur() ), আর Ctrl + K চাপলে একটা alert। মনে রেখো, search box এ লেখার সময় / লিখলে সেটা যেন shortcut হিসেবে কাজ না করে! (ইঙ্গিত: e.target কোন element?)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা order form বানাও: নাম, phone, ঠিকানা, পরিমাণ। Submit এ অধ্যায় ১২ এর banglaToEnglish দিয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "phone রূপান্তর করে যাচাই করো, ভুল থাকলে প্রতিটা ঘরের নিচে আলাদা করে লাল বার্তা দেখাও, সব ঠিক থাকলে form খালি করে একটা সবুজ ধন্যবাদ বার্তা।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৫ এর কঠিন ধাঁধার দোকানঘরকে এবার জীবন্ত করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. Cart চালু করো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page এর পাশে একটা cart এর অংশ রাখো। অধ্যায় ২২ এর Cart class (তোমার models/Cart.js ) ব্যবহার করো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পণ্যের \"cart এ যোগ করুন\" button চাপলে cart এ যোগ হবে। পুরো grid এ একটাই listener, delegation দিয়ে।",
+        "Cart এর প্রতিটা পণ্যের পাশে − , পরিমাণ, + আর 🗑 button। এগুলোর জন্যও cart এর পাত্রে একটাই listener।",
+        "Cart এর মোট দাম সবসময় আপডেট থাকবে।",
+        "Cart এ যোগ করলে পণ্যের stock কমবে, আর stock শেষ হলে grid এ \"কিনুন\" button disabled আর \"স্টক শেষ\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "badge। Cart থেকে সরালে stock আবার ফিরবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: DOM কে কখনো সরাসরি বদলাবে না। প্রতিটা button এর কাজ হলো state ( products আর cart ) বদলানো, তারপর render() ডাকা। Grid আর cart দুটোর জন্যই আলাদা render function রাখতে পারো, অথবা একটা render যা দুটোই আঁকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. খোঁজা আর সাজানো"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একটা search box, debounce দিয়ে, যা নাম দিয়ে পণ্য খোঁজে",
+        "একটা <select> dropdown দিয়ে সাজানোর ক্রম (দাম কম থেকে বেশি, বেশি থেকে কম, নাম)",
+        "একটা checkbox: \"শুধু stock এ আছে এমন\"",
+        "/ চাপলে search box এ focus"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই state এর অংশ, আর যেকোনোটা বদলালে render() ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. পরীক্ষা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cart এ কয়েকটা পণ্য যোগ করো। তারপর search box এ কিছু লিখে grid থেকে কিছু পণ্য লুকিয়ে ফেলো। Cart কি ঠিকঠাক আছে? এখন page reload করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কী হলো? Cart খালি, stock আগের মতো। কাস্টমারের সব বাছাই হারিয়ে গেছে। এটা ঠিক করাই পরের অধ্যায়ের কাজ।"
+    }
+  ]
+}

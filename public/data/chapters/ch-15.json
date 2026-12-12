@@ -1,0 +1,659 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৫",
+  "title": "মন্ত্রের ভেতরে মন্ত্র",
+  "pageStart": 146,
+  "pageEnd": 157,
+  "codeCount": 24,
+  "partTitle": "মন্ত্রের বই",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানে তিন ধরনের দাম হিসাব লাগে:"
+    },
+    {
+      "type": "code",
+      "code": "function eidDam(dam) {\n  let fol = dam;\n  fol = fol - fol * 0.2; // ২০% ছাড়\n  fol = Math.round(fol);\n  console.log(`ঈদের দাম: ${fol} টাকা`);\n  return fol;\n}\n\nfunction vatDam(dam) {\n  let fol = dam;\n  fol = fol + fol * 0.05; // ৫% VAT\n  fol = Math.round(fol);\n  console.log(`VAT সহ: ${fol} টাকা`);\n  return fol;\n}\n\nfunction wholesaleDam(dam) {\n  let fol = dam;\n  fol = fol * 0.7; // পাইকারি, ৩০% কম\n  fol = Math.round(fol);\n  console.log(`পাইকারি: ${fol} টাকা`);\n  return fol;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা function প্রায় হু বহু এক। round করা, দেখানো, ফেরত দেওয়া, সব একই। পার্থক্য শুধু একটা লাইনে: দামের উপর কী নিয়ম খাটবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ তে শিখেছিলে, যা বদলায় সেটাকে parameter বানাও। কিন্তু এখানে যা বদলাচ্ছে তা কোনো সংখ্যা বা লেখা না, একটা কাজ। কাজকে কি parameter বানানো যায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "যায়। কারণ JavaScript এ function একটা মান। আর মান যেহেতু parameter হিসেবে পাঠানো যায়, function ও পাঠানো যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫-১-মন্ত্র-যখন-উপকরণ",
+      "level": 2,
+      "text": "১৫.১ মন্ত্র যখন উপকরণ"
+    },
+    {
+      "type": "code",
+      "code": "function damHisab(dam, niyom, label) {\n  const fol = Math.round(niyom(dam));\n  console.log(`${label}: ${fol} টাকা`);\n  return fol;\n}\n\ndamHisab(1000, d => d - d * 0.2, \"ঈদের দাম\"); // → ঈদের দাম: 800 টাকা\ndamHisab(1000, d => d + d * 0.05, \"VAT সহ\"); // → VAT সহ: 1050 টাকা\ndamHisab(1000, d => d * 0.7, \"পাইকারি\"); // → পাইকারি: 700 টাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা function এর জায়গায় একটা। niyom parameter টা একটা function, আর damHisab এর ভেতরে তাকে সাধারণ function এর মতো ডাকা হচ্ছে: niyom(dam) ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডাকার সময় আমরা ছোট ছোট arrow function সরাসরি argument হিসেবে লিখে দিয়েছি। নতুন নিয়ম লাগলে (ধরো ক্লিয়ারেন্স সেলে ৫০% ছাড়) নতুন function লেখার দরকার নেই, শুধু নতুন নিয়মটা পাঠাও:"
+    },
+    {
+      "type": "code",
+      "code": "damHisab(1000, d => d / 2, \"ক্লিয়ারেন্স\"); // → ক্লিয়ারেন্স: 500 টাকা",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য function এর ভেতরে পাঠানো এই function কে বলে callback। নামটা এসেছে \"call back\" থেকে: \"এই নাও আমার function, তোমার কাজের মাঝে দরকার হলে ডেকে নিও।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "আর যে function অন্য function নেয় বা ফেরত দেয় , তাকে বলে higher-order function। damHisab একটা higher-order function। আগের অধ্যায়ের once আর chharBanao ও তাই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-প্রথম-শ্রেণির-নাগরিক",
+      "level": 3,
+      "text": "প্রথম শ্রেণির নাগরিক"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর শহরে function হলো first-class citizen, মানে সংখ্যা বা লেখার মতো পূর্ণ অধিকারের নাগরিক। অন্য যেকোনো মানের সাথে যা করা যায়, function এর সাথেও তাই:"
+    },
+    {
+      "type": "code",
+      "code": "// ১. বাক্সে রাখা\nconst borgo = x => x * x;\n\n// ২. অন্য বাক্সে কপি করা\nconst squareKoro = borgo;\nconsole.log(squareKoro(5)); // → 25\n\n// ৩. argument হিসেবে পাঠানো\nfunction duibar(kaj, x) {\n  return kaj(kaj(x));\n}\nconsole.log(duibar(x => x + 10, 5)); // → 25\n\n// ৪.  ফেরত দেওয়া (অধ্যায় ১৪)\nfunction gunkBanao(n) {\n  return x => x * n;\n}\nconst tinGun = gunkBanao(3);\nconsole.log(tinGun(7)); // → 21",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব ভাষায় এটা সম্ভব না। আর এই ক্ষমতাই JavaScript কে এত নমনীয় বানিয়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৫-২-নিজের-higher-order-function",
+      "level": 2,
+      "text": "১৫.২ নিজের higher-order function"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-বারবার-করো",
+      "level": 3,
+      "text": "বারবার করো"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১০ এ for দিয়ে ৫০০টা SMS পাঠিয়েছিলে। \"কোনো কাজ n বার করো\", এটাকেই একটা function বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "function barbar(n, kaj) {\n  for (let i = 1; i <= n; i++) {\n    kaj(i);\n  }\n}\n\nbarbar(3, i => console.log(`SMS পাঠানো হলো: কাস্টমার ${i}`));\n// → SMS পাঠানো হলো: কাস্টমার 1\n// → SMS পাঠানো হলো: কাস্টমার 2\n// → SMS পাঠানো হলো: কাস্টমার 3\n\nbarbar(5, i => console.log(\"⭐\".repeat(i)));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Loop এর যন্ত্রপাতি ( let i , শর্ত, i++ ) একবার লিখে লুকিয়ে ফেলা হলো। ব্যবহারকারী শুধু বলে \"কতবার\" আর \"কী কাজ\"।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-প্রতিটা-অক্ষরে",
+      "level": 3,
+      "text": "প্রতিটা অক্ষরে"
+    },
+    {
+      "type": "code",
+      "code": "function prottekOkkhore(lekha, kaj) {\n  for (const okkhor of lekha) {\n    kaj(okkhor);\n  }\n}\n\nprottekOkkhore(\"JS\", o => console.log(o.toLowerCase()));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এগুলো দেখতে ছোট, কিন্তু একটা বিশাল ধারণার বীজ। অধ্যায় ১৭ তে array এর forEach , map , filter দেখবে, যেগুলো ঠিক এভাবেই কাজ করে। তুমি এখনই তাদের ভেতরের রহস্য জানো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-কাজ-মাপার-যন্ত্র",
+      "level": 3,
+      "text": "কাজ মাপার যন্ত্র"
+    },
+    {
+      "type": "paragraph",
+      "text": "Higher-order function দিয়ে যেকোনো function কে \"মোড়ানো\" যায়, মূল কাজ না বদলে বাড়তি কিছু যোগ করতে:"
+    },
+    {
+      "type": "code",
+      "code": "function logSoho(kaj, naam) {\n  return (...args) => {\n    console.log(`▶ ${naam}  শুরু, উপকরণ:` , ...args);\n    const fol = kaj(...args);\n    console.log(`✅ ${naam}  শেষ, ফলাফল:` , fol);\n    return fol;\n  };\n}\nconst jog = (a, b) => a + b;\nconst logJog = logSoho(jog, \"jog\");\n\nlogJog(2, 3);\n// → ▶ jog  শুরু, উপকরণ: 2 3\n// → ✅ jog  শেষ, ফলাফল: 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল jog function এ একটা অক্ষরও বদলায়নি, অথচ এখন সে প্রতিবার নিজের খবর দিচ্ছে। Debugging এর সময় কাজের। (অধ্যায় ১৪ এর once ও একই ধারার।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৫-৩-মন্ত্রের-শিকল-pipe",
+      "level": 2,
+      "text": "১৫.৩ মন্ত্রের শিকল: pipe"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৭ এ method chaining দেখেছিলে: input.trim().toLowerCase() । একটার ফল পরেরটায় যায়। নিজের function গু লো দিয়েও এমন শিকল বানানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "function pipe(...kajgulo) {\n  return shuru => {\n    let man = shuru;\n    for (const kaj of kajgulo) {\n      man = kaj(man);\n    }\n    return man;\n  };\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "pipe যত function পায় সব একটা তালিকায় নেয়, আর একটা নতুন function ফেরত দেয়। সেই function একটা মান নিয়ে প্রথম কাজের মধ্য দিয়ে পাঠায়, সেই ফল দ্বিতীয় কাজে, এভাবে শেষ পর্যন্ত। কারখানার conveyor belt এর মতো।"
+    },
+    {
+      "type": "code",
+      "code": "const addVat = d => d * 1.05;\nconst addDelivery = d => d + 60;\nconst roundKoro = d => Math.round(d);\n\nconst checkoutDam = pipe(addVat, addDelivery, roundKoro);\nconsole.log(checkoutDam(1000)); // → 1110\n\nconst emailPorishkar = pipe(\n  s => s.trim(),\n  s => s.toLowerCase()\n);\nconsole.log(emailPorishkar(\" Rahim@GMAIL.com \")); // → rahim@gmail.com",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক্রম গু রুত্বপূর্ণ। আগে delivery, পরে VAT দিলে:"
+    },
+    {
+      "type": "code",
+      "code": "const vul = pipe(addDelivery, addVat, roundKoro);\nconsole.log(vul(1000)); // → 1113",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিন টাকা বেশি, কারণ এবার delivery charge এর উপরেও VAT বসেছে। আসল নিয়মে কোনটা সঠিক সেটা তোমার দোকানের নীতি, কিন্তু কোড দেখেই ক্রমটা এক নজরে পড়া যায়, এটাই pipe এর সৌন্দর্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৫-৪-callback-এর-সবচেয়ে-বড়-ফাঁদ",
+      "level": 2,
+      "text": "১৫.৪ ⚠ callback এর সবচেয়ে বড় ফাঁদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ এর প্রথম ফাঁদ মনে আছে? swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। callback এর বেলায় এটা সবচেয়ে বেশি কামড়ায়:"
+    },
+    {
+      "type": "code",
+      "code": "function hello() {\n  console.log(\"হ্যালো!\");\n}\n\nsetTimeout(hello, 2000); // ✅ ২ সেকেন্ড পরে \"হ্যালো!\"\nsetTimeout(hello(), 2000); // ❌ এখনই \"হ্যালো!\", তারপর ২ সেকেন্ড পরে কিছুই না",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয় লাইনে hello() এখনই চলে গেছে, আর তার ফলাফল ( undefined ) পাঠানো হয়েছে setTimeout কে। setTimeout এর হাতে কোনো function ই নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: callback পাঠানোর সময় function টা পাঠাও, ডেকো না। কিছু argument সহ পাঠাতে হলে একটা arrow দিয়ে মুড়ে দাও:"
+    },
+    {
+      "type": "code",
+      "code": "function swagotom(naam) {\n  console.log(`স্বাগতম, ${naam}!`);\n}\n\nsetTimeout(() => swagotom(\"রহিম\"), 1000); // ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন যা পাঠানো হচ্ছে তা একটা নতুন function, যা পরে চলার সময় swagotom(\"রিহম\") ডাকবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৫-৫-নিজেকে-ডাকা-মন্ত্র-recursion",
+      "level": 2,
+      "text": "১৫.৫ নিজেকে ডাকা মন্ত্র: recursion"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার সম্পূর্ণ নতুন একটা ধারণা। একটা function কি নিজেকেই ডাকতে পারে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "পারে। আর কিছু সমস্যা এভাবেই সবচেয়ে সুন্দরভাবে সমাধান হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা countdown:"
+    },
+    {
+      "type": "code",
+      "code": "function countdown(n) {\n  if (n === 0) {\n    console.log(\"🚀 উড়াল!\");\n    return;\n  }\n  console.log(n);\n  countdown(n - 1);\n}\n\ncountdown(3);\n// → 3\n// → 2\n// → 1\n// → 🚀 উড়াল!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "countdown(3) দেখায় ৩, তারপর ডাকে countdown(2) । সে দেখায় ২, ডাকে countdown(1) । সে দেখায় ১, ডাকে countdown(0) । আর countdown(0) এর বেলায় শর্তটা সত্য, তাই সে \"উড়াল\" দেখিয়ে থামে, আর কাউকে ডাকে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এভাবে নিজেকে ডাকাকে বলে recursion। দুটো অংশ থাকতেই হয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Base case (থামার শর্ত): সবচেয়ে ছোট, সরাসরি উত্তর জানা অবস্থা। এখানে n === 0 ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Recursive case: সমস্যাটাকে একটু ছোট করে নিজেকে ডাকা। এখানে countdown(n - 1) ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো আয়না মুখোমুখি রাখলে প্রতিটা আয়নার ভেতরে আরেকটা, তার ভেতরে আরেকটা, অসীম। Recursion ও অসীম হয়ে যাবে, যদি base case না থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-থামার-শর্ত-ভুলে-গেলে",
+      "level": 3,
+      "text": "⚠ থামার শর্ত ভুলে গেলে"
+    },
+    {
+      "type": "code",
+      "code": "function ashim() {\n  return ashim();\n}\n\nashim();\n// → RangeError: Maximum call stack size exceeded",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অসীম loop browser আটকে দেয়। অসীম recursion তার চেয়ে দ্রু ত ভাঙে। প্রতিবার function ডাকার সময় engine একটা খাতায় লিখে রাখে \"কে কাকে ডেকেছে, কাজ শেষে কোথায় ফিরতে হবে।\" এই খাতার নাম call stack, আর তার একটা সীমা আছে। সীমা ছাড়ালেই এই error। (অধ্যায় ১১ এর stack trace আসলে এই খাতারই ছবি।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ফেরত-দেওয়া-recursion-factorial",
+      "level": 3,
+      "text": "ফেরত দেওয়া recursion: factorial"
+    },
+    {
+      "type": "paragraph",
+      "text": "৫ এর factorial ( 5! ) মানে 5 × 4 × 3 × 2 × 1 = 120 । খেয়াল করো, 5! আসলে 5 × 4! , আর 4! হলো 4 × 3! । বড় সমস্যার ভেতরে একই ধরনের ছোট সমস্যা লুকিয়ে আছে, recursion এর জন্য আদর্শ:"
+    },
+    {
+      "type": "code",
+      "code": "function factorial(n) {\n  if (n <= 1) return 1; // base case\n  return n * factorial(n - 1); // recursive case\n}\nconsole.log(factorial(5)); // → 120",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কীভাবে কাজ করে, ধাপে ধাপে:"
+    },
+    {
+      "type": "code",
+      "code": "factorial(5)\n= 5 * factorial(4)\n= 5 * (4 * factorial(3))\n= 5 * (4 * (3 * factorial(2)))\n= 5 * (4 * (3 * (2 * factorial(1))))\n= 5 * (4 * (3 * (2 * 1))) ← base case, এখান থেকে ফেরা শুরু\n= 5 * (4 * (3 * 2))\n= 5 * (4 * 6)\n= 5 * 24\n= 120",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচে নামার সময় প্রতিটা ডাক অপেক্ষা করে থাকে, \"আমার ছোট ভাইয়ের উত্তর এলে গু ণ করব।\" Base case এ পৌঁছে উত্তর আসতে শুরু করে, আর সবাই একে একে নিজের গু ণটা করে উপরে পাঠায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-আরো-কয়েকটা",
+      "level": 3,
+      "text": "আরো কয়েকটা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা লেখা উল্টানো:"
+    },
+    {
+      "type": "code",
+      "code": "function ulto(lekha) {\n  if (lekha === \"\") return \"\";\n  return ulto(lekha.slice(1)) + lekha[0];\n}\n\nconsole.log(ulto(\"JavaScript\")); // → tpircSavaJ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"প্রথম অক্ষর বাদে বাকিটা উল্টাও, তারপর প্রথম অক্ষরটা শেষে বসাও।\" আর খালি লেখা উল্টালে খালিই থাকে, এটাই base case।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা সংখ্যার অঙ্কগুলোর যোগফল:"
+    },
+    {
+      "type": "code",
+      "code": "function onkoJog(n) {\n  if (n < 10) return n;\n  return (n % 10) + onkoJog(Math.floor(n / 10));\n}\n\nconsole.log(onkoJog(1234)); // → 10 (1+2+3+4)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "n % 10 দেয় শেষ অঙ্ক (৪), Math.floor(n / 10) দেয় বাকিটা (১২৩)। অধ্যায় ৮ এর % এখানে কাজে লাগল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-recursion-নাকি-loop",
+      "level": 3,
+      "text": "Recursion নাকি loop?"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের সবগুলো loop দিয়েও করা যায়, আর loop সাধারণত একটু দ্রু ত, stack এর সীমার ভয়ও নেই:"
+    },
+    {
+      "type": "code",
+      "code": "function jogfol(n) {\n  if (n === 1) return 1;\n  return n + jogfol(n - 1);\n}\n\nconsole.log(jogfol(100)); // → 5050\nconsole.log(jogfol(100000)); // → RangeError: Maximum call stack size exceeded",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক লাখ স্তর গভীরে গেলে stack ফুরিয়ে যায়। Loop দিয়ে একই হিসাব কোনো সমস্যা ছাড়াই চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে recursion কেন? কারণ কিছু data নিজেই recursive আকারের: ভাঁজের ভেতরে ভাঁজ। একটা folder এর ভেতরে file আর আরো folder, তাদের ভেতরে আরো। Facebook comment এর reply, reply এর reply। Daraz এর category: Fashion এর ভেতরে Men, তার ভেতরে Shirt, তার ভেতরে Formal। কত স্তর গভীর, আগে থেকে জানা নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন data তে loop লিখতে গেলে জট পাকে। Recursion দিয়ে সহজ: \"এই স্তরের কাজ করো, আর প্রতিটা ভেতরের ভাঁজের জন্য নিজেকে ডাকো।\" পর্ব ৫ আর ৭ এ array, object আর DOM শেখার পরে এমন উদাহরণ দেখবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: সমস্যার আকার নিজেই ভাঁজের ভেতরে ভাঁজ হলে recursion, নইলে loop।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-ধীর-recursion-আর-closure-এর-সাহায্য",
+      "level": 3,
+      "text": "ধীর recursion আর closure এর সাহায্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fibonacci সংখ্যা: প্রতিটা সংখ্যা আগের দুটোর যোগফল। ০, ১, ১, ২, ৩, ৫, ৮, ১৩..."
+    },
+    {
+      "type": "code",
+      "code": "let dakaGeche = 0;\n\nfunction fib(n) {\n  dakaGeche++;\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\n\nconsole.log(fib(25)); // → 75025\nconsole.log(dakaGeche); // → 242785 😱",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "২৫তম সংখ্যা বের করতে function ডাকা হয়েছে প্রায় আড়াই লাখ বার! কারণ fib(25) ডাকে fib(24) আর fib(23) । কিন্তু fib(24) ও আবার ডাকে fib(23) । একই হিসাব বারবার, হাজারো বার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: একবার হিসাব করা উত্তর মনে রাখো। আর মনে রাখার জন্য আমরা জানি সবচেয়ে ভালো জিনিস, closure:"
+    },
+    {
+      "type": "code",
+      "code": "function fibBanao() {\n  const mone = {}; // আগের উত্তরগুলো এখানে থাকবে\n\n  function fib(n) {\n    if (n < 2) return n;\n    if (mone[n] !== undefined) return mone[n]; // আগে করা থাকলে সরাসরি দাও\n\n    mone[n] = fib(n - 1) + fib(n - 2);\n    return mone[n];\n  }\n\n  return fib;\n}\n\nconst drutoFib = fibBanao();\nconsole.log(drutoFib(25)); // → 75025 (মাত্র ৪৯ বার ডেকে)\nconsole.log(drutoFib(90)); // → 2880067194370816000 (চোখের পলকে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "mone একটা object (অধ্যায় ১৮), যেখানে mone[25] তে fib(25) এর উত্তর রাখা হচ্ছে। প্রতিটা সংখ্যা এখন শুধু একবার হিসাব হয়। আড়াই লাখ থেকে ৪৯। এই কৌশলের নাম memoization, আর এটা পুরো অধ্যায় ১৪ আর ১৫ এর একটা সুন্দর মিলন: closure এর স্মৃতি দিয়ে recursion কে দ্রু ত করা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(সাবধান: fib(90) এর উত্তর অধ্যায় ৮ এর MAX_SAFE_INTEGER এর বেশি, তাই শেষের কয়েকটা অঙ্ক নির্ভুল না-ও হতে পারে। নিখুঁত উত্তর চাইলে BigInt লাগবে।)"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React এ callback সবখানে। Button চাপলে কী হবে, সেটা একটা function পাঠিয়ে বলা হয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "jsx <button onClick={orderKoro}>অড⢟ার কর⦂ন</button> // ✅ <button onClick={orderKoro()}"
+    },
+    {
+      "type": "paragraph",
+      "text": ">অড⢟ার কর⦂ন</button> // ❌ <button onClick={() => orderKoro(pondo.id)}>অড⢟ার কর⦂ন</"
+    },
+    {
+      "type": "code",
+      "code": " button> // ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টা ১৫.৪ এর ফাঁদ: page load হওয়ার সাথে সাথেই orderKoro() চলে যাবে, button চাপার আগেই! React এ নতুনদের সবচেয়ে সাধারণ bug গু লোর একটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue তে @click=\"orderKoro\" লেখা হয়, আর সেখানে Vue নিজে বুঝে নেয়, তাই এই ফাঁদ কম।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর React এর custom hook যেমন useCart() , বা পুরনো ধারার higher-order component যেমন withLogin(Component) , সবই এই অধ্যায়ের ধারণা: function যা function নেয় বা দেয়। Nested comment বা category tree দেখানোর সময় component নিজেই নিজেকে ব্যবহার করে, সেটা recursion।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এর দর্শন আবার উল্টো। তুমি HTML attribute লেখো ( hx-post=\"/order\" ), callback লেখার দরকারই পড়ে না। কম JavaScript, কম ফাঁদ, কিন্তু কম নিয়ন্ত্রণও। কোনটা কখন ভালো, পর্ব ১০ এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.callback পাঠানোর সময় ডেকে ফেলা। setTimeout(hello(), 1000) না, setTimeout(hello, 1000) ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Argument সহ callback সরাসরি পাঠানো। Arrow দিয়ে মুড়ে দাও: () => swagotom(\"রিহম\") ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Recursion এ base case না রাখা। Maximum call stack size exceeded ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Base case এ কখনো না পৌঁছানো। প্রতিবার ডাকে সমস্যা ছোট হচ্ছে কিনা দেখো। countdown(n + 1) কখনো ০ তে পৌঁছাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Recursive ডাকের ফলাফল return না করা। factorial(n - 1) একা লিখলে উত্তর হারিয়ে যায়, লিখতে হবে return n * factorial(n - 1) ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.সব জায়গায় recursion। সরল গণনার জন্য loop ভালো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "7.একই হিসাব বারবার করা recursion। Memoization দিয়ে দ্রু ত করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Function একটা পূর্ণ মান (first-class): বাক্সে রাখা, পাঠানো, ফেরত দেওয়া সব যায়।",
+        "অন্য function এ পাঠানো function হলো callback। Function নেয় বা দেয় এমন function হলো higher-order"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "function।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Higher-order function দিয়ে \"কী কাজ\" আর \"কীভাবে ঘোরানো\" আলাদা করা যায়।",
+        "pipe দিয়ে কয়েকটা function শিকলের মতো জোড়া যায়।",
+        "callback পাঠাও, ডেকো না।",
+        "Recursion মানে function নিজেকে ডাকে। Base case আর ছোট হয়ে আসা recursive case দুটোই লাগে।",
+        "ভাঁজের ভেতরে ভাঁজ ধরনের সমস্যায় recursion, সরল গণনায় loop।",
+        "Memoization (closure এর স্মৃতি) দিয়ে ধীর recursion দ্রু ত করা যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা prottekSongkhay(shuru, shesh, kaj) লেখো, যা shuru থেকে shesh পর্যন্ত প্রতিটা সংখ্যার জন্য"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "kaj ডাকে। তারপর এটা দিয়ে ৭ এর নামতা দেখাও, আর ১ থেকে ২০ এর জোড় সংখ্যাগুলো দেখাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা shortoSoho(kaj, shorto) লেখো, যা একটা নতুন function ফেরত দেয়। নতুন function টা শুধু তখনই"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "kaj চালাবে, যখন shorto function true দেবে। যেমন:"
+    },
+    {
+      "type": "code",
+      "code": "const shudhuBoro = shortoSoho(\n  n => console.log(n, \"অনেক বড়!\"),\n  n => n > 100\n);\nshudhuBoro(50); // কিছুই না\nshudhuBoro(500); // → 500 অনেক বড়!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Recursion দিয়ে ghat(bhitti, soochok) লেখো, যা bhitti কে soochok বার গু ণ করে (যেমন ghat(2,",
+        "দেবে 1024)। ** ব্যবহার করবে না।",
+        "Recursion দিয়ে একটা function লেখো, যা বলবে একটা লেখা palindrome কিনা, মানে সামনে-পেছনে একই কিনা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "( \"level\" , \"madam\" )। ইঙ্গিত: প্রথম আর শেষ অক্ষর মিললে, মাঝের অংশ নিয়ে আবার দেখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ১০ এর অনুশীলন ১ (১ থেকে ১০০ এর যোগফল) recursion দিয়ে করো। তারপর ১ থেকে ২০০০০ দিয়ে চেষ্টা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "করো, কী হয় দেখো, আর কেন হয় ব্যাখ্যা করো।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. হানয়ের মিনার"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা পুরনো ধাঁধা। তিনটা খুঁটি আছে: A, B, C। খুঁটি A তে কয়েকটা চাকতি বসানো, বড়টা নিচে, ছোটটা উপরে, পিরামিডের মতো। সব চাকতি A থেকে C তে নিতে হবে। নিয়ম:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.একবারে একটাই চাকতি সরানো যাবে, শুধু কোনো খুঁটির সবচেয়ে উপরের চাকতি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.বড় চাকতি কখনো ছোট চাকতির উপরে রাখা যাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.B খুঁটি সাহায্যকারী হিসেবে ব্যবহার করা যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function লেখো hanoi(n, theke, porjonto, sahajjo) , যা প্রতিটা চাল এভাবে দেখাবে:"
+    },
+    {
+      "type": "code",
+      "code": "চাকতি 1: A → B\nচাকতি 2: A → C\nচাকতি 1: B → C",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "(এটা ২টা চাকতির সমাধান।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত, recursion এর ভাষায় ভাবো: n টা চাকতি A থেকে C তে নিতে হলে... - আগে উপরের n-1 টা চাকতি A থেকে B তে নাও (C কে সাহায্যকারী বানিয়ে) - তারপর সবচেয়ে বড় চাকতিটা A থেকে C তে নাও - তারপর B তে রাখা n-1 টা চাকতি B থেকে C তে নাও (A কে সাহায্যকারী বানিয়ে)"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর base case? কোনো চাকতি না থাকলে কিছুই করার নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩টা আর ৪টা চাকতি দিয়ে চালাও, আর মোট চাল গোনো। তারপর ১০টা দিয়ে শুধু মোট চাল গোনো (সব দেখানোর দরকার নেই)। চালের সংখ্যায় কোনো ধারা দেখতে পাচ্ছ? n টা চাকতির জন্য সূত্রটা কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. পুরনো শত্রু, নতুন অস্ত্র"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৭ থেকে যে বাংলা অঙ্কের সমস্যা নিয়ে কাজ করছ, সেটা এবার recursion দিয়ে সমাধান করো। banglaToEnglish(lekha) এমনভাবে লেখো যেন কোনো loop না থাকে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "খালি লেখা হলে খালি লেখা ফেরত দাও (base case)",
+        "নইলে প্রথম অক্ষরটা রূপান্তর করো, আর বাকি অংশের জন্য নিজেকে ডাকো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর তিনটা সমাধান পাশাপাশি রাখো: অধ্যায় ৭ এর দশবার replaceAll , অধ্যায় ১২ এর loop ওয়ালা function, আর এই recursion। কোনটা পড়তে সবচেয়ে সহজ? কোনটা বড় লেখায় (ধরো ১ লাখ অক্ষর) ভেঙে পড়বে, আর কেন?"
+    }
+  ]
+}

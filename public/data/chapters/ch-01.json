@@ -1,0 +1,436 @@
+{
+  "id": "ch-01",
+  "slug": "ch-01",
+  "partId": "part-1",
+  "label": "অধ্যায় ১",
+  "title": "জাদুর শহরে স্বাগতম",
+  "pageStart": 7,
+  "pageEnd": 12,
+  "codeCount": 1,
+  "partTitle": "শহরের দরজা",
+  "prevSlug": "intro",
+  "nextSlug": "ch-02",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট পরীক্ষা করো। Facebook খুলে কারও post এ একটা react দাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যাটা ১২ থেকে ১৩ হয়ে গেল। কিন্তু খেয়াল করেছ, পুরো page টা আবার load হয়নি? উপরের দিকে scroll করা জায়গা যেখানে ছিল সেখানেই আছে, শুধু ওই ছোট্ট সংখ্যাটা বদলেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেকটা পরীক্ষা। কোনো website এর sign up form এ email এর ঘরে লেখো ifte@ আর পরের ঘরে চলে যাও। অনেক site সাথে সাথে লাল লেখায় বলবে, \"সঠিক email দিন।\" তুমি এখনো submit চাপোনি। তাহলে কে দেখল যে email টা ভুল?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Maps এ আঙুল দিয়ে টানলে ম্যাপ সরে যায়। YouTube এ like চাপলে বোতামটা নীল হয়ে যায়। Daraz এ cart এ পণ্য দিলে উপরের cart এর সংখ্যা বেড়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সব কাজ কে করছে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর: JavaScript। তোমার browser এর ভেতরে বসে থাকা একজন অদৃশ্য জাদুকর, যে page টাকে জীবন্ত করে তোলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে আমরা সেই জাদুকরের সাথে পরিচিত হব। সে কে, কোথায় থাকে, কোথা থেকে এসেছে, আর কেন তাকে চেনা তোমার জন্য জরুরি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১-১-একটা-web-page-আসলে-একটা-শহর",
+      "level": 2,
+      "text": "১.১ একটা web page আসলে একটা শহর"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো web page তিনটা জিনিস দিয়ে তৈরি। একটা শহরের সাথে মিলিয়ে দেখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ শহরে এটা কী কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML দালানের কাঠামো: ইট, দেয়াল, দরজা, জানালাকোথায় কী থাকবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "CSS রং, সাজসজ্জা, আলো, বাগানদেখতে কেমন হবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript শহরের জাদু: দরজা খোলা, বাতি জ্বলা, ঘটনা ঘটা কী ঘটবে, কখন ঘটবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু HTML আর CSS দিয়ে সুন্দর একটা শহর বানানো যায়, কিন্তু সেই শহর ছবির মতো স্থির। দরজায় টোকা দিলে কেউ খোলে না, সুইচ টিপলে বাতি জ্বলে না। JavaScript সেই শহরে প্রাণ দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট উদাহরণ দেখো। এখনই সব বোঝার দরকার নেই, শুধু চোখ বুলাও:"
+    },
+    {
+      "type": "code",
+      "code": "<!-- 🌐 browser -->\n<button id=\"batti\">বাতি জ্বালাও</button>\n<p id=\"lekha\">ঘর অন্ধকার</p>\n<script>\n  const button = document.getElementById(\"batti\");\n  const lekha = document.getElementById(\"lekha\");\n\n  button.addEventListener(\"click\", function () {\n    lekha.textContent = \"ঘর আলোকিত! 💡\";\n  });\n</script>",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "Button আর লেখাটা বানিয়েছে HTML। কিন্তু button চাপলে লেখা বদলে যাওয়ার কাজটা করছে <script> এর ভেতরের JavaScript। মাত্র কয়েক লাইন, অথচ page টা এখন তোমার কথা শোনে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পর্ব ৭ এ গিয়ে তুমি এই প্রতিটা লাইন নিজে লিখতে পারবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১-২-জাদুকর-থাকে-কোথায়-javascript-engine",
+      "level": 2,
+      "text": "১.২ জাদুকর থাকে কোথায়: JavaScript engine"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি যখন JavaScript লেখো, সেটা আসলে সাধারণ লেখা, একটা text file। কম্পিউটার সরাসরি এটা বোঝে না। কাউকে সেই লেখা পড়ে কাজে রূপ দিতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই কাজ করে JavaScript engine। একে শহরের বিদ্যুৎকেন্দ্র ভাবতে পারো: তুমি নকশা দাও, আর engine সেই নকশা অনুযায়ী শহরে বিদ্যুৎ পাঠিয়ে সব চালু করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা browser এর ভেতরে নিজস্ব engine আছে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser Engine"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chrome, Edge, Brave, Opera V8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Firefox SpiderMonkey"
+    },
+    {
+      "type": "paragraph",
+      "text": "Safari JavaScriptCore"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine আলাদা হলেও সবাই একই নিয়ম মেনে চলে (সেই নিয়মের নাম ECMAScript, একটু পরেই বলছি)। তাই তোমার লেখা কোড Chrome এও চলবে, Firefox এও চলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-শহরের-বাইরে-জাদু-node-js",
+      "level": 3,
+      "text": "শহরের বাইরে জাদু: Node.js"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক বছর JavaScript শুধু browser এর ভেতরেই থাকত। তারপর ২০০৯ সালে Ryan Dahl নামে একজন developer একটা মজার কাজ করলেন: Chrome এর V8 engine কে browser থেকে বের করে এনে সরাসরি কম্পিউটারে চালানোর ব্যবস্থা করলেন। নাম দিলেন Node.js।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর মানে দাঁড়াল, JavaScript এখন আর শুধু web page এর জাদুকর না। সে server চালাতে পারে, file পড়তে পারে, database এর সাথে কথা বলতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আজ JavaScript কোথায় কোথায় চলে, দেখো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Browser: প্রতিটা website এর interactive অংশ",
+        "Server: Node.js, Deno, Bun দিয়ে backend",
+        "Mobile app: React Native দিয়ে Android ও iPhone app",
+        "Desktop app: Electron দিয়ে। তুমি যে VS Code দিয়ে কোড লিখবে, সেটা নিজেই Electron দিয়ে বানানো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ভাষা শিখে এতগুলো জায়গায় কাজ করার সুযোগ, খুব কম ভাষাই এটা দিতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১-৩-একটু-ইতিহাস-দশ-দিনের-জাদু",
+      "level": 2,
+      "text": "১.৩ একটু ইতিহাস: দশ দিনের জাদু"
+    },
+    {
+      "type": "paragraph",
+      "text": "১৯৯৫ সাল। তখন web ছিল একদম স্থির, শুধু লেখা আর ছবি। Netscape নামে একটা কোম্পানির browser তখন সবচেয়ে জনপ্রিয়। তারা চাইল web page এ ছোটখাটো interactive কাজ করার জন্য একটা সহজ ভাষা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দায়িত্ব পেলেন Brendan Eich। বলা হয়, তিনি মাত্র প্রায় দশ দিনে ভাষাটার প্রথম সংস্করণ বানিয়ে ফেলেছিলেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষাটার নাম বদলেছে কয়েকবার: প্রথমে Mocha, তারপর LiveScript, শেষে JavaScript। শেষ নামটা রাখা হয়েছিল মূলত marketing এর জন্য, কারণ তখন Java নামের আরেকটা ভাষা খুব জনপ্রিয় ছিল।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Java আর JavaScript একই জিনিস না, এমনকি আত্মীয়ও না। নামের মিল শুধু ব্যবসায়িক কারণে।",
+        "Developer দের মধ্যে একটা পুরনো কৌতুক আছে: Java আর JavaScript এর সম্পর্ক হলো car আর carpet এর",
+        "মতো, নামে মিল আছে, কাজে নেই।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-ecmascript-শহরের-সংবিধান",
+      "level": 3,
+      "text": "ECMAScript: শহরের সংবিধান"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript জনপ্রিয় হওয়ার পর সমস্যা দেখা দিল। বিভিন্ন browser নিজেদের মতো করে ভাষাটা চালাত, এক browser এর কোড আরেকটায় ভাঙত। তাই ১৯৯৭ সালে ECMA International নামের একটা সংস্থা ভাষাটার একটা অফিশিয়াল নিয়মের বই বানাল। সেই নিয়মের নাম ECMAScript।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটাকে শহরের সংবিধান ভাবো। JavaScript হলো শহর, ECMAScript হলো তার সংবিধান। প্রতিটা browser এর engine এই সংবিধান মেনে চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা গু রুত্বপূর্ণ সংস্করণ মনে রাখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংস্করণ সালকেন গু রুত্বপূর্ণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ES5 ২০০৯ strict mode, JSON, অনেক array method"
+    },
+    {
+      "type": "paragraph",
+      "text": "ES6 (ES2015) ২০১৫ সবচেয়ে বড় পরিবর্তন: let , const , arrow function, class, module, Promise"
+    },
+    {
+      "type": "paragraph",
+      "text": "ES2016 থেকে প্রতি বছর প্রতি বছর ছোট ছোট নতুন feature ES6 কে বলা হয় আধুনিক JavaScript এর জন্মদিন। এই বইয়ে আমরা শুরু থেকেই আধুনিক JavaScript লিখব। পুরনো পদ্ধতিগুলোও দেখাব, কারণ পুরনো কোডে তুমি এগুলো দেখবে, কিন্তু সেগুলো ব্যবহারের পরামর্শ দেব না।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "ইন্টারনেটে কোনো JS টিউটোরিয়াল পড়ার সময় যদি দেখো সব জায়গায় var লেখা, বুঝে",
+        "নেবে লেখাটা সম্ভবত ২০১৫ এর আগের ধারায় লেখা। তথ্য ভুল না হলেও পদ্ধতিটা পুরনো হতে পারে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১-৪-কেন-javascript-শিখবে",
+      "level": 2,
+      "text": "১.৪ কেন JavaScript শিখবে"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Browser যে ভাষা নিজে চালায়। যেকোনো website এর interactive অংশের জন্য JavaScript লাগবেই। অন্য"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষায় লিখলেও শেষ পর্যন্ত browser এ JavaScript ই চলে (অথবা JavaScript এর সাহায্য লাগে)।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এক ভাষায় পুরো app। Frontend এ JavaScript, backend এ Node.js, mobile এ React Native। একটা ভাষা শিখে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো একটা product বানানো সম্ভব।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চাকরির বাজার। দেশে হোক বা remote, web developer এর চাকরির বড় অংশ JavaScript কেন্দ্রিক। React, Vue,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Next.js, Node, সবার ভিত্তি JavaScript।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বিশাল community। npm নামের package ভাণ্ডারে লাখ লাখ package আছে। তুমি যে সমস্যায় পড়বে, খুব সম্ভবত"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কেউ আগেই সেটার সমাধান লিখে রেখেছে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সাথে সাথে ফলাফল দেখা যায়। কোনো কিছু install না করেই এখনই browser খুলে JavaScript চালাতে পারো। নতুন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শিক্ষার্থীর জন্য এর চেয়ে সহজ শুরু খুব কমই আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১-৫-জাদুকরের-স্বভাব",
+      "level": 2,
+      "text": "১.৫ জাদুকরের স্বভাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ভাষার নিজস্ব স্বভাব থাকে। JavaScript এর কয়েকটা বৈশিষ্ট্য শুরুতেই জেনে রাখো। শব্দগুলো নতুন লাগলে চিন্তা নেই, প্রতিটার জন্য পরে আলাদা অধ্যায় আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dynamically typed: বাক্সে কী রাখবে সেটা আগে থেকে ঘোষণা করতে হয় না। একই বাক্সে এখন সংখ্যা, পরে লেখা রাখা যায়। এটা সুবিধাও, আবার অনেক ভুলের উৎসও। (অধ্যায় ৫ ও ৬)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Just-in-time compiled: Engine কোড চালানোর মুহূর্তেই সেটাকে machine code এ রূপান্তর করে, আর যে অংশ বারবার চলে সেটাকে আরো দ্রু ত করে তোলে। তাই JavaScript এখন আগের চেয়ে অনেক দ্রু ত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Single-threaded: JavaScript একসাথে একটাই কাজ করে। তাহলে একই সাথে গান বাজানো, data আনা আর button চাপা সামলায় কীভাবে? এর উত্তর শহরের ঘড়িঘরে, মানে event loop এ। (অধ্যায় ২৯)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Multi-paradigm: চাইলে সাধারণ ধাপে ধাপে কোড লিখতে পারো, চাইলে object দিয়ে (OOP), চাইলে function দিয়ে (functional)। JavaScript কোনো একটা ধারা চাপিয়ে দেয় না।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "React, Vue, Angular, HTMX, এগুলো আলাদা কোনো ভাষা না। এরা সবাই JavaScript দিয়ে লেখা, JavaScript এর উপর দাঁড়িয়ে থাকা শহর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "React শিখতে গেলে তুমি আসলে সারাক্ষণ JavaScript ই লিখবে: array এর map , object destructuring, arrow function, Promise। যে JavaScript জানে না, সে React এ গিয়ে প্রতিটা লাইনে আটকে যায়, আর ভাবে React কঠিন। আসলে কঠিন লাগে JavaScript না জানার কারণে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX একটু আলাদা। এটা তোমাকে খুব কম JavaScript লিখে interactive page বানাতে দেয়। কিন্তু HTMX নিজেও একটা JavaScript library, আর কোনো কিছু ভাঙলে সেটা বুঝতে JavaScript জানাই লাগবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই এই শহরের মূল নিয়ম: আগে JavaScript, তারপর framework।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুতে যে ভুল ধারণাগুলো সবচেয়ে বেশি দেখা যায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.\"Java আর JavaScript একই।\" না। একদম আলাদা দুটো ভাষা, আলাদা কোম্পানি, আলাদা উদ্দেশ্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.\"JavaScript শুধু ছোটখাটো animation এর জন্য।\" এটা ১৯৯৮ সালের ধারণা। আজ পুরো Gmail, Google Docs, Trello এর মতো বিশাল app browser এ JavaScript এর উপর চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.\"সরাসরি React শিখে ফেলি, JavaScript পরে দেখা যাবে।\" এভাবে শুরু করা মানুষরাই সবচেয়ে বেশি হতাশ হয়ে ছেড়ে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.\"JavaScript খেলনা ভাষা, আসল programming না।\" Netflix, PayPal, LinkedIn এর মতো কোম্পানি তাদের server এর অংশে Node.js ব্যবহার করে। খেলনা দিয়ে এত বড় কাজ হয় না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Web page এ HTML কাঠামো দেয়, CSS সাজায়, আর JavaScript প্রাণ দেয়।",
+        "JavaScript চালায় engine: Chrome এ V8, Firefox এ SpiderMonkey, Safari তে JavaScriptCore।",
+        "Node.js এর কারণে JavaScript এখন browser এর বাইরেও চলে: server, mobile, desktop।",
+        "১৯৯৫ সালে Brendan Eich JavaScript বানান। Java এর সাথে এর কোনো সম্পর্ক নেই।",
+        "ECMAScript হলো JavaScript এর অফিশিয়াল নিয়মের বই। ES6 (২০১৫) থেকে আধুনিক JavaScript এর শুরু।",
+        "React, Vue, Angular, HTMX সবই JavaScript এর উপর দাঁড়ানো, তাই আগে JavaScript।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তোমার প্রিয় তিনটা website খোলো। প্রতিটায় অন্তত দুটো কাজ খুঁজে বের করো যেটা JavaScript করছে বলে তোমার"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "মনে হয় (page reload না হয়ে কিছু বদলানো, popup আসা, ইত্যাদি)। একটা খাতায় লিখে রাখো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের browser গু লোর engine এর নাম লেখো, বই না দেখে: Chrome, Firefox, Safari, Edge।",
+        "Chrome এ JavaScript বন্ধ করে দেখো কী হয়। Settings → Privacy and security → Site settings →"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript থেকে বন্ধ করা যায়। তারপর YouTube, Facebook আর একটা সাধারণ খবরের site খোলো। কোনটা কতটুকু কাজ করে লিখে রাখো। কাজ শেষে আবার চালু করতে ভুলবে না!"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অনুশীলন ৩ এ তুমি হয়তো দেখেছ, JavaScript বন্ধ থাকলেও অনেক খবরের site এর লেখা ঠিকঠাক পড়া যায়। কিন্তু Google Maps বা Facebook প্রায় কিছুই দেখায় না, শুধু একটা ফাঁকা page বা সতর্কবার্তা আসে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই ধরনের site এর মধ্যে পার্থক্যটা কোথায়? Page এর লেখা আর ছবি কে তৈরি করছে আর কোথায় তৈরি হচ্ছে, সেটা নিয়ে ভেবে তিন-চার লাইনে ব্যাখ্যা লেখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইঙ্গিত: একটা site এ server পুরো page বানিয়ে পাঠায়। আরেকটায় server শুধু একটা ফাঁকা কাঠামো আর অনেকগুলো JavaScript পাঠায়, বাকিটা browser এ তৈরি হয়। পর্ব ১০ এ এই দুই পদ্ধতির নাম জানবে: server-side rendering আর client-side rendering।"
+    }
+  ]
+}

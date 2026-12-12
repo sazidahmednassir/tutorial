@@ -25,6 +25,7 @@ describe('normalizeBengaliText', () => {
 
   it('preserves already-valid logical Unicode Bengali and English text', () => {
     expect(normalizeBengaliText('জাদুর শহর JS কঠিন না।')).toBe('জাদুর শহর JS কঠিন না।');
+    expect(normalizeBengaliText('বানিয়েছে অধ্যায়ের কয়েক দাঁড়িয়ে')).toBe('বানিয়েছে অধ্যায়ের কয়েক দাঁড়িয়ে');
   });
 });
 

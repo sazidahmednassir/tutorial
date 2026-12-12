@@ -1,0 +1,667 @@
+{
+  "id": "ch-23",
+  "slug": "ch-23",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৩",
+  "title": "শহর ভাগ করা",
+  "pageStart": 235,
+  "pageEnd": 244,
+  "codeCount": 17,
+  "partTitle": "শহরের নাগরিক",
+  "prevSlug": "ch-22",
+  "nextSlug": "ch-24",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানের কোড এখন বেশ বড়। Delivery এর হিসাব, ছাড়ের নিয়ম, বাংলা অঙ্কের রূপান্তর, Pondo আর Cart class, phone number লুকানো, invoice তৈরি। সব এক script.js file এ, তিন হাজার লাইন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো একটা function খুঁজতে Ctrl+F চেপে বিশবার ঘুরতে হয়। দুজন একসাথে কাজ করলে একই file এ হাত দেয়, একজনের পরিবর্তন আরেকজনেরটা মুছে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই তুমি file ভাগ করলে: format.js , delivery.js , cart.js , main.js । আর HTML এ:"
+    },
+    {
+      "type": "code",
+      "code": "<script src=\"format.js\"></script>\n<script src=\"delivery.js\"></script>\n<script src=\"cart.js\"></script>\n<script src=\"main.js\"></script>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন সমস্যা শুরু:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ক্রম: cart.js যদি format.js এর function ব্যবহার করে, তাহলে format.js কে আগে লোড হতেই হবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন file কার উপর নির্ভর করে, সেই হিসাব তোমার মাথায় রাখতে হবে। বিশটা file হলে?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "সংঘর্ষ: সব file এর উপরের স্তরের বাক্স আসলে একই global ময়দানে পড়ে (অধ্যায় ১৩)। delivery.js আর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "cart.js দুটোতেই const mot থাকলে: SyntaxError: Identifier 'mot' has already been declared ।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অস্পষ্টতা: main.js এ maskPhone() দেখলে বোঝার উপায় নেই এটা কোন file থেকে এসেছে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যা দরকার: প্রতিটা file এর নিজের একটা এলাকা, যার জিনিস বাইরে যাবে না, যদি না সে নিজে ইচ্ছা করে কিছু রপ্তানি করে। আর যার দরকার, সে স্পষ্ট করে বলবে কোন এলাকা থেকে কী আমদানি করছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ব্যবস্থার নাম module।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৩-১-রপ্তানি-আর-আমদানি",
+      "level": 2,
+      "text": "২৩.১ রপ্তানি আর আমদানি"
+    },
+    {
+      "type": "paragraph",
+      "text": "utils/format.js নামে একটা file:"
+    },
+    {
+      "type": "code",
+      "code": "// utils/format.js\nexport const VAT = 5;\n\nexport function takaDekhao(poisha) {\n  return (poisha / 100).toLocaleString(\"bn-BD\", {\n    style: \"currency\",\n    currency: \"BDT\",\n  });\n}\n\nexport function maskPhone(phone) {\n  return phone.slice(0, 3) + \"****\" + phone.slice(-4);\n}\n\nfunction gopon() {\n  return \"এটা বাইরে যাবে না\";\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "export শব্দটা বলে, \"এটা এই file এর বাইরে পাঠানো যাবে।\" gopon এর আগে export নেই, তাই সে এই file এর ভেতরেই থাকবে, বাইরের কেউ তাকে দেখতে পাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার অন্য file থেকে ব্যবহার:"
+    },
+    {
+      "type": "code",
+      "code": "// main.js\nimport { takaDekhao, maskPhone } from \"./utils/format.js\";\n\nconsole.log(takaDekhao(96000)); // → ৯৬০.০০৳\nconsole.log(maskPhone(\"01711111111\")); // → 017****1111",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "import { ... } from \"...\" বলে, \"ওই file থেকে এই জিনিসগুলো আনো।\" এখন main.js পড়লেই যে কেউ দেখবে maskPhone এসেছে utils/format.js থেকে। আর gopon আনার চেষ্টা করলে:"
+    },
+    {
+      "type": "code",
+      "code": "import { gopon } from \"./utils/format.js\";\n// → SyntaxError: The requested module './utils/format.js'\n// does not provide an export named 'gopon'",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা module যেন একটা দেশ, নিজস্ব সীমানা নিয়ে। ভেতরে যা খুশি থাকতে পারে, কিন্তু সীমানা পার হয় শুধু রপ্তানির তালিকায় থাকা জিনিস। আর আমদানিকারক স্পষ্ট করে বলে কী চাই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-path-এর-নিয়ম",
+      "level": 3,
+      "text": "⚠ Path এর নিয়ম"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "./ দিয়ে শুরু মানে \"এই file যে folder এ আছে, সেখান থেকে।\" ../ মানে এক folder উপরে।",
+        "Browser এ .js extension লিখতেই হবে। \"./utils/format\" লিখলে browser file টা খুঁজে পাবে না। Node"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ও module চালানোর সময় একই নিয়ম মানে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "./ ছাড়া শুধু নাম ( \"react\" , \"lodash\" ) লিখলে সেটা npm এর package বোঝায়, অধ্যায় ৩৮ এ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৩-২-named-export-আর-default-export",
+      "level": 2,
+      "text": "২৩.২ Named export আর default export"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের export গুলোকে বলে named export, প্রতিটার একটা নাম আছে, আর আমদানি করতে হয় ঠিক সেই নামে, { } এর ভেতরে। এক file থেকে যত খুশি named export।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরেক ধরন আছে: default export। File এর \"প্রধান\" জিনিস, একটা file এ সর্বোচ্চ একটা:"
+    },
+    {
+      "type": "code",
+      "code": "// cart.js\nimport { takaDekhao } from \"./utils/format.js\";\n\nexport default class Cart {\n  #items = [];\n\n  jog(naam, poisha) {\n    this.#items.push({ naam, poisha });\n  }\n\n  get mot() {\n    return this.#items.reduce((j, p) => j + p.poisha, 0);\n  }\n\n  dekhao() {\n    return `মোট: ${takaDekhao(this.mot)}`;\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো, cart.js নিজেও format.js থেকে আমদানি করছে। Module অন্য module এর উপর নির্ভর করতে পারে, আর সেই নির্ভরতা file এর শুরুতেই লেখা থাকে। ক্রম নিয়ে তোমাকে আর ভাবতে হবে না, engine নিজে ঠিক করে নেয় কোনটা আগে লোড করতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Default export আমদানি করতে { } লাগে না, আর নাম যা খুশি দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "// main.js\nimport Cart from \"./cart.js\";\nimport AmarCart from \"./cart.js\"; // একই জিনিস, অন্য নাম\n\nconst c = new Cart();\nc.jog(\"শার্ট\", 85000);\nc.jog(\"টুপি\", 25000);\nconsole.log(c.dekhao()); // →  মোট: ১,১০০.০০৳",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-নাম-বদলানো-আর-সব-একসাথে",
+      "level": 3,
+      "text": "নাম বদলানো আর সব একসাথে"
+    },
+    {
+      "type": "code",
+      "code": "import { VAT as vatHar } from \"./utils/format.js\";\nconsole.log(vatHar); // → 5\n\nimport * as format from \"./utils/format.js\";\nconsole.log(format.maskPhone(\"01811111111\")); // → 018****1111",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "as দিয়ে আমদানির সময় নাম বদলানো যায়, দুটো module থেকে একই নামের জিনিস আনলে সংঘর্ষ এড়াতে কাজে লাগে। * as format দিয়ে সব named export একটা object এর মতো জিনিসে জড়ো হয়, যা পড়ার সময় উৎস স্পষ্ট রাখে ( format.maskPhone )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "রপ্তানির দিকেও একসাথে লেখা যায়, file এর শেষে:"
+    },
+    {
+      "type": "code",
+      "code": "function ek() {}\nfunction dui() {}\n\nexport { ek, dui as duiNumber };",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-কোনটা-কখন",
+      "level": 3,
+      "text": "কোনটা কখন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই পক্ষেই অভিজ্ঞ developer আছেন। এই বইয়ের নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "File এ একটা প্রধান জিনিস (একটা class, একটা React component) → default export",
+        "অনেকগুলো সাহায্যকারী function (format, validation) → named export"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তবে অনেক টিম শুধু named export ব্যবহার করে, কারণ তাতে নাম সবসময় একই থাকে, আর VS Code সহজে খুঁজে দেয় কোথায় কী ব্যবহার হয়েছে। টিম যা মানে, তাই মানো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৩-৩-module-এর-বিশেষ-স্বভাব",
+      "level": 2,
+      "text": "২৩.৩ Module এর বিশেষ স্বভাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ script আর module এর মধ্যে কয়েকটা গু রুত্বপূর্ণ পার্থক্য:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজস্ব scope। Module এর উপরের স্তরের বাক্স global না, শুধু সেই file এর। শুরুর mot সংঘর্ষের সমস্যা শেষ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(অধ্যায় ১৩ এর জানালায় এটাই বলেছিলাম।)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজে থেকে strict mode। \"use strict\" লিখতে হয় না।",
+        "উপরের স্তরে this হলো undefined ।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "//  যেকোনো module এ\nconsole.log(this); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২০ এর কঠিন ধাঁধার (ঘ) রহস্য এটাই। .js file Node এ সাধারণভাবে চালালে (CommonJS, একটু পরে দেখবে) উপরের স্তরের this হয় একটা খালি object, আর module হিসেবে চালালে undefined । তাই arrow এর typeof this দুই জায়গায় দুই রকম।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "মাত্র একবার চলে। একটা module দশটা file থেকে আমদানি হলেও তার কোড চলে শুধু প্রথমবার। বাকিরা একই"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ফলাফল পায়:"
+    },
+    {
+      "type": "code",
+      "code": "// utils/format.js এর শেষে\nconsole.log(\"format.js  লোড হলো\" );",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "main.js আর cart.js দুটোই format.js আমদানি করলেও বার্তাটা একবারই দেখাবে। তাই কোনো module এ একটা object বা counter রাখলে, সব আমদানিকারক একই object পায়। পুরো app এর ভাগের জিনিস রাখার জন্য এটা কাজের।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "আমদানি করা জিনিস শুধু পড়া যায়।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "import { VAT } from \"./utils/format.js\";\nVAT = 10; // → TypeError: Assignment to constant variable.",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য দেশের আইন আমদানিকারক বদলাতে পারে না, শুধু যে রপ্তানি করেছে সে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৩-৪-browser-এ-module",
+      "level": 2,
+      "text": "২৩.৪ Browser এ module"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTML এ module চালাতে type=\"module\" :"
+    },
+    {
+      "type": "code",
+      "code": "<script type=\"module\" src=\"main.js\"></script>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু main.js দিলেই হবে। main.js যা আমদানি করে, browser নিজে সেগুলো খুঁজে লোড করবে, আর তারা যা আমদানি করে সেগুলোও। শুরুর চারটা script tag এর বদলে একটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Module script নিজে থেকেই defer এর মতো আচরণ করে (অধ্যায় ২): পুরো HTML পড়া শেষ হলে তবে চলে। তাই <head> এ রাখলেও document.getElementById ঠিকঠাক কাজ করবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "HTML file টা সরাসরি double-click করে খুললে (address bar এ file:///... দেখাবে) module",
+        "কাজ করবে না। Console এ দেখবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " Access to script at 'file:///.../main.js' from origin 'null' has been blocked by\n CORS policy",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিরাপত্তার কারণে browser file:// থেকে module লোড করতে দেয় না। সমাধান সহজ: অধ্যায় ২ এর Live Server দিয়ে খোলো, address হবে http://127.0.0.1:5500/... এর মতো। (CORS জিনিসটা কী, অধ্যায় ৩৩ এ পুরোপুরি।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২৩-৫-node-এ-module-দুই-ধারার-গল্প",
+      "level": 2,
+      "text": "২৩.৫ Node এ module: দুই ধারার গল্প"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এ module এর ইতিহাস একটু জটিল। Browser এ module আসার অনেক আগে, ২০০৯ সালেই Node এর নিজস্ব একটা module ধারা ছিল, যার নাম CommonJS:"
+    },
+    {
+      "type": "code",
+      "code": "// CommonJS (পুরনো Node ধারা)\nconst { maskPhone } = require(\"./format.js\");\nmodule.exports = { jog: (a, b) => a + b };",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "import এর বদলে require , export এর বদলে module.exports । প্রচুর পুরনো Node কোড, আর অনেক npm package এখনো এভাবে লেখা, তাই চিনে রাখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এই অধ্যায়ের import / export ধারার নাম ES Modules (ESM), JavaScript এর অফিশিয়াল নিয়ম (অধ্যায় ১ এর ECMAScript থেকে)। Node এ ESM চালানোর দুই উপায়:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "file এর extension .mjs দাও: node main.mjs",
+        "প্রজেক্টের folder এ package.json নামে একটা file রাখো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"type\": \"module\"\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর সব .js file ESM হিসেবে চলবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন প্রজেক্টে সবসময় ESM। Browser আর Node দুই জায়গায় একই কোড চলবে, আর React, Vue সহ সব আধুনিক tool এই ধারায় চলে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২৩-৬-দরকার-হলে-তবেই-dynamic-import",
+      "level": 2,
+      "text": "২৩.৬ দরকার হলে তবেই: dynamic import"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত সব import file এর শুরুতে, আর page খুলতেই সব লোড হয়। কিন্তু ধরো তোমার দোকানে একটা বিশাল \"invoice PDF তৈরি\" এর module আছে, যা মাত্র ৫% কাস্টমার ব্যবহার করে। বাকি ৯৫% এর জন্য সেটা লোড করা অপচয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "import() কে function এর মতো ডাকলে, module লোড হয় ঠিক সেই মুহূর্তে:"
+    },
+    {
+      "type": "code",
+      "code": "const { takaDekhao } = await import(\"./utils/format.js\");\nconsole.log(takaDekhao(96000)); // → ৯৬০.০০৳",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "await শব্দটা নতুন: এর মানে \"লোড শেষ হওয়া পর্যন্ত অপেক্ষা করো।\" কারণ file টা হয়তো internet থেকে আনতে হবে, তাতে সময় লাগে। এটা পর্ব ৮ এর জাদু (অধ্যায় ৩১ আর ৩২), এখন শুধু জেনে রাখো dynamic import আছে, আর button চাপার পরে ভারী module লোড করতে এটা ব্যবহার হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২৩-৭-দোকানের-নকশা",
+      "level": 2,
+      "text": "২৩.৭ দোকানের নকশা"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার দোকানের কোড module দিয়ে এভাবে সাজানো যায়:"
+    },
+    {
+      "type": "code",
+      "code": "jadur-dokan/\n├── index.html\n├── package.json\n└── src/\n    ├── main.js ←  শুরুর বিন্দু, সব জোড়া লাগায়\n    ├── models/\n    │ ├── Pondo.js ← export default class Pondo\n    │ └── Cart.js ← export default class Cart\n    ├── rules/\n    │ ├── delivery.js ← export function getDelivery\n    │ └── discount.js ← export function getDiscount\n    └── utils/\n        ├── format.js ← takaDekhao, maskPhone\n        └── bangla.js ← banglaToEnglish, englishToBangla",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা file এর একটা দায়িত্ব, অধ্যায় ১২ এর \"এক মন্ত্র এক কাজ\" এর file সংস্করণ। Delivery এর নিয়ম বদলাতে হলে কোথায় যেতে হবে, নতুন কেউ এসেও এক নজরে বুঝবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "বৃত্তাকার নির্ভরতা। a.js যদি b.js থেকে আমদানি করে, আর b.js আবার a.js থেকে, তাহলে",
+        "কোনটা আগে পুরোপুরি লোড হবে? JavaScript এটা সামলানোর চেষ্টা করে, কিন্তু প্রায়ই কোনো একটা আমদানি",
+        "করা জিনিস তখনো তৈরি না হওয়ায় বিভ্রান্তিকর error আসে (অধ্যায় ১৩ এর TDZ এর মতো)। নকশা এমন রাখো",
+        "যেন নির্ভরতা একদিকে প্রবাহিত হয়: main → models → utils , কখনো উল্টো না। utils এর file যেন",
+        "কখনো models থেকে কিছু আমদানি না করে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আধুনিক frontend এর প্রতিটা প্রজেক্ট module দিয়ে সাজানো। React এ প্রতিটা component সাধারণত নিজের file এ, export default function ProductCard() { ... } । Vue তে প্রতিটা .vue file (Single File Component) একটা module, যার ভেতরে HTML, JavaScript আর CSS একসাথে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু একটা React প্রজেক্টে শত শত module থাকে, আর npm থেকে আনা হাজারো। Browser কে এতগুলো আলাদা file আনতে বললে page খুলতে অনেক সময় লাগবে। তাই Vite এর মতো tool (অধ্যায় ২ এর জানালায় দেখেছিলে) কাজ শেষে সব module জোড়া লাগিয়ে কয়েকটা বড় file বানায়। এই কাজের নাম bundling। React এর JSX কে সাধারণ JavaScript এ রূপান্তরও (অধ্যায় ৩ এর জানালা) এই tool গু লোই করে। অধ্যায় ৩৮ এ বিস্তারিত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এর ইতিহাসে NgModule নামে আলাদা একটা ধারণা ছিল, যা এই অধ্যায়ের JavaScript module থেকে আলাদা জিনিস, component গু লো দল বাঁধার Angular এর নিজস্ব ব্যবস্থা। নতুন Angular এ \"standalone component\" এসে সেটার দরকার অনেক কমে গেছে। নাম এক হলেও দুটো গু লিয়ো না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এ এসবের কিছুই লাগে না, একটা <script> tag যথেষ্ট। Build tool নেই, bundling নেই। ছোট থেকে মাঝারি প্রজেক্টে এটা বিশাল স্বস্তি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Browser এ .js extension বাদ দেওয়া। \"./format\" না, \"./format.js\" ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "./ ছাড়া নিজের file এর path। \"format.js\" দিলে engine ভাববে npm package।",
+        "type=\"module\" ছাড়া import লেখা। SyntaxError: Cannot use import statement outside a"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "module ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Module file double-click করে খোলা। CORS error। Live Server ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Default export { } দিয়ে আমদানি। import { Cart } না, import Cart । আর named export { } ছাড়া আমদানি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.আমদানি করা জিনিসে নতুন মান রাখা। শুধু পড়া যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "7.একই প্রজেক্টে require আর import মেশানো। একটা ধারা বেছে নাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "8.বৃত্তাকার নির্ভরতা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Module হলো নিজস্ব সীমানাওয়ালা file। ভেতরের জিনিস বাইরে যায় শুধু export করলে।",
+        "Named export ( export function x ) এর আমদানি import { x } । একটা file এ অনেকগুলো।",
+        "Default export ( export default ) এর আমদানি import X , { } ছাড়া, যেকোনো নামে। একটা file এ একটা।",
+        "as দিয়ে নাম বদল, * as দিয়ে সব একসাথে।",
+        "Module এর নিজস্ব scope, নিজে থেকে strict mode, উপরে this হলো undefined , মাত্র একবার চলে।",
+        "Browser এ <script type=\"module\"> , আর file:// থেকে না, server থেকে খুলতে হবে।",
+        "Node এ ESM এর জন্য .mjs বা package.json এ \"type\": \"module\" । পুরনো ধারা CommonJS"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "( require )।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "import() দিয়ে দরকারের সময় module লোড করা যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা folder বানাও, তাতে package.json এ \"type\": \"module\" । তারপর math.js এ তিনটা function"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "named export করো: jog , gun , gor (গড়)। main.js থেকে আমদানি করে ব্যবহার করো, node main.js দিয়ে চালাও।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একই math.js থেকে * as math দিয়ে আমদানি করো, আর console.log(math) দিয়ে দেখো কী আসে।",
+        "format.js এ একটা console.log(\"⢝লাড হেলা\") রাখো। তারপর তিনটা আলাদা file থেকে একে আমদানি করো,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর main.js থেকে সেই তিনটা file আমদানি করো। বার্তাটা কতবার দেখায়?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ২ এর মতো একটা index.html বানাও, যা <script type=\"module\" src=\"main.js\"> দিয়ে একটা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "module লোড করে। প্রথমে double-click করে খোলো, console এ error দেখো। তারপর Live Server দিয়ে খোলো।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা counter.js module বানাও, যার ভেতরে একটা (export না করা) let count = 0 আর দুটো export"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "করা function: barao() আর dekhao() । দুটো আলাদা file থেকে barao() ডাকো, তারপর তৃতীয় file থেকে dekhao() । কী দেখায়? অধ্যায় ১৪ এর closure এর সাথে এর মিল কোথায়?"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ে এখন পর্যন্ত তুমি যত function আর class লিখেছ, সব জোড়া লাগিয়ে একটা আসল প্রজেক্ট বানাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. ভাগ করো"
+    },
+    {
+      "type": "paragraph",
+      "text": "২৩.৭ এর নকশা ধরে একটা jadur-dokan folder বানাও। নিচের জিনিসগুলো তোমার আগের অধ্যায়ের সমাধান থেকে নিয়ে ঠিক জায়গায় রাখো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "utils/bangla.js : অধ্যায় ১২ এর banglaToEnglish , englishToBangla",
+        "utils/format.js : takaDekhao , maskPhone",
+        "rules/delivery.js : অধ্যায় ১২ এর কঠিন ধাঁধার getDelivery",
+        "rules/discount.js : getDiscountPercent , getCouponDiscount",
+        "models/Pondo.js : অধ্যায় ২২ এর Pondo class",
+        "models/Cart.js : অধ্যায় ২২ এর কঠিন ধাঁধার Cart class",
+        "errors.js : তোমার সব নিজস্ব error class ( PaymentError , StockError ...)",
+        "main.js : কয়েকটা পণ্য বানাও, cart এ যোগ করো, delivery আর ছাড় হিসাব করে একটা বাংলা invoice দেখাও"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. নিয়ম মানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.প্রতিটা file এ শুধু যা বাইরে লাগবে তাই export ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2.নির্ভরতা একদিকে: utils কখনো অন্য কোনো folder থেকে আমদানি করবে না। rules শুধু utils থেকে। models শুধু utils আর errors থেকে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "main.js ছাড়া আর কোথাও console.log থাকবে না (অধ্যায় ১২ এর pure function এর নিয়ম, এবার পুরো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা file এর শুরুর import লাইনগুলো দেখে একটা ছবি আঁকো: কোন file কার উপর নির্ভর করছে, তীর দিয়ে। তীরগুলো কি সব একদিকে যাচ্ছে? কোথাও বৃত্ত তৈরি হয়েছে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. পরীক্ষা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন একটা নতুন নিয়ম যোগ করো: \"বাংলাদেশের বাইরে (ধরো কলকাতায়) delivery হলে ৫০০ টাকা, আর invoice এর দাম টাকার বদলে রুপিতে (INR) দেখাবে।\" কোন কোন file এ হাত দিতে হলো? অধ্যায় ৯ এ, যখন সব কোড একসাথে ছিল, এই কাজ করতে কতটা কষ্ট হতো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই প্রজেক্টটা যত্ন করে রেখো। পর্ব ৭ এ এর উপরেই একটা আসল web page বানানো হবে, যেখানে button আর form দিয়ে কাস্টমার পণ্য কিনতে পারবে।"
+    }
+  ]
+}

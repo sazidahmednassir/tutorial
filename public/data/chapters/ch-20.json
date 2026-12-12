@@ -1,0 +1,593 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-6",
+  "label": "অধ্যায় ২০",
+  "title": "this এর রহস্য",
+  "pageStart": 205,
+  "pageEnd": 213,
+  "codeCount": 17,
+  "partTitle": "শহরের নাগরিক",
+  "prevSlug": "ch-19",
+  "nextSlug": "ch-21",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮ তে একটা ছোট method বানিয়েছিলে:"
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → জাদুর দোকান এ স্বাগতম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুন্দর কাজ করছে। এবার ঠিক করলে, স্বাগতম বার্তাটা page খোলার দুই সেকেন্ড পরে দেখাবে। অধ্যায় ১৫ এর নিয়ম মেনে function টা পাঠালে, ডাকলে না:"
+    },
+    {
+      "type": "code",
+      "code": "setTimeout(dokan.swagotom, 2000);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই সেকেন্ড পরে কী হবে? Browser এ দেখবে undefined এ ⥫াগতম অথবা error। দোকানের নাম হারিয়ে গেছে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো সহজ পরীক্ষা:"
+    },
+    {
+      "type": "code",
+      "code": "const swagotomBarta = dokan.swagotom;\nswagotomBarta();\n// → TypeError: Cannot read properties of undefined (reading 'naam')",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই function, একই কোড। dokan.swagotom() লিখলে কাজ করে, একটা বাক্সে রেখে ডাকলে ভাঙে। কেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর উত্তর this নামের ছোট্ট শব্দটায়, যা JavaScript এর সবচেয়ে বেশি ভুল বোঝা জিনিসগুলোর একটা। কিন্তু নিয়মটা আসলে কয়েকটা মাত্র। একবার বুঝে গেলে আর কখনো ভয় লাগবে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২০-১-আমি-শব্দটার-মানে-কী",
+      "level": 2,
+      "text": "২০.১ \"আমি\" শব্দটার মানে কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাংলায় \"আমি\" শব্দটার মানে কী? উত্তর: নির্ভর করে কে বলছে তার উপর। রহিম বললে \"আমি\" মানে রহিম, সালমা বললে সালমা। শব্দটা একই, কিন্তু প্রতিবার অর্থ ঠিক হয় বলার মুহূর্তে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "this ঠিক এমন। this মানে \"যে এই function টা ডেকেছে\" (আরো ঠিক করে বললে, \"যার মাধ্যমে ডাকা হয়েছে\")। Function টা কোথায় লেখা, তাতে কিছু যায় আসে না। কীভাবে ডাকা হলো, শুধু সেটাই ঠিক করে this কে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা অধ্যায় ১৩ এর scope এর একদম উল্টো নিয়ম। মনে রাখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "কীভাবে ঠিক হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "Scope (কোন বাক্স দেখা যাবে)কোড কোথায় লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "this (কে \"আমি\") function কীভাবে ডাকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই একটা পার্থক্য মাথায় গেঁথে নিলে this এর অর্ধেক রহস্য শেষ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২০-২-নিয়ম-১-বিন্দুর-বাম-পাশে-যে",
+      "level": 2,
+      "text": "২০.২ নিয়ম ১: বিন্দুর বাম পাশে যে"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে সাধারণ নিয়ম। Function যদিকিছু.function() ভাবে ডাকা হয়, this হলো সেই বিন্দুর বাম পাশের জিনিস:"
+    },
+    {
+      "type": "code",
+      "code": "dokan.swagotom(); // this = dokan",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন প্রমাণ, যে function কোথায় লেখা তা গু রুত্বপূর্ণ না:"
+    },
+    {
+      "type": "code",
+      "code": "const onnoDokan = {\n  naam: \"অন্য দোকান\" ,\n  swagotom: dokan.swagotom, // একই function টা ধার নিলাম\n};\n\nconsole.log(onnoDokan.swagotom()); // → অন্য দোকান এ স্বাগতম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function টা লেখা হয়েছিল dokan এর ভেতরে। কিন্তু এবার ডাকা হয়েছে onnoDokan.swagotom() ভাবে, বিন্দুর বাম পাশে onnoDokan । তাই this হলো onnoDokan । একই শব্দ \"আমি\", এবার অন্য বক্তা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২০-৩-নিয়ম-২-বিন্দু-নেই-this-নেই",
+      "level": 2,
+      "text": "২০.৩ নিয়ম ২: বিন্দু নেই, this নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর রহস্য:"
+    },
+    {
+      "type": "code",
+      "code": "const swagotomBarta = dokan.swagotom;\nswagotomBarta();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে function টা ডাকা হয়েছে swagotomBarta() ভাবে, বিন্দু ছাড়া। বিন্দুর বাম পাশে কেউ নেই। তাহলে বক্তা কে?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Strict mode এ (আর module ও class এর ভেতরে, যেখানে strict mode নিজে থেকেই চালু): this হলো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined । তাই this.naam মানে undefined.naam , আর অধ্যায় ১১ এর পরিচিত TypeError।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Strict mode ছাড়া: this হলো global object (browser এ window , Node এ globalThis )। সেখানে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "naam নেই, তাই undefined এ ⥫াগতম । কোনো error নেই, চুপচাপ ভুল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাক্সে রাখার সাথে সাথে function তার object থেকে বিচ্ছিন্ন হয়ে গেছে। function টা আসলে কখনোই dokan এর \"মালিকানায়\" ছিল না, শুধু dokan এর একটা খোপে তার ঠিকানা রাখা ছিল (অধ্যায় ৫)। ডাকার সময় বিন্দু না থাকলে কেউ জানে না সে কোথা থেকে এসেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-callback-এ-this-হারানো",
+      "level": 3,
+      "text": "Callback এ this হারানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout(dokan.swagotom, 2000) এ ঠিক এটাই ঘটছে। তুমি setTimeout কে শুধু function টা দিয়েছ। দুই সেকেন্ড পরে setTimeout নিজের ভেতরে একে ডাকে সাধারণভাবে, বিন্দু ছাড়া। dokan এর কথা সে জানেই না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৫ এর সমাধানটাই কাজ করে, একটা arrow দিয়ে মুড়ে দাও:"
+    },
+    {
+      "type": "code",
+      "code": "setTimeout(() => dokan.swagotom(), 2000); // ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার দুই সেকেন্ড পরে arrow টা চলবে, আর তার ভেতরে dokan.swagotom() ডাকা হবে বিন্দু সহ। this ঠিকঠাক।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২০-৪-নিয়ম-৩-নিজে-ঠিক-করে-দাও-call-apply-bind",
+      "level": 2,
+      "text": "২০.৪ নিয়ম ৩: নিজে ঠিক করে দাও, call , apply , bind"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function এর নিজেরও কিছু method আছে (হঁ্যা, function ও একটা object)। এগুলো দিয়ে this কে জোর করে ঠিক করে দেওয়া যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-call-আর-apply-এখনই-ডাকো-এই-this-দিয়ে",
+      "level": 3,
+      "text": "call আর apply : এখনই ডাকো, এই this দিয়ে"
+    },
+    {
+      "type": "code",
+      "code": "function porichoy(shohor, desh) {\n  return `${this.naam}, ${shohor}, ${desh}`;\n}\n\nconst rahim = { naam: \"রহিম\" };\n\nconsole.log(porichoy.call(rahim, \"ঢাকা\", \"বাংলাদেশ\"));\n// → রহিম, ঢাকা, বাংলাদেশ\n\nconsole.log(porichoy.apply(rahim, [\"খুলনা\", \"বাংলাদেশ\"]));\n// → রহিম, খুলনা, বাংলাদেশ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম argument হলো this , বাকিগুলো সাধারণ argument। পার্থক্য শুধু একটা: call বাকি argument গু লো আলাদা আলাদা নেয়, apply নেয় একটা array তে। মনে রাখার উপায়: apply এর সাথে array।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আজকাল spread ( ... ) থাকায় apply এর দরকার কমে গেছে, পুরনো কোডে দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-bind-পরে-ডাকার-জন্য-this-বাঁধা-function",
+      "level": 3,
+      "text": "bind : পরে ডাকার জন্য this বাঁধা function"
+    },
+    {
+      "type": "code",
+      "code": "const bandha = dokan.swagotom.bind(dokan);\nbandha(); // → জাদুর দোকান এ স্বাগতম ✅\nsetTimeout(bandha, 2000); // ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "bind function টা ডাকে না। বরং একটা নতুন function বানায়, যার this চিরদিনের জন্য dokan এ বাঁধা। এখন এটা যেভাবে খুশি ডাকো, বিন্দু সহ বা ছাড়া, callback হিসেবে পাঠাও, this আর বদলাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা কাজের পরিচয়পত্রের মতো। কাজের জায়গার নাম লেখা কার্ড গলায় ঝুলিয়ে দিলে, যেখানেই যাক, সবাই জানে সে কোন প্রতিষ্ঠানের।"
+    },
+    {
+      "type": "paragraph",
+      "text": "bind দিয়ে কিছু argument ও আগে থেকে বেঁধে রাখা যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const sylheterPorichoy = porichoy.bind(rahim, \"সিলেট\");\nconsole.log(sylheterPorichoy(\"বাংলাদেশ\")); // → রহিম, সিলেট, বাংলাদেশ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৪ এর chharBanao কারখানার মতো, কিছু উপকরণ আগে থেকে ভরা function।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২০-৫-নিয়ম-৪-new-দিয়ে-ডাকলে",
+      "level": 2,
+      "text": "২০.৫ নিয়ম ৪: new দিয়ে ডাকলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function কে new দিয়ে ডাকলে this হয় একটা একদম নতুন, খালি object, যা function টা ভরাট করে ফেরত দেয়। এটা object বানানোর কারখানা, পরের দুই অধ্যায়ে (prototype আর class) বিস্তারিত দেখবে। এখানে শুধু তালিকায় নিয়মটা রাখলাম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২০-৬-ব্যতিক্রম-arrow-function-এর-নিজের-this-নেই",
+      "level": 2,
+      "text": "২০.৬ ব্যতিক্রম: arrow function এর নিজের this নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ তে বলেছিলাম arrow আর সাধারণ function এর একটা বড় পার্থক্য this নিয়ে। এবার সেটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Arrow function এর নিজের কোনো this নেই। Arrow এর ভেতরে this লিখলে, সে বাইরের scope এর this টাই দেখে, অধ্যায় ১৩ এর scope chain ধরে। অর্থাৎ arrow এর বেলায় this ঠিক হয় কোথায় লেখা তা দিয়ে, কীভাবে ডাকা তা দিয়ে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা একটা বিশাল সুবিধা, বিশেষ করে method এর ভেতরে callback লেখার সময়:"
+    },
+    {
+      "type": "code",
+      "code": "const shop = {\n  naam: \"জাদু\",\n  items: [\"শার্ট\", \"টুপি\"],\n\n  talika() {\n    return this.items.map(function (item) {\n      return `${this.naam}: ${item}`; // ❌ এই this  কোনটা?\n    });\n  },\n\n  talika2() {\n    return this.items.map(item => `${this.naam}: ${item}`); // ✅\n  },\n};\n\nconsole.log(shop.talika()); // → [ 'undefined: শার্ট', ... ] (বা error)\nconsole.log(shop.talika2()); // → [ 'জাদু: শার্ট', 'জাদু: টুপি' ]",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "talika এর ভেতরে this হলো shop (নিয়ম ১)। কিন্তু map এর ভেতরের সাধারণ function কে map নিজে ডাকে, বিন্দু ছাড়া (নিয়ম ২)। তাই তার নিজের this হারিয়ে গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "talika2 তে arrow এর নিজের this নেই, তাই সে বাইরে তাকায়, আর বাইরে আছে talika2 এর this , মানে shop । ঠিকঠাক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "setTimeout এও একই:"
+    },
+    {
+      "type": "code",
+      "code": "const counter = {\n  count: 0,\n  shuru() {\n    setTimeout(() => {\n      this.count++;\n      console.log(this.count); // → 1 ✅\n    }, 1000);\n  },\n};\n\ncounter.shuru();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "২০১৫ এর আগে এখানে const self = this; লিখে বাইরের this একটা বাক্সে ধরে রাখতে হতো। পুরনো কোডে self , that , _this নামের বাক্স দেখলে বুঝবে এই কারণেই।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ উল্টো ফাঁদ: method হিসেবে arrow"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যে গু ণ callback এ সুবিধা, সেটাই method এ বিপদ:"
+    },
+    {
+      "type": "code",
+      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom: () => `${this.naam} এ স্বাগতম`, // ❌\n};\n\nconsole.log(dokan.swagotom()); // → undefined এ স্বাগতম",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan.swagotom() ডাকা হয়েছে বিন্দু সহ, তবুও কাজ করল না। কারণ arrow নিয়ম ১ মানেই না। তার this আসে বাইরে থেকে, আর object literal এর { } কোনো scope না (এটা block না, function ও না)। তাই বাইরে মানে file এর উপরের স্তর, যেখানে this দোকান না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Object এর method: সাধারণ function ( swagotom() { } )",
+        "Method এর ভেতরের callback: arrow"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২০-৭-পুরো-তালিকা-এক-জায়গায়",
+      "level": 2,
+      "text": "২০.৭ পুরো তালিকা এক জায়গায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো function এর ভেতরে this কী, খুঁজে বের করার প্রশ্নগুলো, এই ক্রমে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Arrow function? তাহলে বাইরের scope এর this । বাকি সব প্রশ্ন বাদ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "new দিয়ে ডাকা? তাহলে নতুন তৈরি object।",
+        "call , apply বা bind দিয়ে ঠিক করা? তাহলে সেটাই।",
+        "কিছু.function() ভাবে ডাকা? তাহলে বিন্দুর বাম পাশের জিনিস।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "5.এর কোনোটাই না? Strict mode এ undefined , নইলে global object।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঁচটা প্রশ্নই যথেষ্ট, JavaScript এর প্রায় সব this এর রহস্য এগুলো দিয়ে খোলা যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "Browser এ addEventListener দিয়ে button চাপার function দিলে, সাধারণ function",
+        "এর ভেতরে this হয় সেই button টা নিজেই (browser নিজে এভাবে ডাকে)। Arrow দিলে হয় না। অধ্যায় ২৬ এ",
+        "event শেখার সময় এটা কাজে লাগবে, তবে সেখানে আমরা this এর বদলে আরো পরিষ্কার একটা উপায় ব্যবহার",
+        "করব।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "this এর এই ঝামেলা React এর ইতিহাস বদলে দিয়েছে। ২০১৯ সালের আগে React component লেখা হতো class দিয়ে (পরের দুই অধ্যায়), আর প্রতিটা component এ এমন লাইন থাকত:"
+    },
+    {
+      "type": "code",
+      "code": " jsx constructor(props) { super(props); this.handleClick =\n this.handleClick.bind(this); }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন? কারণ onClick={this.handleClick} এ function টা callback হিসেবে যায়, আর ২০.৩ এর নিয়মে this হারিয়ে যায়। নতুনরা সবচেয়ে বেশি এখানেই আটকাত। React এর function component আর hooks জনপ্রিয় হওয়ার একটা বড় কারণ, সেখানে this নেই, তাই এই ঝামেলাও নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue এর পুরনো ধারা (Options API) এ সব জায়গায় this.count , this.naam লেখা হয়, আর Vue নিজে ব্যবস্থা করে যেন this ঠিক থাকে। কিন্তু সেখানেও method কে arrow বানালে ২০.৬ এর উল্টো ফাঁদে পড়তে হয়। Vue এর নতুন ধারা (Composition API) React এর মতোই this থেকে মুক্ত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular এ component হলো class, তাই this সবখানে। কিন্তু Angular template থেকে method ডাকার সময় নিজে ঠিকঠাক this দিয়ে ডাকে, তাই সেখানে সমস্যা কম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "this কোথায় লেখা তা দিয়ে ঠিক হয় ভাবা। সাধারণ function এ ঠিক হয় কীভাবে ডাকা তা দিয়ে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "2.Method কে বাক্সে রেখে বা callback হিসেবে পাঠানো। this হারিয়ে যায়। Arrow দিয়ে মুড়ে দাও, বা bind ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "3.Method এর ভেতরের callback এ সাধারণ function। Arrow ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.Object এর method হিসেবে arrow। this object কে পায় না।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "bind কে ডাকা ভাবা। bind নতুন function দেয়, ডাকে না। ডাকতে call ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "6.Strict mode ছাড়া this এর ভুল চুপচাপ চলে যাওয়া। \"use strict\" দিলে সাথে সাথে ধরা পড়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "this মানে \"কার মাধ্যমে ডাকা হলো\"। বাংলার \"আমি\" এর মতো, বক্তা বদলালে অর্থ বদলায়।",
+        "Scope ঠিক হয় কোথায় লেখা তা দিয়ে, this ঠিক হয় কীভাবে ডাকা তা দিয়ে (arrow ছাড়া)।",
+        "obj.f() এ this হলো obj । বিন্দু ছাড়া ডাকলে strict mode এ undefined ।",
+        "Method কে callback হিসেবে পাঠালে this হারায়।",
+        "call আর apply এখনই ডাকে র্নিদিষ্ট this দিয়ে। bind নতুন function দেয় যার this বাঁধা।",
+        "new দিয়ে ডাকলে this নতুন object।",
+        "Arrow এর নিজের this নেই, বাইরেরটা দেখে। Method এর ভেতরের callback এ দারুণ, কিন্তু নিজে method"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "হিসেবে অচল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই কোডটা ঠিক করো, দুটো আলাদা উপায়ে (একবার arrow দিয়ে মুড়ে, একবার bind দিয়ে), যেন তিন সেকেন্ড পরে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "\"রিহম, আপনার অড⢟ার ⢞তির!\" দেখায়:"
+    },
+    {
+      "type": "code",
+      "code": "const customer = {\n  naam: \"রহিম\",\n  janao() {\n    console.log(`${this.naam}, আপনার অর্ডার তৈরি!` );\n  },\n};\n\nsetTimeout(customer.janao, 3000);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা function লেখো dekhao() , যা this.naam আর this.dam দিয়ে একটা লেখা ফেরত দেয়। তারপর call"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দিয়ে দুটো আলাদা পণ্যের object এর জন্য ডাকো, function টা কোনো object এর ভেতরে না রেখেই।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এই timer object এ একটা bug আছে। খুঁজে বের করো আর ঠিক করো:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const timer = {\n  second: 0,\n  shuru() {\n    setInterval(function () {\n      this.second++;\n      console.log(this.second);\n    }, 1000);\n  },\n};\n\ntimer.shuru();",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( setInterval হলো setTimeout এর মতো, কিন্তু একবার না, প্রতি র্নিদিষ্ট সময় পরপর বারবার চলে। বন্ধ করতে terminal এ Ctrl + C ।)"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের কোডটা একটা file এ \"use strict\"; দিয়ে শুরু করে লেখো। প্রতিটা console.log চালানোর আগে লেখো কী দেখাবে (অথবা কোন error আসবে)। প্রতিটার জন্য ২০.৭ এর পাঁচ প্রশ্নের কোনটা উত্তর ঠিক করল, সেটাও লেখো। তারপর চালিয়ে মেলাও। (error আসলে সেই লাইনটা comment করে পরেরটায় যাও।)"
+    },
+    {
+      "type": "code",
+      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"জাদুর দোকান\" ,\n\n  ek() {\n    return this.naam;\n  },\n\n  dui: () => {\n    return typeof this;\n  },\n\n  tin() {\n    const bhitor = () => this.naam;\n    return bhitor();\n  },\n\n  char() {\n    function bhitor() {\n      return this;\n    }\n    return bhitor();\n  },\n\n  pach() {\n    return [1].map(function () {\n      return this;\n    }, this);\n  },\n};\n\nconst onno = { naam: \"অন্য দোকান\" };\n\nconsole.log(dokan.ek()); // ক\nconst ek = dokan.ek;\nconsole.log(ek()); // খ\nconsole.log(dokan.ek.call(onno)); // গ\nconsole.log(dokan.dui()); // ঘ\nconsole.log(dokan.tin()); // ঙ\nconsole.log(dokan.tin.call(onno)); // চ\nconsole.log(dokan.char()); // ছ\nconsole.log(dokan.pach()); // জ\n\nconst bandha = dokan.ek.bind(onno);\nconsole.log(bandha.call(dokan)); // ঝ",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিশেষ নজর দাও:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঙ আর চ: bhitor একটা arrow। তার this কোথা থেকে আসছে? আর tin কে call(onno) দিয়ে ডাকলে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সেটা কি arrow পর্যন্ত পৌঁছায়?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "জ: map এর একটা দ্বিতীয় parameter আছে, যা আমরা অধ্যায় ১৭ তে দেখিনি। কী করে বলে মনে হয়? চালিয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যাচাই করো।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঝ: একটা বাঁধা function কে আবার call দিয়ে অন্য this দিলে কে জেতে? এটা দিয়ে bind এর \"চিরদিনের"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "জন্য\" কথাটার মানে পরিষ্কার হবে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঘ: এর উত্তর নির্ভর করে file টা কীভাবে চলছে তার উপর (সাধারণ script, Node এর CommonJS, নাকি module)।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Node এ .js আর .mjs দুইভাবে চালিয়ে দেখো উত্তর বদলায় কিনা। অধ্যায় ২৩ এ কারণটা বুঝবে।"
+    }
+  ]
+}

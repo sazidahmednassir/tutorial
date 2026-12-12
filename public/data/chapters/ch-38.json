@@ -1,0 +1,965 @@
+{
+  "id": "ch-38",
+  "slug": "ch-38",
+  "partId": "part-9",
+  "label": "অধ্যায় ৩৮",
+  "title": "শহরের বাইরে",
+  "pageStart": 397,
+  "pageEnd": 408,
+  "codeCount": 25,
+  "partTitle": "শহরের গোপন কৌশল",
+  "prevSlug": "ch-37",
+  "nextSlug": "ch-39",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২ এ Node.js install করেছিলে, আর বলেছিলাম, \"Node এ file পড়া বা server চালানোর মতো ক্ষমতা আছে যা browser এ নেই, পর্ব ৯ এ দেখবে।\" তারপর থেকে Node ব্যবহার করেছ মূলত ভাষার নিয়ম পরীক্ষার জন্য, console এর বিকল্প হিসেবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু Node আসলে একটা পুরো আলাদা শহর। Browser এর শহরে আছে DOM, event, localStorage । Node এর শহরে আছে file, folder, network, operating system। ভাষা একই, অধ্যায় ১ থেকে ৩৫ পর্যন্ত যা শিখেছ তার প্রায় সব এখানে হু বহু চলে, শুধু হাতের কাছের যন্ত্রপাতি আলাদা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এই শহরের সবচেয়ে বড় বাজার: npm, পৃথিবীর সবচেয়ে বড় software এর ভাণ্ডার, লাখ লাখ package নিয়ে। React, Vue, Angular, Vite, এমনকি HTMX ও সেখানে পাওয়া যায়। আধুনিক frontend এর প্রতিটা প্রজেক্ট শুরু হয় Node আর npm দিয়ে, যদিও শেষ পর্যন্ত কোড চলে browser এ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে সেই শহরে এক পাক ঘুরে আসব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩৮-১-দুই-শহরের-পার্থক্য",
+      "level": 2,
+      "text": "৩৮.১ দুই শহরের পার্থক্য"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node\nconsole.log(typeof window); // → undefined\nconsole.log(typeof document); // → undefined\nconsole.log(typeof globalThis); // → object\nconsole.log(typeof process); // → object",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২ এর টেবিলটা আরেকটু বড় করে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser Node"
+    },
+    {
+      "type": "paragraph",
+      "text": "Global object window globalThis (দুটোতেই globalThis কাজ করে)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Page, DOM document নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্মৃতি localStorage file ( fs )"
+    },
+    {
+      "type": "paragraph",
+      "text": "Network fetch fetch (Node 18 থেকে), আর server বানানোর http"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের সম্পর্কে তথ্য location , navigator process"
+    },
+    {
+      "type": "paragraph",
+      "text": "Module ESM ESM আর CommonJS (অধ্যায় ২৩.৫)"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলে কোথায় ব্যবহারকারীর কম্পিউটারেতোমার কম্পিউটারে বা server এ শেষ লাইনটাই সবচেয়ে বড় পার্থক্য, আর আগের অধ্যায়ের সব নিরাপত্তার কথার মূল। Node এর কোড চলে তোমার নিয়ন্ত্রণের জায়গায়। গোপন চাবি, database এর password, দামের আসল হিসাব, সব এখানে থাকতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-process-নিজের-খবর",
+      "level": 3,
+      "text": "process : নিজের খবর"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node (main.js)\nconsole.log(process.argv);\nnode main.js --shohor dhaka 5\n[ '/usr/bin/node', '/home/ifte/main.js', '--shohor', 'dhaka', '5' ]",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "paragraph",
+      "text": "process.argv হলো command line এ দেওয়া সব কথা, একটা array তে। প্রথম দুটো সবসময় Node এর নিজের ঠিকানা আর file এর ঠিকানা, তোমার দেওয়া argument শুরু হয় তিন নম্বর থেকে। তাই সাধারণত process.argv.slice(2) ।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(process.env.DOKAN_NAAM);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "process.env হলো environment variable, operating system এর কাছে রাখা মান। গোপন চাবি রাখার সঠিক জায়গা এটাই, কোডের ভেতরে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা .env file এ লিখে রাখো:"
+    },
+    {
+      "type": "code",
+      "code": "DOKAN_NAAM=জাদুর দোকান\nSMS_API_KEY=sk_live_abc123...",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর Node কে বলো সেটা পড়তে (Node 20.6 থেকে):"
+    },
+    {
+      "type": "code",
+      "code": "node --env-file=.env main.js",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        ".env file কখনো Git এ দেবে না, GitHub এ upload করবে না। প্রতি বছর হাজারো গোপন চাবি এভাবে",
+        "ফাঁস হয়, আর দুষ্টু bot রা GitHub এ ঠিক এগুলোই খুঁজে বেড়ায়। প্রজেক্টের .gitignore file এ .env লিখে",
+        "রাখো (৩৮.৫ এ বিস্তারিত)।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৮-২-file-আর-folder-fs",
+      "level": 2,
+      "text": "৩৮.২ File আর folder: fs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser কখনো তোমার কম্পিউটারের file এ হাত দিতে পারে না (নিরাপত্তার জন্য, ভাবো কোনো website যদি তোমার সব file পড়তে পারত)। Node পারে।"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node (package.json এ \"type\": \"module\")\nimport { readFile, writeFile, mkdir } from \"node:fs/promises\";\n\nconst lekha = await readFile(\"orders.json\", \"utf8\");\nconst orders = JSON.parse(lekha);\n\nconsole.log(`মোট অর্ডার: ${orders.length}`);\n\nawait writeFile(\"report.txt\", `মোট: ${orders.length}\\n`);",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "node:fs/promises : node: দিয়ে শুরু মানে Node এর নিজের তৈরি module, npm থেকে না। /promises"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে promise দেওয়া সংস্করণ (অধ্যায় ৩০ এর callback ওয়ালা fs.readFile এর আধুনিক রূপ), তাই await চলে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "\"utf8\" : এটা না দিলে readFile লেখা না দিয়ে কাঁচা byte দেয়। বাংলা লেখা পড়তে এটা জরুরি।",
+        "Top-level await (অধ্যায় ৩২.৪): module এর উপরের স্তরে সরাসরি await ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "File না থাকলে:"
+    },
+    {
+      "type": "code",
+      "code": "try {\n  await readFile(\"nei.json\", \"utf8\");\n} catch (error) {\n  console.log(error.code); // → ENOENT\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ENOENT হলো \"Error NO ENTry\", এমন file নেই। Node এর error এ একটা code থাকে, যা দিয়ে কারণ চেনা যায় ( EACCES মানে অনুমতি নেই, EEXIST মানে আগে থেকেই আছে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Folder বানানো:"
+    },
+    {
+      "type": "code",
+      "code": "await mkdir(\"data/reports\", { recursive: true });",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "recursive: true মানে ভেতরের folder গু লোও বানাও, আর আগে থেকে থাকলে error দিও না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-ঠিকানা-জোড়া-লাগানো-path",
+      "level": 3,
+      "text": "ঠিকানা জোড়া লাগানো: path"
+    },
+    {
+      "type": "paragraph",
+      "text": "File এর ঠিকানা Windows এ লেখা হয় data\\orders.json , Linux আর Mac এ data/orders.json । হাতে \"data/\" + naam লিখলে এক জায়গায় কাজ করবে, আরেক জায়গায় না। path module সব জায়গায় ঠিক নিয়মে জোড়ে:"
+    },
+    {
+      "type": "code",
+      "code": "import path from \"node:path\";\n\nconst thikana = path.join(import.meta.dirname, \"data\", \"orders.json\");\nconsole.log(path.extname(\"invoice.pdf\")); // → .pdf\nconsole.log(path.basename(\"/a/b/orders.json\")); // → orders.json",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "import.meta.dirname হলো এই file টা যে folder এ আছে তার ঠিকানা (Node 20.11 থেকে)। কেন দরকার? readFile(\"orders.json\") খোঁজে যেখান থেকে তুমি node চালিয়েছ সেখানে, file যেখানে আছে সেখানে না। অন্য folder থেকে চালালে ভাঙে। import.meta.dirname দিয়ে জুড়লে সবসময় file এর নিজের পাশে খোঁজে। (পুরনো CommonJS কোডে এর নাম __dirname ।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩৮-৩-নিজের-server-http",
+      "level": 2,
+      "text": "৩৮.৩ নিজের server: http"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার সবচেয়ে উত্তেজনার অংশ। পর্ব ৮ এ তুমি অন্যের server এর কাছে চিঠি পাঠিয়েছ। এবার নিজেই server হও:"
+    },
+    {
+      "type": "code",
+      "code": "// 🟢 node (server.js)\nimport http from \"node:http\";\n\nconst products = [\n  { id: 1, naam: \"শার্ট\", dam: 850 },\n  { id: 2, naam: \"টুপি\", dam: 250 },\n];\n\nfunction pathao(res, status, data) {\n  res.writeHead(status, {\n    \"Content-Type\": \"application/json; charset=utf-8\",\n    \"Access-Control-Allow-Origin\": \"*\",\n  });\n  res.end(JSON.stringify(data));\n}\n\nconst server = http.createServer((req, res) => {\n  const url = new URL(req.url, `http://${req.headers.host}`);\n\n  if (req.method === \"GET\" && url.pathname === \"/api/products\") {\n    return pathao(res, 200, products);\n  }\n\n  const mil = url.pathname.match(/^\\/api\\/products\\/(\\d+)$/);\n  if (req.method === \"GET\" && mil) {\n    const pondo = products.find((p) => p.id === Number(mil[1]));\n    return pondo ? pathao(res, 200, pondo) : pathao(res, 404, { error: \"পণ্য নেই\" });\n  }\n\n  pathao(res, 404, { error: \"এমন ঠিকানা নেই\" });\n});\n\nserver.listen(3000, () => {\n  console.log(\"🚀 server চলছে: http://localhost:3000\");\n});\nnode server.js",
+      "language": "javascript",
+      "runtime": "node"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন browser এ http://localhost:3000/api/products খোলো। তোমার নিজের server থেকে JSON! অধ্যায় ৩৩ এর fetch দিয়ে যেকোনো page থেকে আনতে পারবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো কোডটা অধ্যায় ৩৩.২ এর HTTP এর উল্টো দিক থেকে দেখা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "http.createServer(fn) : প্রতিটা নতুন request এ fn ডাকো। req হলো আসা চিঠি (method, url,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "header), res হলো উত্তর লেখার কাগজ।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "res.writeHead(status, header) : status code আর header লেখো। charset=utf-8 বাংলা ঠিকমতো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যাওয়ার জন্য।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "\"Access-Control-Allow-Origin\": \"*\" : অধ্যায় ৩৩.৮ এর CORS এর অনুমতি! এবার তুমিই server, তুমিই"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "অনুমতি দিচ্ছ। এটা না দিলে অন্য origin এর page (যেমন Live Server এ 127.0.0.1:5500 ) তোমার localhost:3000 থেকে data পড়তে পারবে না।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "res.end(body) : body পাঠাও, চিঠি শেষ।",
+        "/^\\/api\\/products\\/(\\d+)$/ : এটা একটা regular expression (regex), লেখার ধারা মেলানোর একটা ছোট"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষা। এখানে বলছে \" /api/products/ তারপর এক বা একাধিক অঙ্ক\", আর বন্ধনীর ভেতরের অঙ্কগুলো mil[1] এ আলাদা করে পাওয়া যায়। Regex নিজেই একটা বড় বিষয়, এই বইয়ে বিস্তারিত যাব না, কিন্তু \"JavaScript regex\" লিখে খুঁজলে প্রচুর শেখার জিনিস পাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৯.৬ এ বলেছিলাম, Node এক thread দিয়েই হাজারো request সামলায়। এই server টা সেটাই করছে। একজন কাস্টমারের request সামলানোর মাঝে অন্য কারো request এলে সে সারিতে দাঁড়ায়, আর event loop একটার পর একটা সামলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সত্যিকারের server এ প্রতিটা ঠিকানার জন্য এভাবে if আর regex লেখা ক্লান্তিকর হয়ে যায়। তাই মানুষ Express, Fastify বা Hono এর মতো framework ব্যবহার করে (Python এ যেমন Django বা Flask)। কিন্তু সবার নিচে এই http module ই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-code-বদলালে-নিজে-থেকে-আবার-চালু",
+      "level": 3,
+      "text": "Code বদলালে নিজে থেকে আবার চালু"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিবার server এর কোড বদলে Ctrl + C চেপে আবার node server.js লেখা বিরক্তিকর:"
+    },
+    {
+      "type": "code",
+      "code": "node --watch server.js",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "File save করলেই Node নিজে থেকে আবার চালু হয়। অধ্যায় ২ এর Live Server এর মতো, এবার server এর জন্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৩৮-৪-npm-শহরের-বাজার",
+      "level": 2,
+      "text": "৩৮.৪ npm: শহরের বাজার"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node install করলে সাথে আসে npm (Node Package Manager)। এটা দুটো জিনিস: একটা বিশাল অনলাইন ভাণ্ডার (npmjs.com), আর একটা command, যা দিয়ে সেখান থেকে package আনা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-প্রজেক্টের-পরিচয়পত্র-package-json",
+      "level": 3,
+      "text": "প্রজেক্টের পরিচয়পত্র: package.json"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা Node প্রজেক্টের মূলে একটা package.json file থাকে। নতুন প্রজেক্ট শুরু করতে:"
+    },
+    {
+      "type": "code",
+      "code": "npm init -y",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা package.json তৈরি হবে। মূল অংশগুলো:"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"name\": \"jadur-dokan\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"dependencies\": {\n    \"nanoid\": \"^5.0.9\"\n  },\n  \"devDependencies\": {\n    \"prettier\": \"^3.4.2\"\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "\"type\": \"module\" : অধ্যায় ২৩.৫, সব .js file ESM হিসেবে চলবে",
+        "scripts : ছোট নামে লম্বা command। npm run dev লিখলেই node --watch server.js চলে। ( start"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর জন্য run ছাড়াও চলে: npm start ।)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "dependencies : app চালাতে যে package লাগে",
+        "devDependencies : শুধু কোড লেখার সময় লাগে (যেমন Prettier, অধ্যায় ২), আসল app এ যায় না"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-package-আনা",
+      "level": 3,
+      "text": "Package আনা"
+    },
+    {
+      "type": "code",
+      "code": "npm install nanoid",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা জিনিস ঘটে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "node_modules নামে একটা folder তৈরি হয়, আর package টা সেখানে download হয় (সাথে সেই package এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের যা যা লাগে সেগুলোও)"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "package.json এর dependencies এ নাম আর সংস্করণ যোগ হয়",
+        "package-lock.json নামে একটা file তৈরি বা আপডেট হয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর ব্যবহার, অধ্যায় ২৩.১ এর নিয়মে, ./ ছাড়া শুধু নাম দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "import { nanoid } from \"nanoid\";\n\nconsole.log(nanoid()); // → \"V1StGXR8_Z5jdHi6B-myT\" এর মতো একটা অনন্য id",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু লেখার সময় লাগে এমন tool এর জন্য:"
+    },
+    {
+      "type": "code",
+      "code": "npm install --save-dev prettier",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সংস্করণের-ভাষা",
+      "level": 3,
+      "text": "সংস্করণের ভাষা"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"nanoid\": \"^5.0.9\" এর ^ কী? Package গু লোর সংস্করণ তিন অংশের: বড়.মাঝারি.⢝ছাট ( 5.0.9 )। নিয়ম হলো, একে বলে semantic versioning:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ছোট ( 5.0.9 → 5.0.10 ): শুধু bug ঠিক করা",
+        "মাঝারি ( 5.0.9 → 5.1.0 ): নতুন সুবিধা, পুরনো কোড ভাঙবে না",
+        "বড় ( 5.0.9 → 6.0.0 ): বড় পরিবর্তন, পুরনো কোড ভাঙতে পারে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "^5.0.9 মানে \"৫ এর যেকোনো নতুন সংস্করণ চলবে, কিন্তু ৬ না।\" ~5.0.9 মানে শুধু ছোট পরিবর্তন চলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-node-modules-আর-package-lock-json",
+      "level": 3,
+      "text": "node_modules আর package-lock.json"
+    },
+    {
+      "type": "paragraph",
+      "text": "node_modules folder বিশাল হতে পারে, কয়েকশো MB, হাজারো file। কারণ প্রতিটা package এর নিজের package আছে, তাদেরও আছে। এটা কখনো Git এ দেবে না, কাউকে zip করে পাঠাবে না। যে কেউ package.json থেকে npm install চালিয়ে এটা আবার বানিয়ে নিতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু ^5.0.9 দিলে আজ npm install চালালে হয়তো 5.0.9 আসে, তিন মাস পরে 5.1.2 । তোমার কম্পিউটারে একটা, বন্ধুর কম্পিউটারে আরেকটা। \"আমার এখানে তো কাজ করছে!\" এর ক্লাসিক উৎস।"
+    },
+    {
+      "type": "paragraph",
+      "text": "package-lock.json এর কাজ এটাই: ঠিক কোন package এর হুবহু কোন সংস্করণ install হয়েছিল, সব লিখে রাখা। অন্য কেউ npm install চালালে (বা আরো কড়াভাবে npm ci ) হু বহু একই সংস্করণ পাবে। এটা অবশ্যই Git এ দেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-অন্যান্য-দরকারি-command",
+      "level": 3,
+      "text": "অন্যান্য দরকারি command"
+    },
+    {
+      "type": "code",
+      "code": "npm install # package.json  থেকে সব package আনো\nnpm uninstall nanoid # সরাও\nnpm outdated #  কোন package এর নতুন সংস্করণ এসেছে\nnpm audit # জানা নিরাপত্তা ত্রুটি খোঁজো (অধ্যায় ৩৭.৫)\nnpx prettier --write . # install না করেই একটা package এর command চালাও",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "npx এর কথা আলাদা করে বলি। কিছু package আসলে command line tool। npx সেগুলো একবারের জন্য এনে চালায়, প্রজেক্টে স্থায়ীভাবে রাখে না। পরের অংশে এর সবচেয়ে বড় ব্যবহার দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৩৮-৫-gitignore-কী-রাখবে-না",
+      "level": 2,
+      "text": "৩৮.৫ .gitignore : কী রাখবে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা Node প্রজেক্টের মূলে একটা .gitignore file, অন্তত এগুলো সহ:"
+    },
+    {
+      "type": "code",
+      "code": "node_modules/\n.env\ndist/",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "node_modules কারণ বিশাল আর আবার বানানো যায়, .env কারণ গোপন, আর dist (পরের অংশে) কারণ তৈরি করা জিনিস, মূল কোড না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৩৮-৬-আধুনিক-frontend-এর-কারখানা-vite",
+      "level": 2,
+      "text": "৩৮.৬ আধুনিক frontend এর কারখানা: Vite"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার সবচেয়ে গু রুত্বপূর্ণ কথা। React, Vue, Svelte, বা যেকোনো বড় frontend প্রজেক্ট আজকাল এভাবে শুরু হয়:"
+    },
+    {
+      "type": "code",
+      "code": "npm create vite@latest jadur-dokan",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vite জিজ্ঞেস করবে কোন framework (Vanilla, React, Vue...) আর JavaScript নাকি TypeScript। তারপর:"
+    },
+    {
+      "type": "code",
+      "code": "cd jadur-dokan\nnpm install\nnpm run dev",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা development server চালু হয় (সাধারণত http://localhost:5173 )। File save করলে browser এ সাথে সাথে পরিবর্তন দেখা যায়, অনেক সময় page reload ছাড়াই (একে বলে HMR, Hot Module Replacement)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু Vite আসলে কী করছে, আর অধ্যায় ২৩ এর সাধারণ module এর সাথে পার্থক্য কী?"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-build-সব-জোড়া-লাগিয়ে-ছোট-করা",
+      "level": 3,
+      "text": "Build: সব জোড়া লাগিয়ে ছোট করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ শেষে:"
+    },
+    {
+      "type": "code",
+      "code": "npm run build",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা dist folder তৈরি হয়। এর ভেতরে তোমার পুরো app, কিন্তু বদলে যাওয়া রূপে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Bundling: তোমার শত শত module আর npm এর package জোড়া লাগিয়ে অল্প কয়েকটা file (অধ্যায় ২৩ এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "জানালা)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Minify: সব space, comment, লম্বা বাক্সের নাম সরিয়ে ছোট করা। const pondogulo = ... হয়ে যায় const"
+      ]
+    },
+    {
+      "type": "code",
+      "code": " a=...",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "রূপান্তর: JSX (অধ্যায় ৩) বা TypeScript কে সাধারণ JavaScript এ, আর দরকার হলে নতুন feature কে পুরনো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "browser এর উপযোগী করে (অধ্যায় ৩৫ এর caniuse এর সমস্যা)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Tree shaking: একটা বিশাল library থেকে তুমি শুধু একটা function ব্যবহার করলে, বাকিটা ফেলে দেওয়া (গাছ"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ঝাঁকিয়ে শুকনো পাতা ফেলার মতো)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "নামে hash: app.js হয়ে যায় app-3f8a2c.js । কোড বদলালে নাম বদলায়, তাই browser পুরনো cache করা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "file ব্যবহার করে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "dist folder টাই server এ upload করা হয়। এখানে Node লাগে না, এটা সাধারণ HTML, CSS, JavaScript এর file। Node আর npm শুধু বানানোর কারখানা, চালানোর জায়গা browser।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-vite-এর-environment-variable",
+      "level": 3,
+      "text": "⚠ Vite এর environment variable"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vite এও .env file কাজ করে, কিন্তু একটা গু রুত্বপূর্ণ নিয়ম সহ: শুধু VITE_ দিয়ে শুরু এমন variable browser এর কোডে পৌঁছায়:"
+    },
+    {
+      "type": "code",
+      "code": "VITE_API_URL=https://api.jadurdokan.com\nSMS_SECRET=sk_live_...\nconsole.log(import.meta.env.VITE_API_URL); // ✅ আছে\nconsole.log(import.meta.env.SMS_SECRET); // undefined, ভালো",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই নিয়মটা ইচ্ছা করে বানানো, যাতে ভুলে গোপন কিছু browser এ না চলে যায়। কিন্তু মনে রাখো: VITE_ দিয়ে শুরু যা কিছু, সেটা dist এর JavaScript এ লেখা হয়ে যায়, যে কেউ পড়তে পারে। VITE_ দিয়ে কখনো কোনো গোপন কিছু রাখবে না। অধ্যায় ৩৭ এর নিয়ম build tool দিয়ে বদলায় না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-৩৮-৭-শহরের-নতুন-প্রতিবেশী",
+      "level": 2,
+      "text": "৩৮.৭ শহরের নতুন প্রতিবেশী"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node একা না। সাম্প্রতিক বছরে আরো দুটো JavaScript runtime এসেছে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Deno: Node এর মূল স্রষ্টা Ryan Dahl এরই বানানো, Node এর কিছু পুরনো ভুল শুধরে। নিজে থেকেই TypeScript"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বোঝে, আর নিরাপত্তার দিকে কড়া: অনুমতি না দিলে file বা network ছুঁতে পারে না।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Bun: খুব দ্রু ত, আর একসাথে runtime, package manager, bundler, test tool, সব। Node এর বেশিরভাগ কোডহু"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বহু চালাতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই একই JavaScript চালায়, এই বইয়ের সব কিছু তিনটাতেই কাজ করবে। শুরুর জন্য Node, কারণ সবচেয়ে প্রচলিত, সবচেয়ে বেশি সাহায্য পাওয়া যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "🪟 পাশের শহরের জানালা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা framework এর প্রজেক্ট শুরুর নিজস্ব command আছে, সবার নিচে npm:"
+    },
+    {
+      "type": "code",
+      "code": " bash npm create vite@latest my-app -- --template react # React npm create",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "vue@latest # Vue (নিজেও Vite ব⣄বহার কের) npx @angular/cli new my-app # Angular"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর বড় React প্রজেক্টে প্রায়ই Next.js ( npx create-next-app ), যা React এর উপরে একটা পুরো framework, server আর browser দুই শহরেই চলে। একই কোড কখনো server এ HTML বানায় (অধ্যায় ১ এর"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "র \"server-side rendering\"), কখনো browser এ। Vue এর জন্য এর সমতুল্য Nuxt।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "HTMX এর পথ সবচেয়ে ছোট। হয় একটা <script> tag দিয়ে CDN থেকে (অধ্যায় ৩৭.৫ এর integrity সহ), নয়তো npm install htmx.org । কোনো build step নেই, dist নেই, Vite নেই। আর backend টা? Node হতে পারে, কিন্তু প্রায়ই Django, Laravel, Rails, Go, যেকোনো ভাষা, কারণ HTMX এর কাছে server শুধু HTML পাঠাবে, কোন ভাষায় লেখা তাতে কিছু যায় আসে না। এই স্বাধীনতাই HTMX এর বড় আকর্ষণ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.Node এ window , document , localStorage । নেই।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "readFile এ \"utf8\" ভুলে যাওয়া। লেখার বদলে কাঁচা byte।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "3.হাতে file এর ঠিকানা জোড়া। path.join ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "4.File এর ঠিকানা চালানোর জায়গা থেকে ধরা। import.meta.dirname দিয়ে জোড়ো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.Server এ CORS header ভুলে যাওয়া, তারপর browser থেকে পড়তে না পেরে অবাক হওয়া।"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.গোপন চাবি কোডে, .env এ না। বা .env কে Git এ দেওয়া।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "node_modules Git এ দেওয়া। বা package-lock.json Git এ না দেওয়া।",
+        "VITE_ দিয়ে গোপন কিছু রাখা।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ে9.ছাট কাজের জন্য বিশাল package। অধ্যায় ৩৬.৫ আর ৩৭.৫।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Node একটা আলাদা শহর: DOM নেই, কিন্তু file, network আর operating system আছে। কোড চলে তোমার"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ন্ত্রণে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "process.argv দেয় command line এর argument, process.env দেয় environment variable। গোপন চাবি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": ".env এ, --env-file দিয়ে পড়ো।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "node:fs/promises দিয়ে file পড়া-লেখা, node:path দিয়ে ঠিকানা, import.meta.dirname দিয়ে file এর"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের folder।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "node:http দিয়ে নিজের server। CORS এর অনুমতি দেওয়াও তোমার দায়িত্ব।",
+        "node --watch দিয়ে file বদলালে নিজে থেকে আবার চালু।",
+        "npm: package.json প্রজেক্টের পরিচয়, npm install দিয়ে package, node_modules এ রাখা, package-"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "lock.json হুবহু সংস্করণ লিখে রাখে।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Semantic versioning: বড়.মাঝারি.ছোট, ^ মানে একই বড় সংস্করণের মধ্যে।",
+        ".gitignore এ node_modules , .env , dist ।",
+        "Vite: development server আর build। Build এ bundling, minify, রূপান্তর, tree shaking।",
+        "Vite এ শুধু VITE_ দিয়ে শুরু variable browser এ যায়, আর সেগুলো গোপন না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা jog.js লেখো যা command line এ দেওয়া সব সংখ্যা যোগ করে: node jog.js 5 10 20 দেখাবে 35 ।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো argument সংখ্যা না হলে বোধগম্য error দেখাবে, আর process.exit(1) দিয়ে বন্ধ হবে (১ মানে \"ব্যর্থ হয়ে বন্ধ\", ০ মানে \"সফল\")।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা script লেখো যা একটা folder এর সব .md file খুঁজে, প্রতিটার নাম আর কয়টা লাইন আছে দেখায়। (ইঙ্গিত:"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "readdir from node:fs/promises , path.extname , আর split(\"\\n\") ।) এই বইয়ের folder এ চালাও, কোন অধ্যায় সবচেয়ে লম্বা?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "৩৮.৩ এর server এ একটা নতুন ঠিকানা যোগ করো: /api/products?q=শাট⢟ , যা নাম দিয়ে খোঁজে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "( url.searchParams.get(\"q\") , অধ্যায় ৩৩.৬।) তারপর অধ্যায় ৩৩ এর মতো একটা HTML page বানাও (Live Server এ), যা এই server থেকে fetch করে পণ্য দেখায়। CORS header টা সরিয়ে দিয়ে দেখো কী error আসে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা নতুন folder এ npm init -y চালাও, \"type\": \"module\" যোগ করো, আর nanoid install করো।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর package.json , package-lock.json আর node_modules এর ভেতরে কী আছে দেখো। node_modules এ কয়টা folder? তুমি তো শুধু একটা package চেয়েছিলে!"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "npm create vite@latest দিয়ে একটা \"Vanilla\" প্রজেক্ট বানাও। npm run dev চালাও, কিছু একটা বদলাও,"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "browser এ কী হয় দেখো। তারপর npm run build , আর dist folder এর JavaScript file টা খুলে দেখো। নিজের লেখা কোড চিনতে পারছ?"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "🔥 কঠিন ধাঁধা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. হিসাবের command line tool"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৯ এর কঠিন ধাঁধার অর্ডারের JSON টা একটা orders.json file এ রাখো। তারপর একটা hisab.js বানাও যা command line থেকে চলে:"
+    },
+    {
+      "type": "code",
+      "code": "node hisab.js orders.json\nnode hisab.js orders.json --shohor ঢাকা\nnode hisab.js orders.json --report report.json",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "প্রথমটা পুরো রিপোর্ট console এ দেখাবে (মোট বিক্রি, শহর অনুযায়ী, পণ্য অনুযায়ী)",
+        "--shohor দিলে শুধু সেই শহরের অর্ডার ধরে হিসাব",
+        "--report দিলে রিপোর্ট console এ না দেখিয়ে file এ লিখবে (JSON, সুন্দর করে সাজানো)",
+        "File না পেলে, বা JSON ভাঙা হলে, বোধগম্য বাংলা বার্তা আর process.exit(1)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Argument পড়া হাতে করো ( process.argv ), কোনো package ছাড়া। (Node 18.3 থেকে node:util এর parseArgs আছে, এটা দিয়ে একবার করো, আর তুলনা করো।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে গু রুত্বপূর্ণ: হিসাবের আসল কাজটা (মোট, শহর অনুযায়ী ভাগ) একটা আলাদা module এ pure function হিসেবে রাখো (অধ্যায় ১২, ২৩)। hisab.js শুধু file পড়বে, argument বুঝবে, আর সেই module কে ডাকবে। কেন? পরের অধ্যায়ে দেখবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. দোকানের আসল server"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩৮.৩ এর server টা বড় করো, যেন তোমার দোকানের page সত্যিকারের একটা backend পায়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.পণ্যগুলো কোডে না, data/products.json file থেকে পড়বে"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "GET /api/products (খোঁজা আর দাম অনুযায়ী সাজানো সহ, query দিয়ে)",
+        "GET /api/products/:id",
+        "POST /api/orders : body তে { pondoId, poriman } । দাম server হিসাব করবে (অধ্যায় ৩৭.২), stock"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "যথেষ্ট কিনা দেখবে, তারপর data/orders.json এ অর্ডার যোগ করবে আর stock কমাবে। কোনো শর্ত না মিললে 400 আর কারণ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "5.POST এর body পড়া http module এ একটু ঝামেলার: body টুকরো টুকরো আসে। (ইঙ্গিত: for await (const tukro of req) { ... } , অধ্যায় ৩৫.৪ এর async iteration! req নিজেই একটা async iterable।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "6.বাজে JSON এলে crash না করে 400"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর অধ্যায় ২৬ আর ২৭ এর দোকানের page এর cart টা এই server এর সাথে যুক্ত করো: \"অর্ডার করুন\" চাপলে সত্যি সত্যি POST যাবে, আর server এর উত্তর অনুযায়ী সফল বা ব্যর্থের বার্তা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার অধ্যায় ৩৭ এর কঠিন ধাঁধা (গ) এর নিজের তালিকাটা বের করো। তুমি নিজে server লিখতে গিয়ে সেই তালিকার কয়টা যাচাই বসালে?"
+    }
+  ]
+}
