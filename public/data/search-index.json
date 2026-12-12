@@ -1840,6 +1840,293 @@
     "excerpt": "অভিনন্দন! তুমি Linux টার্মিনাল থেকে শুরু করে স্ট্রিক্ট মোড ও Cron পর্যন্ত পুরো জাদুর শহর ঘুরে ফেলেছো। এখন সময় হয়েছে সব জ্ঞান একত্র করে ৫টি বাস্তবধর্মী Bash অটোমেশন প্রজেক্ট বানানোর! প্রতিটি চ্যালেঞ্জের আগে নিজে ভাবো, ত"
   },
   {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-01",
+    "partTitle": "নেটওয়ার্কিংয়ের ভিত্তি",
+    "label": "অধ্যায় ১",
+    "title": "কম্পিউটার নেটওয়ার্ক ও ডেটা কমিউনিকেশন",
+    "headings": [
+      "১.১ কম্পিউটার নেটওয়ার্ক ও ডেটা কমিউনিকেশন কী?",
+      "১.২ কার্যকর ডেটা কমিউনিকেশনের ৪টি মাপকাঠি",
+      "১.৩ ডেটা ফ্লো-এর ৩টি ধরন (Data Flow Modes)",
+      "১.৪ নেটওয়ার্কের পরিধি: LAN, MAN ও WAN"
+    ],
+    "excerpt": "তুমি যখন ফোনে বন্ধুকে একটা মেসেজ পাঠাও, YouTube-এ ভিডিও দেখো, কিংবা GitHub-এ কোড পুশ করো—তখন চোখের পলকে পৃথিবীর এক প্রান্ত থেকে আরেক প্রান্তে কোটি কোটি বিট ঘুরে আসে! এই অদৃশ্য ডাকব্যবস্থা বা মহাসড়কের নামই হলো কম্পিউটার "
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-02",
+    "partTitle": "নেটওয়ার্কিংয়ের ভিত্তি",
+    "label": "অধ্যায় ২",
+    "title": "নেটওয়ার্ক টপোলজি (Topologies)",
+    "headings": [
+      "২.১ পাঁচটি প্রধান নেটওয়ার্ক টপোলজি",
+      "২.২ টপোলজি তুলনা টেবিল",
+      "২.৩ Mesh বনাম Star লিংক ক্যালকুলেটর (JS ডেমো)"
+    ],
+    "excerpt": "একটা শহরের রাস্তাগুলো কীভাবে সাজানো থাকবে—সব বাড়ি কি একটা কেন্দ্রীয় চত্বরের সাথে যুক্ত থাকবে, নাকি গোল রিং রোডে, নাকি প্রতিটি বাড়ির সাথে প্রতিটি বাড়ির সরাসরি রাস্তা থাকবে? নেটওয়ার্কের ডিভাইসগুলো শারীরিক বা লজিক্যালভ"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-03",
+    "partTitle": "নেটওয়ার্কিংয়ের ভিত্তি",
+    "label": "অধ্যায় ৩",
+    "title": "OSI মডেল ও TCP/IP স্ট্যাক",
+    "headings": [
+      "৩.১ OSI মডেলের ৭টি লেয়ার (Open Systems Interconnection)",
+      "৩.২ Encapsulation ও Decapsulation কীভাবে কাজ করে?",
+      "৩.৩ OSI বনাম TCP/IP মডেল"
+    ],
+    "excerpt": "ধরো তুমি ঢাকায় বসে লন্ডনের একটা সার্ভারে ছবি পাঠাচ্ছ। এর ভেতরে বৈদ্যুতিক সিগন্যাল, MAC অ্যাড্রেস, IP রাউটিং, প্যাকেট হারালে পুনরায় পাঠানো, এনক্রিপশন আর ব্রাউজারে ছবি দেখানো—সব কাজ একসাথে একটা বিশাল সফটওয়্যারে করলে সেট"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-04",
+    "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+    "label": "অধ্যায় ৪",
+    "title": "বাইনারি, অক্টেট ও IPv4 পরিচিতি",
+    "headings": [
+      "৪.১ অক্টেট ও বাইনারি ওজন (128 থেকে 1)",
+      "৪.২ Network ID, Host ID, IANA ও বিশেষ অ্যাড্রেস",
+      "৪.৩ IPv4 ↔ Binary কনভার্টার (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "চিঠি পাঠাতে যেমন বাড়ির ঠিকানা লাগে, ইন্টারনেটে প্রতিটি ডিভাইসকে খুঁজে পেতে তেমনি একটি অনন্য ঠিকানা লাগে—যার নাম IP Address (Internet Protocol Address)। IPv4 ঠিকানা দেখতে মানুষের জন্য দশমিক (`192.168.1.10`), কিন্তু রাউটা"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-05",
+    "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+    "label": "অধ্যায় ৫",
+    "title": "Classful অ্যাড্রেসিং (Class A–E)",
+    "headings": [
+      "৫.১ Class A থেকে Class E সম্পূর্ণ ছক",
+      "৫.২ কেন Classful অ্যাড্রেসিং ব্যর্থ হলো? (IP অপচয়ের গল্প)"
+    ],
+    "excerpt": "ইন্টারনেটের শুরুর দিকে (১৯৮০-এর দশকে) IPv4 অ্যাড্রেসগুলোকে ৫টি স্থির ক্লাসে ভাগ করা হয়েছিল—Class A, B, C, D এবং E। প্রথম অক্টেটের শুরুর কয়েকটি বিট দেখেই রাউটার বুঝে যেত অ্যাড্রেসটি কোন ক্লাসের এবং তার Network ID ও Host"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-06",
+    "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+    "label": "অধ্যায় ৬",
+    "title": "Classless অ্যাড্রেসিং (CIDR) ও সাবনেট মাস্ক",
+    "headings": [
+      "৬.১ Slash Notation (`/n`) ও Subnet Mask",
+      "৬.২ একটি বৈধ CIDR ব্লকের ৩টি নিয়ম",
+      "৬.৩ CIDR সাবনেট ক্যালকুলেটর (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "Classful অ্যাড্রেসিংয়ের অপচয় দূর করতে এসেছিল CIDR (Classless Inter-Domain Routing)। এখানে কোনো ধরাবাঁধা Class A/B/C নেই—তুমি `/n` প্রিফিক্স নোটেশন দিয়ে ঠিক যতগুলো বিট দরকার, ততগুলো বিট নেটওয়ার্কের জন্য নির্ধারণ করতে "
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-07",
+    "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+    "label": "অধ্যায় ৭",
+    "title": "সাবনেটিং ও VLSM (Subnetting)",
+    "headings": [
+      "৭.১ Fixed-Length Subnetting (FLSM): হোস্ট বিট ধার করা",
+      "৭.২ Variable Length Subnet Masking (VLSM)",
+      "৭.৩ অটোমেটিক VLSM অ্যালোকেটর (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "ধরো তোমার অফিস পেল `192.168.1.0/24` (মোট 256টি IP)। কিন্তু অফিসে ৪টা আলাদা বিভাগ আছে—Engineering, Design, HR আর Guest Wi-Fi। সবাইকে এক বিশাল নেটওয়ার্কে রাখলে ব্রডকাস্ট ট্রাফিক বাড়বে আর সিকিউরিটি ঝুঁকি তৈরি হবে। একটা বড"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-08",
+    "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+    "label": "অধ্যায় ৮",
+    "title": "সুপারনেটিং (Supernetting) ও রাউটিং টেবিল",
+    "headings": [
+      "৮.১ সুপারনেটিং কেন দরকার?",
+      "৮.২ সুপারনেটিংয়ের ৩টি শর্ত",
+      "৮.৩ রাউটিং টেবিল ও Longest Prefix Match",
+      "৮.৪ Longest Prefix Match সিমুলেটর (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "সাবনেটিং মানে একটা বড় নেটওয়ার্ককে ভেঙে ছোট করা। আর সুপারনেটিং (Supernetting বা Route Aggregation) হলো ঠিক তার উল্টো—একাধিক সংলগ্ন ছোট নেটওয়ার্ককে একত্র করে একটি বড় CIDR ব্লক বানানো! ইন্টারনেটের কোর রাউটারগুলোতে লাখ ল"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-09",
+    "partTitle": "Error Control ও Flow Control",
+    "label": "অধ্যায় ৯",
+    "title": "Error Detection: Parity ও Hamming Distance",
+    "headings": [
+      "৯.১ Single-Bit Error বনাম Burst Error",
+      "৯.২ Hamming Distance (`d_min`)",
+      "৯.৩ Even/Odd Parity ও 2D Parity",
+      "৯.৪ Parity ও Hamming Distance ক্যালকুলেটর (JS ডেমো)"
+    ],
+    "excerpt": "ডেটা যখন তার বা বাতাসের মধ্য দিয়ে ইলেকট্রিক বা রেডিও সিগন্যাল হিসেবে ভ্রমণ করে, তখন ইলেকট্রোম্যাগনেটিক নয়েজ বা সিগন্যাল দুর্বল হওয়ার কারণে `0` হয়ে যেতে পারে `1`, বা `1` হয়ে যেতে পারে `0`! প্রাপক কীভাবে বুঝবে যে পথে "
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-10",
+    "partTitle": "Error Control ও Flow Control",
+    "label": "অধ্যায় ১০",
+    "title": "CRC ও Checksum অ্যালগরিদম",
+    "headings": [
+      "১০.১ CRC (Cyclic Redundancy Check) কীভাবে কাজ করে?",
+      "১০.২ Internet Checksum (One's Complement Sum)",
+      "১০.৩ CRC ও Checksum রানযোগ্য ডেমো (JavaScript)"
+    ],
+    "excerpt": "Parity বিটের দুর্বলতা কাটিয়ে বাস্তব নেটওয়ার্কে সবচেয়ে বেশি ব্যবহৃত দুটি শক্তিশালী Error Detection কৌশল হলো CRC (Cyclic Redundancy Check) এবং Internet Checksum। Ethernet ফ্রেমে ব্যবহৃত হয় CRC, আর IP, TCP, UDP হেডারে ব"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-11",
+    "partTitle": "Error Control ও Flow Control",
+    "label": "অধ্যায় ১১",
+    "title": "নেটওয়ার্ক ডিলে ও Stop-and-Wait প্রোটোকল",
+    "headings": [
+      "১১.১ চার ধরনের নেটওয়ার্ক ডিলে",
+      "১১.২ Stop-and-Wait প্রোটোকল ও এর দক্ষতা (Efficiency)",
+      "১১.৩ Stop-and-Wait দক্ষতা ক্যালকুলেটর (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "তোমার কম্পিউটার থেকে একটা প্যাকেট সার্ভারে গিয়ে উত্তর ফিরে আসতে ঠিক কত সময় লাগে? এই সময়টা ৪ ধরনের ডিলের যোগফল—যা নেটওয়ার্ক পারফরম্যান্স বোঝার মূল ভিত্তি। একটি প্যাকেট গিয়ে তার Acknowledgment (ACK) ফিরে আসার মোট প্রো"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-12",
+    "partTitle": "Error Control ও Flow Control",
+    "label": "অধ্যায় ১২",
+    "title": "Sliding Window: Go-Back-N ও Selective Repeat",
+    "headings": [
+      "১২.১ Go-Back-N (GBN) বনাম Selective Repeat (SR)",
+      "১২.২ Sequence Number Space কেন গুরুত্বপূর্ণ?"
+    ],
+    "excerpt": "Stop-and-Wait-এ একটা ফ্রেম পাঠিয়ে বসে থাকা মানে বিশাল হাইওয়েতে এক সময়ে মাত্র একটা গাড়ি চলতে দেওয়া! এর বদলে যদি ACK আসার আগেই আমরা একসাথে `N`টি ফ্রেম পাইপলাইনে পাঠিয়ে দিই, তবে লিংকের দক্ষতা বহুগুণ বেড়ে যায় (`η = N"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-13",
+    "partTitle": "MAC প্রোটোকল ও Switching",
+    "label": "অধ্যায় ১৩",
+    "title": "Random Access: ALOHA, CSMA/CD ও CSMA/CA",
+    "headings": [
+      "১৩.১ Pure ALOHA ও Slotted ALOHA",
+      "১৩.২ CSMA/CD (Wired Ethernet-এর প্রাণ)",
+      "১৩.৩ CSMA/CA (Wi-Fi / IEEE 802.11)"
+    ],
+    "excerpt": "ধরো একটা রুমে ১০ জন মানুষ আছে এবং সবার কথা বলার জন্য মাধ্যম একটাই—ঘরের বাতাস! যদি দুজন একসাথে কথা বলে, তবে কারো কথাই বোঝা যাবে না (Collision)। নেটওয়ার্কে যখন একাধিক ডিভাইস একটি শেয়ার্ড লিংক (যেমন Wi-Fi বা Ethernet বাস)"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-14",
+    "partTitle": "MAC প্রোটোকল ও Switching",
+    "label": "অধ্যায় ১৪",
+    "title": "Controlled Access ও Channelization",
+    "headings": [
+      "১৪.১ Controlled Access-এর ৩টি পদ্ধতি",
+      "১৪.২ Channelization: FDMA, TDMA ও CDMA",
+      "১৪.৩ CDMA-তে Walsh Code-এর জাদু"
+    ],
+    "excerpt": "Random Access-এ সবাই প্রতিযোগিতা করে চ্যানেল দখল করে, ফলে কলিশন হতে পারে। কিন্তু যদি আমরা আগে থেকেই পালা ঠিক করে দিই (Controlled Access) অথবা চ্যানেলটিকে ফ্রিকোয়েন্সি, সময় বা কোড অনুযায়ী ভাগ করে নিই (Channelization), "
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-15",
+    "partTitle": "MAC প্রোটোকল ও Switching",
+    "label": "অধ্যায় ১৫",
+    "title": "Switching ও Routing অ্যালগরিদম (RIP, OSPF)",
+    "headings": [
+      "১৫.১ Circuit Switching বনাম Packet Switching",
+      "১৫.২ Routing অ্যালগরিদম: RIP (Distance Vector) বনাম OSPF (Link State)",
+      "১৫.৩ OSPF-এর প্রাণ: Dijkstra Shortest Path (রানযোগ্য JS ডেমো)"
+    ],
+    "excerpt": "তোমার কম্পিউটার থেকে গুগলের সার্ভার পর্যন্ত কোনো সরাসরি একটানা তার নেই! মাঝখানে আছে অসংখ্য রাউটার ও সুইচের জাল। এই জালের মধ্য দিয়ে ডেটা কীভাবে এক প্রান্ত থেকে আরেক প্রান্তে পৌঁছায়, তা নির্ধারণ করে Switching এবং Routing"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-16",
+    "partTitle": "Transport ও Application Layer",
+    "label": "অধ্যায় ১৬",
+    "title": "TCP বনাম UDP ও Congestion Control",
+    "headings": [
+      "১৬.১ TCP বনাম UDP তুলনা টেবিল",
+      "১৬.২ TCP 3-Way Handshake ও 4-Way Teardown",
+      "১৬.৩ TCP Congestion Control: Slow Start ও Congestion Avoidance",
+      "১৬.৪ জনপ্রিয় Well-Known Ports ও Linux-এ পোর্ট দেখা"
+    ],
+    "excerpt": "IP অ্যাড্রেস প্যাকেটকে সঠিক কম্পিউটার পর্যন্ত পৌঁছে দেয়। কিন্তু সেই কম্পিউটারে তো একসাথে ব্রাউজার, Spotify, VS Code আর গেম চলছে—কোন প্যাকেট কোন অ্যাপের? এই প্রসেস-টু-প্রসেস ডেলিভারির কাজ করে Transport Layer (Layer 4), প"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-17",
+    "partTitle": "Transport ও Application Layer",
+    "label": "অধ্যায় ১৭",
+    "title": "DNS ও HTTP / HTTPS প্রোটোকল",
+    "headings": [
+      "১৭.১ DNS (Domain Name System): ইন্টারনেটের ফোনবুক",
+      "গুরুত্বপূর্ণ DNS রেকর্ডসমূহ",
+      "১৭.২ HTTP ও HTTPS: ওয়েবের ভাষা",
+      "১৭.৩ টার্মিনালে `dig` ও `curl` দিয়ে হাতেনাতে পরীক্ষা"
+    ],
+    "excerpt": "তুমি ব্রাউজারে লিখলে `https://freecodecamp.org`, আর মুহূর্তের মধ্যে পুরো ওয়েবসাইট হাজির! পর্দার আড়ালে এই জাদুটা ঘটায় দুটি প্রোটোকল: প্রথমে DNS নামটাকে IP অ্যাড্রেসে অনুবাদ করে, তারপর HTTP/HTTPS সেই IP থেকে ওয়েবপেজ নি"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-18",
+    "partTitle": "Transport ও Application Layer",
+    "label": "অধ্যায় ১৮",
+    "title": "DHCP, ARP, ICMP, FTP ও SMTP",
+    "headings": [
+      "১৮.১ DHCP (Dynamic Host Configuration Protocol) — DORA প্রক্রিয়া",
+      "১৮.২ ARP (Address Resolution Protocol): IP থেকে MAC খোঁজা",
+      "১৮.৩ ICMP, FTP ও ইমেইল প্রোটোকল (SMTP, IMAP, POP3)",
+      "১৮.৪ Linux-এ ARP, Ping ও Traceroute কমান্ড"
+    ],
+    "excerpt": "HTTP আর DNS ছাড়াও পর্দার আড়ালে আরও কয়েকটি নীরব নায়ক আছে যারা ছাড়া তোমার ল্যাপটপ Wi-Fi-তে যুক্তই হতে পারবে না, রাউটারকে চিনতে পারবে না, কিংবা ইমেইল পাঠাতে পারবে না! চলো তাদের সাথে পরিচিত হই। নতুন কোনো Wi-Fi-তে যুক্ত "
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-19",
+    "partTitle": "Cybersecurity ও প্র্যাকটিস",
+    "label": "অধ্যায় ১৯",
+    "title": "নেটওয়ার্ক সিকিউরিটি ও Cybersecurity পরিচিতি",
+    "headings": [
+      "১৯.১ সিকিউরিটির তিন স্তম্ভ: CIA Triad",
+      "১৯.২ Symmetric বনাম Asymmetric Encryption এবং TLS Handshake",
+      "১৯.৩ সাধারণ নেটওয়ার্ক অ্যাটাক ও প্রতিরক্ষা (Firewall, VPN)"
+    ],
+    "excerpt": "ডেটা কীভাবে এক প্রান্ত থেকে আরেক প্রান্তে যায় তা আমরা শিখলাম। কিন্তু ইন্টারনেট শুধু ভালো মানুষদের জায়গা নয়—পথে আড়ি পাতা, প্যাকেট বদলে দেওয়া, বা সার্ভার অচল করে দেওয়ার মতো অসংখ্য হুমকি রয়েছে। নেটওয়ার্ককে এসব হুমকি"
+  },
+  {
+    "courseId": "networking",
+    "courseShortLabel": "Networking",
+    "slug": "ch-20",
+    "partTitle": "Cybersecurity ও প্র্যাকটিস",
+    "label": "অধ্যায় ২০",
+    "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (DPP)",
+    "headings": [
+      "প্রবলেম ১: CIDR সাবনেট বিশ্লেষণ",
+      "প্রবলেম ২: VLSM সাবনেট ডিজাইন",
+      "প্রবলেম ৩: Hamming Distance ও এরর ক্ষমতা",
+      "প্রবলেম ৪: Stop-and-Wait দক্ষতা ও Sliding Window",
+      "প্রবলেম ৫: প্রোটোকল ও লেয়ার শনাক্তকরণ",
+      "২০.৬ সব ৫টি DPP প্রবলেমের ভেরিফিকেশন স্ক্রিপ্ট (JS ডেমো)"
+    ],
+    "excerpt": "অভিনন্দন! তুমি জাদুর শহর Networking-এর ১৯টি অধ্যায় সফলভাবে শেষ করে ফেলেছ! এবার freeCodeCamp কোর্সের Daily Practice Problems (DPP) থেকে অনুপ্রাণিত ৫টি ক্লাসিক প্রবলেম নিজে সমাধান করার পালা। আগে নিজে কাগজে-কলমে চেষ্টা করো"
+  },
+  {
     "courseId": "algorithm",
     "courseShortLabel": "Algorithm",
     "slug": "intro",

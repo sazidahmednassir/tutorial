@@ -1,0 +1,256 @@
+{
+  "bookTitle": "জাদুর শহর Networking",
+  "subtitle": "OSI থেকে Subnetting, TCP/UDP ও DNS — freeCodeCamp কোর্স বাংলায়",
+  "author": "freeCodeCamp (Kshitij Sharma) ভিত্তিক বাংলা টিউটোরিয়াল",
+  "totalChapters": 20,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "নেটওয়ার্কিংয়ের ভিত্তি",
+      "summary": "কম্পিউটার নেটওয়ার্ক, ডেটা কমিউনিকেশন, টপোলজি এবং OSI ও TCP/IP লেয়ার মডেল",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "কম্পিউটার নেটওয়ার্ক ও ডেটা কমিউনিকেশন",
+          "pageStart": 1,
+          "pageEnd": 5,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "নেটওয়ার্ক টপোলজি (Topologies)",
+          "pageStart": 6,
+          "pageEnd": 10,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "OSI মডেল ও TCP/IP স্ট্যাক",
+          "pageStart": 11,
+          "pageEnd": 15,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "IP অ্যাড্রেসিং ও সাবনেটিং",
+      "summary": "বাইনারি অক্টেট, IPv4, Classful বনাম CIDR অ্যাড্রেসিং, সাবনেটিং, VLSM এবং সুপারনেটিং",
+      "chapters": [
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-2",
+          "label": "অধ্যায় ৪",
+          "title": "বাইনারি, অক্টেট ও IPv4 পরিচিতি",
+          "pageStart": 16,
+          "pageEnd": 20,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "Classful অ্যাড্রেসিং (Class A–E)",
+          "pageStart": 21,
+          "pageEnd": 25,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "Classless অ্যাড্রেসিং (CIDR) ও সাবনেট মাস্ক",
+          "pageStart": 26,
+          "pageEnd": 30,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "সাবনেটিং ও VLSM (Subnetting)",
+          "pageStart": 31,
+          "pageEnd": 35,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "সুপারনেটিং (Supernetting) ও রাউটিং টেবিল",
+          "pageStart": 36,
+          "pageEnd": 40,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "Error Control ও Flow Control",
+      "summary": "Parity, Hamming Distance, CRC, Checksum, নেটওয়ার্ক ডিলে, Stop-and-Wait এবং Sliding Window প্রোটোকল",
+      "chapters": [
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-3",
+          "label": "অধ্যায় ৯",
+          "title": "Error Detection: Parity ও Hamming Distance",
+          "pageStart": 41,
+          "pageEnd": 45,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-3",
+          "label": "অধ্যায় ১০",
+          "title": "CRC ও Checksum অ্যালগরিদম",
+          "pageStart": 46,
+          "pageEnd": 50,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "নেটওয়ার্ক ডিলে ও Stop-and-Wait প্রোটোকল",
+          "pageStart": 51,
+          "pageEnd": 55,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "Sliding Window: Go-Back-N ও Selective Repeat",
+          "pageStart": 56,
+          "pageEnd": 60,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "MAC প্রোটোকল ও Switching",
+      "summary": "ALOHA, CSMA/CD, CSMA/CA, Controlled Access, Channelization এবং Switching ও Routing অ্যালগরিদম",
+      "chapters": [
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৩",
+          "title": "Random Access: ALOHA, CSMA/CD ও CSMA/CA",
+          "pageStart": 61,
+          "pageEnd": 65,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৪",
+          "title": "Controlled Access ও Channelization",
+          "pageStart": 66,
+          "pageEnd": 70,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৫",
+          "title": "Switching ও Routing অ্যালগরিদম (RIP, OSPF)",
+          "pageStart": 71,
+          "pageEnd": 75,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "Transport ও Application Layer",
+      "summary": "TCP বনাম UDP, Congestion Control, DNS, HTTP/HTTPS এবং DHCP, ARP, ICMP, FTP, SMTP প্রোটোকল",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৬",
+          "title": "TCP বনাম UDP ও Congestion Control",
+          "pageStart": 76,
+          "pageEnd": 80,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৭",
+          "title": "DNS ও HTTP / HTTPS প্রোটোকল",
+          "pageStart": 81,
+          "pageEnd": 85,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৮",
+          "title": "DHCP, ARP, ICMP, FTP ও SMTP",
+          "pageStart": 86,
+          "pageEnd": 90,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "number": "৬",
+      "title": "Cybersecurity ও প্র্যাকটিস",
+      "summary": "নেটওয়ার্ক সিকিউরিটি, CIA Triad, এনক্রিপশন, TLS, ফায়ারওয়াল, অ্যাটাক এবং DPP অনুশীলন প্রবলেম",
+      "chapters": [
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-6",
+          "label": "অধ্যায় ১৯",
+          "title": "নেটওয়ার্ক সিকিউরিটি ও Cybersecurity পরিচিতি",
+          "pageStart": 91,
+          "pageEnd": 95,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-6",
+          "label": "অধ্যায় ২০",
+          "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (DPP)",
+          "pageStart": 96,
+          "pageEnd": 100,
+          "codeCount": 1
+        }
+      ]
+    }
+  ]
+}

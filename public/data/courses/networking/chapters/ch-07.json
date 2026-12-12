@@ -1,0 +1,110 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "সাবনেটিং ও VLSM (Subnetting)",
+  "pageStart": 31,
+  "pageEnd": 35,
+  "codeCount": 1,
+  "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো তোমার অফিস পেল `192.168.1.0/24` (মোট 256টি IP)। কিন্তু অফিসে ৪টা আলাদা বিভাগ আছে—Engineering, Design, HR আর Guest Wi-Fi। সবাইকে এক বিশাল নেটওয়ার্কে রাখলে ব্রডকাস্ট ট্রাফিক বাড়বে আর সিকিউরিটি ঝুঁকি তৈরি হবে। একটা বড় নেটওয়ার্ককে ছোট ছোট উপ-নেটওয়ার্কে ভাগ করার কৌশলই হলো Subnetting!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭১-fixed-length-subnetting-flsm-হোস্ট-বিট-ধার-কর",
+      "level": 2,
+      "text": "৭.১ Fixed-Length Subnetting (FLSM): হোস্ট বিট ধার করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "হোস্ট অংশ থেকে `s`টি বিট ধার করলে মোট `2^s`টি সমান আকারের সাবনেট তৈরি হয়, আর প্রতিটি সাবনেটে হোস্ট বিট কমে দাঁড়ায় `h - s`। যেমন `192.168.1.0/24`-কে ৪টি সমান সাবনেটে ভাগ করতে `s = 2` বিট ধার করব (`2^2 = 4`), নতুন প্রিফিক্স হবে `/24 + 2 = /26` (প্রতিটিতে 64টি IP, 62টি ব্যবহারযোগ্য হোস্ট):"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "সাবনেট",
+        "CIDR",
+        "ব্যবহারযোগ্য রেঞ্জ",
+        "Broadcast"
+      ],
+      "rows": [
+        [
+          "সাবনেট ১",
+          "192.168.1.0/26",
+          "192.168.1.1 – 192.168.1.62",
+          "192.168.1.63"
+        ],
+        [
+          "সাবনেট ২",
+          "192.168.1.64/26",
+          "192.168.1.65 – 192.168.1.126",
+          "192.168.1.127"
+        ],
+        [
+          "সাবনেট ৩",
+          "192.168.1.128/26",
+          "192.168.1.129 – 192.168.1.190",
+          "192.168.1.191"
+        ],
+        [
+          "সাবনেট ৪",
+          "192.168.1.192/26",
+          "192.168.1.193 – 192.168.1.254",
+          "192.168.1.255"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৭২-variable-length-subnet-masking-vlsm",
+      "level": 2,
+      "text": "৭.২ Variable Length Subnet Masking (VLSM)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু বাস্তবে সব বিভাগে সমান লোক থাকে না! ধরো Engineering-এ দরকার 100টি হোস্ট, Design-এ 50টি, HR-এ 20টি, আর দুটি রাউটারের পয়েন্ট-টু-পয়েন্ট লিংকে মাত্র 2টি হোস্ট। সবাইকে `/26` দিলে Engineering-এ জায়গা হবে না, আবার `/25` দিলে HR-এ প্রচুর IP নষ্ট হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর সমাধান হলো VLSM—প্রতিটি সাবনেটকে তার প্রয়োজনমতো আলাদা আলাদা প্রিফিক্স দেওয়া। VLSM-এর সোনালি নিয়ম হলো: সবসময় সবচেয়ে বড় চাহিদার বিভাগকে আগে বরাদ্দ দাও, তারপর ক্রমান্বয়ে ছোটগুলোতে যাও!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭৩-অটোমেটিক-vlsm-অ্যালোকেটর-রানযোগ্য-js-ডেমো",
+      "level": 2,
+      "text": "৭.৩ অটোমেটিক VLSM অ্যালোকেটর (রানযোগ্য JS ডেমো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের JavaScript ফাংশনটি একটি মূল CIDR ব্লক এবং প্রতিটি বিভাগের প্রয়োজনীয় হোস্ট সংখ্যা নিয়ে নিখুঁত VLSM সাবনেট টেবিল তৈরি করে দেবে:"
+    },
+    {
+      "type": "code",
+      "code": "function ipToInt(ip) {\n  return ip.split('.').reduce((acc, oct) => ((acc << 8) | Number(oct)) >>> 0, 0);\n}\nfunction intToIp(num) {\n  return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join('.');\n}\n\nfunction allocateVlsm(baseIp, requirements) {\n  const sorted = [...requirements].sort((a, b) => b.hosts - a.hosts);\n  let cursor = ipToInt(baseIp);\n  const plan = [];\n\n  for (const req of sorted) {\n    const needed = req.hosts + 2; // Network ID + Broadcast\n    const hostBits = Math.ceil(Math.log2(needed));\n    const blockSize = 2 ** hostBits;\n    const prefix = 32 - hostBits;\n    const network = cursor;\n    const broadcast = (network + blockSize - 1) >>> 0;\n\n    plan.push({\n      name: req.name,\n      needed: req.hosts,\n      cidr: `${intToIp(network)}/${prefix}`,\n      usable: blockSize - 2,\n      range: `${intToIp(network + 1)} - ${intToIp(broadcast - 1)}`,\n    });\n    cursor = (broadcast + 1) >>> 0;\n  }\n  return plan;\n}\n\nconst result = allocateVlsm('192.168.1.0', [\n  { name: 'HR', hosts: 20 },\n  { name: 'Engineering', hosts: 100 },\n  { name: 'Router-Link', hosts: 2 },\n  { name: 'Design', hosts: 50 },\n]);\n\nfor (const row of result) {\n  console.log(`${row.name.padEnd(12)} (need ${String(row.needed).padStart(3)}) => ${row.cidr.padEnd(18)} | usable: ${String(row.usable).padStart(3)} | ${row.range}`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: VLSM-এ কেন বড় থেকে ছোট সাজাতে হয়?",
+      "content": [
+        "ছোট ব্লক (যেমন `/30`) আগে দিলে পরের অ্যাড্রেসটি হয়তো `4` হবে—যা একটি `/25` (128 সাইজের) ব্লকের জন্য বৈধ শুরুর অ্যাড্রেস নয়! বড় ব্লক আগে বরাদ্দ দিলে প্রতিটি পরবর্তী ব্লক স্বাভাবিকভাবেই নিজের আকার দিয়ে নিঃশেষে বিভাজ্য অ্যাড্রেস থেকে শুরু হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: প্রয়োজনীয় হোস্টে +2 যোগ করতে ভুলো না!",
+      "content": [
+        "ধরো কোনো বিভাগে ঠিক `64`টি হোস্ট দরকার। `/26` দিলে মোট IP হয় `64`, কিন্তু ব্যবহারযোগ্য হোস্ট মাত্র `62`! তাই `64`টি হোস্টের জন্য `64 + 2 = 66` ধরে `/25` (126টি ব্যবহারযোগ্য হোস্ট) নিতে হবে।"
+      ]
+    }
+  ]
+}

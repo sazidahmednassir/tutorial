@@ -1,0 +1,158 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "OSI মডেল ও TCP/IP স্ট্যাক",
+  "pageStart": 11,
+  "pageEnd": 15,
+  "codeCount": 1,
+  "partTitle": "নেটওয়ার্কিংয়ের ভিত্তি",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো তুমি ঢাকায় বসে লন্ডনের একটা সার্ভারে ছবি পাঠাচ্ছ। এর ভেতরে বৈদ্যুতিক সিগন্যাল, MAC অ্যাড্রেস, IP রাউটিং, প্যাকেট হারালে পুনরায় পাঠানো, এনক্রিপশন আর ব্রাউজারে ছবি দেখানো—সব কাজ একসাথে একটা বিশাল সফটওয়্যারে করলে সেটা সামলানো অসম্ভব হতো! তাই নেটওয়ার্কিংকে ছোট ছোট স্তরে বা লেয়ারে ভাগ করা হয়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩১-osi-মডেলের-৭টি-লেয়ার-open-systems-interconne",
+      "level": 2,
+      "text": "৩.১ OSI মডেলের ৭টি লেয়ার (Open Systems Interconnection)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ISO-এর তৈরি OSI মডেল নেটওয়ার্কিং শেখার সবচেয়ে পরিষ্কার মানচিত্র। নিচ থেকে ওপরে (Layer 1 → Layer 7) প্রতিটি লেয়ারের দায়িত্ব নিচে দেওয়া হলো:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "লেয়ার",
+        "নাম",
+        "ডেটা ইউনিট (PDU)",
+        "মূল কাজ ও উদাহরণ"
+      ],
+      "rows": [
+        [
+          "Layer 7",
+          "Application",
+          "Data",
+          "ব্যবহারকারীর অ্যাপকে নেটওয়ার্ক সেবা দেয় (HTTP, DNS, SMTP, FTP)"
+        ],
+        [
+          "Layer 6",
+          "Presentation",
+          "Data",
+          "ডেটা ফরম্যাট অনুবাদ, এনক্রিপশন (TLS/SSL) ও কম্প্রেশন"
+        ],
+        [
+          "Layer 5",
+          "Session",
+          "Data",
+          "দুই ডিভাইসের মধ্যে সেশন তৈরি, বজায় রাখা ও সমাপ্ত করা"
+        ],
+        [
+          "Layer 4",
+          "Transport",
+          "Segment / Datagram",
+          "প্রসেস-টু-প্রসেস ডেলিভারি, পোর্ট নম্বর, Flow ও Error Control (TCP, UDP)"
+        ],
+        [
+          "Layer 3",
+          "Network",
+          "Packet",
+          "লজিক্যাল অ্যাড্রেসিং (IP) ও সেরা পথ নির্বাচন বা রাউটিং (IPv4, IPv6, ICMP)"
+        ],
+        [
+          "Layer 2",
+          "Data Link",
+          "Frame",
+          "হপ-টু-হপ ডেলিভারি, ফিজিক্যাল অ্যাড্রেস (MAC), এরর ডিটেকশন (Ethernet, Wi-Fi)"
+        ],
+        [
+          "Layer 1",
+          "Physical",
+          "Bits",
+          "বিটগুলোকে ইলেকট্রিক, লাইট বা রেডিও সিগন্যালে রূপান্তর (কেবল, হাব, রিপিটার)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩২-encapsulation-ও-decapsulation-কীভাবে-কাজ-করে",
+      "level": 2,
+      "text": "৩.২ Encapsulation ও Decapsulation কীভাবে কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sender যখন ডেটা পাঠায়, তখন Layer 7 থেকে Layer 1-এ নামার সময় প্রতিটি লেয়ার ডেটার সামনে নিজের একটি Header (আর Data Link লেয়ারে শেষে একটি Trailer) জুড়ে দেয়—ঠিক যেমন একটা চিঠিকে খামের ভেতর, তারপর প্যাকেটের ভেতর, তারপর কার্টনের ভেতর ভরা হয়! এই প্রক্রিয়াকে বলে Encapsulation।"
+    },
+    {
+      "type": "code",
+      "code": "Sender (Encapsulation: ওপর → নিচ)              Receiver (Decapsulation: নিচ → ওপর)\n-----------------------------------            ------------------------------------\n[Data]                      (L7-L5)            [Data]                       (L7-L5)\n[TCP Hdr | Data]            (L4: Segment)      [TCP Hdr | Data]             (L4)\n[IP Hdr | TCP | Data]       (L3: Packet)       [IP Hdr | TCP | Data]        (L3)\n[MAC Hdr | IP | TCP | FCS]  (L2: Frame)        [MAC Hdr | IP | TCP | FCS]   (L2)\n010110010110...             (L1: Bits)   ===>  010110010110...              (L1)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Receiver-এর কাছে বিটগুলো পৌঁছানোর পর Layer 1 থেকে Layer 7-এ ওঠার সময় প্রতিটি লেয়ার নিজের Header/Trailer খুলে পড়ে এবং ভেতরের আসল ডেটা ওপরের লেয়ারে পাঠিয়ে দেয়—একে বলে Decapsulation।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৩-osi-বনাম-tcpip-মডেল",
+      "level": 2,
+      "text": "৩.৩ OSI বনাম TCP/IP মডেল"
+    },
+    {
+      "type": "paragraph",
+      "text": "OSI একটি চমৎকার তাত্ত্বিক রেফারেন্স মডেল, কিন্তু বাস্তব ইন্টারনেট চলে TCP/IP (4-layer বা 5-layer) স্ট্যাকের ওপর!"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "OSI (7 Layers)",
+        "TCP/IP (4 Layers)",
+        "TCP/IP-তে জনপ্রিয় প্রোটোকল"
+      ],
+      "rows": [
+        [
+          "Application, Presentation, Session (L7–L5)",
+          "Application Layer",
+          "HTTP/HTTPS, DNS, DHCP, SSH, SMTP"
+        ],
+        [
+          "Transport (L4)",
+          "Transport Layer",
+          "TCP, UDP"
+        ],
+        [
+          "Network (L3)",
+          "Internet Layer",
+          "IPv4, IPv6, ICMP, ARP"
+        ],
+        [
+          "Data Link, Physical (L2–L1)",
+          "Network Access / Link Layer",
+          "Ethernet, Wi-Fi (802.11), PPP"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ৭টি লেয়ার মনে রাখার সহজ সূত্র",
+      "content": [
+        "নিচ থেকে ওপরে (L1 → L7): \"Please Do Not Throw Sausage Pizza Away\" — Physical, Data Link, Network, Transport, Session, Presentation, Application। অথবা ওপর থেকে নিচে (L7 → L1): \"All People Seem To Need Data Processing\"!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Router কোন লেয়ারে আর Switch কোন লেয়ারে কাজ করে?",
+      "content": [
+        "সাধারণ Hub/Repeater কাজ করে Layer 1-এ, সাধারণ Switch/Bridge কাজ করে Layer 2-এ (MAC দেখে), আর Router কাজ করে Layer 3-এ (IP দেখে)। এই তিনটা পার্থক্য ইন্টারভিউতে বারবার আসে!"
+      ]
+    }
+  ]
+}

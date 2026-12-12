@@ -1,0 +1,105 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "নেটওয়ার্ক ডিলে ও Stop-and-Wait প্রোটোকল",
+  "pageStart": 51,
+  "pageEnd": 55,
+  "codeCount": 1,
+  "partTitle": "Error Control ও Flow Control",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তোমার কম্পিউটার থেকে একটা প্যাকেট সার্ভারে গিয়ে উত্তর ফিরে আসতে ঠিক কত সময় লাগে? এই সময়টা ৪ ধরনের ডিলের যোগফল—যা নেটওয়ার্ক পারফরম্যান্স বোঝার মূল ভিত্তি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১১-চার-ধরনের-নেটওয়ার্ক-ডিলে",
+      "level": 2,
+      "text": "১১.১ চার ধরনের নেটওয়ার্ক ডিলে"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ডিলের নাম",
+        "সূত্র",
+        "কিসের ওপর নির্ভর করে?"
+      ],
+      "rows": [
+        [
+          "Transmission Delay (Tt)",
+          "L / B (প্যাকেট সাইজ / ব্যান্ডউইথ)",
+          "সব বিট লিংকে তুলে দিতে যে সময় লাগে"
+        ],
+        [
+          "Propagation Delay (Tp)",
+          "d / v (দূরত্ব / সিগন্যালের বেগ)",
+          "একটি বিট তারের এক মাথা থেকে আরেক মাথায় যেতে যে সময় লাগে"
+        ],
+        [
+          "Queuing Delay",
+          "ট্রাফিক লোডের ওপর নির্ভরশীল",
+          "রাউটারের বাফারে লাইনে দাঁড়িয়ে থাকার সময়"
+        ],
+        [
+          "Processing Delay",
+          "হার্ডওয়্যারের গতি",
+          "হেডার পড়া, এরর চেক ও রাউটিং টেবিল দেখার সময়"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি প্যাকেট গিয়ে তার Acknowledgment (ACK) ফিরে আসার মোট প্রোপাগেশন সময়কে বলে Round-Trip Time (`RTT ≈ 2 × Tp`)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১১২-stop-and-wait-প্রোটোকল-ও-এর-দক্ষতা-efficienc",
+      "level": 2,
+      "text": "১১.২ Stop-and-Wait প্রোটোকল ও এর দক্ষতা (Efficiency)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Flow Control-এর সবচেয়ে সহজ প্রোটোকল হলো Stop-and-Wait: Sender ১টি ফ্রেম পাঠাবে, তারপর চুপচাপ অপেক্ষা করবে যতক্ষণ না Receiver-এর কাছ থেকে ACK ফিরে আসে! ACK পেলে পরের ফ্রেম পাঠাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই প্রোটোকলের দক্ষতা (Utilization বা Efficiency) নির্ণয়ের বিখ্যাত সূত্র হলো: `η = Tt / (Tt + 2 × Tp) = 1 / (1 + 2a)`, যেখানে `a = Tp / Tt`।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১১৩-stop-and-wait-দক্ষতা-ক্যালকুলেটর-রানযোগ্য-js",
+      "level": 2,
+      "text": "১১.৩ Stop-and-Wait দক্ষতা ক্যালকুলেটর (রানযোগ্য JS ডেমো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখো কীভাবে ব্যান্ডউইথ বা দূরত্ব বাড়লে Stop-and-Wait-এর দক্ষতা ভয়াবহভাবে কমে যায়!"
+    },
+    {
+      "type": "code",
+      "code": "function stopAndWaitEfficiency({ packetBits, bandwidthBps, distanceMeters, speedMps }) {\n  const Tt = packetBits / bandwidthBps; // seconds\n  const Tp = distanceMeters / speedMps; // seconds\n  const a = Tp / Tt;\n  const efficiency = 1 / (1 + 2 * a);\n  return {\n    TtMs: (Tt * 1000).toFixed(3),\n    TpMs: (Tp * 1000).toFixed(3),\n    a: a.toFixed(2),\n    efficiencyPct: (efficiency * 100).toFixed(2) + '%',\n  };\n}\n\nconst lan = stopAndWaitEfficiency({\n  packetBits: 8000, // 1 KB\n  bandwidthBps: 10e6, // 10 Mbps\n  distanceMeters: 1000, // 1 km\n  speedMps: 2e8, // 2 x 10^8 m/s\n});\n\nconst wan = stopAndWaitEfficiency({\n  packetBits: 8000, // 1 KB\n  bandwidthBps: 100e6, // 100 Mbps\n  distanceMeters: 2000e3, // 2000 km\n  speedMps: 2e8,\n});\n\nconsole.log('Short LAN (1 km, 10 Mbps):', lan);\nconsole.log('Long WAN (2000 km, 100 Mbps):', wan);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এককের (Unit) দিকে কড়া নজর রাখো!",
+      "content": [
+        "ব্যান্ডউইথ সাধারণত bits per second (`bps`, `Mbps = 10^6`) এ থাকে, আর ফাইল সাইজ থাকে Bytes (`1 Byte = 8 bits`) এ। অঙ্ক করার আগে সবসময় Byte-কে 8 দিয়ে গুণ করে bit বানিয়ে নেবে!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: উচ্চগতির লম্বা লিংকে Stop-and-Wait মারাত্মক ধীর!",
+      "content": [
+        "ওপরের আউটপুটেই দেখো: 2000 কিমি 100 Mbps লিংকে Stop-and-Wait-এর দক্ষতা মাত্র ০.৪০%—মানে লিংক ৯৯.৬% সময় খালি পড়ে থাকে! এই সমস্যা সমাধান করে Pipelining বা Sliding Window প্রোটোকল।"
+      ]
+    }
+  ]
+}

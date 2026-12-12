@@ -1,0 +1,86 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": "সুপারনেটিং (Supernetting) ও রাউটিং টেবিল",
+  "pageStart": 36,
+  "pageEnd": 40,
+  "codeCount": 1,
+  "partTitle": "IP অ্যাড্রেসিং ও সাবনেটিং",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সাবনেটিং মানে একটা বড় নেটওয়ার্ককে ভেঙে ছোট করা। আর সুপারনেটিং (Supernetting বা Route Aggregation) হলো ঠিক তার উল্টো—একাধিক সংলগ্ন ছোট নেটওয়ার্ককে একত্র করে একটি বড় CIDR ব্লক বানানো!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৮১-সুপারনেটিং-কেন-দরকার",
+      "level": 2,
+      "text": "৮.১ সুপারনেটিং কেন দরকার?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইন্টারনেটের কোর রাউটারগুলোতে লাখ লাখ নেটওয়ার্কের পথ মনে রাখতে হয়। যদি একটা ISP-র অধীনে থাকা ৪টা `/24` নেটওয়ার্ককে (`192.168.0.0/24` থেকে `192.168.3.0/24`) আলাদা ৪টা এন্ট্রির বদলে মাত্র একটা এন্ট্রি `192.168.0.0/22` হিসেবে ঘোষণা করা যায়, তবে রাউটিং টেবিল ছোট হয় এবং প্যাকেট ফরোয়ার্ডিং অনেক দ্রুত হয়!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৮২-সুপারনেটিংয়ের-৩টি-শর্ত",
+      "level": 2,
+      "text": "৮.২ সুপারনেটিংয়ের ৩টি শর্ত"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ব্লকগুলো অবশ্যই পরপর (Contiguous) হতে হবে।",
+        "একত্রিত করা ব্লকের সংখ্যা `2`-এর ঘাত (`2, 4, 8...`) হতে হবে এবং সব ব্লক সমান আকারের হতে হবে।",
+        "প্রথম ব্লকের শুরুর IP-টি নতুন বড় ব্লকের আকার দিয়ে নিঃশেষে বিভাজ্য হতে হবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৮৩-রাউটিং-টেবিল-ও-longest-prefix-match",
+      "level": 2,
+      "text": "৮.৩ রাউটিং টেবিল ও Longest Prefix Match"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা প্যাকেট রাউটারে এলে রাউটার তার Destination IP-টিকে রাউটিং টেবিলের প্রতিটি এন্ট্রির সাবনেট মাস্ক দিয়ে `AND` করে দেখে কোন কোন এন্ট্রির সাথে মিলছে। যদি একাধিক এন্ট্রির সাথে মিলে যায়, তবে রাউটার কোনটা বেছে নেবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর: যার প্রিফিক্স দৈর্ঘ্য (`/n`) সবচেয়ে বড়—অর্থাৎ যে রুটটি সবচেয়ে সুনির্দিষ্ট (Most Specific)! একেই বলে Longest Prefix Match। আর কোনো রুটের সাথে না মিললে প্যাকেট যায় ডিফল্ট রুট `0.0.0.0/0`-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৮৪-longest-prefix-match-সিমুলেটর-রানযোগ্য-js-ডেম",
+      "level": 2,
+      "text": "৮.৪ Longest Prefix Match সিমুলেটর (রানযোগ্য JS ডেমো)"
+    },
+    {
+      "type": "code",
+      "code": "function ipToInt(ip) {\n  return ip.split('.').reduce((acc, oct) => ((acc << 8) | Number(oct)) >>> 0, 0);\n}\n\nconst routingTable = [\n  { cidr: '0.0.0.0/0', nextHop: 'ISP-Gateway (Default)' },\n  { cidr: '192.168.0.0/22', nextHop: 'Supernet-Router-A' },\n  { cidr: '192.168.2.0/24', nextHop: 'Branch-Router-B' },\n  { cidr: '192.168.2.128/25', nextHop: 'Lab-Switch-C' },\n];\n\nfunction lookupRoute(destIp) {\n  const destInt = ipToInt(destIp);\n  let bestMatch = null;\n  let bestPrefix = -1;\n\n  for (const route of routingTable) {\n    const [netIp, prefixStr] = route.cidr.split('/');\n    const prefix = Number(prefixStr);\n    const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;\n    if (((destInt & mask) >>> 0) === ((ipToInt(netIp) & mask) >>> 0)) {\n      if (prefix > bestPrefix) {\n        bestPrefix = prefix;\n        bestMatch = route;\n      }\n    }\n  }\n  return bestMatch;\n}\n\nfor (const ip of ['192.168.2.200', '192.168.2.50', '192.168.1.15', '8.8.8.8']) {\n  const match = lookupRoute(ip);\n  console.log(`${ip.padEnd(15)} => matched ${match.cidr.padEnd(18)} via ${match.nextHop}`);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: দুটি /24 মিলিয়ে /23, চারটি /24 মিলিয়ে /22",
+      "content": [
+        "যতবার ব্লক সংখ্যা দ্বিগুণ করবে, প্রিফিক্স থেকে `1` কমবে! ২টি `/24` = `/23`, ৪টি `/24` = `/22`, ৮টি `/24` = `/21`।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: সুপারনেটে শুরুর অ্যাড্রেস মিলছে কি না যাচাই করো",
+      "content": [
+        "`192.168.1.0/24` আর `192.168.2.0/24` পরপর হলেও এদের একত্র করে `/23` বানানো যাবে না! কারণ `192.168.0.0/23` কভার করে `0` ও `1`, আর `192.168.2.0/23` কভার করে `2` ও `3`।"
+      ]
+    }
+  ]
+}

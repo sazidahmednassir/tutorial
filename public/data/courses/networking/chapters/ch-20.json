@@ -1,0 +1,125 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-6",
+  "label": "অধ্যায় ২০",
+  "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (DPP)",
+  "pageStart": 96,
+  "pageEnd": 100,
+  "codeCount": 1,
+  "partTitle": "Cybersecurity ও প্র্যাকটিস",
+  "prevSlug": "ch-19",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অভিনন্দন! তুমি জাদুর শহর Networking-এর ১৯টি অধ্যায় সফলভাবে শেষ করে ফেলেছ! এবার freeCodeCamp কোর্সের Daily Practice Problems (DPP) থেকে অনুপ্রাণিত ৫টি ক্লাসিক প্রবলেম নিজে সমাধান করার পালা। আগে নিজে কাগজে-কলমে চেষ্টা করো, তারপর নিচের রানযোগ্য JavaScript কোড চালিয়ে উত্তর মিলিয়ে নাও!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-প্রবলেম-১-cidr-সাবনেট-বিশ্লেষণ",
+      "level": 2,
+      "text": "প্রবলেম ১: CIDR সাবনেট বিশ্লেষণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি হোস্টের IP অ্যাড্রেস `172.16.45.190/26`। এই সাবনেটের Subnet Mask, Network ID, Broadcast Address এবং ব্যবহারযোগ্য প্রথম ও শেষ হোস্ট IP বের করো।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: হিন্ট (প্রবলেম ১)",
+      "content": [
+        "`/26` মানে শেষ অক্টেটে ২টি নেটওয়ার্ক বিট (`128 + 64 = 192`), আর হোস্ট বিট `32 - 26 = 6`টি। ফলে ব্লক সাইজ `2^6 = 64`। এবার দেখো `190` সংখ্যাটি `64`-এর কোন গুণিতক রেঞ্জের (`0, 64, 128, 192`) ভেতরে পড়ে!"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-প্রবলেম-২-vlsm-সাবনেট-ডিজাইন",
+      "level": 2,
+      "text": "প্রবলেম ২: VLSM সাবনেট ডিজাইন"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার কাছে `192.168.50.0/24` নেটওয়ার্ক আছে। তিনটি ডিপার্টমেন্টের জন্য সর্বনিম্ন অপচয়ে VLSM প্রিফিক্স ও রেঞ্জ বরাদ্দ করো: Dept-A (55 হোস্ট), Dept-B (28 হোস্ট), Dept-C (10 হোস্ট)।"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: হিন্ট (প্রবলেম ২)",
+      "content": [
+        "বড় থেকে ছোট সাজাও এবং প্রতিটিতে `+2` যোগ করে নিকটতম `2^h` বের করো: `55+2=57 → 64 (/26)`, `28+2=30 → 32 (/27)`, `10+2=12 → 16 (/28)`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-প্রবলেম-৩-hamming-distance-ও-এরর-ক্ষমতা",
+      "level": 2,
+      "text": "প্রবলেম ৩: Hamming Distance ও এরর ক্ষমতা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি কোডওয়ার্ড সেটে চারটি বৈধ কোডওয়ার্ড আছে: `00000`, `01011`, `10101`, `11110`। এর ন্যূনতম হ্যামিং ডিস্ট্যান্স (`d_min`) কত? এটি সর্বোচ্চ কয়টি বিট এরর Detect এবং কয়টি বিট এরর Correct করতে পারবে?"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: হিন্ট (প্রবলেম ৩)",
+      "content": [
+        "সব জোড়ার মধ্যে সর্বনিম্ন ভিন্ন বিট সংখ্যা `d_min` বের করো। তারপর সূত্র বসাও: সর্বোচ্চ Detect = `d_min - 1`, সর্বোচ্চ Correct = `floor((d_min - 1) / 2)`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-প্রবলেম-৪-stop-and-wait-দক্ষতা-ও-sliding-window",
+      "level": 2,
+      "text": "প্রবলেম ৪: Stop-and-Wait দক্ষতা ও Sliding Window"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি 1 Mbps লিংকের প্রোপাগেশন ডিলে `Tp = 20 ms` এবং ফ্রেম সাইজ `1000 Bytes`। Stop-and-Wait প্রোটোকলের দক্ষতা কত শতাংশ? আর অন্তত ৫০% দক্ষতা পেতে Sliding Window সাইজ `N` ন্যূনতম কত হতে হবে?"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: হিন্ট (প্রবলেম ৪)",
+      "content": [
+        "আগে `1000 Bytes = 8000 bits` বানাও! `Tt = 8000 / 10^6 = 8 ms`। তাহলে `a = Tp / Tt = 20 / 8 = 2.5`, এবং `1 + 2a = 6`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-প্রবলেম-৫-প্রোটোকল-ও-লেয়ার-শনাক্তকরণ",
+      "level": 2,
+      "text": "প্রবলেম ৫: প্রোটোকল ও লেয়ার শনাক্তকরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের প্রতিটি কাজের জন্য সঠিক প্রোটোকল ও OSI লেয়ার শনাক্ত করো: (ক) ডোমেইন নাম থেকে IP বের করা, (খ) IP থেকে লোকাল LAN-এ MAC অ্যাড্রেস বের করা, (গ) নতুন ডিভাইসকে স্বয়ংক্রিয় IP দেওয়া, (ঘ) `ping` কমান্ডের পেছনের প্রোটোকল, (ঙ) নির্ভরযোগ্য ওয়েব ডেটা ট্রান্সফার।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২০৬-সব-৫টি-dpp-প্রবলেমের-ভেরিফিকেশন-স্ক্রিপ্ট-js",
+      "level": 2,
+      "text": "২০.৬ সব ৫টি DPP প্রবলেমের ভেরিফিকেশন স্ক্রিপ্ট (JS ডেমো)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের JavaScript কোডটি রান করে তোমার করা ৫টি প্রবলেমের উত্তর মুহূর্তেই যাচাই করে নাও!"
+    },
+    {
+      "type": "code",
+      "code": "// 1. CIDR Analysis for 172.16.45.190/26\nconst ipToInt = (ip) => ip.split('.').reduce((a, o) => ((a << 8) | Number(o)) >>> 0, 0);\nconst intToIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');\nconst mask26 = (0xffffffff << 6) >>> 0;\nconst net1 = (ipToInt('172.16.45.190') & mask26) >>> 0;\nconst bcast1 = (net1 | (~mask26 >>> 0)) >>> 0;\nconsole.log('P1:', { mask: intToIp(mask26), network: intToIp(net1), broadcast: intToIp(bcast1), first: intToIp(net1 + 1), last: intToIp(bcast1 - 1) });\n\n// 2. VLSM for 192.168.50.0/24 -> 55, 28, 10 hosts\nlet cur = ipToInt('192.168.50.0');\nconst p2 = [55, 28, 10].map((h, i) => {\n  const bits = Math.ceil(Math.log2(h + 2));\n  const size = 2 ** bits;\n  const out = `Dept-${String.fromCharCode(65 + i)}: ${intToIp(cur)}/${32 - bits} (${size - 2} usable)`;\n  cur = (cur + size) >>> 0;\n  return out;\n});\nconsole.log('P2:', p2.join(' | '));\n\n// 3. Minimum Hamming Distance\nconst words = ['00000', '01011', '10101', '11110'];\nlet dMin = Infinity;\nfor (let i = 0; i < words.length; i++) {\n  for (let j = i + 1; j < words.length; j++) {\n    let d = 0;\n    for (let k = 0; k < words[i].length; k++) if (words[i][k] !== words[j][k]) d++;\n    dMin = Math.min(dMin, d);\n  }\n}\nconsole.log(`P3: d_min = ${dMin}, maxDetect = ${dMin - 1}, maxCorrect = ${Math.floor((dMin - 1) / 2)}`);\n\n// 4. Stop-and-Wait Efficiency & Min Window for 50%\nconst Tt = (1000 * 8) / 1e6; // 0.008 s\nconst Tp = 0.02; // 0.020 s\nconst a = Tp / Tt;\nconst eff = 1 / (1 + 2 * a);\nconst minWindow50 = Math.ceil(0.5 * (1 + 2 * a));\nconsole.log(`P4: a = ${a}, Stop-and-Wait = ${(eff * 100).toFixed(2)}%, Min N for >=50% = ${minWindow50}`);\n\n// 5. Protocol Identification\nconsole.log('P5:', {\n  a: 'DNS (Layer 7 / Application)',\n  b: 'ARP (Layer 2-3)',\n  c: 'DHCP (Layer 7 / Application)',\n  d: 'ICMP (Layer 3 / Network)',\n  e: 'TCP + HTTPS (Layer 4 + Layer 7)',\n});",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: নেটওয়ার্কিং শেখার পরবর্তী ধাপ কী?",
+      "content": [
+        "এখন তোমার ফাউন্ডেশন একদম মজবুত! পরের ধাপে Wireshark ইনস্টল করে নিজের ল্যাপটপের আসল TCP 3-Way Handshake, DNS Query আর ARP প্যাকেটগুলো চোখে দেখে নাও—তখন প্রতিটি অধ্যায় জীবন্ত হয়ে উঠবে!"
+      ]
+    }
+  ]
+}

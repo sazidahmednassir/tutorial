@@ -1,0 +1,147 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৭",
+  "title": "DNS ও HTTP / HTTPS প্রোটোকল",
+  "pageStart": 81,
+  "pageEnd": 85,
+  "codeCount": 1,
+  "partTitle": "Transport ও Application Layer",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তুমি ব্রাউজারে লিখলে `https://freecodecamp.org`, আর মুহূর্তের মধ্যে পুরো ওয়েবসাইট হাজির! পর্দার আড়ালে এই জাদুটা ঘটায় দুটি প্রোটোকল: প্রথমে DNS নামটাকে IP অ্যাড্রেসে অনুবাদ করে, তারপর HTTP/HTTPS সেই IP থেকে ওয়েবপেজ নিয়ে আসে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭১-dns-domain-name-system-ইন্টারনেটের-ফোনবুক",
+      "level": 2,
+      "text": "১৭.১ DNS (Domain Name System): ইন্টারনেটের ফোনবুক"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানুষ মনে রাখে নাম (`google.com`), কিন্তু রাউটার বোঝে IP (`142.250.190.46`)। ব্রাউজার প্রথমে স্থানীয় ক্যাশ দেখে, না পেলে Recursive DNS Resolver (তোমার ISP বা `8.8.8.8` / `1.1.1.1`)-কে জিজ্ঞেস করে। Resolver পর্যায়ক্রমে (Iterative Query) ৩টি স্তরে খোঁজ নেয়:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Root Nameserver (`.`): বলে দেয় `.org` বা `.com` TLD সার্ভারের ঠিকানা।",
+        "TLD Nameserver (`.org`): বলে দেয় `freecodecamp.org`-এর Authoritative Nameserver-এর ঠিকানা।",
+        "Authoritative Nameserver: চূড়ান্ত IP অ্যাড্রেস রিটার্ন করে, যা TTL সময় পর্যন্ত ক্যাশ হয়ে থাকে!"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-গুরুত্বপূর্ণ-dns-রেকর্ডসমূহ",
+      "level": 3,
+      "text": "গুরুত্বপূর্ণ DNS রেকর্ডসমূহ"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "রেকর্ড",
+        "কাজ",
+        "উদাহরণ"
+      ],
+      "rows": [
+        [
+          "A",
+          "ডোমেইন নামকে IPv4 অ্যাড্রেসে ম্যাপ করে",
+          "example.com → 93.184.216.34"
+        ],
+        [
+          "AAAA",
+          "ডোমেইন নামকে IPv6 অ্যাড্রেসে ম্যাপ করে",
+          "example.com → 2606:2800:220:1:..."
+        ],
+        [
+          "CNAME",
+          "একটি ডোমেইনকে আরেকটি ডোমেইনের উপনাম (Alias) বানায়",
+          "www.site.com → site.com"
+        ],
+        [
+          "MX",
+          "ইমেইল কোন মেইল সার্ভারে যাবে তা নির্দেশ করে",
+          "mail.google.com (priority 10)"
+        ],
+        [
+          "TXT",
+          "ডোমেইন ভেরিফিকেশন ও ইমেইল সিকিউরিটি (SPF, DKIM)",
+          "v=spf1 include:_spf.google.com ~all"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭২-http-ও-https-ওয়েবের-ভাষা",
+      "level": 2,
+      "text": "১৭.২ HTTP ও HTTPS: ওয়েবের ভাষা"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTTP (HyperText Transfer Protocol) হলো একটি Stateless Request-Response প্রোটোকল। Client একটি Request (Method + URL + Headers + Body) পাঠায়, আর Server একটি Response (Status Code + Headers + Body) ফিরিয়ে দেয়। HTTPS হলো সেই একই HTTP, তবে TLS এনক্রিপশনের ভেতরে সুরক্ষিত!"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "HTTP স্ট্যাটাস কোড পরিবার",
+        "অর্থ",
+        "জনপ্রিয় উদাহরণ"
+      ],
+      "rows": [
+        [
+          "2xx (Success)",
+          "অনুরোধ সফল হয়েছে",
+          "200 OK, 201 Created, 204 No Content"
+        ],
+        [
+          "3xx (Redirection)",
+          "অন্য URL-এ রিডাইরেক্ট করা হয়েছে",
+          "301 Moved Permanently, 304 Not Modified"
+        ],
+        [
+          "4xx (Client Error)",
+          "ক্লায়েন্টের অনুরোধে ভুল আছে",
+          "400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found"
+        ],
+        [
+          "5xx (Server Error)",
+          "সার্ভারের ভেতরে সমস্যা হয়েছে",
+          "500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৭৩-টার্মিনালে-dig-ও-curl-দিয়ে-হাতেনাতে-পরীক্ষা",
+      "level": 2,
+      "text": "১৭.৩ টার্মিনালে `dig` ও `curl` দিয়ে হাতেনাতে পরীক্ষা"
+    },
+    {
+      "type": "code",
+      "code": "# DNS A রেকর্ড এবং TTL দেখতে\ndig example.com A +short\n\n# DNS রেজোলিউশনের পুরো ধাপ (Root -> TLD -> Authoritative) দেখতে\ndig +trace example.com\n\n# কোনো ওয়েবসাইটের HTTP স্ট্যাটাস কোড ও রেসপন্স হেডার দেখতে (-I শুধু HEAD রিকোয়েস্ট পাঠায়)\ncurl -I https://example.com",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: HTTP Method-গুলোর মূল পার্থক্য",
+      "content": [
+        "`GET` শুধু ডেটা পড়ে (Safe ও Idempotent), `POST` নতুন রিসোর্স তৈরি করে, `PUT` পুরো রিসোর্স রিপ্লেস করে, `PATCH` আংশিক আপডেট করে, আর `DELETE` রিসোর্স মুছে ফেলে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: 401 Unauthorized বনাম 403 Forbidden!",
+      "content": [
+        "ইন্টারভিউয়ের অতি জনপ্রিয় প্রশ্ন: `401` মানে সার্ভার জানেই না তুমি কে (লগইন করোনি বা টোকেন ভুল), আর `403` মানে সার্ভার চেনে তুমি কে, কিন্তু এই পেজ দেখার অনুমতি (Permission) তোমার নেই!"
+      ]
+    }
+  ]
+}

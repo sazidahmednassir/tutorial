@@ -1,0 +1,136 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৬",
+  "title": "TCP বনাম UDP ও Congestion Control",
+  "pageStart": 76,
+  "pageEnd": 80,
+  "codeCount": 2,
+  "partTitle": "Transport ও Application Layer",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "IP অ্যাড্রেস প্যাকেটকে সঠিক কম্পিউটার পর্যন্ত পৌঁছে দেয়। কিন্তু সেই কম্পিউটারে তো একসাথে ব্রাউজার, Spotify, VS Code আর গেম চলছে—কোন প্যাকেট কোন অ্যাপের? এই প্রসেস-টু-প্রসেস ডেলিভারির কাজ করে Transport Layer (Layer 4), পোর্ট নম্বর (0–65535) ব্যবহার করে! এর দুই মহারথী হলো TCP এবং UDP।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬১-tcp-বনাম-udp-তুলনা-টেবিল",
+      "level": 2,
+      "text": "১৬.১ TCP বনাম UDP তুলনা টেবিল"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "TCP (Transmission Control Protocol)",
+        "UDP (User Datagram Protocol)"
+      ],
+      "rows": [
+        [
+          "কানেকশন",
+          "Connection-Oriented (আগে Handshake করে)",
+          "Connectionless (সরাসরি ডেটাগ্রাম ছুঁড়ে মারে)"
+        ],
+        [
+          "নির্ভরযোগ্যতা",
+          "১০০% নির্ভরযোগ্য (ACK ও Retransmission আছে)",
+          "Best-effort (প্যাকেট হারালে পুনরায় পাঠায় না)"
+        ],
+        [
+          "ক্রমানুসারে ডেলিভারি",
+          "হ্যাঁ (Sequence Number দিয়ে সাজায়)",
+          "না (আগে-পরে পৌঁছাতে পারে)"
+        ],
+        [
+          "হেডার সাইজ",
+          "ন্যূনতম 20 Bytes",
+          "মাত্র 8 Bytes (অত্যন্ত হালকা)"
+        ],
+        [
+          "Flow & Congestion Control",
+          "আছে",
+          "নেই"
+        ],
+        [
+          "ব্যবহারের ক্ষেত্র",
+          "HTTP/HTTPS, SSH, SMTP, ফাইল ট্রান্সফার",
+          "DNS, লাইভ ভিডিও/ভয়েস কল, অনলাইন গেমিং, QUIC/HTTP3"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬২-tcp-3-way-handshake-ও-4-way-teardown",
+      "level": 2,
+      "text": "১৬.২ TCP 3-Way Handshake ও 4-Way Teardown"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডেটা পাঠানোর আগে Client ও Server ৩টি ধাপে নিশ্চিত হয় যে দুজনেই প্রস্তুত (3-Way Handshake):"
+    },
+    {
+      "type": "code",
+      "code": "Client                             Server\n  | ---- 1. SYN (seq=x) ----------> |   \"আমি কথা বলতে চাই!\"\n  | <--- 2. SYN-ACK (ack=x+1) ----- |   \"হ্যাঁ, আমিও প্রস্তুত!\"\n  | ---- 3. ACK (ack=y+1) --------> |   \"দারুণ, কানেকশন শুরু!\"",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর কানেকশন বন্ধ করার সময় যেহেতু TCP Full-Duplex, তাই দুদিক আলাদাভাবে `FIN → ACK` পাঠিয়ে ৪টি ধাপে (4-Way Teardown) কানেকশন শেষ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৬৩-tcp-congestion-control-slow-start-ও-congesti",
+      "level": 2,
+      "text": "১৬.৩ TCP Congestion Control: Slow Start ও Congestion Avoidance"
+    },
+    {
+      "type": "paragraph",
+      "text": "নেটওয়ার্ক জ্যাম এড়াতে TCP একটি Congestion Window (`cwnd`) বজায় রাখে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Slow Start: `cwnd = 1 MSS` দিয়ে শুরু করে এবং প্রতিটি সফল RTT-তে সূচকীয়ভাবে দ্বিগুণ (`1 → 2 → 4 → 8...`) হতে থাকে যতক্ষণ না `ssthresh` সীমায় পৌঁছায়।",
+        "Congestion Avoidance: `ssthresh` পার হওয়ার পর সতর্কভাবে প্রতি RTT-তে মাত্র `+1 MSS` করে বাড়ে (Linear growth)।",
+        "প্যাকেট লস (Timeout বা 3 Duplicate ACKs) হলে TCP বুঝে নেয় রাস্তায় জ্যাম হয়েছে—তখন `cwnd` কমিয়ে গতি নিয়ন্ত্রণে আনে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৬৪-জনপ্রিয়-well-known-ports-ও-linux-এ-পোর্ট-দে",
+      "level": 2,
+      "text": "১৬.৪ জনপ্রিয় Well-Known Ports ও Linux-এ পোর্ট দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux টার্মিনালে `ss -tuln` চালিয়ে তুমি এখনই দেখতে পারো তোমার কম্পিউটারে কোন কোন TCP ও UDP পোর্ট লিসেন করছে:"
+    },
+    {
+      "type": "code",
+      "code": "# তোমার মেশিনে চালু থাকা সব TCP (-t) ও UDP (-u) লিসেনিং (-l) পোর্ট সংখ্যা (-n) দেখতে\nss -tuln\n\n# কিছু জনপ্রিয় পোর্ট নম্বর মনে রাখো:\n# 22 = SSH, 53 = DNS, 80 = HTTP, 443 = HTTPS, 3306 = MySQL, 5432 = PostgreSQL",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কেন অনলাইন গেম ও ভিডিও কলে TCP-র বদলে UDP ব্যবহার হয়?",
+      "content": [
+        "ধরো তুমি লাইভ ফুটবল দেখছ আর ৩ সেকেন্ড আগের একটা ফ্রেম হারিয়ে গেল। TCP হলে ওই পুরোনো ফ্রেমটা আবার আনতে গিয়ে পুরো লাইভ ভিডিও আটকে যেত (Head-of-Line Blocking)! UDP-তে একটা ফ্রেম হারালে হালকা গ্লিচ হয়, কিন্তু লাইভ স্ট্রিম রিয়েল-টাইমে চলতেই থাকে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: TCP শুধু নির্ভরযোগ্য, কিন্তু নিরাপদ (Encrypted) নয়!",
+      "content": [
+        "অনেকে ভাবেন TCP মানেই ডেটা সুরক্ষিত। ভুল! TCP শুধু নিশ্চিত করে ডেটা অক্ষত ও ক্রমানুসারে পৌঁছাবে; ডেটা এনক্রিপ্ট করার কাজ করে ওপরের TLS লেয়ার (যেমন HTTPS)।"
+      ]
+    }
+  ]
+}

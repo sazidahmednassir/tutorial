@@ -1,0 +1,97 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-6",
+  "label": "অধ্যায় ১৯",
+  "title": "নেটওয়ার্ক সিকিউরিটি ও Cybersecurity পরিচিতি",
+  "pageStart": 91,
+  "pageEnd": 95,
+  "codeCount": 0,
+  "partTitle": "Cybersecurity ও প্র্যাকটিস",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ডেটা কীভাবে এক প্রান্ত থেকে আরেক প্রান্তে যায় তা আমরা শিখলাম। কিন্তু ইন্টারনেট শুধু ভালো মানুষদের জায়গা নয়—পথে আড়ি পাতা, প্যাকেট বদলে দেওয়া, বা সার্ভার অচল করে দেওয়ার মতো অসংখ্য হুমকি রয়েছে। নেটওয়ার্ককে এসব হুমকি থেকে বাঁচানোর বিদ্যাই হলো Cybersecurity!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৯১-সিকিউরিটির-তিন-স্তম্ভ-cia-triad",
+      "level": 2,
+      "text": "১৯.১ সিকিউরিটির তিন স্তম্ভ: CIA Triad"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "স্তম্ভ",
+        "অর্থ",
+        "কীভাবে নিশ্চিত করা হয়?"
+      ],
+      "rows": [
+        [
+          "Confidentiality (গোপনীয়তা)",
+          "অননুমোদিত কেউ ডেটা পড়তে পারবে না",
+          "Encryption (AES, TLS/HTTPS), Access Control"
+        ],
+        [
+          "Integrity (অখণ্ডতা)",
+          "পথে ডেটা কেউ গোপনে বদলে দিতে পারবে না",
+          "Cryptographic Hashing (SHA-256), HMAC, Digital Signatures"
+        ],
+        [
+          "Availability (প্রাপ্যতা)",
+          "বৈধ ব্যবহারকারীরা যখন চাইবে তখনই সেবা পাবে",
+          "Load Balancing, Redundancy, DDoS Mitigation"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৯২-symmetric-বনাম-asymmetric-encryption-এবং-tls",
+      "level": 2,
+      "text": "১৯.২ Symmetric বনাম Asymmetric Encryption এবং TLS Handshake"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Symmetric Encryption (যেমন AES-256): এনক্রিপ্ট ও ডিক্রিপ্ট করতে একই গোপন চাবি (Shared Key) ব্যবহৃত হয়। এটি দারুণ দ্রুত, কিন্তু ইন্টারনেটের ওপর দিয়ে সেই চাবি নিরাপদে আদান-প্রদান করাই বড় চ্যালেঞ্জ!",
+        "Asymmetric Encryption (যেমন RSA, ECC): দুটি গাণিতিকভাবে যুক্ত চাবি থাকে—একটি Public Key (সবাই জানে) এবং একটি Private Key (শুধু মালিকের কাছে)। এটি তুলনামূলক ধীর, কিন্তু চাবি আদান-প্রদানে অবিশ্বাস্য নিরাপদ।",
+        "TLS/HTTPS Handshake: প্রথমে Asymmetric Encryption ও Digital Certificate (CA স্বাক্ষরিত) ব্যবহার করে সার্ভারের পরিচয় যাচাই করে এবং নিরাপদে একটি অস্থায়ী Symmetric Session Key ঠিক করে নেয়। এরপর বাকি সব ডেটা দ্রুতগতির Symmetric Encryption-এ আদান-প্রদান হয়!"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৯৩-সাধারণ-নেটওয়ার্ক-অ্যাটাক-ও-প্রতিরক্ষা-firew",
+      "level": 2,
+      "text": "১৯.৩ সাধারণ নেটওয়ার্ক অ্যাটাক ও প্রতিরক্ষা (Firewall, VPN)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "MITM (Man-in-the-Middle): হ্যাকার ক্লায়েন্ট ও সার্ভারের মাঝখানে বসে গোপনে ট্রাফিক পড়ে বা বদলে দেয় (যেমন ভুয়া পাবলিক Wi-Fi-তে ARP Spoofing করে)। HTTPS/TLS এটি ঠেকায়।",
+        "DoS / DDoS (Distributed Denial of Service): হাজার হাজার আক্রান্ত ডিভাইস (Botnet) দিয়ে একসাথে কোটি কোটি রিকোয়েস্ট পাঠিয়ে সার্ভার অচল করে দেওয়া।",
+        "Firewall: পূর্বনির্ধারিত নিয়ম (IP, Port, Protocol) অনুযায়ী ইনকামিং ও আউটগোয়িং ট্রাফিক ফিল্টার করে অননুমোদিত অ্যাক্সেস আটকায়।",
+        "VPN (Virtual Private Network): পাবলিক ইন্টারনেটের ওপর দিয়ে তোমার ডিভাইস ও VPN সার্ভারের মধ্যে একটি এনক্রিপ্টেড টানেল তৈরি করে গোপনীয়তা রক্ষা করে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: ব্যাংক বা লগইন পেজে সবসময় ব্রাউজারের HTTPS যাচাই করো",
+      "content": [
+        "TLS শুধু ডেটা এনক্রিপ্ট করে না, সার্ভারের ডিজিটাল সার্টিফিকেটও যাচাই করে—ফলে ভুয়া সার্ভার নিজেকে তোমার ব্যাংক বলে দাবি করলে ব্রাউজার সাথে সাথে লাল সতর্কবার্তা দেখায়!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: শুধু Firewall থাকলেই তুমি ১০০% নিরাপদ নও!",
+      "content": [
+        "Firewall পোর্ট `443` (HTTPS) খোলা রাখতেই হয় যাতে ওয়েবসাইট চলে। সেই খোলা পোর্ট দিয়েই SQL Injection, Phishing বা দুর্বল পাসওয়ার্ডের মাধ্যমে অ্যাটাক হতে পারে—তাই প্রতিরক্ষা হতে হয় স্তরে স্তরে (Defense in Depth)।"
+      ]
+    }
+  ]
+}
