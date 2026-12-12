@@ -123,7 +123,7 @@
     },
     {
       "type": "paragraph",
-      "text": "<<<<<<< HEAD আমার দিক·======= দেয়াল·>>>>>>> feature যেটা"
+      "text": "<<<<<<< HEAD আমার দিক · ======= দেয়াল · >>>>>>> feature যেটা"
     },
     {
       "type": "paragraph",
@@ -182,7 +182,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ঠিক → PATCH,নতুন ফিচার → MINOR।"
+      "text": "ঠিক → PATCH, নতুন ফিচার → MINOR।"
     },
     {
       "type": "heading",
@@ -348,7 +348,7 @@
     },
     {
       "type": "paragraph",
-      "text": "PR বিবরণে Closes #7 লিখলে merge হলেই issue বন্ধ। pushorigin-এ, fetch"
+      "text": "PR বিবরণে Closes #7 লিখলে merge হলেই issue বন্ধ। push origin-এ, fetch"
     },
     {
       "type": "paragraph",
@@ -379,7 +379,7 @@
     },
     {
       "type": "paragraph",
-      "text": "main সবসময় চালু অবস্থায়। Branch-এর আয়ু ১–৩ দিন। একটা PR =একটা কাজ।"
+      "text": "main সবসময় চালু অবস্থায়। Branch-এর আয়ু ১–৩ দিন। একটা PR = একটা কাজ।"
     }
   ]
 }

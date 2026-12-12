@@ -972,9 +972,9 @@ function joinItemsWithGaps(items) {
       const prevTail = out.slice(-1);
       const nextHead = it.str[0] || '';
       const isBnToAscii =
-        /[\u0980-\u09FF\uE001-\uE005]/.test(prevTail) && /[A-Za-z0-9("']/.test(nextHead);
+        /[\u0980-\u09FF\uE001-\uE005]/.test(prevTail) && /[A-Za-z0-9(]/.test(nextHead);
       const isAsciiToBn =
-        /[A-Za-z0-9)"']/.test(prevTail) && /[\u0980-\u09FF\uE001-\uE005]/.test(nextHead);
+        /[A-Za-z0-9)]/.test(prevTail) && /[\u0980-\u09FF\uE001-\uE005]/.test(nextHead);
       if (gap > it.fontSize * 0.25 || ((isBnToAscii || isAsciiToBn) && gap > -0.5)) {
         out += ' ';
       }
@@ -1039,7 +1039,7 @@ function extractCheatSheetColumnBlocks(lines, colMidX, headingCounter) {
         flushTable();
         blocks.push({
           type: 'paragraph',
-          text: normalizeBengaliText(finalizeVisualBengali(joinItemsWithGaps(line.items))),
+          text,
         });
         continue;
       }
@@ -1058,9 +1058,7 @@ function extractCheatSheetColumnBlocks(lines, colMidX, headingCounter) {
     flushTable();
     blocks.push({
       type: 'paragraph',
-      text: line.items
-        ? normalizeBengaliText(finalizeVisualBengali(joinItemsWithGaps(line.items)))
-        : text,
+      text,
     });
   }
 

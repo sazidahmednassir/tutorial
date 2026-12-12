@@ -50,7 +50,7 @@ export function detectCodeLanguage(code) {
   }
   if (
     NON_JS_PSEUDO_RE.test(trimmed) &&
-    !/\b(const|let|var|console\.log)\b|function\s+[a-z_$]/i.test(trimmed)
+    !/\b(const|let|var|console\.log)\b|\bfunction\s+[a-z_$]/.test(trimmed)
   ) {
     return 'text';
   }

@@ -53,11 +53,11 @@
           "একটা ফাইলের history"
         ],
         [
-          "git log --grep=\" শব্দ \"",
+          "git log --grep=\"শব্দ\"",
           "Message-এ খোঁজা"
         ],
         [
-          "git log --author=\" নাম \"",
+          "git log --author=\"নাম\"",
           "কারো commit"
         ],
         [
@@ -92,7 +92,7 @@
     },
     {
       "type": "paragraph",
-      "text": "HEAD=এখন যেখানে·HEAD~1=এক commit আগে·HEAD~2=দুই"
+      "text": "HEAD = এখন যেখানে · HEAD~1 = এক commit আগে · HEAD~2 = দুই"
     },
     {
       "type": "paragraph",
@@ -186,7 +186,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সোনালি নিয়ম:push করা commit-এ reset/amend না,revert।"
+      "text": "সোনালি নিয়ম: push করা commit-এ reset/amend না, revert।"
     },
     {
       "type": "heading",
@@ -209,7 +209,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\" নাম \""
+      "text": "\"নাম\""
     },
     {
       "type": "table",

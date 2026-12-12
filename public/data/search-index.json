@@ -2200,7 +2200,7 @@
       "পরিবর্তন দেখা অধ্যায় ৭",
       "ভালো commit message অধ্যায় ৬, ২৪"
     ],
-    "excerpt": "Setup ও প্রতিদিনের কাজ ⚠ চিহ্ন = commit না করা কাজ মুছে যেতে পারে git --version — Git আছে কিনা,কোন version · git config --global user.name — নিজের নাম (space থাকলে · \" নাম \" — \"...\" জরুরি) git init — এই ফোল্ডারকে repo বা"
+    "excerpt": "Setup ও প্রতিদিনের কাজ ⚠ চিহ্ন = commit না করা কাজ মুছে যেতে পারে git --version — Git আছে কিনা,কোন version · git config --global user.name — নিজের নাম (space থাকলে · \"নাম\" — \"...\"জরুরি) git init — এই ফোল্ডারকে repo বানাও"
   },
   {
     "courseId": "git-cheat-sheet",
@@ -2216,7 +2216,7 @@
       "Stash: কাজ সরিয়ে রাখা অধ্যায় ১১",
       "সব হারিয়ে ফেলেছি? অধ্যায় ১২"
     ],
-    "excerpt": "History ও ভুল শোধরানো যা commit হয়েছে, তা প্রায় কখনো হারায় না git log --oneline — এক লাইনে এক commit (বের হতে q) · git log --oneline -5 — শুধু শেষ ৫টা · git log --stat — প্রতিটা commit-এ কোন ফাইল HEAD=এখন যেখানে·HEAD~"
+    "excerpt": "History ও ভুল শোধরানো যা commit হয়েছে, তা প্রায় কখনো হারায় না git log --oneline — এক লাইনে এক commit (বের হতে q) · git log --oneline -5 — শুধু শেষ ৫টা · git log --stat — প্রতিটা commit-এ কোন ফাইল HEAD = এখন যেখানে · H"
   },
   {
     "courseId": "git-cheat-sheet",

@@ -28,6 +28,7 @@ describe('detectCodeLanguage', () => {
     expect(detectCodeLanguage('$ mkdir dokan && cd dokan')).toBe('bash');
     expect(detectCodeLanguage('bash git init')).toBe('bash');
     expect(detectCodeLanguage('sh ls -la')).toBe('bash');
+    expect(detectCodeLanguage('FUNCTION gono(chithi)\n  RETURN chithi')).toBe('text');
   });
 });
 
