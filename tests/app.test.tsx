@@ -3,9 +3,64 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { AppContent } from '../src/App';
 import { clearChapterCache } from '../src/hooks/useChapterData';
-import type { ChapterData, SearchEntry, TocData } from '../src/types/content';
+import { clearCourseTocCache } from '../src/hooks/useCourseToc';
+import type {
+  ChapterData,
+  CoursesManifest,
+  SearchEntry,
+  TocData,
+} from '../src/types/content';
 
-const mockToc: TocData = {
+const mockCoursesManifest: CoursesManifest = {
+  courses: [
+    {
+      id: 'js',
+      shortLabel: 'JavaScript',
+      title: 'জাদুর শহর JS',
+      subtitle: 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।',
+      author: 'Ifte Samul Ohy',
+      icon: '⚡',
+      hasRunnableJs: true,
+      totalChapters: 2,
+      totalParts: 1,
+    },
+    {
+      id: 'algorithm',
+      shortLabel: 'Algorithm',
+      title: 'ডাকঘরে Algorithm',
+      subtitle: 'গল্পে গল্পে ডেটা স্ট্রাকচার ও অ্যালগরিদম',
+      author: 'Ifte Samul Ohy',
+      icon: '📮',
+      hasRunnableJs: false,
+      totalChapters: 2,
+      totalParts: 1,
+    },
+    {
+      id: 'git-github',
+      shortLabel: 'Git & GitHub',
+      title: 'Git ও GitHub: আদি থেকে অন্ত',
+      subtitle: 'প্রথম commit থেকে team-এ কাজ পর্যন্ত',
+      author: 'ইফতে সামউল ওহী',
+      icon: '🌿',
+      hasRunnableJs: false,
+      totalChapters: 2,
+      totalParts: 1,
+    },
+    {
+      id: 'git-cheat-sheet',
+      shortLabel: 'Git Cheat Sheet',
+      title: 'Git ও GitHub চিট শিট',
+      subtitle: 'প্রতিদিনের Git ও GitHub command এক জায়গায়',
+      author: 'ইফতে সামউল ওহী',
+      icon: '📋',
+      hasRunnableJs: false,
+      totalChapters: 1,
+      totalParts: 1,
+    },
+  ],
+};
+
+const mockJsToc: TocData = {
   bookTitle: 'জাদুর শহর JS',
   subtitle: 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।',
   author: 'Ifte Samul Ohy',
@@ -42,8 +97,47 @@ const mockToc: TocData = {
   ],
 };
 
+const mockGitToc: TocData = {
+  bookTitle: 'Git ও GitHub: আদি থেকে অন্ত',
+  subtitle: 'প্রথম commit থেকে team-এ কাজ পর্যন্ত',
+  author: 'ইফতে সামউল ওহী',
+  totalChapters: 2,
+  parts: [
+    {
+      id: 'part-1',
+      number: '১',
+      title: 'Git-এর হাতেখড়ি',
+      summary: 'Version control ও প্রথম repository',
+      chapters: [
+        {
+          id: 'ch-01',
+          slug: 'ch-01',
+          partId: 'part-1',
+          label: 'অধ্যায় ১',
+          title: 'Git কী এবং কেন?',
+          pageStart: 1,
+          pageEnd: 8,
+          codeCount: 1,
+        },
+        {
+          id: 'ch-02',
+          slug: 'ch-02',
+          partId: 'part-1',
+          label: 'অধ্যায় ২',
+          title: 'প্রথম Commit',
+          pageStart: 9,
+          pageEnd: 16,
+          codeCount: 2,
+        },
+      ],
+    },
+  ],
+};
+
 const mockSearchIndex: SearchEntry[] = [
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'ch-01',
     partTitle: 'পর্ব ১: শহরের দরজা',
     label: 'অধ্যায় ১',
@@ -52,16 +146,18 @@ const mockSearchIndex: SearchEntry[] = [
     excerpt: 'জাদুর শহরে স্বাগতম।',
   },
   {
-    slug: 'ch-02',
-    partTitle: 'পর্ব ১: শহরের দরজা',
-    label: 'অধ্যায় ২',
-    title: 'প্রথম মন্ত্র',
-    headings: ['console.log'],
-    excerpt: 'তোমার প্রথম JavaScript কোড।',
+    courseId: 'git-github',
+    courseShortLabel: 'Git & GitHub',
+    slug: 'ch-01',
+    partTitle: 'পর্ব ১: Git-এর হাতেখড়ি',
+    label: 'অধ্যায় ১',
+    title: 'Git কী এবং কেন?',
+    headings: ['Version Control'],
+    excerpt: 'Git হলো একটি distributed version control system।',
   },
 ];
 
-const mockChapter1: ChapterData = {
+const mockJsChapter1: ChapterData = {
   id: 'ch-01',
   slug: 'ch-01',
   partId: 'part-1',
@@ -85,12 +181,36 @@ const mockChapter1: ChapterData = {
   ],
 };
 
+const mockGitChapter1: ChapterData = {
+  id: 'ch-01',
+  slug: 'ch-01',
+  partId: 'part-1',
+  partTitle: 'পর্ব ১: Git-এর হাতেখড়ি',
+  label: 'অধ্যায় ১',
+  title: 'Git কী এবং কেন?',
+  pageStart: 1,
+  pageEnd: 8,
+  codeCount: 1,
+  prevSlug: null,
+  nextSlug: 'ch-02',
+  blocks: [
+    { type: 'heading', id: 'git-ki', level: 2, text: 'Version Control কী?' },
+    { type: 'paragraph', text: 'Git হলো একটি distributed version control system।' },
+    {
+      type: 'code',
+      code: 'git init',
+      language: 'bash',
+      runtime: 'terminal',
+    },
+  ],
+};
+
 function createFetchMock() {
   return vi.fn(async (input: RequestInfo | URL) => {
     const url = typeof input === 'string' ? input : input.toString();
 
-    if (url.endsWith('/data/toc.json')) {
-      return new Response(JSON.stringify(mockToc), {
+    if (url.endsWith('/data/courses.json')) {
+      return new Response(JSON.stringify(mockCoursesManifest), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
@@ -103,8 +223,29 @@ function createFetchMock() {
       });
     }
 
-    if (url.endsWith('/data/chapters/ch-01.json')) {
-      return new Response(JSON.stringify(mockChapter1), {
+    if (url.endsWith('/data/courses/js/toc.json')) {
+      return new Response(JSON.stringify(mockJsToc), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (url.endsWith('/data/courses/js/chapters/ch-01.json')) {
+      return new Response(JSON.stringify(mockJsChapter1), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (url.endsWith('/data/courses/git-github/toc.json')) {
+      return new Response(JSON.stringify(mockGitToc), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (url.endsWith('/data/courses/git-github/chapters/ch-01.json')) {
+      return new Response(JSON.stringify(mockGitChapter1), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });
@@ -114,9 +255,10 @@ function createFetchMock() {
   });
 }
 
-describe('App integration', () => {
+describe('App multi-course integration', () => {
   beforeEach(() => {
     clearChapterCache();
+    clearCourseTocCache();
     window.localStorage.clear();
     vi.stubGlobal('fetch', createFetchMock());
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -127,43 +269,66 @@ describe('App integration', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders HomePage with book title and City Map parts', async () => {
+  it('renders HomePage with all 4 course cards', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppContent />
       </MemoryRouter>
     );
 
-    expect(await screen.findByRole('heading', { level: 1, name: /জাদুর শহর JS/ })).toBeInTheDocument();
-    expect(screen.getByText(/JS কঠিন না, শুধু শহরটা চেনা হয়নি।/)).toBeInTheDocument();
-    expect(screen.getByText(/Ifte Samul Ohy/)).toBeInTheDocument();
-    expect(screen.getByText(/শহরের মানচিত্র/)).toBeInTheDocument();
-    expect(screen.getByText(/JS কী, কোথায় চলে, প্রথম program/)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /বাংলায় প্রোগ্রামিং টিউটোরিয়াল/ })
+    ).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 3, name: /জাদুর শহর JS/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /ডাকঘরে Algorithm/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Git ও GitHub: আদি থেকে অন্ত/ })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Git ও GitHub চিট শিট/ })
+    ).toBeInTheDocument();
   });
 
-  it('navigates to /chapter/ch-01 when clicking a chapter and renders its title and code block', async () => {
+  it('navigates to /course/git-github CoursePage when clicking a course in SubjectBar', async () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppContent />
       </MemoryRouter>
     );
 
-    const startLink = await screen.findByRole('link', { name: /শেখা শুরু করো/ });
-    fireEvent.click(startLink);
+    const gitTab = await screen.findByRole('link', { name: /GIT & GITHUB/i });
+    fireEvent.click(gitTab);
 
-    expect(await screen.findByRole('heading', { level: 1, name: /জাদুর শহরে স্বাগতম/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Git ও GitHub: আদি থেকে অন্ত/ })
+    ).toBeInTheDocument();
+    expect(await screen.findByText(/Version control ও প্রথম repository/)).toBeInTheDocument();
+    expect(gitTab).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('renders /course/js/ch-01, updates progress pill on Mark Complete, and opens/closes Try-it modal', async () => {
+    render(
+      <MemoryRouter initialEntries={['/course/js/ch-01']}>
+        <AppContent />
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /জাদুর শহরে স্বাগতম/ })
+    ).toBeInTheDocument();
     expect(screen.getByText(/জাভাস্ক্রিপ্ট হলো ওয়েবের প্রাণ।/)).toBeInTheDocument();
-    expect(screen.getByText(/স্বাগতম জাদুর শহরে!/)).toBeInTheDocument();
-  });
 
-  it('opens TryItRunner modal when clicking "নিজে চালিয়ে দেখো" and dismisses it on close', async () => {
-    render(
-      <MemoryRouter initialEntries={['/chapter/ch-01']}>
-        <AppContent />
-      </MemoryRouter>
-    );
+    // Total chapters across 4 courses = 2 + 2 + 2 + 1 = 7
+    expect(await screen.findByText('0/7 সম্পন্ন')).toBeInTheDocument();
 
-    const tryItBtn = await screen.findByRole('button', { name: /নিজে চালিয়ে দেখো/ });
+    const completeBtn = screen.getByRole('button', { name: /সম্পন্ন হিসেবে চিহ্নিত করো/ });
+    fireEvent.click(completeBtn);
+
+    expect(screen.getByText('1/7 সম্পন্ন')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /সম্পন্ন ✓/ })).toBeInTheDocument();
+
+    const tryItBtn = screen.getByRole('button', { name: /নিজে চালিয়ে দেখো/ });
     fireEvent.click(tryItBtn);
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
@@ -171,30 +336,46 @@ describe('App integration', () => {
       'console.log("স্বাগতম জাদুর শহরে!");'
     );
 
-    const closeBtn = screen.getByRole('button', { name: 'Close' });
-    fireEvent.click(closeBtn);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
 
-  it('updates the navbar progress pill when toggling Mark Complete on a chapter', async () => {
+  it('redirects legacy /chapter/ch-01 cleanly to /course/js/ch-01', async () => {
     render(
       <MemoryRouter initialEntries={['/chapter/ch-01']}>
         <AppContent />
       </MemoryRouter>
     );
 
-    expect(await screen.findByText('0/2 সম্পন্ন')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /জাদুর শহরে স্বাগতম/ })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/জাভাস্ক্রিপ্ট হলো ওয়েবের প্রাণ।/)).toBeInTheDocument();
+  });
 
-    const completeBtn = await screen.findByRole('button', { name: /সম্পন্ন হিসেবে চিহ্নিত করো/ });
-    fireEvent.click(completeBtn);
+  it('renders PlaygroundPage at /try and 404 on unknown route', async () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/try']}>
+        <AppContent />
+      </MemoryRouter>
+    );
 
-    expect(screen.getByText('1/2 সম্পন্ন')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /সম্পন্ন ✓/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Try it Yourself Playground/ })
+    ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /সম্পন্ন ✓/ }));
-    expect(screen.getByText('0/2 সম্পন্ন')).toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/does-not-exist']}>
+        <AppContent />
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /৪০৪ — পেজটি পাওয়া যায়নি/ })
+    ).toBeInTheDocument();
   });
 });

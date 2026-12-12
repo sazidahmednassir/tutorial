@@ -1,0 +1,561 @@
+{
+  "id": "ch-22",
+  "slug": "ch-22",
+  "partId": "part-6",
+  "label": "অধ্যায় ২২",
+  "title": "Fork ও Pull Request",
+  "pageStart": 193,
+  "pageEnd": 204,
+  "codeCount": 23,
+  "partTitle": "Team-এ কাজ",
+  "prevSlug": "ch-21",
+  "nextSlug": "ch-23",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "যায়। কিন্তু একদিন করিম একটা ভুল দাম দিয়ে push করে দিলো, পাঞ্জাবি ৳১২০০-এর জায়গায় ৳১২০। কেউ দেখার আগেই সাইটে চলে গেলো, আর সন্ধ্যার মধ্যে চল্লিশটা অর্ডার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যাটা করিমের ভুল না। ভুল সবাই করে। সমস্যা হলো কেউ দেখার আগেই কাজটা সরাসরি লাইভে চলে যাচ্ছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান হলো একটা নিয়ম: কেউ সরাসরি main -এ push করবে না। প্রত্যেকে নিজের branch-এ কাজ করবে, তারপর GitHub-এ বলবে, \"আমার কাজটা দেখো, ঠিক থাকলে main -এ মেলাও।\" এই অনুরোধটার নাম Pull Request, সংক্ষেপে PR।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২২-১-pull-request-আসলে-কী",
+      "level": 3,
+      "text": "২২.১ Pull Request আসলে কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR হলো GitHub-এর একটা পাতা, যেখানে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একটা branch-এর পরিবর্তনগুলো দেখানো থাকে, লাইন ধরে ধরে",
+        "অন্যরা সেগুলো পড়ে, প্রশ্ন করে, নির্দিষ্ট লাইনে comment করে (অধ্যায় ২৩)",
+        "দরকার হলে লেখক আরো commit যোগ করে ঠিক করে",
+        "সবাই রাজি হলে একটা বোতাম চেপে merge"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "করিমের branch PR পাতা                      main\n  ────────────── ─────────────────────\n─────────\n  fix-panjabi-price ─────→ \"দাম ঠিক করলাম\" ─merge─→\n                           ├ পরিবর্তন দেখা\n                           ├ রহিমা: \"১২০০ ঠিক?\"\n                           ├ করিম: হ্যাঁ, নতুন commit\n                           └ রহিমা: ✔ Approve",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামটা একটু অদ্ভুত: আপনি তো কাজ \"push\" করছেন, \"pull\" কেন? কারণ অনুরোধটা মূল repo-র মালিকের কাছে: \"আমার branch থেকে আপনার repo-তে কাজটা টেনে নিন।\" GitLab-এ একই জিনিসকে বলে Merge Request, যেটা হয়তো বেশি সোজা নাম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২২-২-দুই-রকম-pr",
+      "level": 3,
+      "text": "২২.২ দুই রকম PR"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই repo থেকে Fork থেকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "কে দলের সদস্য, repo-তে push করার অনুমতি বাইরের যে কেউ, অনুমতি নেই আছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch মূল repo-তেই নিজের কপিতে (fork) কোথায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "উদাহরণ করিম, রহিম ভাইয়ের দোকানের সাইটে আপনি, একটা open source প্রজেক্টে"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রক্রিয়া প্রায় একই। আগে প্রথমটা, তারপর ২২.৭-এ fork।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২২-৩-প্রথম-pr-ধাপে-ধাপে",
+      "level": 3,
+      "text": "২২.৩ প্রথম PR, ধাপে ধাপে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ১: branch-এ কাজ"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\ngit pull\ngit switch -c fix-panjabi-price\n# দাম ঠিক করা\ngit commit -am \"পাঞ্জাবির দাম ১২০০ টাকা করা\"\ngit push -u origin fix-panjabi-price",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুতে git pull জরুরি, যাতে সর্বশেষ main থেকে branch শুরু হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ২: GitHub-এ PR খোলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Push-এর পরে GitHub-এ repo-র পাতা খুললে উপরে একটা হলুদ বার্তা দেখাবে, নতুন branch-এর নাম সহ, পাশে Compare & pull request বোতাম। সেটা চাপুন। (বার্তাটা না দেখালে: Pull requests tab → New pull request।) উপরে দুটো ঘর থাকবে:"
+    },
+    {
+      "type": "code",
+      "code": "base: main ← compare: fix-panjabi-price",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Base হলো যেখানে মেলাবেন, compare হলো যেটা আনছেন। অধ্যায় ১৪-এর নিয়মের মতোই: গন্তব্য বনাম উৎস। সাধারণত GitHub নিজেই ঠিক করে দেয়, তবু একবার দেখে নিন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৩: শিরোনাম আর বিবরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘর কী লিখবেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিরোনাম কী করে, এক লাইনে, commit message-এর নিয়মে (অধ্যায় ৬)"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিবরণ কেন, কী বদলালো, কীভাবে পরীক্ষা করবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ভালো বিবরণের উদাহরণ:"
+    },
+    {
+      "type": "code",
+      "code": "-# কী বদলালো\nপাঞ্জাবির দাম ৳১২০ থেকে ৳১২০০ করা হলো। গতকালের commit-এ একটা শূন্য বাদ পড়েছিল।\n\n-# কেন\nCloses #7\n\n-# পরীক্ষা\n- পণ্যের পাতায় পাঞ্জাবির দাম ৳১২০০ দেখাচ্ছে\n- কার্টে যোগ করে মোট দাম মিলিয়ে দেখেছি",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Closes #7 লাইনটা খেয়াল করুন, ২২.৫-এ ব্যাখ্যা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৪: তৈরি"
+    },
+    {
+      "type": "paragraph",
+      "text": "Create pull request চাপুন। কাজ এখনো অর্ধেক, কিন্তু আগেভাগে দেখাতে চান? বোতামের পাশের তীর থেকে Create draft pull request। Draft PR merge করা যায় না, আর review-এর অনুরোধও যায় না। কাজ শেষ হলে PR পাতায় Ready for review চাপলেই সাধারণ PR হয়ে যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২২-৪-pr-পাতা-চেনা",
+      "level": 3,
+      "text": "২২.৪ PR পাতা চেনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR পাতায় চারটা tab:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tab কী আছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conversation বিবরণ, সব আলোচনা, review, আর একদম নিচে merge বোতাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commits এই PR-এর সব commit"
+    },
+    {
+      "type": "paragraph",
+      "text": "Checks স্বয়ংক্রিয় পরীক্ষার ফল (অধ্যায় ২৬, GitHub Actions)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Files লাইন ধরে ধরে diff, অধ্যায় ৭-এর মতো, কিন্তু রঙিন আর পাশে comment দেওয়ার changed সুবিধা সহ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Review দেওয়া আর নেওয়া পরের অধ্যায়ে। এখন ধরে নিন রহিমা দেখে বললেন, \"test-ও যোগ করো।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "PR আপডেট করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো নতুন PR খুলতে হবে না। একই branch-এ নতুন commit করে push করুন:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -am \"পাঞ্জাবির দামের test যোগ\"\ngit push\n\n   d7cc1d8-.f60b08f fix-panjabi-price -> fix-panjabi-price",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR পাতা নিজে নিজে আপডেট হয়ে যাবে, নতুন commit সহ। PR আসলে branch-টাকেই দেখায়, তাই branch-এ যা push করবেন, PR-এ চলে আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২২-৫-pr-আর-issue-জুড়ে-দেওয়া",
+      "level": 3,
+      "text": "২২.৫ PR আর Issue জুড়ে দেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "Closes #7 মানে \"এই PR merge হলে Issue নম্বর ৭ নিজে নিজে বন্ধ করে দাও\"। (Issue কী, পরের অধ্যায়ে। আপাতত: কাজের তালিকার একটা আইটেম, যেমন \"পাঞ্জাবির দাম ভুল দেখাচ্ছে\"।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে শব্দগুলো GitHub চেনে:"
+    },
+    {
+      "type": "code",
+      "code": "close, closes, closed\nfix, fixes, fixed\nresolve, resolves, resolved",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা শর্ত: PR-টা repo-র default branch-এ (সাধারণত main ) merge হতে হবে। অন্য branch-এ merge হলে issue বন্ধ হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য repo-র issue হলে: Fixes rahima-akter/dokan#7 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২২-৬-merge-তিনটা-বোতাম",
+      "level": 3,
+      "text": "২২.৬ Merge: তিনটা বোতাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব ঠিক থাকলে Conversation tab-এর নিচে সবুজ merge বোতাম। পাশের তীর চাপলে তিনটা অপশন:"
+    },
+    {
+      "type": "paragraph",
+      "text": "বোতাম কী হয় History"
+    },
+    {
+      "type": "code",
+      "code": "Merge pull     অধ্যায় ১৪-এর  --no-ff merge, একটা      সব commit দেখা যায়,",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "request merge commit branch-এর আকার সহ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Squash and PR-এর সব commit মিলিয়ে একটা commit একটা PR = একটা commit,"
+    },
+    {
+      "type": "code",
+      "code": "merge        বানিয়ে  main -এ বসায়                খুব পরিষ্কার",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase and অধ্যায় ১৬-এর rebase, প্রতিটা commit সোজা রেখা, কিন্তু সব commit merge আলাদা করে, merge commit ছাড়া আলাদা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা নেবেন? অনেক দলের পছন্দ Squash and merge: PR-এর ভেতরে wip , typo , review ঠিক করলাম যা-ই থাক, main -এ যায় শুধু একটা পরিষ্কার commit, শিরোনামে PR নম্বর সহ:"
+    },
+    {
+      "type": "code",
+      "code": "6819f46 পাঞ্জাবির দাম ১২০০ টাকা করা (#42)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরে কোনো সমস্যা হলে পুরো PR-টা এক commit, তাই revert করাও সহজ। দলে একটা পদ্ধতি ঠিক করে নিন, আর repo-র Settings-এ বাকিগুলো বন্ধ করে দিতে পারেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge-এর পরে"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub একটা Delete branch বোতাম দেখাবে। চাপুন, GitHub-এর branch-এর আর দরকার নেই। তারপর নিজের কম্পিউটারে:"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\ngit pull\ngit branch -d fix-panjabi-price\ngit fetch --prune",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Squash বা rebase করে merge হলে একটা জিনিস অদ্ভুত লাগতে পারে। GitHub নতুন hash-এ নতুন commit বানিয়েছে (অধ্যায় ১৬.১-এর মতো), তাই Git মনে করে আপনার branch-এর commit-গুলো main -এ নেই। git branch -d দিলে কখনো এরকম সতর্কবার্তা আসে:"
+    },
+    {
+      "type": "code",
+      "code": "warning: deleting branch 'fix-zero-digit' that has been merged to\n        'refs/remotes/origin/fix-zero-digit', but not yet merged\nto HEAD",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর কখনো সরাসরি \"not fully merged\" বলে থামিয়ে দেয়। PR যদি GitHub-এ সত্যিই merged দেখায়, তাহলে নিশ্চিন্তে git branch -D দিয়ে মুছুন। কাজটা main -এ আছে, শুধু অন্য hash-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২২-৭-fork-যে-repo-তে-আপনার-অনুমতি-নেই",
+      "level": 3,
+      "text": "২২.৭ Fork: যে repo-তে আপনার অনুমতি নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার উল্টো পরিস্থিতি। bangla-date নামে একটা open source library আছে, যেটা তারিখকে বাংলা সংখ্যায় দেখায়। আপনি দেখলেন ০ সংখ্যাটা ঠিকমতো আসছে না। ঠিক করতে চান, কিন্তু ঐ repo-তে push করার অনুমতি আপনার নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fork মানে GitHub-এ ঐ repo-র একটা পূর্ণ কপি, আপনার account-এ। সেখানে আপনার পূর্ণ অনুমতি। কাজ করে PR পাঠাবেন মূল repo-তে।"
+    },
+    {
+      "type": "code",
+      "code": "মূল repo (upstream) আপনার fork (origin) আপনার",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম্পিউটার"
+    },
+    {
+      "type": "code",
+      "code": "  owner/bangla-date ─fork─→ rahima-akter/bangla-date\n─clone─→ bangla-date/\n         ↑\n↑ │\n         └───────── Pull Request ───────────┴─────────── push\n─────────────┘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ১: fork আর clone"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল repo-র পাতায় উপরে ডানদিকে Fork বোতাম → Create fork। কয়েক সেকেন্ডে rahima-akter/bangla-date তৈরি। এবার নিজের fork clone করুন, মূলটা না:"
+    },
+    {
+      "type": "code",
+      "code": "git clone git@github.com:rahima-akter/bangla-date.git\ncd bangla-date",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ২: মূল repo-কে upstream নামে যোগ"
+    },
+    {
+      "type": "paragraph",
+      "text": "origin এখন আপনার fork। মূল repo-র নতুন কাজ আনার জন্য সেটাকেও একটা নাম দিন, প্রচলিত নাম upstream :"
+    },
+    {
+      "type": "code",
+      "code": "git remote add upstream git@github.com:owner/bangla-date.git\ngit remote -v\n\norigin git@github.com:rahima-akter/bangla-date.git (fetch)\norigin git@github.com:rahima-akter/bangla-date.git (push)\nupstream git@github.com:owner/bangla-date.git (fetch)\nupstream git@github.com:owner/bangla-date.git (push)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়মটা মনে রাখুন: origin থেকে push, upstream থেকে fetch। upstream -এ push করার অনুমতি এমনিতেও নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৩: branch, কাজ, push"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c fix-zero-digit\n# ঠিক করা\ngit commit -am \"০ সংখ্যা ঠিকমতো রূপান্তর করা\"\ngit push -u origin fix-zero-digit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো অভ্যাস: fork-এর main -এ কখনো কাজ করবেন না। সবসময় branch। কেন, ২২.৮- এ পরিষ্কার হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৪: PR"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার fork-এর পাতায় Compare & pull request। এবার উপরের ঘরগুলো একটু আলাদা:"
+    },
+    {
+      "type": "code",
+      "code": "base repository: owner/bangla-date base: main\n   ← head repository: rahima-akter/bangla-date compare: fix-\nzero-digit",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল repo-র main -এ, আপনার fork-এর branch থেকে। বাকি সব ২২.৩-এর মতো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২২-৮-fork-হালনাগাদ-রাখা",
+      "level": 3,
+      "text": "২২.৮ Fork হালনাগাদ রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনি কাজ করতে করতে মূল repo-তে অন্যদের কাজ merge হয়ে গেছে। আপনার fork আর মূল repo এখন আলাদা। হালনাগাদ করার দুই উপায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এর ওয়েবসাইটে"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার fork-এর পাতায় ফাইলের তালিকার উপরে Sync fork → Update branch। এতে GitHub-এর fork আপডেট হয়, তারপর নিজের কম্পিউটারে git pull ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command দিয়ে"
+    },
+    {
+      "type": "code",
+      "code": "git fetch upstream\nFrom github.com:owner/bangla-date\n * [new branch] main -> upstream/main\n\ngit switch main\ngit merge upstream/main\ngit push\n\nUpdating 4e2f2cc-.b74dcc6\nFast-forward\n README.md | 1 +\n 1 file changed, 1 insertion(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fast-forward হলো, কারণ আপনি fork-এর main -এ কোনো কাজ করেননি। এজন্যই ২২.৭-এর পরামর্শ: main পরিষ্কার রাখলে sync সবসময় সহজ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোলা PR-এর branch-কেও হালনাগাদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল repo-র মালিক বললেন, \"আপনার branch পুরনো হয়ে গেছে, main -এর সাথে মিলিয়ে নিন।\" নিজের branch, শুধু আপনিই ব্যবহার করছেন, তাই rebase নিরাপদ (অধ্যায় ১৬.৪):"
+    },
+    {
+      "type": "code",
+      "code": "git switch fix-zero-digit\ngit rebase main\ngit push\n\n ! [rejected] fix-zero-digit -> fix-zero-digit (non-fast-\nforward)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase hash বদলেছে, তাই সাধারণ push আটকাবে। এখানে force push ঠিক, তবে সবসময় নিরাপদ রূপটা:"
+    },
+    {
+      "type": "code",
+      "code": "git push --force-with-lease\n\n + c872aaf--.d7cc1d8 fix-zero-digit -> fix-zero-digit (forced\nupdate)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "+ আর forced update বলছে GitHub-এর branch পুরনো hash থেকে নতুন hash-এ বদলে গেছে। PR পাতা আপডেট হয়ে যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২২-৯-অন্যের-pr-নিজের-কম্পিউটারে-চালিয়ে-দেখা",
+      "level": 3,
+      "text": "২২.৯ অন্যের PR নিজের কম্পিউটারে চালিয়ে দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reviewer হিসেবে শুধু diff পড়া যথেষ্ট না, অনেক সময় চালিয়ে দেখতে হয়। GitHub প্রতিটা PR-কে একটা বিশেষ নামে রাখে, pull/<নম্বর>/head :"
+    },
+    {
+      "type": "code",
+      "code": "git fetch origin pull/42/head:pr-42\ngit switch pr-42\n\n * [new ref] refs/pull/42/head -> pr-42\nSwitched to branch 'pr-42'",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন PR নম্বর ৪২-এর কোড আপনার কম্পিউটারে, pr-42 branch-এ। চালান, পরীক্ষা করুন, দেখা শেষে git switch main আর git branch -D pr-42 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-২২-১০-github-cli-দিয়ে",
+      "level": 3,
+      "text": "২২.১০ GitHub CLI দিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ওয়েবসাইটে না গিয়েই terminal থেকে PR-এর প্রায় সব কাজ করা যায় GitHub-এর নিজের gh tool দিয়ে (অধ্যায় ১৮.৭-এ install-এর কথা ছিল):"
+    },
+    {
+      "type": "code",
+      "code": "gh pr create # প্রশ্ন করে করে PR বানায়\ngh pr create --draft # draft PR\ngh pr list # খোলা PR-গুলো\ngh pr checkout 42 # ২২.৯-এর কাজ এক লাইনে\ngh pr merge 42 --squash # merge\ngh repo fork owner/bangla-date --clone # fork, clone আর upstream",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক সাথে"
+    },
+    {
+      "type": "code",
+      "code": "gh repo sync # fork হালনাগাদ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ওয়েবসাইটে প্রক্রিয়াটা একবার বুঝে নেওয়ার পরে প্রতিদিনের কাজে এটা অনেক সময় বাঁচায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "main -এ কাজ করে সেখান থেকে PR PR খোলা থাকা অবস্থায় main -এ যা করবেন সব PR-এ চলে যাবে, আর fork sync করা কঠিন হবে। সবসময় নতুন branch।",
+        "ভুল base PR অন্য কোনো branch-এ চলে যাচ্ছে, বা fork-এর নিজের main -এ। PR খোলার আগে উপরের base/compare ঘর দেখে নিন। খোলার পরেও শিরোনামের পাশে Edit চেপে base বদলানো যায়।",
+        "Review পেয়ে নতুন PR খোলা দরকার নেই। একই branch-এ commit করে push করুন (২২.৪)।",
+        "একটা PR-এ পাঁচটা আলাদা কাজ Review করা কঠিন, merge করতে দেরি, একটা অংশে সমস্যা হলে পুরোটা আটকে থাকে। একটা PR = একটা কাজ (অধ্যায় ৬.৪-এর নিয়মই)।",
+        "Fork-এর origin আর upstream গুলিয়ে ফেলা git push upstream দিয়ে permission denied । মনে রাখুন: push origin -এ, fetch upstream থেকে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অনুশীলনের জন্য একজন বন্ধুর সাহায্য লাগবে, অথবা দুটো GitHub account।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "dokan repo-তে বন্ধুকে collaborator হিসেবে যোগ করুন। বন্ধু একটা branch বানিয়ে ছোট একটা পরিবর্তন করে PR খুলুক। আপনি Files changed দেখে Squash and merge করুন",
+        "Merge-এর পরে নিজের কম্পিউটারে git pull , তারপর git log --oneline -3 । Squash-এর commit কেমন দেখাচ্ছে?",
+        "নিজে একটা draft PR খুলুন, অর্ধেক কাজ নিয়ে। তারপর আরো দুটো commit push করে Ready for review করুন",
+        "বন্ধুর কোনো public repo fork করুন, upstream যোগ করুন, একটা branch-এ README-তে ছোট একটা উন্নতি করে PR পাঠান",
+        "একটু কঠিন: অনুশীলন ৪-এর PR খোলা অবস্থায় বন্ধুকে বলুন মূল repo-র main -এ একটা commit করতে। এবার আপনার fork sync করুন, PR-এর branch main -এর উপর rebase করুন, আর --force-with-lease দিয়ে push করুন। PR পাতায় কী বদলালো?"
+      ]
+    }
+  ]
+}

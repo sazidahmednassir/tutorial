@@ -1,0 +1,716 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-4",
+  "label": "অধ্যায় ১২",
+  "title": "মন্ত্র বানানো",
+  "pageStart": 114,
+  "pageEnd": 125,
+  "codeCount": 30,
+  "partTitle": "মন্ত্রের বই",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৯ এ delivery charge এর নিয়ম লিখেছিলে:"
+    },
+    {
+      "type": "code",
+      "code": "let delivery;\nif (mot > 1000) {\n  delivery = 0;\n} else if (shohor === \"ঢাকা\") {\n  delivery = 60;\n} else {\n  delivery = 120;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন তোমার দোকানের তিনটা page এ delivery দেখাতে হবে: পণ্যের page এ (\"আপনার এলাকায় delivery ৬০ টাকা\"), cart page এ, আর checkout এ। তুমি এই সাত লাইন তিন জায়গায় copy করলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক মাস পরে নিয়ম বদলাল: চট্টগ্রামে ৯০ টাকা। তুমি দুই জায়গায় বদলালে, তৃতীয়টা ভুলে গেলে। এখন cart বলে ১২০, checkout বলে ৯০। কাস্টমার বিভ্রান্ত, তুমি লজ্জিত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১ এর অনুশীলনেও একই সমস্যা ছিল: তিনটা JSON পড়তে তিনবার পুরো try...catch লিখতে হয়েছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যা দরকার তা হলো একটা মন্ত্র। একবার লিখে একটা নাম দেবে, তারপর যেখানে দরকার শুধু নাম ধরে ডাকবে। নিয়ম বদলালে শুধু মন্ত্রটা বদলাবে, সব জায়গা নিজে নিজে ঠিক হয়ে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ এই মন্ত্রের নাম function। আর এই পর্বটা বইয়ের সবচেয়ে গুরুত্বপূর্ণ অংশ, কারণ বাকি সব কিছু, React থেকে শুরু করে async পর্যন্ত, function এর উপর দাঁড়িয়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১২-১-প্রথম-মন্ত্র",
+      "level": 2,
+      "text": "১২.১ প্রথম মন্ত্র"
+    },
+    {
+      "type": "code",
+      "code": "function swagotom() {\n  console.log(\"জাদুর দোকানে স্বাগতম! 🛍\" );\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেঙে দেখো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "function \"একটা মন্ত্র বানাচ্ছি\""
+    },
+    {
+      "type": "paragraph",
+      "text": "swagotom মন্ত্রের নাম অংশ মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "() মন্ত্রের জন্য কী কী উপকরণ লাগবে (এখানে কিছুই না)"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ ... } মন্ত্র পড়লে কী ঘটবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই কোড চালালে কিছুই দেখাবে না। কারণ তুমি মন্ত্রটা শুধু লিখেছ, এখনো পড়োনি। রান্নার রেসিপি লিখে রাখা আর রান্না করা আলাদা জিনিস।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মন্ত্র পড়তে (function call করতে) নামের পরে বন্ধনী দাও:"
+    },
+    {
+      "type": "code",
+      "code": "swagotom(); // → জাদুর দোকানে স্বাগতম! 🛍\nswagotom(); // → জাদুর দোকানে স্বাগতম! 🛍",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যতবার ডাকবে, ততবার চলবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "বন্ধনী ছাড়া শুধু নাম লিখলে function চলে না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "swagotom; // কিছুই হলো না console.log(typeof swagotom); // → function",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। এই পার্থক্য অধ্যায় ১৫ তে খুব গুরুত্বপূর্ণ হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১২-২-উপকরণ-দেওয়া-parameter",
+      "level": 2,
+      "text": "১২.২ উপকরণ দেওয়া: parameter"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবাইকে একই স্বাগতম বার্তা দেওয়া একঘেয়ে। নাম ধরে ডাকতে পারলে ভালো:"
+    },
+    {
+      "type": "code",
+      "code": "function swagotom(naam) {\n  console.log(`স্বাগতম, ${naam}! 🛍`);\n}\n\nswagotom(\"রহিম\"); // → স্বাগতম, রহিম! 🛍\nswagotom(\"সালমা\"); // → স্বাগতম, সালমা! 🛍",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বন্ধনীর ভেতরের naam হলো parameter, মন্ত্রের একটা ফাঁকা ঘর। ডাকার সময় যা দাও ( \"রহিম\" ), তাকে বলে argument। Function চলার সময় naam একটা সাধারণ বাক্সের মতো কাজ করে, যার ভেতরে argument টা রাখা আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কমা দিয়ে একাধিক parameter:"
+    },
+    {
+      "type": "code",
+      "code": "function orderBarta(naam, poriman, pondo) {\n  console.log(`${naam} ${poriman} টা ${pondo} অর্ডার করেছেন`);\n}\norderBarta(\"রহিম\", 2, \"টি-শার্ট\");\n// → রহিম 2 টা টি-শার্ট অর্ডার করেছেন",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Argument গুলো ক্রম অনুযায়ী বসে। প্রথম argument প্রথম parameter এ, দ্বিতীয়টা দ্বিতীয়তে। ক্রম উল্টালে:"
+    },
+    {
+      "type": "code",
+      "code": "orderBarta(2, \"টি-শার্ট\", \"রহিম\");\n// → 2 টি-শার্ট টা রহিম অর্ডার করেছেন 😅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-কম-বা-বেশি-দিলে",
+      "level": 3,
+      "text": "কম বা বেশি দিলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript argument এর সংখ্যা নিয়ে অভিযোগ করে না:"
+    },
+    {
+      "type": "code",
+      "code": "function dekhao(a, b) {\n  console.log(a, b);\n}\n\ndekhao(1); // → 1 undefined (b পায়নি কিছু)\ndekhao(1, 2, 3); // → 1 2 (3 উপেক্ষিত)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম দিলে বাকি parameter undefined । অধ্যায় ৮ এর NaN এর উৎস প্রায়ই এটাই: কেউ একটা argument দিতে ভুলে গেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১২-৩-ফলাফল-ফেরত-দেওয়া-return",
+      "level": 2,
+      "text": "১২.৩ ফলাফল ফেরত দেওয়া: return"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমাদের function শুধু কিছু দেখায়। কিন্তু delivery এর function এর কাজ দেখানো না, একটা সংখ্যা বের করে দেওয়া , যা দিয়ে পরে হিসাব হবে।"
+    },
+    {
+      "type": "code",
+      "code": "function getDelivery(shohor, mot) {\n  if (mot > 1000) {\n    return 0;\n  }\n  if (shohor === \"ঢাকা\") {\n    return 60;\n  }\n  return 120;\n}\n\nconst delivery = getDelivery(\"খুলনা\", 500);\nconsole.log(delivery); // → 120\n\nconst total = 500 + getDelivery(\"ঢাকা\", 500);\nconsole.log(total); // → 560",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "return দুটো কাজ করে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা মান function এর বাইরে পাঠায়। Function ডাকার জায়গাটা সেই মানে বদলে যায়। getDelivery(\"ঢাকা\",",
+        "লেখাটা যেন হয়ে গেল 60 ।",
+        "Function সাথে সাথে শেষ করে দেয়। return এর পরের কোনো লাইন আর চলে না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টার কারণেই উপরের কোডে else লাগেনি। mot > 1000 হলে return 0 এ function শেষ, নিচের কোনো প্রশ্নই আর করা হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন শুরুর সমস্যার সমাধান: তিনটা page এ শুধু getDelivery(shohor, mot) ডাকো। চট্টগ্রামের নিয়ম যোগ করতে একটাই জায়গায় একটা if যোগ করবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-return-না-থাকলে",
+      "level": 3,
+      "text": "return না থাকলে"
+    },
+    {
+      "type": "code",
+      "code": "function kichhuNa() {\n  const x = 5;\n}\n\nconsole.log(kichhuNa()); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "return না থাকলে, বা খালি return; থাকলে, function undefined ফেরত দেয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ সবচেয়ে বড় ফাঁদ: console.log বনাম return"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন programmer দের সবচেয়ে সাধারণ ভুল এটা:"
+    },
+    {
+      "type": "code",
+      "code": "function jog(a, b) {\n  console.log(a + b);\n}\n\nconst fol = jog(2, 3); // → 5 (দেখাল)\nconsole.log(fol * 10); // → NaN 😵",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "jog যোগফল দেখিয়েছে , কিন্তু ফেরত দেয়নি । তাই fol এ আছে undefined , আর undefined * 10 হলো NaN ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "console.log হলো জানালা দিয়ে মানুষকে ফলাফল দেখানো। return হলো ফলাফলটা হাতে তুলে দেওয়া, যাতে পরের কাজে লাগানো যায়। দেখানো আর দেওয়া এক জিনিস না।"
+    },
+    {
+      "type": "code",
+      "code": "function jog(a, b) {\n  return a + b;\n}\n\nconst fol = jog(2, 3);\nconsole.log(fol * 10); // → 50 ✅",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ নিয়ম: হিসাবের function return করবে, দেখানোর কাজ করবে যে ডেকেছে সে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১২-৪-ডিফল্ট-উপকরণ",
+      "level": 2,
+      "text": "১২.৪ ডিফল্ট উপকরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ কাস্টমার ঢাকার। প্রতিবার \"ঢাকা\" লেখার বদলে একটা ডিফল্ট দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "function getDelivery(mot, shohor = \"ঢাকা\") {\n  if (mot > 1000) return 0;\n  if (shohor === \"ঢাকা\") return 60;\n  return 120;\n}\n\nconsole.log(getDelivery(500)); // → 60 (shohor  দেওয়া হয়নি, ঢাকা ধরে নিল)\nconsole.log(getDelivery(500, \"খুলনা\")); // → 120",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো, parameter এর ক্রম বদলেছি। ডিফল্ট থাকা parameter গুলো শেষে রাখো, যাতে ডাকার সময় বাদ দেওয়া যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(আর দেখো, if এর পরে এক লাইনের কাজ হলে { } ছাড়াও লেখা যায়। শুধু return এর মতো ছোট কাজে এটা করো, নইলে সবসময় { } দাও।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডিফল্ট কাজ করে শুধুundefinedহলে, অধ্যায় ৯ এর ?? এর মতো অনেকটা:"
+    },
+    {
+      "type": "code",
+      "code": "function shohorDekhao(shohor = \"ঢাকা\") {\n  return shohor;\n}\n\nconsole.log(shohorDekhao()); // → ঢাকা\nconsole.log(shohorDekhao(undefined)); // → ঢাকা\nconsole.log(shohorDekhao(null)); // → null\nconsole.log(shohorDekhao(\"\")); // → \"\" (খালি লেখা)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১২-৫-মন্ত্র-বাক্সে-রাখা-function-expression",
+      "level": 2,
+      "text": "১২.৫ মন্ত্র বাক্সে রাখা: function expression"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত যেভাবে লিখেছি, তাকে বলে function declaration। আরেকভাবে লেখা যায়: function বানিয়ে সরাসরি একটা বাক্সে রাখা।"
+    },
+    {
+      "type": "code",
+      "code": "const swagotom = function (naam) {\n  return `স্বাগতম, ${naam}!`;\n};\n\nconsole.log(swagotom(\"রহিম\")); // → স্বাগতম, রহিম!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা function expression। এখানে function এর নিজের কোনো নাম নেই, নামটা বাক্সের। আর শেষে ; আছে, কারণ এটা একটা সাধারণ const statement।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর থেকে একটা বড় সত্য বোঝা যায়: JavaScript এ function হলো একটা মান। সংখ্যা বা লেখার মতোই একে বাক্সে রাখা যায়, অন্য বাক্সে কপি করা যায়, অন্য function এ পাঠানো যায়। অধ্যায় ১৫ পুরোটাই এই ক্ষমতা নিয়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Declaration আর expression এর মধ্যে একটা পার্থক্য আছে (declaration কে বানানোর আগেই ডাকা যায়), যা পরের অধ্যায়ে hoisting এর সাথে দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১২-৬-ছোট-মন্ত্র-arrow-function",
+      "level": 2,
+      "text": "১২.৬ ছোট মন্ত্র: arrow function"
+    },
+    {
+      "type": "paragraph",
+      "text": "ES6 এ function লেখার আরেকটা ছোট উপায় এসেছে, দেখতে তীরের মতো ( => ):"
+    },
+    {
+      "type": "code",
+      "code": "const jog = (a, b) => {\n  return a + b;\n};",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "function শব্দটা নেই, তার বদলে parameter এর পরে => । আরো ছোট করা যায়। Function এর ভেতরে যদি শুধু একটা return থাকে, তাহলে { } আর return দুটোই বাদ:"
+    },
+    {
+      "type": "code",
+      "code": "const jog = (a, b) => a + b;\n\nconsole.log(jog(2, 3)); // → 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parameter একটা হলে বন্ধনীও বাদ দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "const borgo = x => x * x;\nconsole.log(borgo(4)); // → 16",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parameter নেই? খালি বন্ধনী দিতেই হবে:"
+    },
+    {
+      "type": "code",
+      "code": "const shubhoSokal = () => \"শুভ সকাল ☀\" ;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিন ধরন পাশাপাশি:"
+    },
+    {
+      "type": "code",
+      "code": "// declaration\nfunction borgo1(x) {\n  return x * x;\n}\n\n// expression\nconst borgo2 = function (x) {\n  return x * x;\n};\n// arrow\nconst borgo3 = x => x * x;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই একই কাজ করে। আধুনিক কোডে arrow function সবখানে দেখবে, বিশেষ করে React এ। কিন্তু arrow আর সাধারণ function এর মধ্যে this নিয়ে একটা বড় পার্থক্য আছে, যা অধ্যায় ২০ এ দেখবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "⚠ Arrow এর দুটো ফাঁদ"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "১: { } দিলে return লিখতেই হবে।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const dwigun = a => { a * 2 };\nconsole.log(dwigun(3)); // → undefined 😕\n\nconst dwigunThik = a => { return a * 2; };\nconst dwigunChhoto = a => a * 2;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "{ } দিলেই সেটা একটা সাধারণ function এর শরীর হয়ে যায়, আর সেখানে return ছাড়া কিছু ফেরত যায় না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "২: Object ফেরত দিতে বন্ধনী লাগে।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const banao = () => { naam: \"জাদু\" };\nconsole.log(banao()); // → undefined 😕",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engine { দেখে ভেবেছে এটা function এর শরীর, object না। Object ফেরত দিতে চাইলে ( ) দিয়ে ঘিরে দাও:"
+    },
+    {
+      "type": "code",
+      "code": "const banao = () => ({ naam: \"জাদু\" });\nconsole.log(banao()); // → { naam: 'জাদু' }",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-কোনটা-কখন",
+      "level": 3,
+      "text": "কোনটা কখন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বইয়ের নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "মূল, নাম দেওয়া function (যেমন getDelivery , calculateTotal ): function declaration। পড়তে পরিষ্কার, আর stack trace এ নাম দেখায়।",
+        "ছোট, এক কাজের function , বিশেষ করে অন্য function এর ভেতরে পাঠানোর জন্য (অধ্যায় ১৫): arrow।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-১২-৭-যত-খুশি-উপকরণ-rest-parameter",
+      "level": 2,
+      "text": "১২.৭ যত খুশি উপকরণ: rest parameter"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়টা পণ্যের দাম যোগ হবে আগে থেকে জানা নেই। দুটো, পাঁচটা, বিশটা:"
+    },
+    {
+      "type": "code",
+      "code": "function jogkoro(...damgulo) {\n  let mot = 0;\n  for (const dam of damgulo) {\n    mot += dam;\n  }\n  return mot;\n}\n\nconsole.log(jogkoro(450, 120)); // → 570\nconsole.log(jogkoro(450, 120, 80, 200)); // → 850\nconsole.log(jogkoro()); // → 0",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "...damgulo মানে \"যত argument আসুক, সব একটা তালিকায় (array) ভরে দাও।\" অধ্যায় ১০ এর for...of দিয়ে তালিকার প্রতিটা জিনিস নেওয়া গেছে। Array পুরোপুরি অধ্যায় ১৬ তে, এখন শুধু এই ব্যবহারটা মনে রাখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rest parameter সবসময় শেষে থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "function orderKoro(naam, ...pondogulo) {\n  return `${naam} এর অর্ডারে ${pondogulo.length} টা পণ্য`;\n}\n\nconsole.log(orderKoro(\"রহিম\", \"শার্ট\", \"প্যান্ট\", \"টুপি\"));\n// → রহিম এর অর্ডারে 3 টা পণ্য",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-১২-৮-সোজা-রাস্তা-guard-clause",
+      "level": 2,
+      "text": "১২.৮ সোজা রাস্তা: guard clause"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৯ এ শর্তের পিরামিড সোজা করার কৌশল দেখেছিলে, আর বলেছিলাম function এ এটা আরো পরিষ্কার হবে। এই দেখো:"
+    },
+    {
+      "type": "code",
+      "code": "function orderNisshit(isLoggedIn, hasStock, isPaid) {\n  if (!isLoggedIn) return \"আগে login করুন\" ;\n  if (!hasStock) return \"স্টক শেষ\" ;\n  if (!isPaid) return \"payment করুন\" ;\n\n  return \"অর্ডার নিশ্চিত ✅\";\n}\n\nconsole.log(orderNisshit(true, true, false)); // → payment করুন",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা বাধা শুরুতেই return দিয়ে বিদায় করা হচ্ছে। এদের বলে guard clause, দরজার পাহারাদার। সব পাহারাদার পার হলে তবেই মূল কাজ। else একটাও নেই, কোনো পিরামিড নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১ এর throw এর সাথেও এটা চমৎকার খাটে:"
+    },
+    {
+      "type": "code",
+      "code": "function porimanJachai(poriman) {\n  if (Number.isNaN(poriman)) throw new Error(\"পরিমাণ সংখ্যা হতে হবে\");\n  if (poriman < 1) throw new Error(\"অন্তত ১টা নিতে হবে\");\n  if (poriman > 10) throw new Error(\"একবারে ১০টার বেশি না\" );\n  return poriman;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-১২-৯-ভালো-মন্ত্রের-গুণ",
+      "level": 2,
+      "text": "১২.৯ ভালো মন্ত্রের গুণ"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-এক-মন্ত্র-এক-কাজ",
+      "level": 3,
+      "text": "এক মন্ত্র, এক কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা function যদি delivery হিসাব করে, ছাড় হিসাব করে, SMS পাঠায় আর receipt ছাপায়, তাহলে সেটা চারটা function হওয়া উচিত। নিয়মটা সহজ: function এর কাজ এক বাক্যে বলতে গিয়ে \"এবং\" লাগলে, ভাঙো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-নাম-হবে-ক্রিয়া-দিয়ে",
+      "level": 3,
+      "text": "নাম হবে ক্রিয়া দিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function কিছু করে, তাই নাম হয় ক্রিয়াবাচক:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো খারাপ"
+    },
+    {
+      "type": "code",
+      "code": "getDelivery delivery\n\ncalculateTotal total\n\nsendSms sms\n\nisValidPhone phone",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "হ্যাঁ/না ফেরত দেয় এমন function এর নাম is , has , can দিয়ে শুরু, অধ্যায় ৪ এর নিয়মের মতো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-pure-function-যে-বাইরে-হাত-দেয়-না",
+      "level": 3,
+      "text": "Pure function: যে বাইরে হাত দেয় না"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই দুটো function তুলনা করো:"
+    },
+    {
+      "type": "code",
+      "code": "// ১\nlet total = 0;\nfunction jogKoroTotal(dam) {\n  total += dam;\n}\n\n// ২\nfunction jog(a, b) {\n  return a + b;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমটা বাইরের একটা বাক্স ( total ) বদলায়। একে কখন কতবার ডাকা হলো, তার উপর ফলাফল নির্ভর করে। দুবার ভুলে ডাকলে total দ্বিগুণ হয়ে যাবে, আর কেউ টেরও পাবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টা শুধু যা পায় তা দিয়ে কাজ করে, আর ফলাফল ফেরত দেয়। বাইরের কিছু ছোঁয় না। একই argument দিলে হাজারবারেও একই ফল। একে বলে pure function।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pure function বোঝা সহজ, পরীক্ষা করা সহজ, bug খোঁজা সহজ। সব function pure হতে পারে না (কাউকে তো page বদলাতে বা SMS পাঠাতে হবে), কিন্তু হিসাবের কাজগুলো যতটা সম্ভব pure রাখো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-মন্ত্রের-পরিচয়পত্র-jsdoc",
+      "level": 3,
+      "text": "মন্ত্রের পরিচয়পত্র: JSDoc"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function এর উপরে একটা বিশেষ ধারার comment লিখলে VS Code সেটা বোঝে:"
+    },
+    {
+      "type": "code",
+      "code": "/**\n * একটা অর্ডারের delivery charge  বের করে।\n * @param {number} mot - অর্ডারের মোট টাকা\n * @param {string} shohor - delivery এর শহর\n * @returns {number} delivery charge, টাকায়\n */\nfunction getDelivery(mot, shohor = \"ঢাকা\") {\n  // ...\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন অন্য কোথাও getDelivery( লিখতে গেলেই VS Code একটা ছোট বাক্সে দেখাবে কোন parameter কী। বড় প্রজেক্টে এটা অনেক সময় বাঁচায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "React এ পুরো screen টা function দিয়ে তৈরি। প্রতিটা component আসলে একটা সাধারণ JavaScript function, যা HTML এর মতো দেখতে কিছু (JSX) return করে:",
+        "```jsx function Swagotom({ naam = \"অতিথি\" }) { return"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-স্বাগতম-naam",
+      "level": 2,
+      "text": "স্বাগতম, {naam}! 🛍"
+    },
+    {
+      "type": "paragraph",
+      "text": "; }"
+    },
+    {
+      "type": "paragraph",
+      "text": "// ব্যবহার ```"
+    },
+    {
+      "type": "paragraph",
+      "text": "Component এ যা পাঠানো হয় ( naam=\"রহিম\" ), তাকে বলে props, এই অধ্যায়ের parameter এর মতোই। ডিফল্ট মানও ১২.৪ এর মতো। ( { naam } এর বাড়তি বন্ধনী অধ্যায় ১৮ তে বুঝবে।) আর নামটা বড় হাতের অক্ষরে শুরু, অধ্যায় ৩ এর PascalCase।"
+    },
+    {
+      "type": "paragraph",
+      "text": "React এর নিয়ম হলো component হবে ১২.৯ এর pure function এর মতো: একই props দিলে একই screen।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vue আর Angular এ component এর কাঠামো আলাদা, কিন্তু ভেতরে button চাপলে কী হবে, দাম কীভাবে হিসাব হবে, সবই সাধারণ function।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বন্ধনী ছাড়া function ডাকা। swagotom না, swagotom() ।",
+        "return এর বদলে console.log । দেখানো আর ফেরত দেওয়া আলাদা।",
+        "Argument এর ক্রম উল্টে দেওয়া।",
+        "Argument কম দেওয়া। Parameter undefined হয়, হিসাবে NaN।",
+        "return এর পরে কোড লেখা। সেটা কখনো চলবে না।",
+        "Arrow function এ { } দিয়ে return ভুলে যাওয়া।",
+        "Arrow থেকে object ফেরত দিতে ( ) না দেওয়া।",
+        "ডিফল্ট parameter শুরুতে রাখা। শেষে রাখো।",
+        "এক function এ অনেক কাজ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-19-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Function হলো নাম দেওয়া, বারবার ব্যবহারযোগ্য কোডের টুকরো। লিখলেই চলে না, () দিয়ে ডাকতে হয়।",
+        "Parameter হলো ফাঁকা ঘর, argument হলো ডাকার সময় দেওয়া মান।",
+        "return মান ফেরত দেয় আর function সাথে সাথে শেষ করে। return না থাকলে undefined ।",
+        "ডিফল্ট parameter শুধু undefined হলে কাজ করে।",
+        "Function লেখার তিন উপায়: declaration, expression, arrow। Function একটা মান।",
+        "... দিয়ে যত খুশি argument একটা তালিকায় নেওয়া যায়।",
+        "Guard clause দিয়ে বাধাগুলো শুরুতেই return করো।",
+        "ভালো function: এক কাজ, ক্রিয়াবাচক নাম, যতটা সম্ভব pure।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-20-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা function celsiusToFahrenheit(c) লেখো যা তাপমাত্রা রূপান্তর করে ফেরত দেয় (সূত্র: c * 9 / 5 + 32 )। তারপর একই function arrow দিয়ে এক লাইনে লেখো।",
+        "অধ্যায় ৯ এর গ্রেডের অনুশীলনটা getGrade(nombor) function এ রূপান্তর করো, guard clause দিয়ে। ভুল নম্বরে throw করবে।",
+        "isEven(n) আর isLeapYear(bochor) লেখো, দুটোই true / false ফেরত দেবে।",
+        "একটা function লেখো maskPhone(phone) , যা \"01812345678\" কে \"018****5678\" বানায় (অধ্যায় ৭ এর অনুশীলন)। তারপর কয়েকটা আলাদা নম্বর দিয়ে ডাকো।",
+        "sobcheyeBoro(...shongkhagulo) লেখো, যা যত সংখ্যা দেওয়া হবে তার মধ্যে সবচেয়ে বড়টা ফেরত দেয়। Math.max ব্যবহার করবে না, loop দিয়ে করো। কোনো সংখ্যা না দিলে কী ফেরত দেওয়া উচিত, ভেবে ঠিক করো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "আগের দুই পর্বের দুটো কঠিন ধাঁধা এবার function দিয়ে নতুন করে লেখার সময়।",
+        "ক. অধ্যায় ১০ এর বাংলা অঙ্ক রূপান্তরের কোডটা দিয়ে একটা function বানাও: banglaToEnglish(lekha) । তারপর আরেকটা: englishToBangla(lekha) , যা উল্টো কাজ করে ( toLocaleString ছাড়া, loop দিয়ে)। দুটো দিয়ে পরীক্ষা করো, englishToBangla(banglaToEnglish(\"০১৭১২\")) আবার \"০১৭১২\" দেয় কিনা।",
+        "খ. অধ্যায় ৯ এর কঠিন ধাঁধার (delivery আর ছাড়ের পুরো নিয়ম) কোডটা ছোট ছোট function এ ভাঙো:",
+        "• getDiscountPercent(mot)",
+        "• getCouponDiscount(code) (সেই trim আর বড়-ছোট হাতের নিয়ম সহ)",
+        "• getDelivery(mot, shohor, din, isMember)",
+        "• calculateInvoice(mot, shohor, din, isMember, couponCode) , যা বাকিগুলো ডেকে শেষ invoice এর লেখা ফেরত দেবে",
+        "শর্ত:",
+        "1.প্রথম তিনটা function হবে pure: কোনো console.log না, বাইরের কোনো বাক্স না, শুধু return ।",
+        "2.প্রতিটা function এর উপরে JSDoc comment।",
+        "3.২৫% সীমার নিয়মটা কোন function এ রাখবে, কেন? উত্তর লিখে যুক্তি দাও।",
+        "শেষে অধ্যায় ৯ এর সেই পাঁচটা অবস্থা আবার চালাও। উত্তর আগের মতোই আসছে কি? তারপর নতুন নিয়ম যোগ করো: \"রাজশাহীতে delivery ১০০ টাকা।\" কয়টা জায়গায় কোড বদলাতে হলো? অধ্যায় ৯ এর সমাধানে কয়টা জায়গায় বদলাতে হতো?"
+      ]
+    }
+  ]
+}

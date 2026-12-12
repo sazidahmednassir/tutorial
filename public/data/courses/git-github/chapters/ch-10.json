@@ -1,0 +1,431 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-3",
+  "label": "অধ্যায় ১০",
+  "title": "Reset, Revert, Amend: commit করার পরে ভুল শোধরানো",
+  "pageStart": 77,
+  "pageEnd": 86,
+  "codeCount": 18,
+  "partTitle": "ভুল শোধরানো",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-reset-revert-amend-commit-করার",
+      "level": 2,
+      "text": "Reset, Revert, Amend: commit করার"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-পরে-ভুল-শোধরানো",
+      "level": 2,
+      "text": "পরে ভুল শোধরানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "রাত এগারোটা। একটা ছোট দোকানের ওয়েবসাইটে কাজ করছেন। সারাদিনের কাজ শেষে commit করলেন, তারপর চোখে পড়লো তিনটা সমস্যা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "শেষ commit-এ footer ফাইলটা যোগ করতে ভুলে গেছেন",
+        "আগের একটা commit-এ এমন কোড ঢুকেছে যেটা পুরো পেজ ভেঙে দিচ্ছে",
+        "আর সবচেয়ে বাজে কথা: commit message-এ বানান ভুল, লিখেছেন \"fotter\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ে আমরা দেখেছি commit-এর আগে ভুল হলে কীভাবে ফাইল ফেরত আনা যায় ( git restore )। এই অধ্যায় commit-এর পরের ভুল নিয়ে। Git এখানে তিনটা আলাদা হাতিয়ার দেয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "হাতিয়ার কী করে কখন"
+    },
+    {
+      "type": "code",
+      "code": "git commit --  শেষ commit-টা নতুন করে বানায় শেষ commit-এ ছোট কিছু বাদ পড়েছে বা\namend                message ভুল\n\ngit reset branch-কে পেছনের কোনো        নিজের কম্পিউটারে, এখনো push করা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "commit-এ সরিয়ে নেয় হয়নি এমন commit বাতিল"
+    },
+    {
+      "type": "code",
+      "code": "git revert একটা commit-এর উল্টো কাজ     যে commit push হয়ে গেছে, অন্যরা দেখে",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "করা নতুন commit বানায় ফেলেছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই টেবিলটা মাথায় রাখলেই অধ্যায়ের অর্ধেক কাজ শেষ। বাকিটা বিস্তারিত।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১০-১-আমাদের-অনুশীলনের-repo",
+      "level": 3,
+      "text": "১০.১ আমাদের অনুশীলনের repo"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো অধ্যায়ে একটা ছোট repo ব্যবহার করবো। নিজের কম্পিউটারে বানিয়ে নিন, তাহলে প্রতিটা command চালিয়ে দেখতে পারবেন:"
+    },
+    {
+      "type": "code",
+      "code": "mkdir dokan -& cd dokan\ngit init\n\necho \"<h1>দোকান-/h1>\" > index.html\ngit add . -& git commit -m \"হোমপেজ যোগ\"\n\necho \"body{}\" > style.css\ngit add . -& git commit -m \"স্টাইল যোগ\"\n\necho \"<p>ঠিকানা-/p>\" -> index.html\ngit add . -& git commit -m \"যোগাযোগ সেকশন\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন history দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline\n\na54bc77 যোগাযোগ সেকশন\n31369a9 স্টাইল যোগ\nf5a5aa1 হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার কম্পিউটারে hash ( a54bc77 এর মতো নম্বরগুলো) আলাদা আসবে। এটাই স্বাভাবিক, কারণ hash তৈরি হয় সময়, নাম, কনটেন্ট সব মিলিয়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১০-২-git-commit-amend-শেষ-commit-মেরামত",
+      "level": 3,
+      "text": "১০.২ git commit --amend : শেষ commit মেরামত"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাদ পড়া ফাইল যোগ করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন phone নম্বর যোগ করে commit করলেন, তারপর মনে পড়লো footer ফাইলটাও এই commit-এই যাওয়ার কথা ছিল:"
+    },
+    {
+      "type": "code",
+      "code": "echo \"<p>ফোন-/p>\" -> index.html\ngit add .\ngit commit -m \"ফোন নম্বর যোগ করলাম\"\n\n# ওহ! footer ভুলে গেছি\necho \"<footer>--.-/footer>\" > footer.html\ngit add footer.html\ngit commit --amend --no-edit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "--amend বলে \"নতুন commit বানিও না, শেষটাকেই আপডেট করো\"। --no-edit বলে \"message যেমন আছে তেমনই থাকুক\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git show --stat --oneline HEAD\n\n505d772 ফোন নম্বর যোগ করলাম\n footer.html | 1 +\n index.html | 1 +\n 2 files changed, 2 insertions(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটাই commit, দুটো ফাইলই আছে। History-তে আলাদা \"footer ভুলে গিয়েছিলাম\" জাতীয় commit নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু message বদলানো"
+    },
+    {
+      "type": "code",
+      "code": "git commit --amend -m \"ফোন নম্বর ও ফুটার যোগ\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু stage করা না থাকলে শুধু message বদলাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জরুরি কথা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Amend আসলে পুরনো commit বদলায় না। এটা একটা নতুন commit বানায় আর পুরনোটাকে সরিয়ে দেয়। তাই hash বদলে যায়। নিজের কম্পিউটারে এতে কোনো সমস্যা নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু commit টা যদি GitHub-এ push হয়ে গিয়ে থাকে, তাহলে amend করলে আপনার history আর GitHub-এর history আর মিলবে না। এ নিয়ে ১০.৫-এ বিস্তারিত বলছি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১০-৩-git-reset-সময়ের-কাঁটা-পেছানো",
+      "level": 3,
+      "text": "১০.৩ git reset : সময়ের কাঁটা পেছানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reset বোঝার জন্য একটা জিনিস পরিষ্কার থাকা দরকার। অধ্যায় ৫-এ দেখেছি Git-এর তিনটা এলাকা:"
+    },
+    {
+      "type": "code",
+      "code": "Working directory → Staging area → Repository (commit)\n (আপনার ফাইল) (git add করা) (git commit করা)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git reset HEAD~1 মানে \"branch-কে এক commit পেছনে নিয়ে যাও\"। ( HEAD~1 মানে বর্তমান commit-এর আগেরটা, HEAD~2 তার আগেরটা।) প্রশ্ন হলো, বাতিল হওয়া commit-এর পরিবর্তনগুলো কোথায় যাবে? এর উত্তরেই তিন রকম reset:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mode Commit Staging আপনার ফাইল"
+    },
+    {
+      "type": "code",
+      "code": "--soft বাতিল পরিবর্তন staged অবস্থায় থাকে অক্ষত\n\n--mixed (default) বাতিল খালি অক্ষত, পরিবর্তন unstaged\n\n--hard বাতিল খালি পরিবর্তন মুছে যায়",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা একটা করে চালিয়ে দেখা যাক। শুরুতে আমাদের শেষ commit হলো \"ফোন নম্বর ও ফুটার যোগ\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "--soft : commit ভাঙো, কাজ রাখো"
+    },
+    {
+      "type": "code",
+      "code": "git reset --soft HEAD~1\ngit status -s\n\nA footer.html\nM index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit নেই, কিন্তু দুটো ফাইলই staged (বাম কলামে A আর M )। এখনই আবার git commit দিলে সব ফিরে আসবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখন কাজে লাগে: শেষ কয়েকটা ছোট ছোট commit একসাথে করে একটা commit বানাতে চাইলে। git reset --soft HEAD~3 দিয়ে তিনটা commit ভেঙে, একটা পরিষ্কার message দিয়ে আবার commit।"
+    },
+    {
+      "type": "paragraph",
+      "text": "--mixed : commit ভাঙো, staging-ও খালি করো"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"ফোন ও ফুটার\" # আগের অবস্থায় ফেরত যাই\ngit reset HEAD~1 # --mixed লিখতে হয় না, এটাই default\ngit status -s\n\n M index.html\n-? footer.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিবর্তন ফাইলে আছে, কিন্তু staged না (ডান কলামে M , আর -? মানে Git ফাইলটা এখনো track করছে না)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখন কাজে লাগে: একটা commit-এ দুই রকম কাজ মিশে গেছে, আলাদা দুটো commit করতে চান। Reset করে এবার বেছে বেছে git add করুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "--hard : সব মুছে পেছনে যাও"
+    },
+    {
+      "type": "code",
+      "code": "git add . -& git commit -m \"ফোন ও ফুটার\"\ngit reset --hard HEAD~1\n\nHEAD is now at a54bc77 যোগাযোগ সেকশন\n\nls\n\nindex.html\nstyle.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "footer.html নেই। index.html থেকে ফোন নম্বরের লাইনও নেই। কাজটা পুরোপুরি গায়েব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখন কাজে লাগে: যখন সত্যিই নিশ্চিত যে শেষ কাজটা ফেলে দিতে চান। যেমন একটা experiment ব্যর্থ হয়েছে, পুরো জিনিসটা বাদ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সতর্কতা: --hard হলো Git-এর অল্প কয়েকটা command-এর একটা যেটা সত্যি সত্যি কাজ মুছে দিতে পারে। বিশেষ করে commit না করা পরিবর্তন --hard দিলে আর ফেরত আসে না। চালানোর আগে একবার git status দেখে নিন। আর যদি commit করা কাজ ভুলে মুছে ফেলেন, হতাশ হবেন না: অধ্যায় ১২-এর git reflog দিয়ে সেটা প্রায় সবসময় উদ্ধার করা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নির্দিষ্ট commit-এ reset"
+    },
+    {
+      "type": "paragraph",
+      "text": "HEAD~1 এর বদলে সরাসরি hash দেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "git reset --soft 31369a9",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এতে \"স্টাইল যোগ\" commit-এর পরের সবকিছু ভেঙে staged অবস্থায় চলে আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১০-৪-git-revert-ভুলকে-উল্টো-commit-দিয়ে-কাটা",
+      "level": 3,
+      "text": "১০.৪ git revert : ভুলকে উল্টো commit দিয়ে কাটা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reset history থেকে commit সরিয়ে দেয়। Revert সরায় না। বরং ভুল commit-টা যা করেছিল, তার ঠিক উল্টো কাজ করা একটা নতুন commit যোগ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন ফোন নম্বর যোগ করে commit করে GitHub-এ push করে দিয়েছেন। পরে জানলেন নম্বরটা ভুল, এখনই সাইট থেকে সরাতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "git revert HEAD",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git একটা editor খুলবে message লেখার জন্য (default message রাখতে চাইলে সেভ করে বন্ধ করুন)। তারপর:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline -3\n\naadeee7 Revert \"ফোন নম্বর\"\n03ae901 ফোন নম্বর\na54bc77 যোগাযোগ সেকশন",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লক্ষ্য করুন, \"ফোন নম্বর\" commit টা এখনো history-তে আছে। তার উপরে নতুন একটা commit বসেছে যেটা ঐ লাইনটা মুছে দিয়েছে। ফাইল এখন আগের মতো, কিন্তু history-তে পুরো ঘটনাটা লেখা থাকলো: কী যোগ হয়েছিল, আর কখন সেটা বাতিল হলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো কোনো commit-ও revert করা যায়, শুধু hash দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git revert 31369a9",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এতে শুধু ঐ একটা commit-এর পরিবর্তন উল্টানো হবে, পরের commit-গুলো যেমন আছে তেমন থাকবে। (পরের কোনো commit যদি ঐ একই লাইনে হাত দিয়ে থাকে, তাহলে conflict হতে পারে। Conflict সামলানো শিখবো অধ্যায় ১৫-এ।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১০-৫-সোনালি-নিয়ম-push-করা-commit-এ-reset-বা-ame",
+      "level": 3,
+      "text": "১০.৫ সোনালি নিয়ম: push করা commit-এ reset বা amend"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-না",
+      "level": 3,
+      "text": "না"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ অংশ এটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন আপনি আর আপনার সহকর্মী একই repo-তে কাজ করছেন। আপনি তিনটা commit push করলেন। সহকর্মী সেগুলো pull করে তার উপর নিজের কাজ শুরু করলো। এখন আপনি নিজের কম্পিউটারে git reset --hard HEAD~2 দিয়ে দুটো commit মুছে আবার push করতে চাইলেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমত, GitHub push নেবে না:"
+    },
+    {
+      "type": "code",
+      "code": "! [rejected] main -> main (non-fast-forward)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ GitHub-এর history আর আপনার history আর মিলছে না। জোর করে push করা যায় ( git push --force ), কিন্তু তখন সহকর্মীর কম্পিউটারে থাকা commit-গুলোর \"ভিত্তি\" GitHub থেকে উধাও হয়ে যাবে। তার পরের pull-এ গোলমাল, duplicate commit, আর অনেক সময় কাজ হারানো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই নিয়মটা সহজ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "এখনো push করিনি → amend আর reset নির্ভয়ে ব্যবহার করুন। এটা আপনার নিজের খাতা।",
+        "push করে ফেলেছি → revert ব্যবহার করুন। History মুছবেন না, ভুলের উপর সংশোধনী যোগ করুন।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একমাত্র ব্যতিক্রম: যে branch-এ শুধু আপনিই কাজ করেন আর কেউ pull করেনি, সেখানে force push চলে। তখনও --force এর বদলে --force-with-lease ব্যবহার করুন। এটা push করার আগে চেক করে নেয় যে এর মধ্যে অন্য কেউ নতুন কিছু push করেছে কিনা, করে থাকলে থেমে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১০-৬-কোনটা-কখন-সিদ্ধান্তের-ছক",
+      "level": 3,
+      "text": "১০.৬ কোনটা কখন: সিদ্ধান্তের ছক"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল ধরা পড়লো"
+    },
+    {
+      "type": "code",
+      "code": "│\n├── commit এখনো push হয়নি?\n│ │\n│ ├── শুধু শেষ commit-এ ছোট কিছু বাদ / message ভুল\n│ │ → git commit --amend\n│ │\n│ ├── commit ভাঙতে চাই, কিন্তু কাজ রাখতে চাই\n│ │ → git reset --soft (staged থাকবে)\n│ │ → git reset (unstaged থাকবে)\n│ │\n│ └── কাজটাই ফেলে দিতে চাই\n│ → git reset --hard (সাবধানে!)\n│\n└── commit push হয়ে গেছে\n       → git revert <hash>",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Commit না করা কাজ থাকা অবস্থায় reset --hard সবচেয়ে বেদনাদায়ক ভুল। reflog-ও এটা ফেরাতে পারে না, কারণ Git ঐ কাজটা কখনো রেকর্ডই করেনি। অভ্যাস করুন: --hard এর আগে সবসময় git status । অর্ধেক কাজ রাখতে চাইলে আগে git stash (অধ্যায় ১১)।",
+        "Push করার পরে amend, তারপর অবাক হওয়া Amend করে push করতে গেলে rejected আসবে। এটা Git-এর সতর্কবার্তা, বাগ না। একা কাজ করলে --force-with-lease , দলে কাজ করলে amend বাদ দিয়ে নতুন commit।",
+        "HEAD~1 আর HEAD^ গুলিয়ে ফেলা নিয়ে দুশ্চিন্তা সাধারণ ক্ষেত্রে দুটোই একই, \"আগের commit\"। পার্থক্য শুধু merge commit-এ, যেটা অধ্যায় ১৪-এ আসবে। শুরুতে HEAD~1 ব্যবহার করুন, পড়তে পরিষ্কার।",
+        "Revert-কে \"undo\" ভেবে বারবার চালানো একই commit দুইবার revert করলে প্রথম revert-টাও উল্টে যায় না। Revert-এর revert করতে হলে revert commit-টার hash দিয়ে git revert চালান।",
+        "Windows-এ HEAD~1 কাজ না করা কিছু Windows terminal-এ (পুরনো cmd) ~ বা ^ নিয়ে সমস্যা হয়। Git Bash বা PowerShell ব্যবহার করুন, অথবা \"HEAD~1\" উদ্ধৃতিচিহ্নের মধ্যে দিন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা নতুন repo-তে পাঁচটা commit বানান: a.txt , b.txt , c.txt , d.txt , e.txt একটা করে ফাইল, প্রতিটা আলাদা commit-এ। তারপর এই কাজগুলো ক্রম অনুযায়ী করুন, প্রতিটার পরে git log --oneline আর git status -s দেখে মিলিয়ে নিন:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শেষ commit-এর message বদলে \"পঞ্চম ফাইল\" করুন",
+        "d.txt আর e.txt এর commit দুটো ভেঙে একটা commit বানান, message: \"শেষ দুই ফাইল\"",
+        "b.txt যে commit-এ যোগ হয়েছিল, সেটা এমনভাবে বাতিল করুন যেন history-তে রেকর্ড থাকে",
+        "এখন সবচেয়ে কঠিন অংশ: শেষ commit (ধাপ ৩-এর revert) reset --hard দিয়ে মুছে ফেলুন। তারপর কোনো নতুন ফাইল না বানিয়ে, শুধু Git দিয়ে, ঐ revert commit টা ফেরত আনুন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৪-এর জন্য এই অধ্যায়ের কোনো command যথেষ্ট না। চেষ্টা করুন, আটকে গেলে অধ্যায় ১২-এ উত্তর আছে।"
+    }
+  ]
+}

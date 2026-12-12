@@ -1,0 +1,452 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৬",
+  "title": "Rebase: history নতুন করে সাজানো",
+  "pageStart": 132,
+  "pageEnd": 142,
+  "codeCount": 20,
+  "partTitle": "Branch",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "দুই সপ্তাহ ধরে reviews branch-এ কাস্টমার রিভিউ পেজ বানাচ্ছেন। এর মধ্যে main এগিয়েছে: স্টাইল যোগ হয়েছে, ফুটার যোগ হয়েছে। এখন অবস্থা:"
+    },
+    {
+      "type": "code",
+      "code": "* 914a589 (HEAD -> main) ফুটার যোগ\n* c9d5297 স্টাইল যোগ\n| * ddb3ff1 (reviews) রিভিউতে রেটিং যোগ\n| * db0dbc7 রিভিউ পেজ যোগ\n|/\n* 0d1ac8b হোমপেজ যোগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৪ অনুযায়ী merge করলে একটা merge commit হবে, graph-এ একটা শাখা। কাজ চলে, কোনো ভুল নেই। কিন্তু দশজনের দলে প্রতিদিন দশটা এমন merge হলে history দেখতে হয় জট পাকানো সুতার মতো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বিকল্প হলো rebase: আপনার branch-এর commit-গুলো তুলে নিয়ে main -এর সবচেয়ে নতুন commit-এর উপর বসিয়ে দেওয়া, যেন আপনি কাজটা আজকের main থেকেই শুরু করেছিলেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে দুটো জিনিস:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সাধারণ rebase: branch-কে main -এর উপর তুলে বসানো",
+        "Interactive rebase: নিজের commit-গুলো গোছানো, যেমন পাঁচটা এলোমেলো commit মিলিয়ে একটা পরিষ্কার commit"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর শুরুতেই একটা সতর্কতা, যেটা পুরো অধ্যায়ের মূল কথা: rebase history নতুন করে লেখে। যে commit অন্যরা দেখে ফেলেছে, সেগুলো rebase করবেন না। (১৬.৪-এ বিস্তারিত।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬-১-সাধারণ-rebase",
+      "level": 3,
+      "text": "১৬.১ সাধারণ rebase"
+    },
+    {
+      "type": "code",
+      "code": "git switch reviews\ngit rebase main\n\nSuccessfully rebased and updated refs/heads/reviews.\n\ngit log --oneline --graph --all --decorate\n\n* fd484f3 (HEAD -> reviews) রিভিউতে রেটিং যোগ\n* 4ca8247 রিভিউ পেজ যোগ\n* 914a589 (main) ফুটার যোগ\n* c9d5297 স্টাইল যোগ\n* 0d1ac8b হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শাখা উধাও, সব এক রেখায়। রিভিউয়ের দুটো commit এখন main -এর ফুটারের পরে বসে আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার main -এ আনুন। যেহেতু reviews এখন main -এর সরাসরি সামনে, merge হবে fast-forward (অধ্যায় ১৪.২):"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\ngit merge reviews\n\nUpdating 914a589-.fd484f3\nFast-forward\n reviews.html | 2 -+\n 1 file changed, 2 insertions(+)\n create mode 100644 reviews.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো merge commit নেই, history একদম সোজা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hash বদলে গেছে, খেয়াল করেছেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে রিভিউয়ের commit ছিল db0dbc7 আর ddb3ff1 । Rebase-এর পরে 4ca8247 আর fd484f3 । লেখা আর message হুবহু এক, কিন্তু hash আলাদা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ অধ্যায় ৬-এ দেখেছিলাম, commit-এর hash তৈরি হয় তার ভেতরের সবকিছু মিলিয়ে, parent সহ। Rebase-এ commit-গুলোর parent বদলে গেছে ( 0d1ac8b থেকে 914a589 ), তাই Git আসলে নতুন commit বানিয়েছে, পুরনোগুলোর হুবহু কপি করে। পুরনোগুলো কোনো branch-এ আর নেই (যদিও অধ্যায় ১২-এর reflog-এ কিছুদিন থাকে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই একটা তথ্য থেকেই rebase-এর সোনালি নিয়ম আসে, ১৬.৪-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬-২-merge-বনাম-rebase",
+      "level": 3,
+      "text": "১৬.২ Merge বনাম rebase"
+    },
+    {
+      "type": "code",
+      "code": "শুরু:\n         D ── E feature\n        /\nA ── B ── C ── F ── G main\n\nmerge (main-এ থেকে git merge feature):\n         D ── E\n        / \\\nA ── B ── C ── F ── G ── M main\n                     (merge commit)\n\nrebase (feature-এ থেকে git rebase main, তারপর main-এ fast-forward):\nA ── B ── C ── F ── G ── D' ── E' main\n                     (নতুন hash)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge Rebase"
+    },
+    {
+      "type": "paragraph",
+      "text": "History যা ঘটেছিল তাই, শাখাসহ সোজা রেখা, যেন একটার পর একটা হয়েছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন commit একটা merge commit সব commit নতুন hash পায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conflict একবারে সব প্রতিটা commit-এ আলাদা করে আসতে পারে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঝঁুকি কম, কিছু মোছে না Push করা commit-এ বিপজ্জনক"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাদের পছন্দ যারা সত্যিকারের ইতিহাস চায় যারা পরিষ্কার, পড়ার মতো history চায় কোনোটাই \"সঠিক\" না। একা কাজে বা নিজের branch-এ rebase চমৎকার। দলের শেয়ার করা branch-এ merge নিরাপদ। অনেক দল দুটোই মেশায়: নিজের branch হালনাগাদ রাখতে rebase, main -এ আনতে merge।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৬-৩-rebase-এ-conflict",
+      "level": 3,
+      "text": "১৬.৩ Rebase-এ conflict"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge-এর মতো rebase-এও conflict হতে পারে, শুধু একটু অন্যভাবে আসে। Rebase আপনার commit-গুলো একটা একটা করে নতুন জায়গায় বসায়, তাই conflict আসে নির্দিষ্ট একটা commit বসানোর সময়:"
+    },
+    {
+      "type": "code",
+      "code": "git rebase main\n\nAuto-merging index.html\nCONFLICT (content): Merge conflict in index.html\nerror: could not apply 748b339--. নামে রহিম যোগ\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --\ncontinue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run\n\"git rebase --abort\".\nCould not apply 748b339--. নামে রহিম যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git থেমে আছে, তিনটা রাস্তা দেখিয়ে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কখন"
+    },
+    {
+      "type": "code",
+      "code": "git rebase --continue Conflict মিটিয়ে  git add  দেওয়ার পরে, পরের commit-এ যাও\n\ngit rebase --skip এই commit-টা বাদ দাও (যেমন  main -এ একই কাজ আগেই হয়ে",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "গেছে)"
+    },
+    {
+      "type": "code",
+      "code": "git rebase --abort সব বাতিল, rebase-এর আগের অবস্থায় ফেরো",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধানের পদ্ধতি অধ্যায় ১৫-এর মতোই: ফাইল খুলে marker মেটান, তারপর:"
+    },
+    {
+      "type": "code",
+      "code": "git add index.html\ngit rebase --continue",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জরুরি পার্থক্য: এখানে git commit দেবেন না, --continue দিন। Rebase নিজেই commit বানায়।"
+    },
+    {
+      "type": "code",
+      "code": "Successfully rebased and updated refs/heads/price.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো commit বাকি থাকলে, পরেরটায় আবার conflict আসতে পারে, তখন একই কাজ। Branch-এ দশটা commit থাকলে দশবার পর্যন্ত থামতে পারে, এটাই rebase-এর বিরক্তিকর দিক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase-এ \"ours\" আর \"theirs\" উল্টে যায়। Rebase-এর সময় HEAD হলো main (যার উপর বসাচ্ছেন), আর আপনার নিজের commit হলো \"incoming\"। তাই অধ্যায় ১৫-এর --ours এখানে main -এর দিক দেয়, আর --theirs দেয় আপনার কাজ। প্রায় সবাই একবার এতে ধোঁকা খায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৬-৪-সোনালি-নিয়ম",
+      "level": 3,
+      "text": "১৬.৪ সোনালি নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে commit অন্য কারো কাছে পৌঁছে গেছে (push করা branch, যেটা অন্যরা pull করেছে), সেগুলো rebase করবেন না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন? ১৬.১-এ দেখেছি rebase পুরনো commit ফেলে নতুন hash-ওয়ালা commit বানায়। আপনার সহকর্মীর কম্পিউটারে তখনো পুরনো commit-গুলো আছে, আর তার কাজ ঐগুলোর উপর দাঁড়িয়ে। আপনি rebase করে push করলে (যেটার জন্য force push লাগবে, অধ্যায় ১০.৫-এর মতো) তার পরের pull-এ একই কাজের দুই সেট commit, duplicate, conflict, বিভ্রান্তি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিরাপদ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "নিজের কম্পিউটারে, এখনো push না করা commit",
+        "শুধু আপনার নিজের feature branch, যেটা আর কেউ ব্যবহার করে না (push করা থাকলেও, কিন্তু তখন --force-with-lease লাগবে)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বিপজ্জনক:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "main বা দলের শেয়ার করা যেকোনো branch",
+        "অন্য কেউ যে branch থেকে কাজ শুরু করেছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সন্দেহ হলে merge করুন। Merge কখনো history মোছে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৬-৫-interactive-rebase-নিজের-commit-গোছানো",
+      "level": 3,
+      "text": "১৬.৫ Interactive rebase: নিজের commit গোছানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase-এর দ্বিতীয় আর বেশি কাজের ব্যবহার। ধরুন অর্ডার ফর্মের কাজে আপনার history এরকম:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline\n\n89915f8 অর্ডার ফর্মে ফোন যাচাই\n5a37b71 আরো ঠিক\nabf38c1 typo\n7ff2e1f wip\nb23fd1c অর্ডার ফর্ম যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "wip , typo , আরো ঠিক তিনটা commit আসলে একটাই কাজের টুকরো। অধ্যায় ৬-এর নিয়ম ভেঙে গেছে। Push করার আগে এগুলো গুছিয়ে নেওয়া যায়:"
+    },
+    {
+      "type": "code",
+      "code": "git rebase -i HEAD~4",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "-i মানে interactive, আর HEAD~4 মানে \"শেষ চারটা commit নিয়ে কাজ করবো\"। Git একটা editor খুলবে, ভেতরে:"
+    },
+    {
+      "type": "code",
+      "code": "pick 7ff2e1f wip\npick abf38c1 typo\npick 5a37b71 আরো ঠিক\npick 89915f8 অর্ডার ফর্মে ফোন যাচাই\n\n# Rebase b23fd1c-.89915f8 onto b23fd1c (4 commands)\n#\n# Commands:\n# p, pick <commit> = use commit\n# r, reword <commit> = use commit, but edit the commit message\n# e, edit <commit> = use commit, but stop for amending\n# s, squash <commit> = use commit, but meld into previous commit\n--.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো জিনিস খেয়াল করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ক্রম উল্টো: git log -এ নতুনটা উপরে, এখানে পুরনোটা উপরে। Git উপর থেকে নিচে একটা একটা করে চালাবে",
+        "প্রতিটা লাইন একটা আদেশ। শুরুর pick শব্দ বদলে আপনি বলে দেন প্রতিটা commit-এর কী হবে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আদেশ কী করে"
+    },
+    {
+      "type": "code",
+      "code": "pick যেমন আছে রাখো\n\nreword রাখো, কিন্তু message বদলাতে দাও\n\nsquash উপরের commit-এর সাথে মেলাও, দুটোর message একসাথে লেখার সুযোগ দাও\n\nfixup উপরের commit-এর সাথে মেলাও, এটার message ফেলে দাও\n\ndrop এই commit বাদ দাও (লাইন মুছে দিলেও একই কাজ)\n\nedit এখানে থামো, যাতে commit-টায় কিছু বদলাতে পারি",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লাইনগুলো উপর-নিচ সরিয়ে commit-এর ক্রমও বদলানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আমাদের ক্ষেত্রে: wip রাখবো কিন্তু ভালো নাম দেবো, typo আর আরো ঠিক তার সাথে মিলিয়ে দেবো:"
+    },
+    {
+      "type": "code",
+      "code": "reword 7ff2e1f wip\nfixup abf38c1 typo\nfixup 5a37b71 আরো ঠিক\npick 89915f8 অর্ডার ফর্মে ফোন যাচাই",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সেভ করে বন্ধ করুন। reword -এর জন্য Git আরেকবার editor খুলবে, নতুন message লিখুন: অর্ডার ফর্মের মূল অংশ । সেভ করে বন্ধ।"
+    },
+    {
+      "type": "code",
+      "code": "Successfully rebased and updated refs/heads/main.\n\ngit log --oneline\n\na0ce603 অর্ডার ফর্মে ফোন যাচাই\nbeab7a3 অর্ডার ফর্মের মূল অংশ\nb23fd1c অর্ডার ফর্ম যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাঁচটা থেকে তিনটা, প্রতিটার মানে পরিষ্কার। beab7a3 -এর ভেতরে তিনটা পুরনো commit- এর সব পরিবর্তন আছে:"
+    },
+    {
+      "type": "code",
+      "code": "git show --stat --oneline HEAD~1\n\nbeab7a3 অর্ডার ফর্মের মূল অংশ\n f | 3 --+\n 1 file changed, 3 insertions(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটাই পেশাদার developer-দের অভ্যাস: কাজের সময় ইচ্ছামতো ছোট ছোট wip commit (বারবার নিরাপদ জায়গা তৈরি), আর push বা Pull Request-এর আগে interactive rebase দিয়ে গুছিয়ে পরিষ্কার history।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু শেষ commit-এর message বদলাতে"
+    },
+    {
+      "type": "paragraph",
+      "text": "তার জন্য interactive rebase লাগে না। অধ্যায় ১০-এর git commit --amend যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৬-৬-কিছু-গোলমাল-হলে",
+      "level": 3,
+      "text": "১৬.৬ কিছু গোলমাল হলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase চলার মাঝে: git rebase --abort । সব আগের মতো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase শেষ হয়ে যাওয়ার পরে বুঝলেন ভুল হয়েছে: অধ্যায় ১২-এর reflog।"
+    },
+    {
+      "type": "code",
+      "code": "git reflog",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase-এর আগের অবস্থা খুঁজুন ( rebase (start) লেখা লাইনের ঠিক নিচের লাইন), তারপর git reset --hard দিয়ে সেখানে ফিরুন। Git একটা শর্টকাটও রাখে, ORIG_HEAD , যেটা rebase বা merge-এর ঠিক আগের অবস্থা মনে রাখে:"
+    },
+    {
+      "type": "code",
+      "code": "git reset --hard ORIG_HEAD",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "(এটা শুধু ঠিক পরপরই কাজ করে। মাঝে অন্য বড় কাজ করলে ORIG_HEAD বদলে যায়, তখন reflog-ই ভরসা।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৬-৭-git-pull-rebase-একটা-আগাম-কথা",
+      "level": 3,
+      "text": "১৬.৭ git pull --rebase , একটা আগাম কথা"
+    },
+    {
+      "type": "paragraph",
+      "text": "পার্ট ৫-এ GitHub থেকে অন্যদের কাজ আনবো git pull দিয়ে। Default ভাবে এটা merge করে, ফলে প্রায়ই অপ্রয়োজনীয় merge commit তৈরি হয়। অনেকে তাই এটা চালু রাখেন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global pull.rebase true",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এতে pull করলে আপনার না-push-করা commit-গুলো অন্যদের নতুন কাজের উপর rebase হয়। নিরাপদ, কারণ আপনার commit-গুলো এখনো কেউ দেখেনি। অধ্যায় ১৯-এ বিস্তারিত।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "main rebase করা main -এ দাঁড়িয়ে git rebase feature । এতে শেয়ার করা history বদলায়। Rebase করুন নিজের branch-এ দাঁড়িয়ে, main -এর উপর: git switch feature , তারপর git rebase main ।",
+        "Conflict মিটিয়ে git commit দেওয়া Rebase-এ git add তারপর git rebase --continue । ভুলে commit দিয়ে ফেললে সাধারণত এক বাড়তি commit তৈরি হয়, --continue তবুও দিন, পরে interactive rebase দিয়ে গোছান।",
+        "Interactive rebase-এ সবার উপরের লাইনে squash বা fixup এগুলো \"উপরের commit-এর সাথে মেলাও\" বলে, কিন্তু সবার উপরের লাইনের উপরে কিছু নেই:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "error: cannot 'squash' without a previous commit\nYou can fix this with 'git rebase --edit-todo' and then run 'git\nrebase --continue'.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git rebase --edit-todo দিয়ে তালিকা আবার খুলে ঠিক করুন, অথবা -- abort । প্রথম লাইন সবসময় pick বা reword ।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "HEAD~4 এর বদলে কম বা বেশি গোনা বেশি গুনলে সমস্যা নেই, বাড়তিগুলোয় pick রেখে দিন। কম গুনলে দরকারি commit তালিকায় আসবে না। আগে git log -- oneline দেখে গুনে নিন।",
+        "Push করা branch rebase করে সাধারণ git push rejected আসবে, অধ্যায় ১০.৫-এর মতো। শুধু নিজের branch হলে git push --force-with-lease । অন্যদের সাথে শেয়ার করা হলে থামুন, আর ১৬.৪ আবার পড়ুন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.১৬ অধ্যায়ের শুরুর মতো অবস্থা তৈরি করুন: main থেকে branch বানিয়ে দুই commit, তারপর main -এ আরো দুই commit। এবার branch-টা main -এর উপর rebase করুন, আর আগে-পরে git log --oneline --graph --all -- decorate তুলনা করুন। Hash কোনগুলো বদলালো?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একই অবস্থা আবার তৈরি করে এবার rebase না করে merge করুন। দুটো graph পাশাপাশি খাতায় আঁকুন",
+        "ইচ্ছা করে একটা rebase conflict তৈরি করুন। প্রথমবার --abort দিন, দ্বিতীয়বার মিটিয়ে --continue",
+        "একটা branch-এ পাঁচটা commit বানান, যার তিনটার message wip । Interactive rebase দিয়ে সেগুলো দুটো পরিষ্কার commit-এ আনুন, একটার message reword দিয়ে বদলে",
+        "একটু কঠিন: অনুশীলন ৪-এর পরে git reset --hard ORIG_HEAD দিয়ে পুরনো পাঁচ commit-এ ফেরত যান। তারপর আবার গোছানো অবস্থায় ফিরুন, শুধু reflog দিয়ে"
+      ]
+    }
+  ]
+}

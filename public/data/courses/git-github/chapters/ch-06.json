@@ -1,0 +1,363 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "Commit ও ভালো commit message",
+  "pageStart": 41,
+  "pageEnd": 47,
+  "codeCount": 12,
+  "partTitle": "নিজের কম্পিউটারে Git",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ছয় মাস পরে রহিম ভাই ফোন করলেন: \"ভাই, সাইটে ঠিকানা আবার পুরনোটা দেখাচ্ছে কেন? কবে বদলালেন?\" আপনি history খুললেন:"
+    },
+    {
+      "type": "code",
+      "code": "a3f1c2e update\n9b2e7d1 fix\n4c8a0f3 changes\ne71d9b2 asdf\n2f0c6a8 final",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাঁচটা commit, একটারও মানে বোঝা যাচ্ছে না। কোনটায় ঠিকানা বদলেছে, খুঁজতে হবে প্রতিটা খুলে খুলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার একই history, অন্যভাবে লেখা:"
+    },
+    {
+      "type": "code",
+      "code": "a3f1c2e ফোন নম্বরে বাড়তি স্পেস সরানো\n9b2e7d1 ঠিকানা মিরপুর ১০ থেকে মিরপুর ১১ করা\n4c8a0f3 ঈদের অফার ব্যানার যোগ\ne71d9b2 মোবাইলে মেনু ভেঙে যাওয়া ঠিক করা\n2f0c6a8 হোমপেজ যোগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর এক নজরে: 9b2e7d1 । Commit-এর আসল মূল্য তার message-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৬-১-commit-আসলে-কী",
+      "level": 3,
+      "text": "৬.১ Commit আসলে কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit হলো আপনার প্রজেক্টের একটা নির্দিষ্ট মুহূর্তের পূর্ণ ছবি, সাথে কয়েকটা তথ্য। Git- কে জিজ্ঞেস করে দেখা যায় একটা commit-এর ভেতরে কী আছে:"
+    },
+    {
+      "type": "code",
+      "code": "git cat-file -p HEAD\ntree 12fac8bd31e8ff50b1cd9e41f2ffeb0662522468\nparent b146a991c30dd0545183b49c0ffb859889c251fe\nauthor Rahima Akter <rahima@example.com> 1791450015 +0600\ncommitter Rahima Akter <rahima@example.com> 1791450015 +0600",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্টাইল ও ঠিকানা যোগ"
+    },
+    {
+      "type": "paragraph",
+      "text": "( HEAD মানে \"আমি এখন যে commit-এ আছি\"। এই command প্রতিদিন লাগবে না, শুধু একবার ভেতরটা দেখার জন্য।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ মানে"
+    },
+    {
+      "type": "code",
+      "code": "tree ঐ মুহূর্তে প্রজেক্টের সব ফাইল কেমন ছিল, তার পুরো তালিকা\n\nparent ঠিক আগের commit কোনটা। এভাবেই commit-গুলো একটা শিকলের মতো জোড়া থাকে\n\nauthor কে লিখেছে, কখন (অধ্যায় ৩-এর config থেকে আসে)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষের লাইন Message"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো জিনিস খেয়াল করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Commit পূর্ণ ছবি রাখে, শুধু পরিবর্তন না। তাই যেকোনো পুরনো commit-এ গেলে পুরো প্রজেক্ট ঐ দিনের মতো পাওয়া যায়",
+        "প্রতিটা commit-এর একটা অনন্য ID (hash) থাকে, যেমন 1538610--. । এটা তৈরি হয় commit-এর ভেতরের সবকিছু মিলিয়ে, তাই একটা অক্ষর বদলালেও hash বদলে যায়। সাধারণত প্রথম সাত অক্ষর দিলেই Git চিনে নেয়"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৬-২-git-commit-প্রথম-commit",
+      "level": 3,
+      "text": "৬.২ git commit : প্রথম commit"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫-এর মতো একটা ফাইল stage করে:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"হোমপেজ যোগ\"\n\n[main (root-commit) b146a99] হোমপেজ যোগ\n 1 file changed, 1 insertion(+)\n create mode 100644 index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লাইন ধরে পড়ি:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "main : কোন branch-এ commit হলো",
+        "root-commit : এটা repo-র একদম প্রথম commit, এর কোনো parent নেই। শুধু একবারই দেখবেন",
+        "b146a99 : নতুন commit-এর hash",
+        "1 file changed, 1 insertion(+) : একটা ফাইল, একটা লাইন যোগ",
+        "create mode 100644 : নতুন ফাইল তৈরি হয়েছে (সংখ্যাটা ফাইলের permission, এখন উপেক্ষা করুন)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "-m ছাড়া commit"
+    },
+    {
+      "type": "code",
+      "code": "git commit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "-m না দিলে Git অধ্যায় ৩-এ সেট করা editor খুলবে। প্রথম লাইনে message লিখুন, সেভ করে editor বন্ধ করুন, commit হয়ে যাবে। Message না লিখে বন্ধ করলে Git commit বাতিল করে দেয়। লম্বা message লেখার জন্য এটাই সুবিধাজনক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিরোনাম আর বিস্তারিত একসাথে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal থেকেই দুই অংশের message দেওয়া যায়, দুটো -m দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"ফুটার যোগ\" -m \"সব পেজের নিচে কপিরাইট লাইন দরকার ছিল।\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম -m হলো শিরোনাম, দ্বিতীয়টা বিস্তারিত। Git এদের মাঝে একটা ফাঁকা লাইন বসিয়ে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৬-৩-ভালো-commit-message-লেখার-নিয়ম",
+      "level": 3,
+      "text": "৬.৩ ভালো commit message লেখার নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম ১: শিরোনামে বলুন commit টা কী করে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাবুন বাক্যটা এভাবে শুরু হচ্ছে: \"এই commit টা দিলে...\" খারাপ ভালো"
+    },
+    {
+      "type": "code",
+      "code": "update ঠিকানা মিরপুর ১১ করা\n\nfix পাসওয়ার্ড ফাঁকা রাখলে crash হওয়া ঠিক করা\n\nchanges প্রোডাক্ট পেজে দাম টাকায় দেখানো\n\nasdf (এটা নিয়ে কিছু বলার নেই)\n\nkaj korlam অর্ডার ফর্মে ফোন নম্বর যাচাই যোগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম ২: শিরোনাম ছোট রাখুন"
+    },
+    {
+      "type": "paragraph",
+      "text": "মোটামুটি ৫০ অক্ষরের মধ্যে। git log --oneline , GitHub, আর VS Code সব জায়গায় শিরোনামটাই দেখা যায়, লম্বা হলে কেটে যায়। বিস্তারিত বলার দরকার হলে body- তে লিখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম ৩: Body-তে বলুন কেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "কী বদলেছে সেটা Git নিজেই দেখাতে পারে (পরের অধ্যায়ের git diff )। কিন্তু কেন বদলালেন, সেটা শুধু আপনিই জানেন, আর ছয় মাস পরে আপনিও ভুলে যাবেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অর্ডার ফর্মে ফোন নম্বর যাচাই যোগ"
+    },
+    {
+      "type": "code",
+      "code": "গত সপ্তাহে ১৫টা অর্ডার এসেছে ভুল নম্বরে, কুরিয়ার\nফোন করতে পারেনি। এখন ১১ সংখ্যার, ০১ দিয়ে শুরু হওয়া",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নম্বর ছাড়া ফর্ম জমা হবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোটখাটো পরিবর্তনে body লাগে না। কিন্তু কোনো সিদ্ধান্তের পেছনে কারণ থাকলে লিখে রাখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম ৪: বাংলা না ইংরেজি?"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো একটা, কিন্তু একটা প্রজেক্টে একটাই রাখুন। নিজের বা দেশি ক্লায়েন্টের প্রজেক্টে বাংলা পুরোপুরি চলে। আন্তর্জাতিক দলে বা open source-এ ইংরেজি লিখুন, সেখানে সাধারণত শিরোনাম লেখা হয় আদেশের সুরে: Add phone validation to order form , Fix crash on empty password ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Banglish ( thikana bodlalam ) এড়িয়ে চলুন। খুঁজতে গেলে বানানের ঠিক থাকে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৬-৪-ছোট-ছোট-commit-এর-অভ্যাস",
+      "level": 3,
+      "text": "৬.৪ ছোট ছোট commit-এর অভ্যাস"
+    },
+    {
+      "type": "paragraph",
+      "text": "সারাদিন কাজ করে সন্ধ্যায় একটা বিশাল commit, message: \"আজকের কাজ\"। এটা সবচেয়ে প্রচলিত বদভ্যাস।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা হলো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "পরে কোনো একটা পরিবর্তন বাতিল করতে চাইলে (অধ্যায় ১০-এর revert) পুরো দিনের কাজ বাতিল হয়ে যায়",
+        "বাগ কোথা থেকে ঢুকলো খুঁজতে একটা বিশাল diff ঘাঁটতে হয়",
+        "দলে কেউ review করতে গেলে হাল ছেড়ে দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: একটা commit = একটা যুক্তিসঙ্গত কাজ। কাজটা এক বাক্যে বলা গেলে, সেটা একটা commit। \"এবং\" লাগলে সম্ভবত দুটো commit।"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "✔ মোবাইলে মেনু ভেঙে যাওয়া ঠিক করা",
+        "✘ মেনু ঠিক করা এবং নতুন প্রোডাক্ট যোগ এবং ফুটারের রং বদলানো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষেরটার জন্য অধ্যায় ৫-এর staging কাজে লাগান: তিনটা আলাদা git add আর তিনটা আলাদা commit।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কত ঘনঘন? যখনই কোনো কাজ এমন অবস্থায় আসে যেখান থেকে ফেরার দরকার হতে পারে। দিনে দশ-বিশটা commit একদম স্বাভাবিক।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৬-৫-git-commit-a-staging-এড়ানোর-শর্টকাট",
+      "level": 3,
+      "text": "৬.৫ git commit -a : staging এড়ানোর শর্টকাট"
+    },
+    {
+      "type": "code",
+      "code": "git commit -am \"ফোন নম্বর যোগ\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "-a বলে \"যেসব ফাইল Git আগে থেকে চেনে, সবগুলোর পরিবর্তন stage করে commit করো\"। দ্রুত, কিন্তু দুটো ফাঁদ:"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "১: নতুন ফাইল নেয় না। Untracked ফাইল থাকলে সেগুলো পড়ে থাকবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "Untracked files:\n  (use \"git add <file>--.\" to include in what will be committed)\n    new.txt\n\nnothing added to commit but untracked files present (use \"git add\"\nto track)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "২: বেছে নেওয়ার সুযোগ নেই। Debug print থেকে শুরু করে সব পরিবর্তন একসাথে চলে যায়।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই -a ব্যবহার করুন শুধু যখন নিশ্চিত যে শুধু একটা কাজের পরিবর্তনই আছে। সন্দেহ হলে আগে git status ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৬-৬-commit-করার-আগে-চেকলিস্ট",
+      "level": 3,
+      "text": "৬.৬ Commit করার আগে চেকলিস্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা commit-এর আগে তিন সেকেন্ডের অভ্যাস:"
+    },
+    {
+      "type": "code",
+      "code": "git status # কী কী staged আছে?\ngit diff --staged # staged অংশে ঠিক কী বদলেছে? (পরের অধ্যায়ে বিস্তারিত)\ngit commit -m \"--.\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git diff --staged দেখে অনেকবার ধরা পড়বে ভুল করে রেখে দেওয়া পাসওয়ার্ড, console.log , বা অর্ধেক লেখা কোড।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Message ছাড়া editor থেকে বের হয়ে ভাবা commit হয়েছে Git বলবে Aborting commit due to empty commit message. Commit হয়নি, ফাইল staged অবস্থাতেই আছে। আবার git commit দিন।",
+        "no changes added to commit বা nothing added to commit আপনি git add দিতে ভুলে গেছেন। git status দেখে stage করুন। আর যদি আসে nothing to commit, working tree clean , তাহলে শেষ commit-এর পরে আসলে কিছুই বদলায়নি।",
+        "শেষ commit-এ ছোট ভুল, তার জন্য নতুন commit \"fix typo\" এখনো push না করে থাকলে git commit --amend দিয়ে শেষ commit-টাই ঠিক করা যায়, আলাদা commit লাগে না (অধ্যায় ১০)।",
+        "ভুল নামে commit Commit-এ অন্য কারো নাম বা পুরনো email দেখাচ্ছে? অধ্যায় ৩- এর git config user.name আর user.email মিলিয়ে দেখুন। আগে থেকে হয়ে যাওয়া commit-এর নাম বদলানো ঝামেলার, তাই শুরুতেই config ঠিক রাখুন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫-এর অনুশীলনের পরে dokan repo-তে about.html , contact.html আর index.html -এ পরিবর্তন জমে আছে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এগুলো তিনটা আলাদা commit-এ রাখুন, প্রতিটার message এই অধ্যায়ের নিয়ম মেনে",
+        "একটা commit-এ দুই অংশের message দিন ( -m দুইবার), body-তে কারণ লিখুন",
+        "git cat-file -p HEAD চালিয়ে দেখুন আপনার শেষ commit-এর parent কোনটা। তারপর git cat-file -p দিয়ে ঐ parent hash-টা খুলুন, আর তার parent, যতক্ষণ না parent লাইন ছাড়া একটা commit পান। ওটা কোন commit?",
+        "একটু কঠিন: নিচের পাঁচটা message আবার লিখুন, যাতে ছয় মাস পরেও বোঝা যায়। (কী কাজ হয়েছিল কল্পনা করে নিন) - update css - bug fix - done - added stuff to homepage and fixed footer - final version"
+      ]
+    }
+  ]
+}

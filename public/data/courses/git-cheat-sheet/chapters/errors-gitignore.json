@@ -1,0 +1,327 @@
+{
+  "id": "errors-gitignore",
+  "slug": "errors-gitignore",
+  "partId": "part-1",
+  "label": "ধাপ ৪",
+  "title": "ভুল শোধরানোর ছক, Error ও .gitignore",
+  "pageStart": 5,
+  "pageEnd": 5,
+  "codeCount": 0,
+  "partTitle": "Git ও GitHub কুইক রেফারেন্স",
+  "prevSlug": "branch-github",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "ভুল শোধরানোর ছক, Error ও .gitignore",
+      "content": [
+        "কোন ভুলে কোন command · সাধারণ error আগে থামুন, git status, বার্তা পুরো পড়ুন"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "ভুল শোধরানোর ছক অধ্যায় ৯–১২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit করিনি"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "ফাইলে লেখা বাদ দিতে চাই",
+          "git restore ফাইল ⚠"
+        ],
+        [
+          "ভুল ফাইল add করেছি",
+          "git restore --staged ফাইল"
+        ],
+        [
+          "ভুলে ফাইল মুছে ফেলেছি",
+          "git restore ফাইল"
+        ],
+        [
+          "অর্ধেক কাজ,জরুরি অন্য কাজ",
+          "git stash push -u -m \"--.\""
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit করেছি, push করিনি"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "শেষ commit-এ ফাইল বাদ/ message",
+          "git commit --amend"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "Commit ভাঙতে চাই,কাজ রেখে",
+          "git reset --soft HEAD~1"
+        ],
+        [
+          "ভুল branch-এ ২টা commit",
+          "git branch নতুন git reset --hard HEAD~2 ⚠"
+        ],
+        [
+          "কাজটাই ফেলে দিতে চাই",
+          "git reset --hard HEAD~1 ⚠"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Push করে ফেলেছি"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "একটা commit বাতিল",
+          "git revert <hash>"
+        ],
+        [
+          "পুরো merge বাতিল",
+          "git revert -m 1 <hash>"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু খুঁজে পাচ্ছি না"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "Reset, rebase, branch মোছার পরে",
+          "git reflog"
+        ],
+        [
+          "Detached HEAD-এ কাজ করেছি",
+          "git switch -c নতুন-নাম"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": ".gitignore-এর মূল নিয়ম অধ্যায় ৮"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          ".env",
+          "গোপন তথ্য—কখনো commit না"
+        ],
+        [
+          "venv/ node_modules/",
+          "ফোল্ডার,আবার install করা যায়"
+        ],
+        [
+          "*.log -_pycache-_/",
+          "নিজে তৈরি হওয়া ফাইল"
+        ],
+        [
+          "/build/",
+          "শুধু মূল ফোল্ডারেরটা"
+        ],
+        [
+          "logs-* !logs/keep.txt",
+          "ফোল্ডারের সব,একটা বাদে"
+        ],
+        [
+          "git check-ignore -v ফাইল",
+          "কোন নিয়মে আটকাচ্ছে"
+        ],
+        [
+          "git rm --cached ফাইল",
+          "আগে commit হওয়া ফাইল track বন্ধ"
+        ],
+        [
+          "Lock ফাইল (package-lock.json,poetry.lock",
+          ") commit করবেন।"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Secret একবার push হলে আগে key বদলান।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "সাধারণ error → সমাধান অধ্যায় ২৯"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "! [rejected] --. (fetch",
+          "অন্যের নতুন কাজ আছে → git pull"
+        ],
+        [
+          "first)",
+          "তারপর git push।Force না।"
+        ],
+        [
+          "have diverged / Need to",
+          "git config --global"
+        ],
+        [
+          "specify how to reconcile",
+          "pull.rebase true → git pull"
+        ],
+        [
+          "local changes --. would",
+          "আগে commit বা stash,তারপর pull/"
+        ],
+        [
+          "be overwritten",
+          "switch"
+        ],
+        [
+          "untracked working tree files would be overwritten",
+          "ফাইলটা সরান বা commit করুন"
+        ],
+        [
+          "refusing to merge",
+          "git pull --no-rebase"
+        ],
+        [
+          "unrelated histories",
+          "origin main --allow- unrelated-histories"
+        ],
+        [
+          "Permission denied",
+          "ssh -T git@github.com দিয়ে"
+        ],
+        [
+          "(publickey)",
+          "key পরীক্ষা; GitHub-এ .pub দিয়েছেন?"
+        ],
+        [
+          "has no upstream branch",
+          "git push -u origin নাম"
+        ],
+        [
+          "HEAD detached at --.",
+          "শুধু দেখছিলেন:git switch main। কাজ রাখতে:git switch -c নাম"
+        ],
+        [
+          "CONFLICT (content)",
+          "Marker মিটিয়ে git add → commit বা rebase --continue। ভয় পেলে --abort"
+        ],
+        [
+          "not a git repository",
+          "pwd দেখে প্রজেক্টের ফোল্ডারে cd"
+        ],
+        [
+          "Author identity unknown",
+          "উপরের user.name,user.email setup"
+        ],
+        [
+          "LF will be replaced by",
+          "শুধু সতর্কবার্তা;core.autocrlf ঠিক"
+        ],
+        [
+          "CRLF",
+          "রাখুন"
+        ],
+        [
+          "Vim-এ আটকে গেছি",
+          "Esc তারপর :wq(সেভ) বা :q!(বাতিল)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-4",
+      "level": 3,
+      "text": "দুটো কাজের alias"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git config --global alias.lg \"log --oneline --graph --all --decorate\"",
+          "এরপর শুধু git lg"
+        ],
+        [
+          "git config --global alias.st \"status -sb\"",
+          "এরপর শুধু git st"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-5",
+      "level": 3,
+      "text": "এই পাতার প্রতিটা লাইনের পেছনে"
+    },
+    {
+      "type": "heading",
+      "id": "cs-6",
+      "level": 3,
+      "text": "একটা গল্প আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন হয়, কীভাবে এড়াবেন, আসল output সহ"
+    },
+    {
+      "type": "paragraph",
+      "text": "— ২৯১ পাতার বইয়ে।"
+    }
+  ]
+}

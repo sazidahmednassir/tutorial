@@ -4,8 +4,9 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { CodeExampleCard } from '../src/components/CodeExampleCard';
 import { Sidebar } from '../src/components/Sidebar';
 import { Navbar } from '../src/components/Navbar';
+import { SubjectBar } from '../src/components/SubjectBar';
 import { BlockRenderer } from '../src/components/BlockRenderer';
-import type { ContentBlock, SearchEntry, TocData } from '../src/types/content';
+import type { ContentBlock, CourseMeta, SearchEntry, TocData } from '../src/types/content';
 
 const sampleToc: TocData = {
   bookTitle: 'জাদুর শহর JS',
@@ -64,6 +65,8 @@ const sampleToc: TocData = {
 
 const sampleSearchEntries: SearchEntry[] = [
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'variables',
     partTitle: 'ভিত্তি',
     label: 'অধ্যায় ১',
@@ -72,12 +75,81 @@ const sampleSearchEntries: SearchEntry[] = [
     excerpt: 'জাভাস্ক্রিপ্টে ভেরিয়েবল ঘোষণা',
   },
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'dom-intro',
     partTitle: 'ডম ও ব্রাউজার',
     label: 'অধ্যায় ৩',
     title: 'DOM পরিচিতি',
     headings: ['querySelector'],
     excerpt: 'ডকুমেন্ট অবজেক্ট মডেল',
+  },
+  {
+    courseId: 'git-github',
+    courseShortLabel: 'Git & GitHub',
+    slug: 'ch-01',
+    partTitle: 'পর্ব ১: শুরু',
+    label: 'অধ্যায় ১',
+    title: 'Git পরিচিতি ও কমিট',
+    headings: ['git init'],
+    excerpt: 'ভার্সন কন্ট্রোল সিস্টেম',
+  },
+  {
+    courseId: 'algorithm',
+    courseShortLabel: 'Algorithm',
+    slug: 'ch-01',
+    partTitle: 'পর্ব ১: ডাকঘর',
+    label: 'অধ্যায় ১',
+    title: 'বাইনারি সার্চ',
+    headings: ['O(log n)'],
+    excerpt: 'দ্রুত খোঁজার কৌশল',
+  },
+];
+
+const sampleCourses: CourseMeta[] = [
+  {
+    id: 'js',
+    shortLabel: 'JavaScript',
+    title: 'জাদুর শহর JS',
+    subtitle: 'JS কঠিন না',
+    author: 'Ifte Samul Ohy',
+    icon: '⚡',
+    hasRunnableJs: true,
+    totalChapters: 48,
+    totalParts: 11,
+  },
+  {
+    id: 'algorithm',
+    shortLabel: 'Algorithm',
+    title: 'ডাকঘরে Algorithm',
+    subtitle: 'গল্পে গল্পে অ্যালগরিদম',
+    author: 'Ifte Samul Ohy',
+    icon: '📮',
+    hasRunnableJs: false,
+    totalChapters: 14,
+    totalParts: 4,
+  },
+  {
+    id: 'git-github',
+    shortLabel: 'Git & GitHub',
+    title: 'Git ও GitHub: আদি থেকে অন্ত',
+    subtitle: 'বাংলায় Git ও GitHub',
+    author: 'ইফতে সামউল ওহী',
+    icon: '🌿',
+    hasRunnableJs: false,
+    totalChapters: 30,
+    totalParts: 8,
+  },
+  {
+    id: 'git-cheat-sheet',
+    shortLabel: 'Git Cheat Sheet',
+    title: 'Git ও GitHub চিট শিট',
+    subtitle: 'প্রতিদিনের Git কমান্ড',
+    author: 'ইফতে সামউল ওহী',
+    icon: '📋',
+    hasRunnableJs: false,
+    totalChapters: 5,
+    totalParts: 1,
   },
 ];
 
@@ -150,6 +222,75 @@ describe('CodeExampleCard', () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('process.exit(0);');
     expect(await screen.findByText('✓ কপি হয়েছে')).toBeInTheDocument();
   });
+
+  it('highlights bash code, shows Terminal badge, keeps Copy, and hides Try it Yourself for terminal/bash/text blocks', () => {
+    const onTryIt = vi.fn();
+    const { container, rerender } = render(
+      <CodeExampleCard
+        code={`git init\ngit commit -m "first commit"`}
+        language="bash"
+        runtime="terminal"
+        onTryIt={onTryIt}
+      />
+    );
+
+    expect(screen.getByText('💻 Terminal')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /কপি/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /নিজে চালিয়ে দেখো/ })).not.toBeInTheDocument();
+    expect(container.querySelector('code.language-bash')).toBeInTheDocument();
+    expect(container.querySelector('.token')).toBeInTheDocument();
+
+    // Also hides Try it Yourself for plain text blocks
+    rerender(
+      <CodeExampleCard
+        code="Algorithm pseudocode"
+        language="text"
+        runtime="both"
+        onTryIt={onTryIt}
+      />
+    );
+    expect(screen.queryByRole('button', { name: /নিজে চালিয়ে দেখো/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /কপি/ })).toBeInTheDocument();
+  });
+});
+
+describe('SubjectBar', () => {
+  it('renders all 4 courses and Playground link, highlighting active course with aria-current', () => {
+    render(
+      <MemoryRouter>
+        <SubjectBar courses={sampleCourses} activeCourseId="git-github" />
+      </MemoryRouter>
+    );
+
+    const jsLink = screen.getByRole('link', { name: /JAVASCRIPT/i });
+    const algoLink = screen.getByRole('link', { name: /ALGORITHM/i });
+    const gitLink = screen.getByRole('link', { name: /GIT & GITHUB/i });
+    const cheatLink = screen.getByRole('link', { name: /GIT CHEAT SHEET/i });
+    const playgroundLink = screen.getByRole('link', { name: /PLAYGROUND/i });
+
+    expect(jsLink).toHaveAttribute('href', '/course/js');
+    expect(algoLink).toHaveAttribute('href', '/course/algorithm');
+    expect(gitLink).toHaveAttribute('href', '/course/git-github');
+    expect(cheatLink).toHaveAttribute('href', '/course/git-cheat-sheet');
+    expect(playgroundLink).toHaveAttribute('href', '/try');
+
+    expect(gitLink).toHaveAttribute('aria-current', 'page');
+    expect(gitLink).toHaveClass('active');
+    expect(jsLink).not.toHaveAttribute('aria-current');
+    expect(playgroundLink).not.toHaveAttribute('aria-current');
+  });
+
+  it('highlights Playground when isPlayground is true', () => {
+    render(
+      <MemoryRouter>
+        <SubjectBar courses={sampleCourses} activeCourseId={null} isPlayground={true} />
+      </MemoryRouter>
+    );
+
+    const playgroundLink = screen.getByRole('link', { name: /PLAYGROUND/i });
+    expect(playgroundLink).toHaveAttribute('aria-current', 'page');
+    expect(playgroundLink).toHaveClass('active');
+  });
 });
 
 describe('Sidebar', () => {
@@ -167,21 +308,42 @@ describe('Sidebar', () => {
       </MemoryRouter>
     );
 
+    expect(screen.getByText('জাদুর শহর JS')).toBeInTheDocument();
     expect(screen.getByText('পর্ব ১: ভিত্তি')).toBeInTheDocument();
     expect(screen.getByText('পর্ব ২: ডম ও ব্রাউজার')).toBeInTheDocument();
 
     const activeLink = screen.getByRole('link', { name: /অধ্যায় ১: ভেরিয়েবল ও ডেটা টাইপ/ });
-    expect(activeLink).toHaveAttribute('href', '/chapter/variables');
+    expect(activeLink).toHaveAttribute('href', '/course/js/variables');
     expect(activeLink).toHaveAttribute('aria-current', 'page');
     expect(activeLink).toHaveTextContent('✓');
 
     // label === title should render just 'ফাংশন', not 'ফাংশন: ফাংশন'
     const fnLink = screen.getByRole('link', { name: 'ফাংশন' });
-    expect(fnLink).toHaveAttribute('href', '/chapter/functions');
+    expect(fnLink).toHaveAttribute('href', '/course/js/functions');
     expect(fnLink).not.toHaveTextContent('✓');
 
     fireEvent.click(fnLink);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('links to course-scoped URLs and renders custom courseTitle header', () => {
+    render(
+      <MemoryRouter>
+        <Sidebar
+          toc={sampleToc}
+          courseId="git-github"
+          courseTitle="Git ও GitHub"
+          currentSlug="variables"
+          isCompleted={() => false}
+          open={true}
+          onClose={vi.fn()}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Git ও GitHub')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /অধ্যায় ১: ভেরিয়েবল ও ডেটা টাইপ/ });
+    expect(link).toHaveAttribute('href', '/course/git-github/variables');
   });
 
   it('filters chapters by query', () => {
@@ -256,10 +418,20 @@ describe('Navbar', () => {
     fireEvent.change(searchInput, { target: { value: 'DOM' } });
 
     const resultLink = screen.getByRole('link', { name: /DOM পরিচিতি/ });
-    expect(resultLink).toHaveAttribute('href', '/chapter/dom-intro');
+    expect(resultLink).toHaveAttribute('href', '/course/js/dom-intro');
+    expect(resultLink).toHaveTextContent('JavaScript');
 
     fireEvent.keyDown(searchInput, { key: 'Enter' });
-    expect(screen.getByTestId('current-path')).toHaveTextContent('/chapter/dom-intro');
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/course/js/dom-intro');
+
+    // Cross-course search navigates to /course/${courseId}/${slug} and shows course badge
+    fireEvent.change(searchInput, { target: { value: 'Git' } });
+    const gitResult = screen.getByRole('link', { name: /Git পরিচিতি ও কমিট/ });
+    expect(gitResult).toHaveAttribute('href', '/course/git-github/ch-01');
+    expect(gitResult).toHaveTextContent('Git & GitHub');
+
+    fireEvent.keyDown(searchInput, { key: 'Enter' });
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/course/git-github/ch-01');
 
     // Type again and press Escape to close/clear
     fireEvent.change(searchInput, { target: { value: 'ভেরিয়েবল' } });

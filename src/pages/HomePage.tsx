@@ -1,31 +1,33 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getAllChapters, type TocData } from '../types/content';
+import type { CourseId, CourseMeta } from '../types/content';
 
 export interface HomePageProps {
-  toc: TocData | null;
+  courses: CourseMeta[];
   loading: boolean;
   error: string | null;
   onRetry: () => void;
-  completedSlugs: string[];
-  lastVisitedSlug: string | null;
-  isCompleted: (slug: string) => boolean;
+  lastVisited: { courseId: CourseId; slug: string } | null;
+  getCourseCompletedCount: (courseId: CourseId) => number;
+  totalCompleted: number;
+  totalChapters: number;
 }
 
 /**
- * Classic W3Schools-style JS Tutorial Home landing page with hero box,
- * reading progress tracker, and interactive "City Map" of all book parts.
+ * Multi-course W3Schools-style learning hub displaying overall progress,
+ * Continue Reading across any course, Playground CTA, and all course cards.
  */
 export const HomePage: React.FC<HomePageProps> = ({
-  toc,
+  courses,
   loading,
   error,
   onRetry,
-  completedSlugs,
-  lastVisitedSlug,
-  isCompleted,
+  lastVisited,
+  getCourseCompletedCount,
+  totalCompleted,
+  totalChapters,
 }) => {
-  if (loading && !toc) {
+  if (loading && courses.length === 0) {
     return (
       <div className="content-container">
         <div className="loading-skeleton" aria-busy="true" aria-label="লোড হচ্ছে">
@@ -37,11 +39,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     );
   }
 
-  if (error && !toc) {
+  if (error && courses.length === 0) {
     return (
       <div className="content-container">
         <div className="status-banner status-error" role="alert">
-          <p>সূচিপত্র লোড করতে সমস্যা হয়েছে: {error}</p>
+          <p>কোর্সের তালিকা লোড করতে সমস্যা হয়েছে: {error}</p>
           <button type="button" className="w3-btn" onClick={onRetry}>
             আবার চেষ্টা করো (Retry)
           </button>
@@ -50,111 +52,123 @@ export const HomePage: React.FC<HomePageProps> = ({
     );
   }
 
-  const allChapters = toc ? getAllChapters(toc) : [];
-  const firstChapterSlug = allChapters[0]?.slug ?? 'intro';
-  const totalChapters = toc?.totalChapters ?? allChapters.length;
-  const completedCount = completedSlugs.length;
   const progressPercent =
-    totalChapters > 0 ? Math.min(100, Math.round((completedCount / totalChapters) * 100)) : 0;
+    totalChapters > 0 ? Math.min(100, Math.round((totalCompleted / totalChapters) * 100)) : 0;
 
-  const lastVisitedChapter = lastVisitedSlug
-    ? allChapters.find((ch) => ch.slug === lastVisitedSlug) ?? null
+  const lastVisitedCourse = lastVisited
+    ? courses.find((course) => course.id === lastVisited.courseId) ?? null
     : null;
 
   return (
     <div className="content-container">
       <section className="home-hero">
-        <h1 className="home-hero-title">{toc?.bookTitle ?? 'জাদুর শহর JS'}</h1>
-        <p className="home-hero-subtitle">
-          {toc?.subtitle ?? 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।'}
+        <h1 className="home-hero-title">বাংলায় প্রোগ্রামিং টিউটোরিয়াল</h1>
+        <p className="home-hero-subtitle">জাদুর শহর — W3Schools-স্টাইল লার্নিং হাব</p>
+        <p className="home-hero-author">
+          JavaScript, Algorithm, Git &amp; GitHub এবং Git Cheat Sheet — সহজ বাংলায়, বাস্তব
+          উদাহরণসহ শেখো।
         </p>
-        <p className="home-hero-author">লেখক: {toc?.author ?? 'Ifte Samul Ohy'}</p>
 
         <div className="home-hero-actions">
-          <Link to={`/chapter/${firstChapterSlug}`} className="w3-btn">
-            শেখা শুরু করো (Start Learning) »
+          <Link to="/course/js" className="w3-btn">
+            JavaScript শেখা শুরু করো »
           </Link>
-
-          {lastVisitedSlug && (
-            <Link to={`/chapter/${lastVisitedSlug}`} className="w3-btn-outline">
-              যেখান থেকে শেষ করেছিলে (Continue Reading)
-              {lastVisitedChapter ? `: ${lastVisitedChapter.title}` : ''}
-            </Link>
-          )}
 
           <Link to="/try" className="w3-btn-outline">
-            ▶ Try it Yourself Playground
+            ▶ JS Playground
           </Link>
+
+          {lastVisited && (
+            <Link
+              to={`/course/${lastVisited.courseId}/${lastVisited.slug}`}
+              className="w3-btn-outline"
+            >
+              যেখান থেকে শেষ করেছিলে (Continue Reading)
+              {lastVisitedCourse ? ` — ${lastVisitedCourse.shortLabel}` : ''}
+            </Link>
+          )}
         </div>
 
         <div className="home-progress">
           <div className="home-progress-header">
-            <span>তোমার অগ্রগতি</span>
+            <span>তোমার সামগ্রিক অগ্রগতি</span>
             <span>
-              {completedCount} / {totalChapters} অধ্যায় সম্পন্ন ({progressPercent}%)
+              {totalCompleted} / {totalChapters} অধ্যায় সম্পন্ন ({progressPercent}%)
             </span>
           </div>
           <div
             className="home-progress-track"
             role="progressbar"
-            aria-valuenow={completedCount}
+            aria-valuenow={totalCompleted}
             aria-valuemin={0}
             aria-valuemax={totalChapters}
-            aria-label="পড়ার অগ্রগতি"
+            aria-label="সামগ্রিক পড়ার অগ্রগতি"
           >
-            <div
-              className="home-progress-fill"
-              style={{ width: `${progressPercent}%` }}
-            />
+            <div className="home-progress-fill" style={{ width: `${progressPercent}%` }} />
           </div>
         </div>
       </section>
 
-      <section className="home-city-map" aria-labelledby="city-map-heading">
-        <h2 id="city-map-heading" className="content-h2">
-          শহরের মানচিত্র (City Map)
+      <section className="home-courses" aria-labelledby="courses-heading">
+        <h2 id="courses-heading" className="content-h2">
+          কোর্সসমূহ (All Courses)
         </h2>
 
-        <div className="home-parts-grid">
-          {toc?.parts.map((part) => {
-            const partCompleted = part.chapters.filter((ch) => isCompleted(ch.slug)).length;
-            const partFirstSlug = part.chapters[0]?.slug ?? firstChapterSlug;
+        <div className="course-grid">
+          {courses.map((course) => {
+            const done = getCourseCompletedCount(course.id);
+            const coursePercent =
+              course.totalChapters > 0
+                ? Math.min(100, Math.round((done / course.totalChapters) * 100))
+                : 0;
 
             return (
-              <article key={part.id} className="part-card">
-                <div className="part-card-header">
-                  <span className="part-card-badge">পর্ব {part.number}</span>
-                  <span className="part-card-count">
-                    {partCompleted}/{part.chapters.length} সম্পন্ন
+              <article key={course.id} className="course-card">
+                <div className="course-card-header">
+                  <span className="course-card-icon" aria-hidden="true">
+                    {course.icon}
                   </span>
+                  <span className="course-card-badge">{course.shortLabel}</span>
                 </div>
 
-                <h3 className="part-card-title">
-                  <Link to={`/chapter/${partFirstSlug}`}>{part.title}</Link>
+                <h3 className="course-card-title">
+                  <Link to={`/course/${course.id}`}>{course.title}</Link>
                 </h3>
 
-                {part.summary && <p className="part-card-summary">{part.summary}</p>}
+                <p className="course-card-subtitle">{course.subtitle}</p>
+                <p className="course-card-author">লেখক: {course.author}</p>
 
-                <ul className="part-card-chapters">
-                  {part.chapters.map((ch) => {
-                    const done = isCompleted(ch.slug);
-                    const displayLabel =
-                      ch.label === ch.title ? ch.title : `${ch.label}: ${ch.title}`;
+                <div className="course-card-meta">
+                  {course.totalChapters} অধ্যায় · {course.totalParts} পর্ব
+                </div>
 
-                    return (
-                      <li key={ch.id} className="part-card-chapter-item">
-                        <Link to={`/chapter/${ch.slug}`}>
-                          <span>{displayLabel}</span>
-                          {done && (
-                            <span className="sidebar-check" aria-label="সম্পন্ন">
-                              ✓
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <div className="course-card-progress">
+                  <div className="course-card-progress-header">
+                    <span>অগ্রগতি</span>
+                    <span>
+                      {done} / {course.totalChapters} সম্পন্ন
+                    </span>
+                  </div>
+                  <div
+                    className="home-progress-track"
+                    role="progressbar"
+                    aria-valuenow={done}
+                    aria-valuemin={0}
+                    aria-valuemax={course.totalChapters}
+                    aria-label={`${course.shortLabel} অগ্রগতি`}
+                  >
+                    <div
+                      className="home-progress-fill"
+                      style={{ width: `${coursePercent}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="course-card-footer">
+                  <Link to={`/course/${course.id}`} className="w3-btn course-card-cta">
+                    শেখা শুরু করো »
+                  </Link>
+                </div>
               </article>
             );
           })}

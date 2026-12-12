@@ -1,0 +1,506 @@
+{
+  "id": "ch-28",
+  "slug": "ch-28",
+  "partId": "part-7",
+  "label": "অধ্যায় ২৮",
+  "title": "AI coding agent-এর সাথে Git",
+  "pageStart": 256,
+  "pageEnd": 266,
+  "codeCount": 22,
+  "partTitle": "বাস্তব কাজে Git",
+  "prevSlug": "ch-27",
+  "nextSlug": "ch-29",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "রাত দশটা। রহিম ভাইয়ের সাইটে বিকাশ পেমেন্ট যোগ করতে হবে। নিজে লিখলে দুই দিন, তাই একটা AI coding agent-কে (Claude Code, Codex, Cursor বা যেটা আপনি ব্যবহার করেন) বললেন: \"বিকাশ পেমেন্ট যোগ করো।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই মিনিট পরে agent জানালো, কাজ শেষ। আপনি সাইট চালালেন। পেমেন্ট পাতা আসছে, কিন্তু কার্ট আর কাজ করছে না। কোথায় কী বদলেছে? Agent এগারোটা ফাইলে হাত দিয়েছে, দুটো নতুন ফাইল বানিয়েছে, settings.py -তে কী যেন বদলেছে। আর আপনি শেষ commit করেছিলেন তিন দিন আগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন কোনটা agent-এর ভালো কাজ, কোনটা ভাঙা, আলাদা করবেন কীভাবে? আর পুরোটা বাদ দিয়ে আগের অবস্থায় ফিরবেন কীভাবে, আপনার তিন দিনের নিজের কাজ না হারিয়ে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI agent একজন খুব দ্রুত, খুব আত্মবিশ্বাসী সহকারী, যে মাঝে মাঝে ভুল করে, আর ভুল করার সময়ও একই রকম আত্মবিশ্বাসী থাকে। তার সাথে নিরাপদে কাজ করার সবচেয়ে বড় হাতিয়ার হলো Git। এই অধ্যায়ে পুরো বইয়ের শেখা জিনিস AI-এর সাথে কাজে লাগানো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৮-১-মূল-নীতি-agent-চালানোর-আগে-commit",
+      "level": 3,
+      "text": "২৮.১ মূল নীতি: agent চালানোর আগে commit"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটাই নিয়ম মনে রাখলে এই অধ্যায়ের অর্ধেক কাজ শেষ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent-কে কোনো কাজ দেওয়ার আগে git status পরিষ্কার থাকবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে আপনার নিজের সব কাজ commit করা। তাহলে agent যা-ই করুক, আপনার কাজ নিরাপদ একটা commit-এ, আর agent-এর সব পরিবর্তন আলাদা করে চেনা যাবে।"
+    },
+    {
+      "type": "code",
+      "code": "git status # পরিষ্কার?\ngit add .\ngit commit -m \"কার্টের কাজ, agent চালানোর আগে\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো কাজ নেই কিন্তু একটা চিহ্ন রাখতে চান? খালি commit-ও চলে:"
+    },
+    {
+      "type": "code",
+      "code": "git commit --allow-empty -m \"checkpoint: agent-এর আগে\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই commit-টা হলো আপনার checkpoint, ভিডিও গেমের save point-এর মতো। সামনে যা-ই হোক, এখানে ফেরা যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২৮-২-প্রতিটা-agent-কাজের-জন্য-আলাদা-branch",
+      "level": 3,
+      "text": "২৮.২ প্রতিটা agent-কাজের জন্য আলাদা branch"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো নিরাপদ: agent-এর কাজ main -এ না, নিজের branch-এ।"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c agent/bkash-payment",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Agent-এর কাজ ভালো হলে → অধ্যায় ২২-এর মতো PR, review, merge",
+        "খারাপ হলে → git switch main আর git branch -D agent/bkash- payment । যেন কিছুই হয়নি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "agent/ দিয়ে শুরু করা নাম দিলে পরে branch-এর তালিকায় এক নজরে বোঝা যায় কোনগুলো AI-এর পরীক্ষামূলক কাজ (অধ্যায় ২৪.২-এর নামের ধরনের সাথে মিলিয়ে)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৮-৩-agent-কী-করলো-দেখা",
+      "level": 3,
+      "text": "২৮.৩ Agent কী করলো, দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent কাজ শেষ বললেই বিশ্বাস করবেন না। প্রথম কাজ: দেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ১: কোন ফাইল"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n M cart.py\n M index.html\n-? helper.py",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো ফাইল বদলেছে, একটা নতুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ২: কতটুকু"
+    },
+    {
+      "type": "code",
+      "code": "git diff --stat\n\n cart.py | 2 +-\n index.html | 1 +\n 2 files changed, 2 insertions(+), 1 deletion(-)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করুন: helper.py এখানে নেই। git diff শুধু Git-এর চেনা ফাইল দেখায়, নতুন (untracked) ফাইল না (অধ্যায় ৭)। Agent প্রায়ই নতুন ফাইল বানায়, তাই সবসময় git status দিয়ে শুরু করুন, শুধু diff দিয়ে না। নইলে agent-এর বানানো একটা নতুন ফাইল চোখ এড়িয়ে commit-এ চলে যেতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৩: ঠিক কী"
+    },
+    {
+      "type": "code",
+      "code": "git diff cart.py\n\n@@ -1 +1 @@\n-def total(p): return sum(p)\n+def total(p): return sum(p)+60",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই একটা লাইনই কার্ট ভাঙার কারণ: agent ডেলিভারি চার্জ ৬০ টাকা যোগ করেছে মোট দামের function-এ, যেটা আপনি চাননি। অধ্যায় ৭.৪-এর diff পড়ার দক্ষতা এখানেই সবচেয়ে কাজে লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "VS Code-এর Source Control প্যানেলে একই জিনিস রঙিন, পাশাপাশি দেখা যায়। অনেক agent tool-এর নিজস্ব diff দেখার ব্যবস্থাও থাকে। যেভাবেই হোক, প্রতিটা লাইন দেখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ ৪: চালিয়ে দেখা"
+    },
+    {
+      "type": "code",
+      "code": "python manage.py test",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৬-এর test এখানে সোনার মতো দামি। Agent কোড \"দেখতে ঠিক\" বানাতে খুব পারদর্শী। Test বলে দেয় সত্যিই ঠিক কিনা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৮-৪-ভালোটুকু-রাখা-বাকিটা-ফেলা",
+      "level": 3,
+      "text": "২৮.৪ ভালোটুকু রাখা, বাকিটা ফেলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent-এর এগারোটা পরিবর্তনের মধ্যে আটটা দারুণ, তিনটা ভুল। পুরোটা রাখবেন না, পুরোটা ফেলবেনও না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো অংশ বেছে stage করুন (অধ্যায় ৫.৬):"
+    },
+    {
+      "type": "code",
+      "code": "git add index.html # পুরো ফাইল ঠিক আছে\ngit add -p settings.py # ফাইলের কিছু অংশ ঠিক, কিছু না\ngit add payments/ # নতুন ফোল্ডার, দেখে নিয়েছি",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাকিটা ফেলে দিন (অধ্যায় ৯):"
+    },
+    {
+      "type": "code",
+      "code": "git restore cart.py # agent-এর ভুল পরিবর্তন বাতিল\ngit clean -n # agent-এর বানানো বাড়তি ফাইল কী কী?\ngit clean -f helper.py # অপ্রয়োজনীয়টা মোছা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর commit। এখন history-তে শুধু যাচাই করা, বোঝা কাজ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরোটা বাতিল"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent পুরো ভুল দিকে গেছে? Checkpoint-এ ফিরুন:"
+    },
+    {
+      "type": "code",
+      "code": "git restore . # চেনা ফাইলের সব পরিবর্তন বাতিল\ngit clean -fd # agent-এর বানানো সব নতুন ফাইল আর ফোল্ডার মোছা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "( clean -এর আগে -n দিয়ে দেখে নেওয়ার নিয়ম ভুলবেন না, অধ্যায় ৯.৫।) Agent যদি নিজেই commit করে ফেলে থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "git reset --hard <checkpoint-এর hash>",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর ভুল করে বেশি পেছনে চলে গেলে? অধ্যায় ১২-এর reflog। যতক্ষণ কাজ commit করা থাকে, Git প্রায় কিছুই হারায় না, এজন্যই ২৮.১-এর নিয়ম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২৮-৫-ছোট-ধাপ-ঘন-ঘন-commit",
+      "level": 3,
+      "text": "২৮.৫ ছোট ধাপ, ঘন ঘন commit"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"পুরো পেমেন্ট সিস্টেম বানাও\" একবারে না দিয়ে কাজ ভাগ করুন:"
+    },
+    {
+      "type": "code",
+      "code": "১. \"বিকাশের জন্য Payment model বানাও\" → দেখা → test → commit\n২. \"পেমেন্ট পাতার form বানাও\" → দেখা → test → commit\n৩. \"বিকাশ API-এর সাথে সংযোগ করো\" → দেখা → test → commit",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ধাপ ছোট, দেখা সহজ, আর কিছু ভাঙলে শুধু শেষ ধাপটা বাতিল। প্রতিটা commit একটা নতুন checkpoint।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা আসলে অধ্যায় ৬.৪-এর \"ছোট ছোট commit\" নিয়মই, শুধু AI-এর গতির কারণে আরো জরুরি। মানুষ এক ঘণ্টায় একটা ফাইল বদলায়, agent এক মিনিটে দশটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR বানানোর আগে এই ছোট ছোট commit-গুলো গুছিয়ে নিতে চাইলে অধ্যায় ১৬.৫-এর interactive rebase, অথবা merge-এর সময় squash (অধ্যায় ২২.৬)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit message কে লিখবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক agent নিজেই commit message লিখে commit করতে পারে। সেটা ঠিক আছে, শর্ত একটাই: message পড়ে নিশ্চিত হোন যে সেটা সত্যিই বলছে কী বদলেছে। Agent কখনো এমন কাজের কথাও লেখে যেটা আসলে করেনি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI-এর সাহায্যে করা কাজ চিহ্নিত করতে অনেকে commit-এর শেষে একটা লাইন যোগ করেন, যেটাকে Git বলে trailer:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"fix: হেডার ঠিক\" -m \"Co-authored-by: Claude\n<noreply@anthropic.com>\"\n\nfix: হেডার ঠিক\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Co-authored-by লাইন চেনে আর commit-এর পাশে দুজন লেখক দেখায়। কিছু agent tool নিজে নিজেই এটা যোগ করে। দলের বা প্রজেক্টের নিয়ম থাকলে সেটা মানুন (অধ্যায় ২৫.৮-এ বলেছিলাম, কিছু open source প্রজেক্ট AI-সহায়তা নিয়ে নির্দিষ্ট নিয়ম রাখে)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৮-৬-agent-এর-নির্দেশনা-ফাইল-repo-তে-রাখুন",
+      "level": 3,
+      "text": "২৮.৬ Agent-এর নির্দেশনা ফাইল repo-তে রাখুন"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ coding agent repo-র মধ্যে একটা নির্দে শনা ফাইল পড়ে, যেখানে প্রজেক্টের নিয়ম লেখা থাকে: কোন framework, কীভাবে test চালাতে হয়, কোন ফোল্ডারে হাত দেওয়া যাবে না। ফাইলের নাম tool অনুযায়ী আলাদা, যেমন AGENTS.md বা CLAUDE.md ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ফাইল commit করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "দলের সবার agent একই নিয়ম মানবে",
+        "নিয়ম বদলালে history-তে থাকবে কে কবে কেন বদলালো (অধ্যায় ৭)",
+        "নতুন সদস্য বা নতুন agent প্রথম দিনেই জানবে প্রজেক্টের নিয়ম, অনেকটা অধ্যায় ২৪.৭-এর CONTRIBUTING.md -এর মতো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ছোট উদাহরণ:"
+    },
+    {
+      "type": "code",
+      "code": "# Agent-এর জন্য নিয়ম\n\n- Django 5, HTMX। নতুন JavaScript framework যোগ করবে না\n- Test: `python manage.py test`। প্রতিটা পরিবর্তনের পরে চালাবে\n- `payments/` ফোল্ডারে পরিবর্তন করলে আলাদা করে জানাবে\n- `.env`, `deploy.sh`, `.github/workflows/` ছোঁবে না\n- commit করবে না, push করবে না; পরিবর্তন দেখানোর পরে আমি নিজে commit করবো",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ লাইনটা নিজের পছন্দমতো বদলান। মূল কথা: agent কতদূর যাবে, সেটা আপনি ঠিক করবেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৮-৭-একাধিক-agent-একসাথে-git-worktree",
+      "level": 3,
+      "text": "২৮.৭ একাধিক agent একসাথে: git worktree"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা agent বিকাশ পেমেন্ট নিয়ে কাজ করছে, আরেকটাকে দিয়ে ফুটার নতুন করে বানাতে চান, একই সময়ে। কিন্তু একটা ফোল্ডারে একসাথে দুটো branch-এ থাকা যায় না (অধ্যায়"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "। দুটো agent একই ফাইল এলোমেলো করবে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Worktree হলো একই repo-র দ্বিতীয় (তৃতীয়...) একটা কাজের ফোল্ডার, প্রতিটায় আলাদা branch, কিন্তু history একটাই, .git একটাই।"
+    },
+    {
+      "type": "code",
+      "code": "git worktree add -b agent/bkash -./dokan-agent-bkash\ngit worktree add -b agent/footer -./dokan-agent-footer\n\nPreparing worktree (new branch 'agent/bkash')\nHEAD is now at 7630e72 checkpoint: agent-এর আগে\nPreparing worktree (new branch 'agent/footer')\nHEAD is now at 7630e72 checkpoint: agent-এর আগে\n\ngit worktree list\n\n/home/rahima/dokan 7630e72 [main]\n/home/rahima/dokan-agent-bkash 7630e72 [agent/bkash]\n/home/rahima/dokan-agent-footer 7630e72 [agent/footer]",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা ফোল্ডার, তিনটা branch। একটা agent চালান dokan-agent-bkash ফোল্ডারে, আরেকটা dokan-agent-footer -এ। একে অপরের কাজে হাত পড়বে না। একটা ফোল্ডারে commit করলে বাকি সব ফোল্ডার থেকে সেটা দেখা যায়, কারণ history একটাই:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline --all --graph --decorate\n* a81c566 (agent/bkash) feat: বিকাশ পেমেন্টের খসড়া\n* 7630e72 (HEAD -> main, agent/footer) checkpoint: agent-এর আগে\n* e3a5665 শুরু",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ শেষে worktree সরিয়ে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git worktree remove -./dokan-agent-footer",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch রয়ে যায়, শুধু ফোল্ডারটা যায়। Branch মেলানো বা মোছা আগের মতোই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা নিয়ম: একই branch দুটো worktree-তে একসাথে খোলা যায় না:"
+    },
+    {
+      "type": "code",
+      "code": "fatal: 'agent/bkash' is already used by worktree at '/home/rahima/\ndokan-agent-bkash'",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা Git-এর সুরক্ষা, যাতে দুই জায়গা থেকে একই branch-এ গোলমাল না হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু agent tool নিজেই worktree বানিয়ে প্রতিটা কাজ আলাদা করে চালায়। ভেতরে যা হচ্ছে, এখন আপনি জানেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২৮-৮-agent-কে-কী-করতে-দেবেন-না",
+      "level": 3,
+      "text": "২৮.৮ Agent-কে কী করতে দেবেন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ coding agent কোনো command চালানোর আগে অনুমতি চায়, বা কোন command অনুমতি ছাড়া চলবে সেটা আপনি ঠিক করে দিতে পারেন। Git-এর ক্ষেত্রে কিছু command সবসময় নিজে দেখে অনুমতি দিন:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কেন সাবধান অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git push , বিশেষ করে  main -এ লাইভে চলে যেতে পারে (অধ্যায় ২৭-এর   ১৯, ২৭",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "auto-deploy!)"
+    },
+    {
+      "type": "code",
+      "code": "git push --force অন্যের কাজ মুছে দিতে পারে ১০.৫,",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "১৬.৪"
+    },
+    {
+      "type": "code",
+      "code": "git reset --hard , git clean -f ,    Commit না করা কাজ চিরতরে মুছে    ৯, ১০\ngit restore .                যায়\n\ngit rebase  শেয়ার করা branch-এ History বদলায় ১৬\n\nযেকোনো commit যেখানে  .env  বা key আছে Secret ফাঁস ৮, ২৯",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent এগুলো দুর্বুদ্ধি থেকে করে না। কিন্তু \"error ঠিক করো\" নির্দে শ পেলে সবচেয়ে সোজা রাস্তা হিসেবে কখনো reset --hard বা --force বেছে নিতে পারে। শেষ সিদ্ধান্ত আপনার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর agent-কে কখনো আসল secret দেবেন না: .env ফাইলের আসল মান, production ডেটাবেজের পাসওয়ার্ড, deploy-এর private key। পরীক্ষার জন্য আলাদা, নকল মান রাখুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-২৮-৯-agent-এর-কাজ-pr-হিসেবে",
+      "level": 3,
+      "text": "২৮.৯ Agent-এর কাজ PR হিসেবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agent-এর কাজ শেষ, আপনি দেখে নিয়েছেন, test পাস। এবার অধ্যায় ২২-এর মতো PR:"
+    },
+    {
+      "type": "code",
+      "code": "git push -u origin agent/bkash-payment",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR-এর বিবরণে লিখুন কোন অংশ agent করেছে আর আপনি কী যাচাই করেছেন। দলের অন্য কেউ review করুক (অধ্যায় ২৩)। AI-এর লেখা কোড review-এ বিশেষ করে যা দেখবেন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অপ্রয়োজনীয় নতুন dependency বা library",
+        "এমন কোড যেটা কিছুই করে না, কিন্তু দেখতে জরুরি মনে হয়",
+        "নিরাপত্তা: ব্যবহারকারীর দেওয়া তথ্য যাচাই হচ্ছে তো?",
+        "অধ্যায় ২৩.৬-এর চেকলিস্টের প্রথম তিনটা Test সবুজ, review পাস, তারপর squash and merge, আর অধ্যায় ২৭ সেটা লাইভে নিয়ে যাবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শেষ commit তিন দিন আগে, তারপর agent অধ্যায়ের শুরুর গল্প। নিজের কাজ আর agent-এর কাজ মিশে যায়, আলাদা করা প্রায় অসম্ভব। ২৮.১-এর নিয়ম।",
+        "শুধু git diff দেখে নতুন ফাইল মিস করা ২৮.৩। git status সবসময় আগে।",
+        "না দেখে git add . আর commit Agent-এর ভুল, debug ফাইল, এমনকি পরীক্ষার জন্য বানানো .env সব চলে যায়। দেখে, বেছে, তারপর stage।",
+        "একবারে বিশাল কাজ \"পুরো সাইট নতুন করে বানাও।\" দুইশো ফাইলের পরিবর্তন কেউ দেখে শেষ করতে পারে না। ২৮.৫।",
+        "Agent-কে push আর force-এর অবাধ অনুমতি ২৮.৮। Auto-deploy থাকলে push মানেই লাইভ।",
+        "\"AI লিখেছে, তাই ঠিক আছে\" উল্টো। AI-এর কোড আরো মন দিয়ে দেখুন, কারণ সেটা দেখতে খুব বিশ্বাসযোগ্য হয়। আর যে কোড commit করবেন, সেটার দায়িত্ব আপনার, review-এর প্রশ্নের উত্তর আপনাকেই দিতে হবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো AI coding agent দিয়ে, dokan repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "git status পরিষ্কার করুন, একটা checkpoint commit দিন, আর agent/ দিয়ে শুরু হওয়া একটা branch বানান",
+        "Agent-কে একটা ছোট কাজ দিন (যেমন \"ফুটারে দোকান খোলার সময় যোগ করো\")। শেষে ২৮.৩-এর চার ধাপে দেখুন: status , diff --stat , diff , test। Agent কি কোনো নতুন ফাইল বানিয়েছে?",
+        "Agent-কে এমন একটা কাজ দিন যেটা কয়েকটা ফাইলে হাত দেয়। তারপর add -p দিয়ে শুধু একটা অংশ রেখে বাকিটা restore করুন",
+        "Repo-তে একটা agent নির্দে শনা ফাইল ( AGENTS.md বা আপনার tool যেটা পড়ে) বানিয়ে commit করুন, অন্তত চারটা নিয়ম সহ। আবার একটা কাজ দিয়ে দেখুন agent নিয়মগুলো মানছে কিনা",
+        "একটু কঠিন: দুটো worktree বানিয়ে দুটো আলাদা কাজে দুটো agent (বা একই agent দুবার) একসাথে চালান। দুটোরই কাজ commit করে git log --oneline --all --graph --decorate দিয়ে দেখুন। তারপর একটা merge করুন, অন্যটা branch সহ মুছে দিন, আর worktree দুটো সরান"
+      ]
+    }
+  ]
+}

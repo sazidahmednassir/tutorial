@@ -1,0 +1,644 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "চেহারা বদলের জাদু",
+  "pageStart": 51,
+  "pageEnd": 59,
+  "codeCount": 28,
+  "partTitle": "জাদুর বাক্স",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আগের অধ্যায়ের শেষে আমরা জানলাম, prompt থেকে আসা \"25\" আসলে string, তাই \"25\" + 1 হয়ে যায় \"251\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু এবার একটা অদ্ভুত পরীক্ষা করো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"25\" + 1); // → 251\nconsole.log(\"25\" - 1); // → 24\nconsole.log(\"25\" * 2); // → 50\nconsole.log(\"25\" / 5); // → 5",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "যোগ করলে লেখা জোড়া লাগছে, কিন্তু বিয়োগ, গুণ, ভাগ করলে ঠিকঠাক সংখ্যার হিসাব হচ্ছে! একই \"25\" , অথচ একেক চিহ্নের সাথে একেক আচরণ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো অদ্ভুত:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(true + 1); // → 2\nconsole.log(\"5\" > \"10\"); // → true\nconsole.log(0 == \"\"); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এর শহরে জিনিসপত্র দরকার পড়লে নিজে নিজে চেহারা বদলে ফেলে। একে বলে type coercion। এটা না বুঝলে JavaScript কে পাগলাটে মনে হবে। বুঝলে দেখবে, পাগলামির পেছনে কয়েকটা সহজ নিয়ম আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৬-১-দুই-রকম-রূপান্তর",
+      "level": 2,
+      "text": "৬.১ দুই রকম রূপান্তর"
+    },
+    {
+      "type": "paragraph",
+      "text": "রূপান্তর দুইভাবে হয়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Explicit (স্পষ্ট): তুমি নিজে বলে দাও, \"এটাকে সংখ্যা বানাও।\"",
+        "Implicit (নিজে নিজে): JavaScript নিজে সিদ্ধান্ত নেয় যে এখানে একটা সংখ্যা লাগবে, আর রূপান্তর করে ফেলে।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমটা নিরাপদ, কারণ তুমি জানো কী হচ্ছে। দ্বিতীয়টাই যত ঝামেলার উৎস। তাই আগে স্পষ্ট রূপান্তর শিখি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৬-২-নিজে-রূপান্তর-করা",
+      "level": 2,
+      "text": "৬.২ নিজে রূপান্তর করা"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-সংখ্যায়-রূপান্তর-number",
+      "level": 3,
+      "text": "সংখ্যায় রূপান্তর: Number()"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number(\"25\")); // → 25\nconsole.log(Number(\"3.5\")); // → 3.5\nconsole.log(Number(\" 42 \")); // → 42 (দুই পাশের ফাঁকা বাদ)\nconsole.log(Number(\"\")); // → 0\nconsole.log(Number(\"42px\")); // → NaN\nconsole.log(Number(\"abc\")); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "NaN মানে \"Not a Number\", অর্থাৎ \"এটাকে সংখ্যা বানানো গেল না।\" অদ্ভুত শোনালেও NaN নিজে কিন্তু number ধরনের একটা মান। অধ্যায় ৮ এ এর গল্প বিস্তারিত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর সমস্যার সমাধান এবার সহজ:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst boyosh = Number(prompt(\"তোমার বয়স কত?\" )); // 25\nconsole.log(\"আগামী বছর:\", boyosh + 1);\n// → আগামী বছর: 26",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য ধরনের জিনিসকে সংখ্যা বানালে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number(true)); // → 1\nconsole.log(Number(false)); // → 0\nconsole.log(Number(null)); // → 0\nconsole.log(Number(undefined)); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "null থেকে ০ কিন্তু undefined থেকে NaN, এটা মনে রাখো। পরে কাজে লাগবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "বাংলা সংখ্যা। বাংলাদেশি ব্যবহারকারীরা অনেক সময় বাংলা কিবোর্ডে সংখ্যা লেখে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "console.log(Number(\"১২\")); // → NaN console.log(\"৫\" * 2); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript বাংলা অঙ্ক চেনে না। বাংলাদেশের জন্য form বানালে এটা ধরে নিয়েই কাজ করতে হবে। বাংলা অঙ্ককে ইংরেজিতে রূপান্তরের কৌশল অধ্যায় ৭ এর কঠিন ধাঁধায় থাকবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-parseint-আর-parsefloat-শুরু-থেকে-যতটুকু-পারো",
+      "level": 3,
+      "text": "parseInt আর parseFloat : শুরু থেকে যতটুকু পারো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Number() খুব কড়া। পুরো লেখাটা সংখ্যা না হলেই NaN । কিন্তু কখনো কখনো লেখার শুরুর সংখ্যাটুকু দরকার হয়, যেমন CSS এর \"42px\" থেকে 42 :"
+    },
+    {
+      "type": "code",
+      "code": "console.log(parseInt(\"42px\")); // → 42\nconsole.log(parseFloat(\"3.5kg\")); // → 3.5\nconsole.log(parseInt(\"3.9\")); // → 3 (দশমিক বাদ, round না)\nconsole.log(parseInt(\"abc\")); // → NaN\nconsole.log(parseInt(\"1,000\")); // → 1 (কমায় গিয়ে থেমে গেছে)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরা বাম থেকে পড়তে থাকে, যতক্ষণ সংখ্যা পায়। সংখ্যা ছাড়া অন্য কিছু পেলেই থেমে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ উদাহরণটা খেয়াল করো। \"1,000\" থেকে এসেছে 1 , হাজার না। কাস্টমার দামের ঘরে \"1,000\" লিখলে বিপদ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-shortcut-সামনে-একটা",
+      "level": 3,
+      "text": "Shortcut: সামনে একটা +"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যায় রূপান্তরের একটা ছোট পথ আছে, মানের সামনে + বসানো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(+\"25\"); // → 25\nconsole.log(+\"\"); // → 0\nconsole.log(+\"abc\"); // → NaN",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা Number() এর মতোই কাজ করে। অন্যের কোডে অনেক দেখবে, তাই চিনে রাখো। তবে এই বইয়ে পড়ার সুবিধার জন্য Number() ই লিখব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-লেখায়-রূপান্তর-string",
+      "level": 3,
+      "text": "লেখায় রূপান্তর: String()"
+    },
+    {
+      "type": "code",
+      "code": "console.log(String(123)); // → \"123\"\nconsole.log(String(true)); // → \"true\"\nconsole.log(String(null)); // → \"null\"\nconsole.log((123).toString()); // → \"123\"",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-হ্যাঁ-না-তে-রূপান্তর-boolean",
+      "level": 3,
+      "text": "হ্যাঁ/না তে রূপান্তর: Boolean()"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Boolean(1)); // → true\nconsole.log(Boolean(0)); // → false\nconsole.log(Boolean(\"জাদু\")); // → true\nconsole.log(Boolean(\"\")); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন মান true আর কোনটা false হয়, তার একটা র্নিদিষ্ট তালিকা আছে। ৬.৫ এ দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৬-৩-নিজে-নিজে-রূপান্তর-এর-দুই-চেহারা",
+      "level": 2,
+      "text": "৬.৩ নিজে নিজে রূপান্তর: + এর দুই চেহারা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর রহস্যে ফিরি। কেন \"25\" + 1 জোড়া লাগে, কিন্তু \"25\" - 1 বিয়োগ হয়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ + চিহ্নটার দুটো কাজ। সংখ্যার সাথে সংখ্যা হলে যোগ করে। আর লেখা জোড়া লাগাতেও + ব্যবহার হয় (অধ্যায় ৭):"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"জাদুর\" + \" শহর\"); // → জাদুর শহর",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই নিয়মটা হলো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "+ এর দুই পাশের কোনো একটা string হলে, অন্যটাকেও string বানিয়ে জোড়া লাগাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাকি গণিতের চিহ্ন ( - , * , / , % ) এর কোনো লেখার কাজ নেই। তাই তারা সবকিছুকে সংখ্যা বানানোর চেষ্টা করে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"25\" - 1); // → 24\nconsole.log(\"3\" * \"4\"); // → 12\nconsole.log(\"10\" / \"2\"); // → 5\nconsole.log(\"abc\" - 1); // → NaN (সংখ্যা বানানো গেল না)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কারণে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(true + 1); // → 2 (true হয়ে গেল 1)\nconsole.log(null + 1); // → 1 (null হয়ে গেল 0)\nconsole.log(undefined + 1); // → NaN (undefined হয়ে গেল NaN)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-বাম-থেকে-ডানে",
+      "level": 3,
+      "text": "বাম থেকে ডানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেকগুলো + থাকলে বাম থেকে এক এক করে হিসাব হয়:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(1 + 2 + \"3\"); // → 33\nconsole.log(\"1\" + 2 + 3); // → 123",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমটায়: আগে 1 + 2 = 3 (দুটোই সংখ্যা), তারপর 3 + \"3\" = \"33\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয়টায়: আগে \"1\" + 2 = \"12\" (একটা string), তারপর \"12\" + 3 = \"123\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই তিনটা জিনিস, শুধু ক্রম বদলানোয় একদম আলাদা ফলাফল।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল",
+      "content": [
+        "Implicit রূপান্তরের নিয়মগুলো মুখস্থ করার দরকার নেই। দরকার একটা অভ্যাস: হিসাবের আগে নিজে রূপান্তর করো। বাইরে থেকে আসা যেকোনো মান (form, URL, API) ব্যবহারের আগে Number() দিয়ে সংখ্যা বানিয়ে নাও। তাহলে JavaScript এর নিজস্ব অনুমানের উপর নির্ভর করতে হবে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৬-৪-তুলনার-দুই-পদ্ধতি-বনাম",
+      "level": 2,
+      "text": "৬.৪ তুলনার দুই পদ্ধতি: == বনাম ==="
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো মান সমান কিনা পরীক্ষা করার দুটো চিহ্ন আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "=== (কড়া সমতা): ধরন আর মান দুটোই মিলতে হবে। কোনো রূপান্তর হয় না।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(5 === 5); // → true\nconsole.log(5 === \"5\"); // → false (একটা number, একটা string)\nconsole.log(null === undefined); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "== (ঢিলা সমতা): ধরন আলাদা হলে আগে রূপান্তর করে, তারপর মেলায়।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(5 == \"5\"); // → true (\"5\" হয়ে গেল 5)\nconsole.log(1 == true); // → true\nconsole.log(null == undefined); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুনতে সুবিধার। কিন্তু দেখো == কী সব কাণ্ড করে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(0 == \"\"); // → true\nconsole.log(0 == \"0\"); // → true\nconsole.log(\"\" == \"0\"); // → false 🤯",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "0 সমান \"\" , 0 সমান \"0\" , কিন্তু \"\" আর \"0\" সমান না! গণিতের সাধারণ নিয়মও এখানে ভেঙে পড়েছে। কারণ প্রতিটা তুলনায় আলাদা আলাদা রূপান্তর হচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আরো কিছু:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(false == \"0\"); // → true\nconsole.log([] == false); // → true\nconsole.log(null == 0); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই নিয়মগুলো কেউ মনে রাখে না, মনে রাখার দরকারও নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: সবসময় === ব্যবহার করো। অসমতার জন্য !== ।"
+    },
+    {
+      "type": "code",
+      "code": "console.log(5 !== \"5\"); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "== এর একটাই ব্যবহার অনেকে মেনে নেয়: x == null দিয়ে একসাথে null আর undefined দুটোই পরীক্ষা করা। কিন্তু শুরুতে এটাও এড়িয়ে চলো। স্পষ্ট করে x === null || x === undefined লেখা ভালো ( || এর মানে অধ্যায় ৯ এ)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-nan-যে-নিজেকেও-চেনে-না",
+      "level": 3,
+      "text": "NaN: যে নিজেকেও চেনে না"
+    },
+    {
+      "type": "code",
+      "code": "console.log(NaN === NaN); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো JavaScript এ NaN ই একমাত্র মান যা নিজের সমান না। তাই কোনো মান NaN কিনা জানতে === কাজ করবে না। এর জন্য আছে Number.isNaN() , অধ্যায় ৮ এ দেখবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-লেখার-তুলনা",
+      "level": 3,
+      "text": "লেখার তুলনা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(\"5\" > \"10\"); // → true\nconsole.log(5 > \"10\"); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম লাইনে দুটোই string। String তুলনা হয় অভিধানের মতো, অক্ষর ধরে ধরে। প্রথম অক্ষর \"5\" আর \"1\" , আর অভিধানে 5 আসে 1 এর পরে। তাই \"5\" বড়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দ্বিতীয় লাইনে একটা সংখ্যা আছে, তাই \"10\" কে সংখ্যা বানিয়ে তুলনা হয়েছে: 5 > 10 , মিথ্যা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দামের তালিকা sort করতে গিয়ে ৫০০ টাকার পণ্য ১০০০ টাকার পরে দেখাচ্ছে? নিশ্চিত থাকো, দামগুলো string হিসেবে রাখা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-৬-৫-truthy-আর-falsy",
+      "level": 2,
+      "text": "৬.৫ Truthy আর Falsy"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৯ এ if দিয়ে সিদ্ধান্ত নেওয়া শিখবে। সেখানে JavaScript প্রতিটা মানকে boolean হিসেবে বিচার করে। তাই আগে থেকে জানা দরকার কোন মান true আর কোনটা false হিসেবে গণ্য হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়মটা সহজ। মাত্র আটটা মান falsy, মানে false হিসেবে গণ্য:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Falsy মান কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "false নিজেই মিথ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "0 শূন্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "-0 ঋণাত্মক শূন্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "0n bigint শূন্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"\" খালি লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "null ইচ্ছাকৃত খালি"
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined কিছু রাখা হয়নি"
+    },
+    {
+      "type": "paragraph",
+      "text": "NaN সংখ্যা না"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর বাইরে বাকি সব truthy। সব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের পাহারাদারের কথা ভাবো। তার হাতে আটজন সন্দেহভাজনের ছবি আছে। এই আটজনের কাউকে দেখলে সে গেট বন্ধ করে দেয়। বাকি যে কেউ এলে গেট খোলা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু মান দেখতে falsy মনে হয়, কিন্তু আসলে truthy:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Boolean(\"0\")); // → true (খালি না, একটা অক্ষর আছে)\nconsole.log(Boolean(\"false\")); // → true (পাঁচ অক্ষরের লেখা)\nconsole.log(Boolean(\" \")); // → true (একটা space আছে)\nconsole.log(Boolean([])); // → true (খালি array ও truthy!)\nconsole.log(Boolean({})); // → true (খালি object ও truthy!)\nconsole.log(Boolean(-1)); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "খালি array আর খালি object truthy, এটা অন্য অনেক ভাষা থেকে আলাদা। Python থেকে আসা মানুষরা এখানে প্রায়ই ধাক্কা খায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-দ্রুত-boolean",
+      "level": 3,
+      "text": "দ্রুত boolean: !!"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো মান truthy না falsy, দ্রুত দেখার একটা কৌশল:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(!!\"জাদু\"); // → true\nconsole.log(!!0); // → false",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "! মানে \"উল্টে দাও\" (অধ্যায় ৯)। একবার উল্টালে boolean হয়, দুবার উল্টালে আবার আগের সত্যতায় ফেরে। ফলাফল Boolean() এর মতোই।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "React এ একটা খুব পরিচিত bug ৬.৫ এর কারণে ঘটে। ধরো cart এ পণ্য থাকলে তালিকা দেখাতে চাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "{cartItems.length && <CartList />}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cart এ পণ্য থাকলে ঠিকঠাক কাজ করে। কিন্তু cart খালি হলে screen এ একটা 0 দেখা যায়! কারণ length হলো 0 , যা falsy, তাই && সেখানে থেমে গিয়ে 0 টাই ফেরত দেয় (অধ্যায় ৯ এ এর নিয়ম দেখবে)। আর React false বা null কিছু দেখায় না, কিন্তু 0 একটা সংখ্যা, তাই সেটা দেখিয়ে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: সরাসরি boolean বানাও।"
+    },
+    {
+      "type": "code",
+      "code": "{cartItems.length > 0 && <CartList />}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর HTMX দিয়ে যখন form server এ পাঠাবে, মনে রাখবে, HTML form থেকে যা যায় সব string। Server এ গিয়ে তোমাকেই সংখ্যায় রূপান্তর করতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বাইরের মান রূপান্তর না করে হিসাব। Form, prompt, URL থেকে আসা সব string। আগে Number() ।",
+        "parseInt দিয়ে দশমিক সংখ্যা পড়া। parseInt(\"3.9\") হয় 3 । দশমিক লাগলে parseFloat বা Number ।",
+        "কমা সহ সংখ্যা। parseInt(\"1,000\") হয় 1 , Number(\"1,000\") হয় NaN ।",
+        "বাংলা অঙ্ক। Number(\"১২\") হয় NaN ।",
+        "== ব্যবহার। সবসময় === আর !== ।",
+        "NaN === NaN দিয়ে NaN পরীক্ষা। সবসময় false আসবে।",
+        "String হিসেবে রাখা সংখ্যার তুলনা। \"5\" > \"10\" সত্য।",
+        "\"0\" , \"false\" , [] কে falsy ভাবা। তিনটাই truthy।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "JavaScript দরকার পড়লে নিজে নিজে ধরন বদলায়, একে বলে type coercion।",
+        "নিজে রূপান্তর করতে Number() , String() , Boolean() । শুরুর সংখ্যাটুকু নিতে parseInt , parseFloat ।",
+        "+ এর কোনো পাশে string থাকলে জোড়া লাগে। বাকি গণিতের চিহ্ন সব কিছু সংখ্যা বানায়।",
+        "== রূপান্তর করে তুলনা করে, অদ্ভুত ফল দেয়। সবসময় === ব্যবহার করো।",
+        "আটটা falsy মান: false , 0 , -0 , 0n , \"\" , null , undefined , NaN । বাকি সব truthy।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চালানোর আগে লেখো, তারপর মেলাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "\"10\" + 5\n\"10\" - 5\n\"10\" * \"2\"\n10 + 5 + \"5\"\n\"5\" + 10 + 5\ntrue + true\n\"জাদু\" * 2",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা browser page বানাও যেখানে prompt দিয়ে দুটো পণ্যের দাম নেওয়া হবে, আর alert এ মোট দাম দেখাবে। প্রথমে রূপান্তর ছাড়া চালাও, কী হয় দেখো। তারপর ঠিক করো।",
+        "নিচের কোনগুলো truthy, কোনগুলো falsy?"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "\"0\" , 0 , \"\" , \" \" , \"false\" , null , [] , {} , -5 , NaN , \"NaN\""
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের তুলনাগুলোর ফলাফল লেখো, == আর === দুই পদ্ধতিতেই:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "1 ? \"1\"\n0 ? false\nnull ? undefined\n\"\" ? 0",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "( ? এর জায়গায় একবার == আরেকবার === বসাও।)"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "একটা দোকানের checkout page এর কোড এটা। ব্যবহারকারী form এ পরিমাণ আর coupon এর ছাড় (টাকায়) দিয়েছে। Form থেকে সব মান string হিসেবে এসেছে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const dam = \"450\";\nconst poriman = \"2\";\nconst couponChhar = \"\"; // ব্যবহারকারী কোনো coupon  দেয়নি\nconst delivery = 60;\n\nconst mot = dam * poriman - couponChhar + delivery;\nconsole.log(\"মোট:\" , mot);\n\nconst hasCoupon = Boolean(couponChhar);\nconsole.log(\"coupon আছে?\", hasCoupon);\n\nconst paid = \"false\"; // server  থেকে এসেছে\nconsole.log(\"payment হয়েছে?\", Boolean(paid));",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. প্রতিটা console.log কী দেখাবে? ধাপে ধাপে দেখাও কোন লাইনে কোন রূপান্তর ঘটছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. মোট দামের হিসাব কি ঠিক এসেছে? যদি আসে, সেটা কি \"ভাগ্যক্রমে\" ঠিক, নাকি নিয়ম মেনেই ঠিক? couponChhar এর মান \"50\" হলে কী হবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. এবার ধরো ব্যবহারকারী পরিমাণের ঘরে বাংলায় লিখেছে \"২\" । মোট কত আসবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘ. শেষ console.log এ একটা মারাত্মক bug আছে, যা আসল দোকানে টাকা হারানোর কারণ হতে পারে। Bug টা কী, আর কীভাবে ঠিক করবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঙ. পুরো কোডটা নতুন করে লেখো, যেখানে প্রতিটা বাইরের মান ব্যবহারের আগে নিজে রূপান্তর করা হয়েছে।"
+    }
+  ]
+}

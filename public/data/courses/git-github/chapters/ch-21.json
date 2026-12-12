@@ -1,0 +1,334 @@
+{
+  "id": "ch-21",
+  "slug": "ch-21",
+  "partId": "part-5",
+  "label": "অধ্যায় ২১",
+  "title": "GitHub profile ও portfolio",
+  "pageStart": 185,
+  "pageEnd": 191,
+  "codeCount": 4,
+  "partTitle": "GitHub",
+  "prevSlug": "ch-20",
+  "nextSlug": "ch-22",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একজন ক্লায়েন্ট Facebook-এ একটা পোস্ট দিলেন: \"ছোট একটা ই-কমার্স সাইট বানাতে চাই।\" বিশজন comment করলো, \"ভাই, আমি পারবো, inbox চেক করেন।\" উনিশজনের inbox-এ শুধু ঐ কথাই। একজন পাঠালো একটা লিংক: github.com/rahima-akter ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক্লায়েন্ট লিংকে ঢুকে দেখলেন: পরিষ্কার একটা পরিচিতি, উপরে ছয়টা প্রজেক্ট সাজানো, প্রতিটায় screenshot আর লাইভ লিংক, আর একটা প্রজেক্ট ঠিক তাঁর চাওয়ার মতোই, রহিমের দোকানের সাইট। কাজটা কে পেলো, আন্দাজ করতে পারছেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"আমি পারি\" বলা সহজ। GitHub হলো দেখানোর জায়গা। এই অধ্যায়ে আপনার GitHub-কে এমন একটা জায়গা বানাবো যেটা কাজ পেতে সাহায্য করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২১-১-মানুষ-আপনার-profile-এ-কী-দেখে",
+      "level": 3,
+      "text": "২১.১ মানুষ আপনার profile-এ কী দেখে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একজন ক্লায়েন্ট বা recruiter সাধারণত এক-দুই মিনিটের বেশি দেন না। সেই সময়ে চোখ যায়, মোটামুটি এই ক্রমে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ছবি, নাম আর এক লাইনের পরিচয়: মানুষটা কে, কী করে",
+        "Profile README: নিজের সম্পর্কে একটু বিস্তারিত (২১.২)",
+        "Pinned repo: উপরে সাজানো সেরা কাজগুলো (২১.৩)",
+        "প্রতিটা প্রজেক্টের README: কী বানিয়েছে, কেমন দেখতে (অধ্যায় ২০)",
+        "Contribution graph: নিয়মিত কাজ করে কিনা (২১.৫)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কেউ আপনার কোডের প্রতিটা লাইন পড়বে না। কিন্তু সাজানো, পরিষ্কার একটা profile দেখেই বোঝা যায় মানুষটা নিজের কাজ নিয়ে যত্নশীল, আর ক্লায়েন্টের কাছে সেটাই সবচেয়ে বড় কথা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২১-২-profile-readme",
+      "level": 3,
+      "text": "২১.২ Profile README"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এর একটা লুকানো ফিচার: আপনার username-এর নামে একটা public repo বানিয়ে তাতে README.md রাখলে, সেই README আপনার profile পাতার একদম উপরে দেখায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বানানো"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "New repository",
+        "Repository name-এ লিখুন হুবহু আপনার username, যেমন rahima-akter । GitHub নিজেই একটা বার্তা দেখাবে যে এটা একটা বিশেষ repo",
+        "Public রাখুন",
+        "Add a README file টিক দিন (এখানে টিক দেওয়াই সুবিধা, কারণ কম্পিউটারে আগে থেকে কোনো repo নেই)",
+        "Create repository, তারপর README edit করুন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কী লিখবেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট রাখুন। একটা উদাহরণ:"
+    },
+    {
+      "type": "code",
+      "code": "-# আসসালামু আলাইকুম, আমি রহিমা\n\nঢাকার একজন web developer। ছোট ব্যবসার জন্য দ্রুত, সহজে চালানো যায় এমন ওয়েবসাইট আর",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনলাইন অর্ডার সিস্টেম বানাই।"
+    },
+    {
+      "type": "code",
+      "code": "**যা নিয়ে কাজ করি:** Django · HTMX · PostgreSQL · JavaScript\n\n**সাম্প্রতিক কাজ:**\n- [রহিমের দোকান](https:-/github.com/rahima-akter/dokan): কাপড়ের দোকানের\nসাইট, বিকাশ পেমেন্ট সহ\n- [অর্ডার ট্র্যাকার](https:-/github.com/rahima-akter/order-tracker): কুরিয়ার\nঅর্ডারের হিসাব রাখার ছোট tool\n\n**যোগাযোগ:** rahima@example.com · [LinkedIn](https:-/linkedin.com/\nin/--.)\n\n> নতুন প্রজেক্টের জন্য কথা বলতে চাইলে email করুন।",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা কথা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "প্রথম লাইনেই বলুন আপনি কী সমস্যার সমাধান করেন, শুধু কোন technology জানেন সেটা না। ক্লায়েন্ট \"Django জানি\" শুনে কাজ দেয় না, \"আপনার দোকানের অনলাইন অর্ডার সামলে দেবো\" শুনে দেয়",
+        "ভাষা নির্ভর করে কারা আপনার লক্ষ্য। দেশি ক্লায়েন্ট হলে বাংলা বা বাংলা-ইংরেজি মিশিয়ে ঠিক আছে; বিদেশি ক্লায়েন্ট বা চাকরি হলে ইংরেজি",
+        "ইন্টারনেটে \"GitHub profile README generator\" জাতীয় অনেক tool পাবেন, যেগুলো রঙিন badge, animated লেখা আর পরিসংখ্যানের কার্ড দিয়ে ভরিয়ে দেয়। কিছু ঠিক আছে, কিন্তু বেশি হলে আসল কথা হারিয়ে যায়। কম সাজসজ্জা, বেশি তথ্য"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২১-৩-pinned-repo-সেরা-ছয়টা",
+      "level": 3,
+      "text": "২১.৩ Pinned repo: সেরা ছয়টা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Profile পাতায় default ভাবে GitHub নিজে কিছু repo দেখায়। আপনি নিজে বেছে নিতে পারেন কোনগুলো উপরে থাকবে, সর্বোচ্চ ছয়টা:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Profile পাতায় Customize your pins → repo বেছে নিন → Save pins।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনগুলো pin করবেন"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "সম্পূর্ণ প্রজেক্ট, অর্ধেক না",
+        "ভালো README আছে এমন, screenshot সহ",
+        "আপনার লক্ষ্যের সাথে মেলে এমন: ই-কমার্সের কাজ চাইলে ই-কমার্সের প্রজেক্ট সবার আগে",
+        "বৈচিত্র্য: একটা পুরো ওয়েবসাইট, একটা ছোট tool, একটা automation script, সব এক রকম না"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "কী pin করবেন না:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "টিউটোরিয়াল দেখে হুবহু বানানো প্রজেক্ট (to-do app, calculator), যদি না নিজে কিছু উল্লেখযোগ্য যোগ করে থাকেন",
+        "test , practice , new-project নামের repo",
+        "README ছাড়া repo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো, অর্ধেক, অনুশীলনের repo মুছে ফেলার দরকার নেই। চাইলে Archive করুন (repo- র Settings-এর নিচে), অথবা private করে দিন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২১-৪-প্রতিটা-repo-কে-দেখানোর-মতো-করা",
+      "level": 3,
+      "text": "২১.৪ প্রতিটা repo-কে \"দেখানোর মতো\" করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pin করা প্রতিটা repo-র জন্য একটা চেকলিস্ট:"
+    },
+    {
+      "type": "paragraph",
+      "text": "জিনিস কোথায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "Description Repo পাতার ডানদিকে ⚙ (About) — এক লাইনে প্রজেক্ট কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "Website একই জায়গায়, লাইভ সাইটের লিংক"
+    },
+    {
+      "type": "code",
+      "code": "Topics একই জায়গায়, ট্যাগ যেমন  django , ecommerce , bangladesh (খুঁজে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পাওয়া সহজ হয়)"
+    },
+    {
+      "type": "paragraph",
+      "text": "README অধ্যায় ২০-এর পাঁচ প্রশ্ন, screenshot সহ"
+    },
+    {
+      "type": "code",
+      "code": "পরিষ্কার history অর্থপূর্ণ commit message (অধ্যায় ৬), asdf  বা  final  না\n\n.gitignore node_modules , venv , .env repo-তে নেই (অধ্যায় ৮)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো গোপন তথ্য Key, পাসওয়ার্ড, ক্লায়েন্টের ব্যক্তিগত ডেটা নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ লাইনটা আলাদা করে: ক্লায়েন্টের কাজ public করার আগে অনুমতি নিন। ক্লায়েন্টের কোড, ডেটা বা ব্যবসার তথ্য তাঁর অনুমতি ছাড়া portfolio-তে দেবেন না। অনুমতি না পেলে, বা কাজটা private থাকার কথা হলে, দুটো বিকল্প:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "README-তে শুধু বিবরণ আর screenshot দিয়ে একটা \"case study\" repo, আসল কোড ছাড়া",
+        "একই ধরনের একটা আলাদা ডেমো প্রজেক্ট বানানো, কাল্পনিক দোকানের নামে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লাইভ ডেমো"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু কোড দেখার চেয়ে চালিয়ে দেখা অনেক বেশি শক্তিশালী। সাধারণ HTML/CSS/JS সাইট হলে GitHub Pages দিয়ে বিনামূল্যে লাইভ করা যায়: repo-র Settings → Pages-এ branch বেছে দিলে rahima-akter.github.io/dokan এর মতো একটা ঠিকানায় সাইট চলে আসে। Django-র মতো backend-ওয়ালা প্রজেক্টের জন্য একটা server লাগবে, পার্ট ৭-এ দেখবো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২১-৫-contribution-graph",
+      "level": 3,
+      "text": "২১.৫ Contribution graph"
+    },
+    {
+      "type": "paragraph",
+      "text": "Profile-এ সবুজ ছোট ছোট বর্গের একটা ছক, প্রতিটা দিনের জন্য একটা। যেদিন বেশি কাজ, সেদিন গাঢ় সবুজ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে কখন গোনা হয়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Commit-এর email আপনার GitHub account-এর সাথে যুক্ত, বা আপনার GitHub noreply email (অধ্যায় ১৮.১), আর",
+        "Commit-টা repo-র default branch-এ (সাধারণত main ) বা GitHub Pages-এর gh-pages branch-এ আছে। অন্য branch-এর commit গোনা হয় Pull Request দিয়ে default branch-এ merge হওয়ার পরে",
+        "Fork-এ করা commit গোনা হয় না, মূল repo-তে Pull Request merge হলে তবেই (অধ্যায় ২২)",
+        "নতুন commit দেখাতে ২৪ ঘণ্টা পর্যন্ত লাগতে পারে",
+        "এছাড়া Issue আর Pull Request খোলা, review দেওয়ার মতো কাজও গোনা হয় (পার্ট ৬)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ছবি না এলে আগে email মিলিয়ে দেখুন। Private repo-র কাজ default ভাবে শুধু সংখ্যা হিসেবে দেখায় না; Profile পাতার contribution সেটিং থেকে \"Private contributions\" দেখানো চালু করলে বর্গগুলো সবুজ হবে, কিন্তু কোন repo-তে কী, সেটা কেউ দেখবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবুজের পেছনে দৌড়াবেন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেউ কেউ প্রতিদিন একটা অর্থহীন commit করে ছক সবুজ রাখে, বা script দিয়ে নকল commit বানায়। অভিজ্ঞ কেউ profile দেখলে এটা সহজেই ধরা পড়ে, আর তখন উল্টো ফল হয়। সবুজ ছক হলো নিয়মিত কাজের ফল, লক্ষ্য না। সত্যিকারের কাজ করুন, ছক নিজেই ভরবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২১-৬-freelancer-আর-চাকরিপ্রাথর্থীর-জন্য-আলাদা-দৃ",
+      "level": 3,
+      "text": "২১.৬ Freelancer আর চাকরিপ্রাথর্থীর জন্য আলাদা দৃষ্টি"
+    },
+    {
+      "type": "paragraph",
+      "text": "Freelancer / ছোট ব্যবসার কাজ খুঁজলে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "এমন প্রজেক্ট দেখান যেগুলো ব্যবসার সমস্যা সমাধান করে: অর্ডার নেওয়া, পেমেন্ট, হিসাব রাখা, বুকিং",
+        "README-তে technology-র চেয়ে ফলাফলে জোর দিন: \"দোকানের মালিক এখন নিজেই দাম বদলাতে পারেন\"",
+        "লাইভ লিংক অবশ্যই",
+        "Facebook পেজ, Fiverr/Upwork profile আর CV-তে একই GitHub লিংক"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "চাকরি খুঁজলে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কোডের মান বেশি গুরুত্বপূর্ণ: পরিষ্কার গঠন, test, অর্থপূর্ণ commit history",
+        "একটা-দুইটা গভীর, বড় প্রজেক্ট দশটা ছোট প্রজেক্টের চেয়ে ভালো",
+        "Open source-এ অবদান (অধ্যায় ২৫) খুব ভালো চোখে দেখা হয়, কারণ বোঝা যায় আপনি অন্যের কোডে, দলের নিয়মে কাজ করতে পারেন",
+        "README আর commit message ইংরেজিতে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই ক্ষেত্রেই সবচেয়ে বড় কথা একটা: কম কিন্তু সম্পূর্ণ। তিনটা সুন্দর করে সাজানো, লাইভ, ভালো README-ওয়ালা প্রজেক্ট, বিশটা অর্ধেক repo-র চেয়ে অনেক বেশি কাজের।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Profile README-র repo-র নাম username-এর সাথে না মেলা বানান বা বড়-ছোট হাতের অক্ষরে সামান্য পার্থক্য থাকলেও profile-এ দেখাবে না। আর repo-টা public হতে হবে।",
+        "শুধু technology-র তালিকা \"HTML CSS JS React Node Python Django...\" পড়ে কেউ জানে না আপনি কী বানাতে পারেন। কাজ দেখান।",
+        "ক্লায়েন্টের কোড অনুমতি ছাড়া public বিশ্বাস ভাঙে, আর চুক্তি ভঙ্গও হতে পারে। ২১.৪ দেখুন।",
+        "গোপন key সহ portfolio repo Portfolio repo public, তাই অধ্যায় ৮-এর ঝঁুকি এখানে সবচেয়ে বেশি। Pin করার আগে history সহ একবার দেখে নিন।",
+        "ছয় বছর আগের কাজ সবার উপরে Pin হালনাগাদ রাখুন। নতুন, ভালো প্রজেক্ট এলে পুরনোটা সরান।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজের username-এর নামে profile README repo বানান, ২১.২-এর মতো ছোট একটা পরিচিতি লিখুন",
+        "আপনার সব repo-র একটা তালিকা খাতায় বানান। প্রতিটার পাশে লিখুন: pin করবো / archive করবো / private করবো / যেমন আছে থাকবে",
+        "যে তিনটা pin করবেন, প্রতিটার জন্য ২১.৪-এর চেকলিস্ট পূরণ করুন: description, topics, README, screenshot",
+        "dokan repo-টা যদি সাধারণ HTML হয়, GitHub Pages দিয়ে লাইভ করুন আর লিংকটা repo-র Website ঘরে দিন",
+        "একটু কঠিন: একজন বন্ধুকে আপনার GitHub profile-এর লিংক দিন, আর বলুন ঠিক এক মিনিট দেখে বলতে: আপনি কী করেন, আর কোন প্রজেক্টটা সবচেয়ে ভালো লাগলো। তাঁর উত্তর যদি আপনার উদ্দেশ্যের সাথে না মেলে, profile README আর pin বদলান"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "bookTitle": "Git ও GitHub: আদি থেকে অন্ত",
+  "subtitle": "প্রথম commit থেকে team-এ কাজ পর্যন্ত — বাংলায় Git ও GitHub-এর পূর্ণ বই",
+  "author": "ইফতে সামউল ওহী",
+  "totalChapters": 30,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "শুরুর আগে",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "Version control কেন দরকার",
+          "pageStart": 7,
+          "pageEnd": 11,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "Git আর GitHub এক জিনিস না",
+          "pageStart": 12,
+          "pageEnd": 16,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "Install ও প্রথম config",
+          "pageStart": 17,
+          "pageEnd": 25,
+          "codeCount": 19
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "নিজের কম্পিউটারে Git",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-2",
+          "label": "অধ্যায় ৪",
+          "title": "প্রথম repository",
+          "pageStart": 27,
+          "pageEnd": 32,
+          "codeCount": 9
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "তিনটা এলাকা: working directory, staging, repository",
+          "pageStart": 33,
+          "pageEnd": 40,
+          "codeCount": 16
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "Commit ও ভালো commit message",
+          "pageStart": 41,
+          "pageEnd": 47,
+          "codeCount": 12
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "History দেখা",
+          "pageStart": 48,
+          "pageEnd": 57,
+          "codeCount": 25
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": ".gitignore: কী রাখবো না",
+          "pageStart": 58,
+          "pageEnd": 67,
+          "codeCount": 23
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "ভুল শোধরানো",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-3",
+          "label": "অধ্যায় ৯",
+          "title": "ফাইল ফেরত আনা: `git restore`",
+          "pageStart": 69,
+          "pageEnd": 76,
+          "codeCount": 20
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-3",
+          "label": "অধ্যায় ১০",
+          "title": "Reset, Revert, Amend: commit করার পরে ভুল শোধরানো",
+          "pageStart": 77,
+          "pageEnd": 86,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "Stash: অর্ধেক কাজ সরিয়ে রাখা",
+          "pageStart": 87,
+          "pageEnd": 95,
+          "codeCount": 18
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "Reflog: \"সব হারিয়ে ফেলেছি\" থেকে উদ্ধার",
+          "pageStart": 96,
+          "pageEnd": 104,
+          "codeCount": 16
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "Branch",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৩",
+          "title": "Branch কী, কেন",
+          "pageStart": 106,
+          "pageEnd": 114,
+          "codeCount": 19
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৪",
+          "title": "Merge: দুই ধারা মেলানো",
+          "pageStart": 115,
+          "pageEnd": 122,
+          "codeCount": 17
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৫",
+          "title": "Conflict সামলানো",
+          "pageStart": 123,
+          "pageEnd": 131,
+          "codeCount": 19
+        },
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৬",
+          "title": "Rebase: history নতুন করে সাজানো",
+          "pageStart": 132,
+          "pageEnd": 142,
+          "codeCount": 20
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৭",
+          "title": "Tag ও release: version নম্বর দেওয়া",
+          "pageStart": 143,
+          "pageEnd": 150,
+          "codeCount": 21
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "GitHub",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৮",
+          "title": "GitHub account, repo, আর SSH key",
+          "pageStart": 152,
+          "pageEnd": 160,
+          "codeCount": 15
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-5",
+          "label": "অধ্যায় ১৯",
+          "title": "Remote নিয়ে কাজ: push, pull, fetch, clone",
+          "pageStart": 161,
+          "pageEnd": 175,
+          "codeCount": 40
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-5",
+          "label": "অধ্যায় ২০",
+          "title": "README, License আর Markdown",
+          "pageStart": 176,
+          "pageEnd": 184,
+          "codeCount": 11
+        },
+        {
+          "id": "ch-21",
+          "slug": "ch-21",
+          "partId": "part-5",
+          "label": "অধ্যায় ২১",
+          "title": "GitHub profile ও portfolio",
+          "pageStart": 185,
+          "pageEnd": 191,
+          "codeCount": 4
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "number": "৬",
+      "title": "Team-এ কাজ",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-22",
+          "slug": "ch-22",
+          "partId": "part-6",
+          "label": "অধ্যায় ২২",
+          "title": "Fork ও Pull Request",
+          "pageStart": 193,
+          "pageEnd": 204,
+          "codeCount": 23
+        },
+        {
+          "id": "ch-23",
+          "slug": "ch-23",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৩",
+          "title": "Code review ও Issues",
+          "pageStart": 205,
+          "pageEnd": 213,
+          "codeCount": 7
+        },
+        {
+          "id": "ch-24",
+          "slug": "ch-24",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৪",
+          "title": "Team workflow: দলের নিয়ম",
+          "pageStart": 214,
+          "pageEnd": 222,
+          "codeCount": 11
+        },
+        {
+          "id": "ch-25",
+          "slug": "ch-25",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৫",
+          "title": "প্রথম open source contribution",
+          "pageStart": 223,
+          "pageEnd": 230,
+          "codeCount": 8
+        }
+      ]
+    },
+    {
+      "id": "part-7",
+      "number": "৭",
+      "title": "বাস্তব কাজে Git",
+      "summary": "",
+      "chapters": [
+        {
+          "id": "ch-26",
+          "slug": "ch-26",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৬",
+          "title": "GitHub Actions পরিচিতি",
+          "pageStart": 232,
+          "pageEnd": 242,
+          "codeCount": 15
+        },
+        {
+          "id": "ch-27",
+          "slug": "ch-27",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৭",
+          "title": "প্রজেক্ট: push করলেই VPS-এ auto-deploy",
+          "pageStart": 243,
+          "pageEnd": 255,
+          "codeCount": 27
+        },
+        {
+          "id": "ch-28",
+          "slug": "ch-28",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৮",
+          "title": "AI coding agent-এর সাথে Git",
+          "pageStart": 256,
+          "pageEnd": 266,
+          "codeCount": 22
+        },
+        {
+          "id": "ch-29",
+          "slug": "ch-29",
+          "partId": "part-7",
+          "label": "অধ্যায় ২৯",
+          "title": "সাধারণ সমস্যা ও সমাধান",
+          "pageStart": 267,
+          "pageEnd": 282,
+          "codeCount": 30
+        }
+      ]
+    },
+    {
+      "id": "part-appendix",
+      "number": "★",
+      "title": "পরিশিষ্ট",
+      "summary": "কুইক রেফারেন্স ও শব্দকোষ",
+      "chapters": [
+        {
+          "id": "appendix",
+          "slug": "appendix",
+          "partId": "part-appendix",
+          "label": "পরিশিষ্ট",
+          "title": "Cheat sheet ও শব্দকোষ",
+          "pageStart": 283,
+          "pageEnd": 291,
+          "codeCount": 16
+        }
+      ]
+    }
+  ]
+}

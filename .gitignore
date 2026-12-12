@@ -1,5 +1,5 @@
 node_modules/
 dist/
-jadur-shohor-js.pdf
+*.pdf
 .DS_Store
 *.log

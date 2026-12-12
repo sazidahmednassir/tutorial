@@ -1,0 +1,405 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": ".gitignore: কী রাখবো না",
+  "pageStart": 58,
+  "pageEnd": 67,
+  "codeCount": 23,
+  "partTitle": "নিজের কম্পিউটারে Git",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের সাইট এখন বড় হচ্ছে। অর্ডার নেওয়ার জন্য Django দিয়ে একটা ছোট backend বানালেন। Payment gateway-এর গোপন key রাখলেন .env ফাইলে। তারপর অভ্যাসমতো:"
+    },
+    {
+      "type": "code",
+      "code": "git add .\ngit commit -m \"অর্ডার সিস্টেম যোগ\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই সপ্তাহ পরে repo-টা GitHub-এ push করলেন। পরের দিন সকালে payment gateway থেকে email: আপনার key দিয়ে অচেনা জায়গা থেকে লেনদেনের চেষ্টা হচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": ".env ফাইলটা commit-এ চলে গিয়েছিল। আর internet-এ এমন bot ঘুরে বেড়ায়, যাদের একমাত্র কাজ GitHub-এ ভুল করে push হওয়া key খুঁজে বের করা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায় এই দুর্ঘটনা ঠেকানোর জন্য। উপায়টা একটা ছোট text ফাইল: .gitignore ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৮-১-কী-কী-git-এ-রাখা-উচিত-না",
+      "level": 3,
+      "text": "৮.১ কী কী Git-এ রাখা উচিত না"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরন উদাহরণ কেন রাখবো না"
+    },
+    {
+      "type": "code",
+      "code": "গোপন তথ্য .env , API key, পাসওয়ার্ড, SSH key ফাঁস হলে টাকা, ডেটা, সার্ভার সব",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঝঁুকিতে"
+    },
+    {
+      "type": "code",
+      "code": "Dependency node_modules/ , venv/ ,          যে কেউ এক command-এ আবার\n             vendor/                install করতে পারে; আকারে বিশাল\n\nBuild-এর ফল dist/ , build/ , -_pycache-_/ ,   Code থেকে আবার বানানো যায়;\n             *.pyc                প্রতি build-এ বদলায়\n\nLocal ডেটা db.sqlite3 , media/ (ইউজারের     প্রত্যেকের কম্পিউটারে আলাদা;",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপলোড) ব্যক্তিগত তথ্য থাকতে পারে"
+    },
+    {
+      "type": "code",
+      "code": "Log *.log প্রতি মুহূর্তে বদলায়, কোনো কাজে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লাগে না"
+    },
+    {
+      "type": "code",
+      "code": "নিজের যন্ত্রের      .DS_Store (Mac), Thumbs.db      প্রজেক্টের অংশ না, আপনার\nফাইল         (Windows), .vscode/ , .idea/      কম্পিউটারের অংশ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল প্রশ্নটা হলো: \"এটা কি code থেকে আবার বানানো যায়, বা এটা কি শুধু আমার কম্পিউটারের জিনিস?\" উত্তর হ্যাঁ হলে Git-এ রাখবেন না। আর গোপন কিছু হলে কোনো অবস্থাতেই না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৮-২-প্রথম-gitignore",
+      "level": 3,
+      "text": "৮.২ প্রথম .gitignore"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা Django প্রজেক্টের ফোল্ডার, এখনো .gitignore নেই:"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n-? .env\n-? .env.example\n-? -_pycache-_/\n-? db.sqlite3\n-? debug.log\n-? manage.py\n-? media/\n-? static/\n-? venv/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র মূল ফোল্ডারে .gitignore নামে একটা ফাইল বানান (শুরুতে ডট, কোনো extension নেই):"
+    },
+    {
+      "type": "code",
+      "code": "# Python\nvenv/\n-_pycache-_/\n*.pyc\n\n# গোপন তথ্য\n.env\n\n# ডেটাবেজ ও ইউজারের ফাইল\ndb.sqlite3\nmedia/\n\n# লগ\n*.log",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আবার দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n\n-? .env.example\n-? .gitignore\n-? manage.py\n-? static/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": ".env , venv/ , db.sqlite3 , লগ সব তালিকা থেকে উধাও। ফাইলগুলো ফোল্ডারে দিব্যি আছে, শুধু Git এখন এদের দেখেও না দেখার ভান করছে। git add . দিলেও এগুলো উঠবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো জিনিস খেয়াল করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        ".gitignore নিজে commit করবেন। এটা প্রজেক্টের অংশ, যাতে দলের সবার কাছে একই নিয়ম থাকে",
+        ".env.example রয়ে গেছে, আর সেটাই ঠিক। এই ফাইলে গোপন মান না দিয়ে শুধু কোন কোন setting লাগবে তার তালিকা রাখা হয় ( SECRET_KEY= , DB_PASSWORD= )। নতুন কেউ প্রজেক্ট নিলে বুঝবে .env -এ কী কী দিতে হবে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৮-৩-pattern-লেখার-নিয়ম",
+      "level": 3,
+      "text": "৮.৩ Pattern লেখার নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pattern কী আটকায়"
+    },
+    {
+      "type": "code",
+      "code": "debug.log যেকোনো ফোল্ডারে  debug.log  নামের ফাইল\n\n*.log .log  দিয়ে শেষ হওয়া সব ফাইল\n\nvenv/ venv  নামের যেকোনো ফোল্ডার আর তার ভেতরের সবকিছু\n\n/build/ শুধু repo-র মূল ফোল্ডারের  build , ভেতরের কোনো  src/build  না\n\ndocs/*.txt শুধু  docs -এর সরাসরি ভেতরের  .txt , docs/api/ -এর ভেতরেরটা না\n\n**/temp যেকোনো গভীরতায়  temp\n\n!important.log ব্যতিক্রম: উপরের নিয়মে আটকালেও এটা আটকাবে না\n\n# --. মন্তব্য",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা উদাহরণ দিয়ে মিলিয়ে দেখি:"
+    },
+    {
+      "type": "code",
+      "code": "/build/\n*.log\n!important.log\ndocs/*.txt",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল ফল"
+    },
+    {
+      "type": "code",
+      "code": "build/a আটকেছে (মূল ফোল্ডারের build)\n\nsrc/build/b আটকায়নি ( /  দিয়ে শুরু, তাই শুধু মূল ফোল্ডার)\n\nlogs/x.log আটকেছে\n\nimportant.log আটকায়নি ( !  ব্যতিক্রম)\n\ndocs/n.txt আটকেছে\n\ndocs/api/m.txt আটকায়নি ( *  এক ফোল্ডারের বেশি গভীরে যায় না)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যতিক্রমের একটা ফাঁদ"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন logs ফোল্ডারের সব আটকাতে চান, শুধু logs/keep.txt বাদে:"
+    },
+    {
+      "type": "code",
+      "code": "logs/\n!logs/keep.txt",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা কাজ করবে না। logs/ দিয়ে পুরো ফোল্ডারটা আটকে গেলে Git ভেতরে ঢুকেই দেখে না, তাই ব্যতিক্রমও খাটে না। ঠিক উপায় হলো ফোল্ডার না, ফোল্ডারের ভেতরের সবকিছু আটকানো:"
+    },
+    {
+      "type": "code",
+      "code": "logs-*\n!logs/keep.txt",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৮-৪-কেন-আটকাচ্ছে-বা-আটকাচ্ছে-না-খুঁজে-বের-করা",
+      "level": 3,
+      "text": "৮.৪ কেন আটকাচ্ছে বা আটকাচ্ছে না, খুঁজে বের করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো ফাইল কেন ignore হচ্ছে বুঝতে পারছেন না? Git-কে জিজ্ঞেস করুন:"
+    },
+    {
+      "type": "code",
+      "code": "git check-ignore -v .env debug.log venv/lib/a.py\n\n.gitignore:7:.env .env\n.gitignore:14:*.log debug.log\n.gitignore:2:venv/ venv/lib/a.py",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা লাইনে: কোন ফাইলে নিয়মটা আছে, কত নম্বর লাইনে, নিয়মটা কী, আর কোন ফাইলে খাটলো। কোনো ফাইলের জন্য কিছু না আসলে সেটা ignore হচ্ছে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৮-৫-সবচেয়ে-বড়-ফাঁদ-আগে-commit-হয়ে-যাওয়া-ফাইল",
+      "level": 3,
+      "text": "৮.৫ সবচেয়ে বড় ফাঁদ: আগে commit হয়ে যাওয়া ফাইল"
+    },
+    {
+      "type": "paragraph",
+      "text": ".gitignore শুধু untracked ফাইলের উপর কাজ করে। কোনো ফাইল একবার commit হয়ে গেলে, পরে .gitignore -এ নাম লিখলেও Git সেটা track করতেই থাকবে।"
+    },
+    {
+      "type": "code",
+      "code": "echo \"secret.txt\" -> .gitignore\necho \"নতুন গোপন কথা\" -> secret.txt\ngit status -s\n\n M .gitignore\n M secret.txt",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "secret.txt এখনো modified দেখাচ্ছে। Ignore কাজ করছে না, কারণ ফাইলটা আগে থেকেই Git চেনে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: Git-কে বলুন ফাইলটা track করা বন্ধ করতে, কিন্তু ফোল্ডার থেকে মুছবেন না:"
+    },
+    {
+      "type": "code",
+      "code": "git rm --cached secret.txt\ngit status -s\n\nrm 'secret.txt'\n M .gitignore\nD secret.txt",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "D মানে পরের commit-এ ফাইলটা repo থেকে বাদ যাবে। কিন্তু ls দিলে দেখবেন ফাইলটা আপনার ফোল্ডারে আছে। --cached মানে \"শুধু Git-এর খাতা থেকে মোছো, আসল ফাইল না\"। এবার commit করুন:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"secret.txt আর track না করা\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো একটা ফোল্ডারের জন্য (যেমন ভুল করে commit হয়ে যাওয়া node_modules ):"
+    },
+    {
+      "type": "code",
+      "code": "git rm -r --cached node_modules",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠ গোপন তথ্য হলে এটুকু যথেষ্ট না"
+    },
+    {
+      "type": "paragraph",
+      "text": "git rm --cached শুধু এখন থেকে ফাইলটা বাদ দেয়। পুরনো commit-গুলোতে ফাইলটা তখনো আছে, আর git show দিয়ে যে কেউ দেখতে পারবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই কোনো পাসওয়ার্ড বা key একবার commit হয়ে গেলে, বিশেষ করে push হয়ে গেলে, সেটাকে ফাঁস হয়ে গেছে ধরে নিন। প্রথম কাজ হলো ঐ key বাতিল করে নতুন key বানানো (payment gateway, AWS, যেখানকারই হোক)। History থেকে মুছে ফেলার উপায় আছে, অধ্যায় ২৯-এ দেখাবো, কিন্তু key বদলানোটাই আসল সমাধান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এজন্যই .gitignore বানাতে হয় প্রথম commit-এর আগে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৮-৬-তৈরি-template",
+      "level": 3,
+      "text": "৮.৬ তৈরি template"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা প্রজেক্টে শূন্য থেকে লেখার দরকার নেই:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "GitHub-এর template: github.com-এ নতুন repo বানানোর সময় \"Add .gitignore\" অপশনে Python, Node, Django সহ শত শত ভাষার তৈরি তালিকা পাবেন। সব template একসাথে আছে GitHub-এর github/gitignore repo-তে",
+        "gitignore.io: ওয়েবসাইটে নিজের ভাষা, framework, OS আর editor লিখলে একটা মিলিত .gitignore বানিয়ে দেয়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুতে template নিন, তারপর নিজের প্রজেক্টের জিনিস যোগ করুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা Node.js প্রজেক্টের সাধারণ .gitignore"
+    },
+    {
+      "type": "code",
+      "code": "node_modules/\ndist/\n.env\n.env.local\n*.log\ncoverage/",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৮-৭-global-ignore-নিজের-কম্পিউটারের-জিনিস",
+      "level": 3,
+      "text": "৮.৭ Global ignore: নিজের কম্পিউটারের জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": ".DS_Store (Mac), Thumbs.db (Windows) বা আপনার editor-এর ফাইল কোনো প্রজেক্টের অংশ না, আপনার কম্পিউটারের অংশ। প্রতিটা প্রজেক্টের .gitignore -এ এগুলো লেখার বদলে একবারই global ভাবে লিখে রাখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git নিজে থেকে এই ফাইলটা পড়ে:"
+    },
+    {
+      "type": "code",
+      "code": "Mac / Linux: ~/.config/git/ignore\nWindows: C:\\Users\\<আপনার নাম>\\.config\\git\\ignore",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোল্ডার না থাকলে বানিয়ে নিন, তারপর ফাইলে লিখুন:"
+    },
+    {
+      "type": "code",
+      "code": ".DS_Store\nThumbs.db\n.vscode/\n.idea/\n*.swp",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন আপনার কম্পিউটারের সব repo-তে এগুলো আটকে থাকবে:"
+    },
+    {
+      "type": "code",
+      "code": "git check-ignore -v .DS_Store\n\n/home/rahima/.config/git/ignore:1:.DS_Store .DS_Store",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য কোনো জায়গায় রাখতে চাইলে Git-কে ঠিকানাটা বলে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global core.excludesFile ~/.gitignore_global",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা কোথায়: প্রজেক্টের সবার জন্য যা প্রযোজ্য ( node_modules , .env ) সেটা প্রজেক্টের .gitignore -এ। শুধু আপনার কম্পিউটার বা editor-এর জিনিস global-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        ".gitignore বানানো, কিন্তু ফাইল তবুও দেখাচ্ছে ফাইলটা আগে commit হয়ে গেছে। ৮.৫ দেখুন: git rm --cached ।",
+        "ফাইলের নাম .gitignore.txt হয়ে যাওয়া Windows Notepad অনেক সময় নিজে থেকে .txt বসিয়ে দেয়। File Explorer-এ extension দেখার অপশন চালু করে মিলিয়ে নিন, অথবা VS Code থেকে ফাইলটা বানান।",
+        ".gitignore ভুল ফোল্ডারে সাধারণত repo-র মূল ফোল্ডারে থাকে। ভেতরের কোনো ফোল্ডারে রাখলে শুধু ঐ ফোল্ডারে খাটবে (এটা ইচ্ছা করে ব্যবহারও করা যায়, তবে শুরুতে একটাই রাখুন, মূলে)।",
+        ".env.example -এ আসল key রেখে দেওয়া এই ফাইল commit হয়, তাই এখানে শুধু খালি মান বা উদাহরণ ( SECRET_KEY=your-secret-here )।",
+        "Lock ফাইল ignore করা package-lock.json , poetry.lock , Pipfile.lock দেখতে generated মনে হলেও এগুলো commit করতে হয়। এগুলোই নিশ্চিত করে দলের সবার কাছে dependency-র হুবহু একই ভার্সন থাকবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "dokan repo-তে একটা .gitignore বানিয়ে commit করুন, যেটা .env , *.log আর node_modules/ আটকায়। তারপর তিনটা ফাঁকা ফাইল .env , test.log , node_modules/x.js বানিয়ে git status দিয়ে মিলিয়ে নিন",
+        ".env.example বানান যেটায় দুটো খালি setting আছে, আর এটা যেন ignore না হয় সেটা git check-ignore -v দিয়ে নিশ্চিত করুন",
+        "নিজের কম্পিউটারে global ignore ফাইল সেট করুন আর আপনার OS-এর জিনিসগুলো যোগ করুন",
+        "অধ্যায় ৪-এ যে পুরনো প্রজেক্টের কপিতে git init দিয়েছিলেন, সেটা খুলুন। git status দেখে ঠিক করুন কী কী Git-এ রাখা উচিত না, একটা .gitignore লিখুন, তারপর প্রথম commit করুন",
+        "একটু কঠিন: dokan repo-তে config.txt নামে একটা ফাইল বানিয়ে commit করুন। এবার এটাকে ignore করুন যাতে ফোল্ডারে থাকে কিন্তু Git আর track না করে। শেষে git log --oneline -- config.txt আর git show HEAD~1:config.txt চালান। ফাইলটা কি history থেকে মুছে গেছে? এর মানে গোপন তথ্যের জন্য কী?"
+      ]
+    }
+  ]
+}

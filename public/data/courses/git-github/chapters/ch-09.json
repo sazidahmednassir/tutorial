@@ -1,0 +1,358 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-3",
+  "label": "অধ্যায় ৯",
+  "title": "ফাইল ফেরত আনা: `git restore`",
+  "pageStart": 69,
+  "pageEnd": 76,
+  "codeCount": 20,
+  "partTitle": "ভুল শোধরানো",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বিকেল চারটা। রহিম ভাইয়ের সাইটের হোমপেজে নতুন ডিজাইন চেষ্টা করছেন। দুই ঘণ্টা পরে ফলাফল: পেজের অর্ধেক উধাও, মেনু ভাঙা, আর কোন লাইন বদলালে যে এই অবস্থা, মনে নেই। Ctrl+Z চাপতে চাপতে আঙুল ব্যথা, তবু আগের অবস্থায় ফেরা যাচ্ছে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ commit-এর পরে যত বদলই করুন, Git-এ ফেরার রাস্তা এক লাইনের। এই অধ্যায় commit-এর আগের ভুল নিয়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ফাইলে যা লিখেছেন সব বাদ দিয়ে শেষ commit-এর অবস্থায় ফেরা",
+        "ভুল করে মুছে ফেলা ফাইল ফেরত আনা",
+        "Staging থেকে নামানো",
+        "Git চেনে না এমন বাড়তি ফাইল পরিষ্কার করা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Commit করার পরের ভুল হলো পরের অধ্যায় ১০-এর বিষয়।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯-১-git-restore-শেষ-commit-এর-অবস্থায়-ফেরা",
+      "level": 3,
+      "text": "৯.১ git restore : শেষ commit-এর অবস্থায় ফেরা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ফাইলে ভুল লিখে ফেলেছেন:"
+    },
+    {
+      "type": "code",
+      "code": "echo \"<p>ভুল লেখা-/p>\" -> index.html\ngit status -s\n\n M index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব বাদ দিয়ে আগের মতো করতে:"
+    },
+    {
+      "type": "code",
+      "code": "git restore index.html\ngit status -s",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো output নেই, কারণ আর কিছু বদলানো নেই। ফাইল খুলে দেখুন, শেষ commit-এ যেমন ছিল ঠিক তেমন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠ সাবধান: git restore আপনার commit না করা পরিবর্তন মুছে দেয়, আর এটা কোনো undo ছাড়াই। Git এই পরিবর্তনগুলো কখনো রেকর্ড করেনি, তাই পরের অধ্যায়ের reflog-ও এগুলো ফেরাতে পারবে না। চালানোর আগে নিশ্চিত হোন যে সত্যিই এগুলো ফেলে দিতে চান। সন্দেহ থাকলে অধ্যায় ১১-এর git stash দিয়ে সরিয়ে রাখুন, মুছবেন না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসাথে অনেক ফাইল"
+    },
+    {
+      "type": "code",
+      "code": "git restore index.html style.css # নির্দিষ্ট কয়েকটা\ngit restore css/ # একটা ফোল্ডারের সব\ngit restore . # এই ফোল্ডার থেকে নিচে সব",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git restore . হলো \"সব ভুলে যাও, শেষ commit থেকে নতুন করে শুরু\"। দুই ঘণ্টার এলোমেলো ডিজাইনের উত্তর এটাই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলের একটা অংশ ফেরত আনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ফাইলে পাঁচ জায়গায় বদল করেছেন, শুধু একটা জায়গা বাতিল করতে চান? অধ্যায় ৫-এর add -p -এর মতোই:"
+    },
+    {
+      "type": "code",
+      "code": "git restore -p index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git প্রতিটা অংশ দেখিয়ে জিজ্ঞেস করবে বাতিল করবেন কিনা ( y হ্যাঁ, n না, q থামো)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯-২-মুছে-ফেলা-ফাইল-ফেরত-আনা",
+      "level": 3,
+      "text": "৯.২ মুছে ফেলা ফাইল ফেরত আনা"
+    },
+    {
+      "type": "code",
+      "code": "rm style.css\ngit status -s\n D style.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "D মানে Git জানে ফাইলটা থাকার কথা, কিন্তু নেই। যেহেতু শেষ commit-এ ফাইলটা ছিল, ফেরত আনা সহজ:"
+    },
+    {
+      "type": "code",
+      "code": "git restore style.css\nls\n\nindex.html\nstyle.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git-এ থাকা ফাইল মুছে ফেললে ভয়ের কিছু নেই। শর্ত একটাই : ফাইলটা অন্তত একবার commit হয়েছিল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৯-৩-staging-থেকে-নামানো-staged",
+      "level": 3,
+      "text": "৯.৩ Staging থেকে নামানো: --staged"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫-এ এক লাইনে দেখেছিলাম, এখানে পুরোটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git restore দুই জায়গায় কাজ করতে পারে, আর কোথায় করবে সেটা option দিয়ে বলতে হয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার লেখা Command কী করে কাজ"
+    },
+    {
+      "type": "code",
+      "code": "git restore ফাইল Working directory-কে staging-    মুছে যায়",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর মতো করে"
+    },
+    {
+      "type": "code",
+      "code": "git restore --staged ফাইল Staging-কে শেষ commit-এর মতো   নিরাপদ, ফাইলে",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "করে থাকে"
+    },
+    {
+      "type": "code",
+      "code": "git restore --staged --       দুটোই শেষ commit-এর মতো মুছে যায়\nworktree ফাইল",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা সূক্ষ্ম জিনিস খেয়াল করুন: শুধু git restore ফাইল ফাইলকে staging-এর মতো করে, শেষ commit-এর মতো না। দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "echo \"<p>A-/p>\" -> index.html\ngit add index.html\ngit restore index.html\ngit status -s\n\nM index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিবর্তন রয়ে গেছে! কারণ git add দিয়ে \"A\" লাইনটা staging-এ উঠে গিয়েছিল, আর git restore ফাইলকে staging-এর মতো করেছে, যেখানে \"A\" আছে। পুরোপুরি শেষ commit-এ ফিরতে দুই জায়গাতেই ফেরাতে হবে:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --staged --worktree index.html\ngit status -s",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার পরিষ্কার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মনে রাখার সহজ উপায়: --staged = প্যাকিং টেবিল থেকে নামাও। --worktree (বা কিছু না দিলে) = আমার ফাইল ঠিক করো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৯-৪-পুরনো-কোনো-commit-থেকে-ফাইল-আনা-source",
+      "level": 3,
+      "text": "৯.৪ পুরনো কোনো commit থেকে ফাইল আনা: --source"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৭-এ একবার দেখেছিলাম। শেষ commit না, আরো পুরনো কোনো অবস্থা থেকে একটা ফাইল আনতে:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --source=HEAD~3 index.html\ngit restore --source=1538610 index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন তিন commit আগে style.css মুছে commit করে দিয়েছিলেন, এখন দরকার:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --source=HEAD~1 style.css\ngit status -s\n\n-? style.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলটা ফিরেছে, কিন্তু -? (untracked) হিসেবে। কারণ শেষ commit-এ ফাইলটা নেই, তাই Git-এর কাছে এটা আবার নতুন। রাখতে চাইলে git add আর commit করুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৯-৫-git-চেনে-না-এমন-ফাইল-git-clean",
+      "level": 3,
+      "text": "৯.৫ Git চেনে না এমন ফাইল: git clean"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জিনিস বারবার মানুষকে অবাক করে। git restore . চালানোর পরেও কিছু ফাইল থেকে যায়:"
+    },
+    {
+      "type": "code",
+      "code": "git restore .\ngit status -s\n\n-? junk.txt\n-? tmpdir/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ restore শুধু সেই ফাইল ফেরায় যেগুলো Git চেনে। Untracked ফাইল Git-এর খাতায় নেই, তাই restore এগুলো ছোঁয় না। এগুলো পরিষ্কার করার জন্য আলাদা command: git clean ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git clean অন্যরকম বিপজ্জনক, কারণ এটা ফাইল চিরতরে মুছে দেয় আর Git-এর কাছে এগুলোর কোনো কপি নেই। তাই Git নিজেই একটা তালা দিয়ে রেখেছে:"
+    },
+    {
+      "type": "code",
+      "code": "git clean\n\nfatal: clean.requireForce defaults to true and neither -i, -n, nor\n-f given; refusing to clean",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে \"কী করবো বলে দাও, আমি নিজে থেকে মুছবো না\"। নিরাপদ নিয়ম: সবসময় আগে -n (dry run), যেটা শুধু দেখায় কী মুছবে:"
+    },
+    {
+      "type": "code",
+      "code": "git clean -n\n\nWould remove junk.txt",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোল্ডারও ধরতে -d :"
+    },
+    {
+      "type": "code",
+      "code": "git clean -nd\n\nWould remove junk.txt\nWould remove tmpdir/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তালিকা দেখে নিশ্চিত হলে, তবেই -n এর জায়গায় -f (force):"
+    },
+    {
+      "type": "code",
+      "code": "git clean -fd\n\nRemoving junk.txt\nRemoving tmpdir/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Option মানে"
+    },
+    {
+      "type": "code",
+      "code": "-n শুধু দেখাও, কিছু মুছো না\n\n-f সত্যিই মুছো\n\n-d ফোল্ডারও\n\n-i একটা একটা করে জিজ্ঞেস করো\n\n-x .gitignore -এ থাকা ফাইলও (যেমন  .env , venv/ )। খুব সাবধানে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": ".gitignore -এ থাকা ফাইল git clean সাধারণত ছোঁয় না। তাই আপনার .env আর venv নিরাপদ, যদি না -x দেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৯-৬-এক-নজরে-কোন-অবস্থায়-কোন-command",
+      "level": 3,
+      "text": "৯.৬ এক নজরে: কোন অবস্থায় কোন command"
+    },
+    {
+      "type": "code",
+      "code": "ফাইলে কিছু লিখেছি, বাদ দিতে চাই → git restore ফাইল\nসব ফাইলের সব বদল বাদ → git restore .\nফাইলের একটা অংশ বাদ → git restore -p ফাইল\nভুল করে ফাইল মুছে ফেলেছি → git restore ফাইল\ngit add করেছি, নামাতে চাই (কাজ রেখে) → git restore --staged ফাইল\nadd করা সহ সব বাদ → git restore --staged --\nworktree ফাইল\nপুরনো commit থেকে একটা ফাইল চাই → git restore --\nsource=<commit> ফাইল\nনতুন বানানো বাড়তি ফাইল পরিষ্কার → git clean -nd, তারপর git clean -\nfd",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো টিউটোরিয়ালে এই সব কাজ দেখবেন git checkout -- ফাইল আর git reset HEAD ফাইল দিয়ে। কাজ করে, কিন্তু restore এই কাজের জন্যই বানানো, আর নাম দেখেই বোঝা যায় কী করছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "দরকারি কাজে git restore . সবচেয়ে বেদনাদায়ক ভুল, কারণ ফেরানো যায় না। নিয়ম বানান: restore . এর আগে git status আর git diff দেখবো। একটু সন্দেহ থাকলে git stash ।",
+        "error: pathspec 'nope.html' did not match any file(s) known to git ফাইলের নাম বা পথ ভুল, অথবা ফাইলটা কখনো commit হয়নি। git status দেখে নাম মিলিয়ে নিন। ভেতরের ফোল্ডার থেকে চালালে পথ সেই ফোল্ডার থেকে ধরতে হয়।",
+        "restore এর পরেও ফাইল দেখাচ্ছে হয় ফাইলটা untracked ( -? ), তাহলে git clean লাগবে; নয়তো staged (বাম কলামে M ), তাহলে --staged লাগবে। ৯.৩ আর ৯.৫ দেখুন।",
+        "-n না দেখে git clean -fdx -x সহ চালালে .env , node_modules , venv , db.sqlite3 সব উড়ে যাবে। .env -এ রাখা key হারালে নতুন করে বানাতে হবে, ডেটাবেজ হারালে local ডেটা শেষ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে, git status পরিষ্কার অবস্থা থেকে শুরু করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "index.html -এ তিনটা লাইন যোগ করুন, তারপর git restore দিয়ে বাতিল করুন। git status দিয়ে মিলিয়ে নিন",
+        "style.css মুছে দিন ( rm ), তারপর ফেরত আনুন",
+        "index.html -এ একটা লাইন যোগ করে git add দিন, তারপর আরেকটা লাইন যোগ করুন ( MM অবস্থা)। এবার এমনভাবে ফেরান যাতে প্রথম লাইনটা staged থাকে, দ্বিতীয়টা বাদ যায়। কোন command?",
+        "তিনটা ফাঁকা ফাইল আর একটা ফাঁকা ফোল্ডারে একটা ফাইল বানান। git clean - nd দিয়ে দেখুন কী মুছবে, তারপর মুছুন",
+        "একটু কঠিন: index.html দুই commit আগে কেমন ছিল সেই অবস্থায় আনুন, commit না করেই git diff আর git diff --staged দুটো চালান। কোনটায় পরিবর্তন দেখা যাচ্ছে আর কেন? (ইঙ্গিত: --source দিলে restore default ভাবে কোন এলাকায় কাজ করে?)"
+      ]
+    }
+  ]
+}

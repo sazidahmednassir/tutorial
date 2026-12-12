@@ -7,20 +7,28 @@ import {
 } from '../scripts/pdf-block-classifier.mjs';
 
 describe('detectRuntime', () => {
-  it('detects browser, node, and universal runtime annotations', () => {
+  it('detects browser, node, terminal, and universal runtime annotations', () => {
     expect(detectRuntime('// 🌐 browser\ndocument.title = "hi";')).toBe('browser');
     expect(detectRuntime('<!-- 🌐 browser -->\n<p>hi</p>')).toBe('browser');
     expect(detectRuntime('// 🟢 node\nconst fs = require("fs");')).toBe('node');
+    expect(detectRuntime('git commit -m "init"')).toBe('terminal');
+    expect(detectRuntime('$ npm run dev')).toBe('terminal');
+    expect(detectRuntime('echo hello', 'bash')).toBe('terminal');
     expect(detectRuntime('console.log(2 + 2);')).toBe('both');
   });
 });
 
 describe('detectCodeLanguage', () => {
-  it('detects HTML comments and HTML/CSS/JS snippets', () => {
+  it('detects HTML comments, bash/git commands, and HTML/CSS/JS snippets', () => {
     expect(detectCodeLanguage('<!-- 🌐 browser -->\n<button id="b">Click</button>')).toBe('html');
     expect(detectCodeLanguage('html <!-- Vue -->\n<p>{{ name }}</p>')).toBe('html');
     expect(detectCodeLanguage('.box { color: red; }')).toBe('css');
     expect(detectCodeLanguage('const x = 42;')).toBe('javascript');
+    expect(detectCodeLanguage('git status\ngit add .')).toBe('bash');
+    expect(detectCodeLanguage('$ mkdir dokan && cd dokan')).toBe('bash');
+    expect(detectCodeLanguage('bash git init')).toBe('bash');
+    expect(detectCodeLanguage('sh ls -la')).toBe('bash');
+    expect(detectCodeLanguage('FUNCTION gono(chithi)\n  RETURN chithi')).toBe('text');
   });
 });
 
@@ -122,10 +130,11 @@ describe('classifyLinesToBlocks', () => {
     });
   });
 
-  it('strips indented language badges and preserves badge-indicated language', () => {
+  it('strips indented language badges including bash/sh/shell and preserves badge-indicated language', () => {
     const lines = [
       { text: '  html @if (isPaid) { <p>OK</p> }', rawText: '  html @if (isPaid) { <p>OK</p> }', isHeading: false, fontSize: 8.6, isCode: true },
       { text: '  jsx { color: red }', rawText: '  jsx { color: red }', isHeading: false, fontSize: 8.6, isCode: true },
+      { text: '  bash git switch -c feature', rawText: '  bash git switch -c feature', isHeading: false, fontSize: 8.0, isCode: true },
     ];
     const htmlBlocks = classifyLinesToBlocks([lines[0]]);
     expect(htmlBlocks[0]).toMatchObject({
@@ -138,6 +147,13 @@ describe('classifyLinesToBlocks', () => {
       type: 'code',
       language: 'javascript',
       code: '{ color: red }',
+    });
+    const bashBlocks = classifyLinesToBlocks([lines[2]]);
+    expect(bashBlocks[0]).toMatchObject({
+      type: 'code',
+      language: 'bash',
+      runtime: 'terminal',
+      code: 'git switch -c feature',
     });
   });
 

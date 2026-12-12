@@ -1,0 +1,475 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৮",
+  "title": "GitHub account, repo, আর SSH key",
+  "pageStart": 152,
+  "pageEnd": 160,
+  "codeCount": 15,
+  "partTitle": "GitHub",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এতদিন রহিম ভাইয়ের সাইটের পুরো history ছিল শুধু আপনার ল্যাপটপে। অধ্যায় ১২-এর শেষে একটা কথা বলেছিলাম: .git ফোল্ডার মুছে গেলে, বা ল্যাপটপ চুরি হলে, সব শেষ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এখন রহিম ভাই একজন সহকারী রেখেছেন, করিম, যে সাইটে পণ্য যোগ করবে। করিমের কম্পিউটারে কোডটা যাবে কীভাবে? Pendrive-এ zip? তাহলে তো অধ্যায় ১-এর final_final.zip এর যুগে ফেরত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান হলো আপনার repo-র একটা কপি internet-এ রাখা, যেখান থেকে আপনি আর করিম দুজনেই কাজ পাঠাবেন আর আনবেন। অধ্যায় ২-এ দেখেছি, এই জায়গাটাই GitHub।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে GitHub-এর সাথে প্রথম পরিচয়:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Account খোলা আর email গোপন রাখা",
+        "প্রথম repo বানানো",
+        "আপনার কম্পিউটার যেন GitHub-এর কাছে নিজের পরিচয় দিতে পারে, তার ব্যবস্থা: SSH key বা token"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৮-১-account-খোলা",
+      "level": 3,
+      "text": "১৮.১ Account খোলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "github.com-এ গিয়ে Sign up। কয়েকটা পরামর্শ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Username ভেবেচিন্তে দিন। এটা আপনার পেশাদার পরিচয় হয়ে থাকবে: github.com/username লিংকটা CV-তে, ক্লায়েন্টের কাছে, চাকরির আবেদনে যাবে (অধ্যায় ২১)। rahima-akter বা rahimadev ভালো, cool_boy_2005 না",
+        "Email দিন সেটা, যেটা অধ্যায় ৩-এ git config user.email -এ দিয়েছিলেন। তাহলে আপনার commit-গুলো profile-এর সাথে জুড়ে যাবে",
+        "Account খোলার পরে Two-factor authentication (2FA) চালু করুন, Settings থেকে। GitHub এখন বেশিরভাগ account-এর জন্য এটা বাধ্যতামূলক করছে, আর আপনার কোডের নিরাপত্তার জন্য এটা জরুরি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Email গোপন রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা commit-এ আপনার email লেখা থাকে (অধ্যায় ৬)। Public repo-তে push করলে সেই email যে কেউ দেখতে পারে, spam পাঠানোর লোকেরাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub এর জন্য একটা গোপন বিকল্প email দেয়:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "GitHub-এ ছবিতে ক্লিক করে Settings → Emails",
+        "Keep my email addresses private চালু করুন",
+        "নিচে একটা ঠিকানা দেখাবে এরকম: 12345678+rahima-"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "akter@users.noreply.github.com"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ঠিকানাটা Git-কে দিয়ে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global user.email \"12345678+rahima-\nakter@users.noreply.github.com\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "(নিজের ঠিকানা বসাবেন, সামনের সংখ্যাটা প্রত্যেকের আলাদা।) এখন থেকে commit-এ এই ঠিকানা যাবে, আর GitHub তবুও চিনবে এগুলো আপনার। আগের commit-গুলোয় পুরনো email থেকে যাবে, এটা মেনে নিতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৮-২-প্রথম-repo-বানানো",
+      "level": 3,
+      "text": "১৮.২ প্রথম repo বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ উপরে ডানদিকে + চিহ্ন → New repository।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঘর কী দেবেন"
+    },
+    {
+      "type": "code",
+      "code": "Repository name dokan । ছোট, পরিষ্কার, শব্দের মাঝে  -",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Description এক লাইনে প্রজেক্টটা কী: \"রহিমের দোকানের ওয়েবসাইট\""
+    },
+    {
+      "type": "paragraph",
+      "text": "Public / Private Public: সবাই দেখতে পাবে, portfolio-র জন্য। Private: শুধু আপনি আর যাদের অনুমতি দেবেন। ক্লায়েন্টের কাজ সাধারণত Private"
+    },
+    {
+      "type": "paragraph",
+      "text": "Add a এখন কিছুই টিক দেবেন না (কারণ নিচে) README / .gitignore / license"
+    },
+    {
+      "type": "paragraph",
+      "text": "Create repository চাপলে GitHub একটা পেজ দেখাবে, যেখানে কয়েক রকম নির্দে শনা আছে। আমাদের দরকার এই অংশটা: \"…or push an existing repository from the command line\":"
+    },
+    {
+      "type": "code",
+      "code": "git remote add origin git@github.com:rahima-akter/dokan.git\ngit branch -M main\ngit push -u origin main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই তিন লাইনের মানে পরের অধ্যায়ে বিস্তারিত। কিন্তু এখনই চালালে সম্ভবত একটা error পাবেন, কারণ আপনার কম্পিউটার এখনো GitHub-এর কাছে নিজের পরিচয় দিতে পারে না। সেটাই এই অধ্যায়ের বাকি অংশ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন README টিক দিলাম না?"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার কম্পিউটারে আগে থেকে একটা repo আছে, তার নিজের history সহ। GitHub-এ README দিয়ে repo বানালে GitHub-এও একটা commit তৈরি হয়, যেটা আপনার history-তে নেই। তখন দুই দিকে দুটো আলাদা শুরু, আর প্রথম push-এই আটকাবে (অধ্যায় ১৯-এর rejected )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: কম্পিউটারে আগে থেকে repo থাকলে GitHub-এ খালি repo বানান। একদম নতুন প্রজেক্ট শুরু করলে উল্টোটা সুবিধাজনক: GitHub-এ README সহ বানিয়ে git clone (অধ্যায় ১৯)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৮-৩-পরিচয়-দেওয়ার-দুই-উপায়-https-আর-ssh",
+      "level": 3,
+      "text": "১৮.৩ পরিচয় দেওয়ার দুই উপায়: HTTPS আর SSH"
+    },
+    {
+      "type": "paragraph",
+      "text": "Push করার সময় GitHub জানতে চায় \"তুমি কে, আর এই repo-তে লেখার অনুমতি আছে কিনা\"। এর দুটো উপায়, আর repo-র ঠিকানাও সেই অনুযায়ী দুই রকম:"
+    },
+    {
+      "type": "paragraph",
+      "text": "HTTPS SSH"
+    },
+    {
+      "type": "code",
+      "code": "ঠিকানা https:-/github.com/rahima-    git@github.com:rahima-akter/\n        akter/dokan.git               dokan.git",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিচয় Username + token (পাসওয়ার্ড না) কম্পিউটারে রাখা একটা key"
+    },
+    {
+      "type": "paragraph",
+      "text": "Setup সহজ, প্রথম push-এ জিজ্ঞেস করে একবার key বানিয়ে GitHub-এ দিতে হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিন Credential manager মনে রাখলে কোনো ঝামেলা নেই ঝামেলা নেই"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোথায় অফিসের network যেখানে SSH বন্ধ নিজের কম্পিউটার, server ভালো"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোই নিরাপদ, দুটোই পুরোপুরি চলে। এই বইয়ে মূলত SSH ব্যবহার করবো, কারণ পার্ট ৭-এ server থেকে GitHub-এ যোগাযোগেও এটাই লাগবে। তবে HTTPS-ও দেখাচ্ছি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৮-৪-ssh-key-বানানো",
+      "level": 3,
+      "text": "১৮.৪ SSH key বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "SSH key আসলে একজোড়া ফাইল:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Private key ( id_ed25519 ): শুধু আপনার কম্পিউটারে থাকে, কখনো কাউকে দেবেন না",
+        "Public key ( id_ed25519.pub ): এটা GitHub-কে দেবেন। দেখে GitHub চিনবে যে push-টা আপনার private key থেকে আসছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তালা আর চাবির মতো ভাবতে পারেন: public key হলো তালা, যেটা GitHub-এর দরজায় লাগিয়ে দিলেন। Private key হলো চাবি, শুধু আপনার পকেটে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে দেখুন আছে কিনা"
+    },
+    {
+      "type": "code",
+      "code": "ls ~/.ssh",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "id_ed25519 আর id_ed25519.pub (বা পুরনো id_rsa আর id_rsa.pub ) থাকলে আগে থেকেই key আছে, ১৮.৫-এ চলে যান। ফোল্ডার না থাকলে বা খালি হলে নতুন বানান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal-এ (Windows-এ Git Bash):"
+    },
+    {
+      "type": "code",
+      "code": "ssh-keygen -t ed25519 -C \"rahima@example.com\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "-t ed25519 হলো key-এর ধরন (আধুনিক, ছোট, নিরাপদ), আর -C -তে একটা চেনার লেবেল, সাধারণত আপনার email। তিনটা প্রশ্ন আসবে:"
+    },
+    {
+      "type": "code",
+      "code": "Enter a file in which to save the key (/home/rahima/.ssh/\nid_ed25519):",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Enter চাপুন, default জায়গাই ভালো।"
+    },
+    {
+      "type": "code",
+      "code": "Enter passphrase (empty for no passphrase):\nEnter same passphrase again:",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Passphrase হলো private key-এর নিজের একটা পাসওয়ার্ড, যাতে কেউ আপনার ল্যাপটপ পেলেও key ব্যবহার করতে না পারে। দেওয়াই ভালো। টাইপ করার সময় স্ক্রিনে কিছু দেখাবে না, এটাই স্বাভাবিক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ssh-agent: বারবার passphrase না দেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "Passphrase দিলে প্রতি push-এ সেটা জিজ্ঞেস করবে। এড়াতে key-টা ssh-agent -এ রেখে দিন, যেটা একবার passphrase নিয়ে মনে রাখে:"
+    },
+    {
+      "type": "code",
+      "code": "# Linux, Mac, Windows Git Bash\neval \"$(ssh-agent -s)\"\nssh-add ~/.ssh/id_ed25519",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mac-এ passphrase Keychain-এ রেখে দিতে চাইলে শেষ লাইনটা: ssh-add --apple-use-keychain ~/.ssh/id_ed25519 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৮-৫-public-key-github-কে-দেওয়া",
+      "level": 3,
+      "text": "১৮.৫ Public key GitHub-কে দেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "Public key-এর লেখাটা দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "cat ~/.ssh/id_ed25519.pub",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরকম এক লাইন আসবে:"
+    },
+    {
+      "type": "code",
+      "code": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA--.অনেক অক্ষর--.\nrahima@example.com",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো লাইনটা কপি করুন। তারপর GitHub-এ:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ছবিতে ক্লিক → Settings → SSH and GPG keys",
+        "New SSH key",
+        "Title: কোন কম্পিউটারের key, যেমন \"আমার ল্যাপটপ\"",
+        "Key: কপি করা লাইনটা পেস্ট",
+        "Add SSH key"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠ শুধু .pub ফাইল। যে ফাইলের শেষে .pub নেই ( id_ed25519 ), সেটা private key। ভুল করেও সেটা কোথাও পেস্ট করবেন না, কাউকে পাঠাবেন না, GitHub-এ push করবেন না। ভুলে ফাঁস হয়ে গেলে GitHub থেকে ঐ key মুছে দিন আর নতুন key বানান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৮-৬-সংযোগ-পরীক্ষা",
+      "level": 3,
+      "text": "১৮.৬ সংযোগ পরীক্ষা"
+    },
+    {
+      "type": "code",
+      "code": "ssh -T git@github.com",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমবার একটা প্রশ্ন আসবে:"
+    },
+    {
+      "type": "code",
+      "code": "The authenticity of host 'github.com (IP ADDRESS)' can't be\nestablished.\nED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/\nzLDA0zPMSvHdkr4UvCOqU.\nAre you sure you want to continue connecting (yes/no)?",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার কম্পিউটার জিজ্ঞেস করছে, \"আমি যার সাথে কথা বলছি, সে কি আসলেই GitHub?\" Fingerprint-টা GitHub-এর ডকুমেন্টেশনে দেওয়া fingerprint-এর সাথে মিললে yes টাইপ করুন। এই প্রশ্ন একবারই আসে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সফল হলে:"
+    },
+    {
+      "type": "code",
+      "code": "Hi rahima-akter! You've successfully authenticated, but GitHub does\nnot provide shell access.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার username দেখাচ্ছে মানে GitHub আপনাকে চিনেছে। \"Shell access দেয় না\" কথাটা নিয়ে ভাবার কিছু নেই, Git-এর কাজে shell লাগে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন ১৮.২-এর তিন লাইন চালালে push হয়ে যাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একাধিক কম্পিউটার"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা কম্পিউটারে আলাদা key বানান, আর প্রতিটা GitHub-এ আলাদা নামে যোগ করুন। এক কম্পিউটারের private key আরেকটায় কপি করবেন না। একটা কম্পিউটার হারালে শুধু সেটার key মুছে দিলেই হলো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৮-৭-https-আর-token",
+      "level": 3,
+      "text": "১৮.৭ HTTPS আর token"
+    },
+    {
+      "type": "paragraph",
+      "text": "SSH ব্যবহার না করলে, বা অফিসের network-এ SSH বন্ধ থাকলে, HTTPS ঠিকানা দিয়ে কাজ চলে:"
+    },
+    {
+      "type": "code",
+      "code": "git remote add origin https:-/github.com/rahima-akter/dokan.git",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Push করার সময় username আর password চাইবে। এখানেই সবাই আটকায়: password হিসেবে আপনার GitHub-এর পাসওয়ার্ড দিলে কাজ হবে না। GitHub ২০২১ সাল থেকে Git-এর কাজে পাসওয়ার্ড নেওয়া বন্ধ করে দিয়েছে। পাসওয়ার্ডের জায়গায় দিতে হয় একটা Personal Access Token।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সহজ পথ: credential manager"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Windows: Git for Windows install করলে সাথে Git Credential Manager আসে। প্রথম push-এ একটা browser window খুলবে, সেখানে GitHub-এ login করলেই হলো। Token নিজে নিজে তৈরি হয়ে সংরক্ষিত থাকে",
+        "Mac: Keychain মনে রাখে",
+        "সবখানে: GitHub-এর নিজের command-line tool gh install করে gh auth login চালালেও একই কাজ হয়, প্রশ্নের উত্তর দিয়ে দিয়ে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "হাতে token বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Credential manager না থাকলে (যেমন Linux server-এ):"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "GitHub → Settings → Developer settings → Personal access tokens",
+        "নতুন token বানান। Fine-grained token দিলে নির্দিষ্ট repo আর নির্দিষ্ট অনুমতি বেছে দেওয়া যায়, এটাই বেশি নিরাপদ",
+        "মেয়াদ (expiration) দিন, চিরস্থায়ী token বানাবেন না",
+        "তৈরি হওয়ার পরে token টা একবারই দেখাবে। কপি করে রাখুন",
+        "Push-এর সময় password চাইলে এই token পেস্ট করুন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Token হলো পাসওয়ার্ডের মতোই গোপন। কোডে, .env.example -এ, বা চ্যাটে কাউকে পাঠাবেন না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Permission denied (publickey) GitHub আপনার key চেনে না। পরীক্ষা করুন: (ক) ssh -T git@github.com কাজ করছে? (খ) GitHub-এ ঠিক .pub ফাইলের লেখাটা দিয়েছেন? (গ) ssh-add দিয়েছেন? (ঘ) repo-র ঠিকানা কি সত্যিই SSH ( git@github.com:--. )?",
+        "HTTPS-এ GitHub-এর পাসওয়ার্ড দেওয়া ১৮.৭ দেখুন। পাসওয়ার্ড না, token বা credential manager।",
+        "README সহ repo বানিয়ে পুরনো প্রজেক্ট push ১৮.২ দেখুন। আটকে গেলে অধ্যায় ১৯-এ সমাধান আছে, তবে শুরুতেই খালি repo বানানো সহজ।",
+        "Private key কোথাও পেস্ট করা .pub ছাড়া ফাইলটা private। ফাঁস হলে সাথে সাথে GitHub থেকে key মুছুন, নতুন বানান।",
+        "Commit-এ profile ছবি আসছে না git config user.email আর GitHub- এর email (বা noreply email) মিলছে না। Settings → Emails-এ দেখুন কোন email যোগ করা আছে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "GitHub account খুলুন, 2FA চালু করুন, আর noreply email নিয়ে git config এ বসান",
+        "নিজের কম্পিউটারে SSH key আছে কিনা দেখুন। না থাকলে passphrase সহ বানান, ssh-agent -এ যোগ করুন",
+        "Public key GitHub-এ দিন আর ssh -T git@github.com দিয়ে পরীক্ষা করুন। আপনার username দেখাচ্ছে?",
+        "GitHub-এ dokan নামে একটা খালি, private repo বানান। এখনো push করবেন না, পরের অধ্যায়ে করবো",
+        "একটু কঠিন: cat ~/.ssh/id_ed25519.pub আর cat ~/.ssh/ id_ed25519 (প্রথম লাইন) দুটো দেখুন, কিন্তু দ্বিতীয়টা কোথাও কপি করবেন না। প্রথম লাইন দেখে কীভাবে বুঝবেন কোনটা private? খাতায় লিখুন কোনটা কোথায় যেতে পারে আর কোনটা কখনো না"
+      ]
+    }
+  ]
+}

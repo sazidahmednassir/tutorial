@@ -1,0 +1,48 @@
+{
+  "courses": [
+    {
+      "id": "js",
+      "shortLabel": "JavaScript",
+      "title": "জাদুর শহর JS",
+      "subtitle": "JS কঠিন না, শুধু শহরটা চেনা হয়নি।",
+      "author": "Ifte Samul Ohy",
+      "icon": "⚡",
+      "hasRunnableJs": true,
+      "totalChapters": 48,
+      "totalParts": 11
+    },
+    {
+      "id": "algorithm",
+      "shortLabel": "Algorithm",
+      "title": "ডাকঘরে Algorithm",
+      "subtitle": "গল্পে গল্পে ডেটা স্ট্রাকচার ও অ্যালগরিদম",
+      "author": "Ifte Samul Ohy",
+      "icon": "📮",
+      "hasRunnableJs": false,
+      "totalChapters": 14,
+      "totalParts": 4
+    },
+    {
+      "id": "git-github",
+      "shortLabel": "Git & GitHub",
+      "title": "Git ও GitHub: আদি থেকে অন্ত",
+      "subtitle": "প্রথম commit থেকে team-এ কাজ পর্যন্ত — বাংলায় Git ও GitHub-এর পূর্ণ বই",
+      "author": "ইফতে সামউল ওহী",
+      "icon": "🌿",
+      "hasRunnableJs": false,
+      "totalChapters": 30,
+      "totalParts": 8
+    },
+    {
+      "id": "git-cheat-sheet",
+      "shortLabel": "Git Cheat Sheet",
+      "title": "Git ও GitHub চিট শিট",
+      "subtitle": "প্রতিদিনের Git ও GitHub command, ভুল শোধরানোর ছক আর সাধারণ error-এর সমাধান — এক জায়গায়",
+      "author": "ইফতে সামউল ওহী",
+      "icon": "📋",
+      "hasRunnableJs": false,
+      "totalChapters": 5,
+      "totalParts": 1
+    }
+  ]
+}

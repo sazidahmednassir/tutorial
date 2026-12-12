@@ -1,0 +1,411 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "Install ও প্রথম config",
+  "pageStart": 17,
+  "pageEnd": 25,
+  "codeCount": 19,
+  "partTitle": "শুরুর আগে",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন ফোন কিনে প্রথমেই কী করেন? নিজের নাম, Google account, ভাষা, সময় ঠিক করেন। এগুলো একবারই করতে হয়, তারপর ফোন সবকিছুতে আপনার পরিচয় ব্যবহার করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git-এরও তাই। Install করার পর মাত্র চার-পাঁচটা setting একবার দিয়ে দিলে আর কখনো ভাবতে হয় না। কিন্তু এগুলো না দিলে প্রথম commit-এর সময়েই Git আটকে দেবে, আর কিছু setting ভুল থাকলে পরে GitHub-এ অদ্ভুত সমস্যা দেখা দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজের OS-এ Git install",
+        "পরিচয় (নাম, email) দেওয়া",
+        "Default branch আর editor ঠিক করা",
+        "Setting-গুলো কোথায় থাকে, কীভাবে দেখবো"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩-১-আগে-দেখুন-git-আছে-কিনা",
+      "level": 3,
+      "text": "৩.১ আগে দেখুন Git আছে কিনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal খুলুন (Windows-এ PowerShell, Mac-এ Terminal অ্যাপ, Linux-এ যেকোনো terminal) আর লিখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git --version",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরকম কিছু এলে Git আগে থেকেই আছে:"
+    },
+    {
+      "type": "code",
+      "code": "git version 2.43.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নম্বর আলাদা হতে পারে, সমস্যা নেই। ২.২৮ বা তার বেশি হলেই এই বইয়ের সব কাজ চলবে। কিন্তু command not found বা 'git' is not recognized জাতীয় কিছু এলে install করতে হবে। নিচে নিজের OS-এর অংশটা দেখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal-এ নতুন? ফোল্ডার বদলানো ( cd ), ফাইল দেখা ( ls ) আর কয়েকটা বেসিক command জানা থাকলেই এই বইয়ের জন্য যথেষ্ট। একদম শূন্য থেকে terminal বুঝতে চাইলে আমার লেখা \"লিনুকে পোষ মানানো\" বইটা দেখতে পারেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩-২-windows",
+      "level": 3,
+      "text": "৩.২ Windows"
+    },
+    {
+      "type": "paragraph",
+      "text": "সহজ উপায়: installer"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "git-scm.com থেকে Windows-এর installer download করুন",
+        "চালান। প্রায় সব প্রশ্নে default রেখে Next চাপলেই চলবে। শুধু তিনটা জায়গায় খেয়াল করুন: - Default editor: তালিকা থেকে \"Use Visual Studio Code as Git's default editor\" বেছে নিন (VS Code install করা থাকলে)। না থাকলে Notepad বা Nano রাখুন - Initial branch name: \"Override the default branch name\" বেছে লিখুন main - Line ending: \"Checkout Windows-style, commit Unix- style line endings\" (default) রাখুন",
+        "Install শেষে Git Bash নামে একটা অ্যাপ পাবেন। এটা Linux-এর মতো একটা terminal, যেখানে এই বইয়ের সব command হুবহু চলবে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "বিকল্প: winget (Windows 10/11-এ PowerShell থেকে)"
+    },
+    {
+      "type": "code",
+      "code": "winget install --id Git.Git -e --source winget",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Install শেষে terminal বন্ধ করে আবার খুলুন, তারপর git --version দিয়ে মিলিয়ে নিন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরামর্শ: এই বইয়ের command-গুলো Windows-এ Git Bash-এ চালান। PowerShell-এও বেশিরভাগ চলে, কিন্তু কিছু জায়গায় (যেমন HEAD~1 বা ফাইল তৈরির command) ছোটখাটো পার্থক্য আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩-৩-mac",
+      "level": 3,
+      "text": "৩.৩ Mac"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal-এ লিখুন:"
+    },
+    {
+      "type": "code",
+      "code": "xcode-select --install",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা popup আসবে Apple-এর Command Line Tools install করার জন্য। Install চাপুন। এর মধ্যে Git-ও চলে আসবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যারা Homebrew ব্যবহার করেন, তারা চাইলে নতুন ভার্সন নিতে পারেন:"
+    },
+    {
+      "type": "code",
+      "code": "brew install git",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩-৪-linux",
+      "level": 3,
+      "text": "৩.৪ Linux"
+    },
+    {
+      "type": "paragraph",
+      "text": "বেশিরভাগ Linux-এ Git আগে থেকেই থাকে। না থাকলে নিজের distro অনুযায়ী:"
+    },
+    {
+      "type": "code",
+      "code": "# Ubuntu, Debian, Linux Mint\nsudo apt update -& sudo apt install git\n\n# Fedora\nsudo dnf install git\n\n# Arch, Manjaro\nsudo pacman -S git",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩-৫-নিজের-পরিচয়-দেওয়া",
+      "level": 3,
+      "text": "৩.৫ নিজের পরিচয় দেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা commit-এ Git লিখে রাখে কে commit করেছে। তাই প্রথমেই নাম আর email বলে দিতে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global user.name \"Rahima Akter\"\ngit config --global user.email \"rahima@example.com\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের নাম আর email বসাবেন অবশ্যই। কয়েকটা কথা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "--global মানে এই setting আপনার কম্পিউটারের সব প্রজেক্টে খাটবে। একবার দিলেই হলো",
+        "Email দিন সেটাই, যেটা দিয়ে পরে GitHub account খুলবেন। তাহলে GitHub আপনার commit-গুলো আপনার profile-এর সাথে জুড়ে দেবে",
+        "Email সবার কাছে দেখাতে না চাইলে GitHub একটা গোপন noreply email দেয়। সেটা কীভাবে নেবেন, অধ্যায় ১৮-এ দেখাবো। আপাতত নিজের email দিন, পরে বদলানো যায়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা না দিলে কী হয়? প্রথম commit করতে গেলেই Git থেমে যায়:"
+    },
+    {
+      "type": "code",
+      "code": "Author identity unknown\n\n--* Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই বার্তা দেখলে ভয় পাবেন না, উপরের দুই লাইন চালালেই সমাধান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৩-৬-default-branch-main",
+      "level": 3,
+      "text": "৩.৬ Default branch: main"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা Git প্রজেক্টের একটা মূল branch থাকে। পুরনো Git এটার নাম দিতো master , এখন GitHub সহ প্রায় সবাই main ব্যবহার করে। আপনার Git-কেও সেটাই বলে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global init.defaultBranch main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "না দিলে নতুন প্রজেক্ট খোলার সময় Git এরকম লম্বা একটা hint দেখাবে:"
+    },
+    {
+      "type": "code",
+      "code": "hint: Using 'master' as the name for the initial branch. This\ndefault branch name\nhint: is subject to change. To configure the initial branch name to\nuse in all\nhint: of your new repositories, which will suppress this warning,\ncall:\nhint:\nhint: git config --global init.defaultBranch <name>",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর পরে GitHub-এ push করার সময় আপনার master আর GitHub-এর main নিয়ে বিভ্রান্তি হবে। একবার setting দিয়ে রাখলে এসব ঝামেলা নেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৩-৭-editor-ঠিক-করা",
+      "level": 3,
+      "text": "৩.৭ Editor ঠিক করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু কাজে Git নিজেই একটা editor খোলে, যেমন লম্বা commit message লেখা বা revert করার সময় (অধ্যায় ১০)। কোন editor খুলবে, সেটা বলে দিন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "VS Code (সবচেয়ে সহজ, যদি install করা থাকে):"
+    },
+    {
+      "type": "code",
+      "code": "git config --global core.editor \"code --wait\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "--wait জরুরি। এটা না দিলে Git editor খুলেই ধরে নেয় আপনার লেখা শেষ, আর ফাঁকা message নিয়ে কাজ বাতিল করে দেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nano (terminal-এর ভেতরেই, সহজ):"
+    },
+    {
+      "type": "code",
+      "code": "git config --global core.editor \"nano\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু না দিলে Linux আর Mac-এ সাধারণত Vim খোলে। Vim-এ নতুন হলে সেখান থেকে বের হওয়াটাই বিপদ। আটকে গেলে: Esc চাপুন, তারপর :wq লিখে Enter (সেভ করে বের হওয়া), অথবা :q! লিখে Enter (সেভ না করে বের হওয়া)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৩-৮-line-ending-শুধু-যারা-windows-আর-mac-linux",
+      "level": 3,
+      "text": "৩.৮ Line ending (শুধু যারা Windows আর Mac/Linux"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-মিলিয়ে-কাজ-করেন",
+      "level": 3,
+      "text": "মিলিয়ে কাজ করেন)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windows আর Linux/Mac ফাইলের লাইন শেষ হওয়াটা আলাদাভাবে লেখে। দলে কেউ Windows, কেউ Mac চালালে কিছু না বদলেও Git দেখাতে পারে \"পুরো ফাইল বদলে গেছে\"। এটা ঠেকাতে:"
+    },
+    {
+      "type": "code",
+      "code": "# Windows-এ\ngit config --global core.autocrlf true\n\n# Mac ও Linux-এ\ngit config --global core.autocrlf input",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windows-এ installer-এর default রাখলে এটা আগেই ঠিক হয়ে আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৩-৯-setting-দেখা-ও-বদলানো",
+      "level": 3,
+      "text": "৩.৯ Setting দেখা ও বদলানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব global setting একসাথে দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global --list\n\nuser.name=Rahima Akter\nuser.email=rahima@example.com\ninit.defaultbranch=main\ncore.editor=nano",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা নির্দিষ্ট setting দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git config user.name\n\nRahima Akter",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বদলাতে চাইলে একই command নতুন মান দিয়ে আবার চালান। পুরনোটা মুছে নতুনটা বসবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Setting-গুলো আসলে কোথায় থাকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা সাধারণ text ফাইলে, আপনার home ফোল্ডারে, নাম .gitconfig । খুলে দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "[user]\n    name = Rahima Akter\n    email = rahima@example.com\n[init]\n    defaultBranch = main\n[core]\n    editor = nano",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "চাইলে সরাসরি এই ফাইলটা edit করেও setting বদলানো যায়। কোন setting কোন ফাইল থেকে আসছে জানতে:"
+    },
+    {
+      "type": "code",
+      "code": "git config --show-origin user.email",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Global বনাম একটা প্রজেক্টের setting"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন অফিসের প্রজেক্টে অফিসের email, নিজের প্রজেক্টে ব্যক্তিগত email দিতে চান। অফিসের প্রজেক্টের ফোল্ডারে গিয়ে --global ছাড়া চালান:"
+    },
+    {
+      "type": "code",
+      "code": "git config user.email \"rahima@office.com\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা শুধু ঐ প্রজেক্টে খাটবে, বাকি সব জায়গায় global setting-ই থাকবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-৩-১০-এক-নজরে-প্রথম-দিনের-setup",
+      "level": 3,
+      "text": "৩.১০ এক নজরে: প্রথম দিনের setup"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন কম্পিউটারে Git setup মানে এই কয়েকটা লাইন:"
+    },
+    {
+      "type": "code",
+      "code": "git --version\ngit config --global user.name \"আপনার নাম\"\ngit config --global user.email \"আপনার@email.com\"\ngit config --global init.defaultBranch main\ngit config --global core.editor \"code --wait\" # অথবা \"nano\"\ngit config --global --list # মিলিয়ে নিন",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নামের মধ্যে উদ্ধৃতিচিহ্ন না দেওয়া git config --global user.name Rahima Akter লিখলে Git কোনো error দেয় না, চুপচাপ শুধু Rahima রেখে দেয়। আগে থেকে নাম সেট থাকলে অবস্থা আরো খারাপ: পুরনোটা না মুছে একটা দ্বিতীয় নাম জমা হয়। নামে space থাকলে সবসময় \"--.\" এর মধ্যে দিন। ভুল হয়ে গেলে git config --global --unset-all user.name দিয়ে মুছে আবার ঠিকভাবে সেট করুন।",
+        "Install-এর পর terminal নতুন করে না খোলা Windows-এ install শেষ হলেও পুরনো খোলা terminal Git চিনবে না। বন্ধ করে আবার খুলুন।",
+        "--global দিতে ভুলে যাওয়া কোনো প্রজেক্টের বাইরে --global ছাড়া setting দিতে গেলে Git বলে fatal: not in a git directory । আর কোনো প্রজেক্টের ভেতরে দিলে setting শুধু ঐ প্রজেক্টে বসে, বাকিগুলোতে না। প্রথম setup-এ সবসময় -- global ।",
+        "ভুল email, তারপর GitHub-এ commit-এর পাশে নিজের ছবি না আসা GitHub commit চেনে email দিয়ে। Config-এর email আর GitHub account-এর email না মিললে commit আপনার profile-এ গুনবে না। git config user.email দিয়ে মিলিয়ে নিন।",
+        "Vim-এ আটকে যাওয়া উপরের ৩.৭ দেখুন: Esc তারপর :q! । আর সাথে সাথে core.editor ঠিক করে নিন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজের কম্পিউটারে Git install করুন আর git --version এর output খাতায় লিখুন 2.৩.১০-এর পুরো setup চালান",
+        ".gitconfig ফাইলটা খুঁজে বের করে খুলুন। (Windows-এ সাধারণত C: \\Users\\<আপনার নাম>\\.gitconfig , Mac/Linux-এ ~/.gitconfig )",
+        "একটু কঠিন: একটা নতুন ফোল্ডার বানান, ভেতরে গিয়ে git init দিন, তারপর শুধু ঐ ফোল্ডারের জন্য আলাদা একটা email সেট করুন। এবার git config --show- origin user.email চালিয়ে দেখুন setting কোন ফাইল থেকে আসছে। ফোল্ডারের বাইরে এসে আবার একই command চালান। পার্থক্যটা কী আর কেন?"
+      ]
+    }
+  ]
+}

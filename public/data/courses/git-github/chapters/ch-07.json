@@ -1,0 +1,435 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "History দেখা",
+  "pageStart": 48,
+  "pageEnd": 57,
+  "codeCount": 25,
+  "partTitle": "নিজের কম্পিউটারে Git",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ভালো commit message থাকলে উত্তর আছে history-তে। এই অধ্যায়ে শিখবো সেটা খুঁজে বের করতে, আর তার চেয়েও বেশি:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কোন commit-এ ঠিক কোন লাইন বদলেছে",
+        "এখনো commit না করা কাজে কী বদলেছে",
+        "কোনো ফাইল তিন সপ্তাহ আগে কেমন ছিল",
+        "পুরো প্রজেক্টটা পুরনো কোনো দিনের অবস্থায় খুলে দেখা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "চারটা command দিয়ে প্রায় সব কাজ: git log , git diff , git show , আর পুরনো অবস্থায় যাওয়ার জন্য git switch --detach ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭-১-অনুশীলনের-history",
+      "level": 3,
+      "text": "৭.১ অনুশীলনের history"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের উদাহরণগুলোর জন্য dokan repo-তে এই পাঁচটা commit আছে ধরে নিচ্ছি। আপনার repo-তে আলাদা হলে সমস্যা নেই, command একই:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline\n\n316c896 ঠিকানা ঠিক করা\n5f49fe7 লোগো যোগ\n94e87c4 ফোন নম্বর যোগ\n1538610 স্টাইল ও ঠিকানা যোগ\nb146a99 হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে নতুনটা সবার উপরে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৭-২-git-log-commit-এর-তালিকা",
+      "level": 3,
+      "text": "৭.২ git log : commit-এর তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু git log দিলে প্রতিটা commit-এর পুরো তথ্য আসে:"
+    },
+    {
+      "type": "code",
+      "code": "git log\n\ncommit 316c8960de7a0de0a00c7cdf4b82acbf0a4ee185\nAuthor: Rahima Akter <rahima@example.com>\nDate: Thu Oct 8 15:00:33 2026 +0600",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিকানা ঠিক করা"
+    },
+    {
+      "type": "code",
+      "code": "commit 5f49fe781fd15f041f21fe3a05002fc767227fc3\nAuthor: Rahima Akter <rahima@example.com>\nDate: Thu Oct 8 15:00:33 2026 +0600",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লোগো যোগ"
+    },
+    {
+      "type": "code",
+      "code": "--.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Log থেকে বের হবেন কীভাবে? History লম্বা হলে Git এটা একটা \"পাতা উল্টানো\" মোডে খোলে। উপর-নিচ arrow বা Space দিয়ে চলুন, আর বের হতে q চাপুন। এটা না জানলে অনেকেই প্রথমবার terminal বন্ধ করে দেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিনের কাজের রূপগুলো"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline # এক লাইনে এক commit (সবচেয়ে বেশি ব্যবহার)\ngit log --oneline -3 # শুধু শেষ ৩টা\ngit log --stat # প্রতিটা commit-এ কোন ফাইলে কত লাইন বদলেছে\ngit log -p # প্রতিটা commit-এর পুরো পরিবর্তন\ngit log --oneline --graph # branch-এর ছবি সহ (পার্ট ৪-এ কাজে লাগবে)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "--stat এর একটা উদাহরণ:"
+    },
+    {
+      "type": "code",
+      "code": "git log --stat -1\ncommit 316c8960de7a0de0a00c7cdf4b82acbf0a4ee185\nAuthor: Rahima Akter <rahima@example.com>\nDate: Thu Oct 8 15:00:33 2026 +0600",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিকানা ঠিক করা"
+    },
+    {
+      "type": "code",
+      "code": " index.html | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "2 +- মানে দুই লাইনে হাত পড়েছে: একটা যোগ, একটা বাদ। আসলে একটা লাইন বদলেছে, Git সেটাকে \"পুরনোটা মুছে নতুনটা লেখা\" হিসেবে গোনে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খুঁজে বের করা"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline -- index.html # শুধু যেসব commit index.html বদলেছে\ngit log --oneline --grep=\"ঠিকানা\" # message-এ \"ঠিকানা\" আছে এমন commit\ngit log --oneline --author=\"Rahima\" # নির্দিষ্ট কারো commit\ngit log --oneline --since=\"2 weeks ago\" # গত দুই সপ্তাহের",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের প্রশ্নের উত্তর:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline --grep=\"ঠিকানা\"\n\n316c896 ঠিকানা ঠিক করা\n1538610 স্টাইল ও ঠিকানা যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো commit-এ ঠিকানা এসেছে। এবার দেখতে হবে কোনটায় কী হয়েছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের মতো সাজানো"
+    },
+    {
+      "type": "code",
+      "code": "git log --format=\"%h %an %ar %s\" -2\n\n313b9f5 Rahima Akter 0 seconds ago ফুটার যোগ\n316c896 Rahima Akter 36 seconds ago ঠিকানা ঠিক করা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "%h ছোট hash, %an লেখকের নাম, %ar কতক্ষণ আগে, %s শিরোনাম। দলের কাজে কে কবে কী করলো দেখতে এটা কাজের।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭-৩-git-show-একটা-commit-এর-ভেতরে",
+      "level": 3,
+      "text": "৭.৩ git show : একটা commit-এর ভেতরে"
+    },
+    {
+      "type": "code",
+      "code": "git show 316c896\n\ncommit 316c8960de7a0de0a00c7cdf4b82acbf0a4ee185\nAuthor: Rahima Akter <rahima@example.com>\nDate: Thu Oct 8 15:00:33 2026 +0600",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিকানা ঠিক করা"
+    },
+    {
+      "type": "code",
+      "code": "diff --git a/index.html b/index.html\nindex 7cfac91-.c5bc089 100644\n--- a/index.html\n--+ b/index.html\n@@ -1,3 +1,3 @@\n <h1>রহিমের দোকান-/h1>\n-<p>ঠিকানা: মিরপুর ১০-/p>\n+<p>ঠিকানা: মিরপুর ১১-/p>\n <p>ফোন: ০১৭০০-০০০০০০-/p>",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর পাওয়া গেলো: এই commit-এ মিরপুর ১০ থেকে ১১ হয়েছিল। এখন প্রশ্ন হলো নিচের অংশটা পড়বো কীভাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "hash না দিয়ে শুধু git show দিলে শেষ commit ( HEAD ) দেখায়। আগেরটা দেখতে git show HEAD~1 , তার আগেরটা HEAD~2 ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৭-৪-diff-পড়তে-শেখা",
+      "level": 3,
+      "text": "৭.৪ Diff পড়তে শেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Diff হলো Git-এর ভাষায় \"আগে কী ছিল আর এখন কী\"। প্রথমবার দেখে ভয় লাগে, কিন্তু পড়ার নিয়ম সহজ:"
+    },
+    {
+      "type": "code",
+      "code": "diff --git a/index.html b/index.html ← কোন ফাইল\nindex 7cfac91-.c5bc089 100644 ← (Git-এর ভেতরের তথ্য, উপেক্ষা\nকরুন)\n--- a/index.html ← a = আগের ভার্সন\n--+ b/index.html ← b = নতুন ভার্সন\n@@ -1,3 +1,3 @@ ← কোন লাইনগুলো (নিচে দেখুন)\n <h1>রহিমের দোকান-/h1> ← space দিয়ে শুরু: বদলায়নি, শুধু প্রসঙ্গ\n-<p>ঠিকানা: মিরপুর ১০-/p> ← - দিয়ে শুরু: মুছে গেছে\n+<p>ঠিকানা: মিরপুর ১১-/p> ← + দিয়ে শুরু: নতুন যোগ হয়েছে\n <p>ফোন: ০১৭০০-০০০০০০-/p> ← প্রসঙ্গ",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "@@ -1,3 +1,3 @@ মানে: আগের ফাইলের ১ নম্বর লাইন থেকে ৩টা লাইন, আর নতুন ফাইলের ১ নম্বর লাইন থেকে ৩টা লাইন এখানে দেখানো হচ্ছে। বড় ফাইলে বদলের জায়গা খুঁজতে এটা কাজে লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মূল কথা শুধু তিনটা: - লাল (গেছে), + সবুজ (এসেছে), বাকিটা প্রসঙ্গ। বেশিরভাগ terminal-এ রং দিয়েই দেখায়, তাই আরো সহজ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৭-৫-git-diff-কী-বদলেছে-তুলনা-করে-দেখা",
+      "level": 3,
+      "text": "৭.৫ git diff : কী বদলেছে, তুলনা করে দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "git diff বিভিন্নভাবে চলে, আর কোনটা কী তুলনা করে সেটা অধ্যায় ৫-এর তিন এলাকা দিয়ে মনে রাখা সবচেয়ে সহজ:"
+    },
+    {
+      "type": "code",
+      "code": " Working directory Staging শেষ commit\n      │ │ │\n      └── git diff ───────┘ │\n                         └─ diff --staged ┘\n      └──────────── git diff HEAD ─────────┘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কী দেখায়"
+    },
+    {
+      "type": "code",
+      "code": "git diff যা বদলেছেন কিন্তু এখনো stage করেননি\n\ngit diff --staged যা stage করেছেন, অর্থাৎ পরের commit-এ যা যাবে\n\ngit diff HEAD শেষ commit-এর পরে সব পরিবর্তন, staged আর unstaged মিলিয়ে",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা উদাহরণ। index.html -এ একটা লাইন যোগ করলেন, আর নতুন style.css stage করলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git diff\n\ndiff --git a/index.html b/index.html\nindex 6cd12e6-.073fbf1 100644\n--- a/index.html\n--+ b/index.html\n@@ -1 +1,2 @@\n <h1>রহিমের দোকান-/h1>\n+<p>ঠিকানা: মিরপুর ১০-/p>",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "style.css এখানে নেই, কারণ ওটা staged। ওটা দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git diff --staged\n\ndiff --git a/style.css b/style.css\nnew file mode 100644\nindex 0000000-.693ce9b\n--- /dev/null\n--+ b/style.css\n@@ -0,0 +1 @@\n+body { font-family: sans-serif; }",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "--- /dev/null মানে \"আগে কিছুই ছিল না\", অর্থাৎ নতুন ফাইল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ বিভ্রান্তি: git add এর পরে git diff খালি দেখায় দেখে অনেকে ভাবেন পরিবর্তন হারিয়ে গেছে। হারায়নি, staging-এ চলে গেছে। git diff --staged দিয়ে দেখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো commit তুলনা করা"
+    },
+    {
+      "type": "code",
+      "code": "git diff b146a99 316c896 # দুটো নির্দিষ্ট commit-এর মধ্যে\ngit diff HEAD~2 HEAD # শেষ দুই commit-এ সব মিলিয়ে কী বদলেছে\ngit diff HEAD~2 HEAD --stat # শুধু ফাইলের তালিকা\ngit diff HEAD~2 HEAD -- index.html # শুধু একটা ফাইলের\n\ngit diff HEAD~2 HEAD --stat\n\n img/logo.png | 1 +\n index.html | 2 +-\n 2 files changed, 2 insertions(+), 1 deletion(-)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৭-৬-পুরনো-ভার্সনে-উঁকি-দেওয়া",
+      "level": 3,
+      "text": "৭.৬ পুরনো ভার্সনে উঁকি দেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ফাইলের পুরনো রূপ দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু না বদলিয়ে, শুধু দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git show HEAD~3:index.html\n\n<h1>রহিমের দোকান-/h1>\n<p>ঠিকানা: মিরপুর ১০-/p>",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফর্মটা হলো commit:ফাইলের-পথ । Hash-ও দেওয়া যায়: git show 1538610:index.html । আপনার ফোল্ডারের ফাইলে কোনো হাত পড়ে না, শুধু terminal-এ দেখায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ফাইল পুরনো ভার্সনে ফেরত আনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখার বদলে পুরনোটা দিয়ে বর্তমান ফাইলটা বদলে দিতে চাইলে:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --source=HEAD~3 index.html\ngit status -s\n M index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলটা এখন তিন commit আগের মতো, আর Git এটাকে একটা সাধারণ পরিবর্তন হিসেবে দেখছে। পছন্দ হলে commit করুন, না হলে ফেরত যান git restore index.html দিয়ে। ( git restore নিয়ে বিস্তারিত পরের অধ্যায় ৯-এ।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো প্রজেক্ট পুরনো অবস্থায় খোলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো একটা ফাইল না, পুরো সাইটটা ঐ দিনের মতো চালিয়ে দেখা দরকার হয়। যেমন, \"গত সপ্তাহে তো চলছিল, তখন কেমন ছিল?\""
+    },
+    {
+      "type": "code",
+      "code": "git switch --detach HEAD~3\n\nHEAD is now at 1538610 স্টাইল ও ঠিকানা যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার পুরো ফোল্ডার এখন ঐ commit-এর মতো। ফাইল খুলুন, সাইট চালান, যা খুশি দেখুন। git status দিলে বলবে:"
+    },
+    {
+      "type": "code",
+      "code": "HEAD detached at 1538610",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Detached HEAD মানে আপনি কোনো branch-এ নেই, একটা নির্দিষ্ট পুরনো commit-এ দাঁড়িয়ে আছেন। শব্দটা ভয়ের শোনায়, কিন্তু দেখার জন্য একদম নিরাপদ। শুধু এখানে নতুন কাজ বা commit করবেন না (কেন, সেটা পার্ট ৪-এ পরিষ্কার হবে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখা শেষ হলে ফেরত:"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\n\nPrevious HEAD position was 1538610 স্টাইল ও ঠিকানা যোগ\nSwitched to branch 'main'",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব আবার আজকের অবস্থায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো টিউটোরিয়ালে এই কাজে git checkout <hash> দেখবেন। একই কাজ করে, কিন্তু checkout এত রকম কাজ করে যে নতুনদের জন্য বিভ্রান্তিকর। এই বইয়ে আমরা নতুন, পরিষ্কার command switch আর restore ব্যবহার করবো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৭-৭-এক-নজরে-কোন-প্রশ্নে-কোন-command",
+      "level": 3,
+      "text": "৭.৭ এক নজরে: কোন প্রশ্নে কোন command"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রশ্ন Command"
+    },
+    {
+      "type": "code",
+      "code": "শেষ কয়েকটা commit কী? git log --oneline -5\n\nএই ফাইল কবে কবে বদলেছে? git log --oneline -- ফাইল\n\n\"ঠিকানা\" নিয়ে কোন commit? git log --oneline --grep=\"ঠিকানা\"\n\nএই commit-এ ঠিক কী হয়েছিল? git show <hash>\n\nএখন পর্যন্ত কী বদলেছি (stage       git diff",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "করিনি)?"
+    },
+    {
+      "type": "code",
+      "code": "পরের commit-এ কী যাবে? git diff --staged\n\nফাইলটা আগে কেমন ছিল? git show <hash-:ফাইল\n\nপুরো প্রজেক্ট পুরনো দিনের মতো       git switch --detach <hash> , ফেরত  git switch\nদেখবো                main",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Log থেকে বের হতে না পারা q চাপুন। (Ctrl+C-ও কাজ করে, কিন্তু q হলো আসল উপায়।)",
+        "Stage করার পরে git diff খালি দেখে ঘাবড়ে যাওয়া ৭.৫ দেখুন। git diff -- staged ।",
+        "Detached HEAD-এ কাজ করে commit করা, তারপর switch main দিয়ে সেই কাজ খুঁজে না পাওয়া Commit-গুলো হারায়নি, কিন্তু কোনো branch সেগুলোকে ধরে রাখছে না। Git switch করার সময় একটা সতর্কবার্তা দেখায়, যেটায় ঐ commit-এর hash থাকে। সেটা দিয়ে পার্ট ৪-এ branch বানাতে শিখবো, আর অধ্যায় ১২-এর reflog দিয়েও খুঁজে পাওয়া যায়। ভালো অভ্যাস: পুরনো commit-এ শুধু দেখুন, কাজ করবেন না।",
+        "HEAD~3 এর বদলে HEAD-3 বা HEAD 3 লেখা চিহ্নটা টিল্ডা ( ~ ), কীবোর্ডে সাধারণত Esc-এর নিচে, Shift চেপে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে (আগের অধ্যায়গুলোর commit সহ):"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "মোট কয়টা commit আছে? (এক লাইনের command দিয়ে, গুনে নিন)",
+        "index.html কোন কোন commit-এ বদলেছে, তালিকা বের করুন",
+        "সেই তালিকা থেকে সবচেয়ে পুরনো commit-টা git show দিয়ে খুলুন। diff-এ কয়টা লাইন + , কয়টা - ?",
+        "index.html একদম প্রথম commit-এ কেমন ছিল, ফাইল না বদলিয়ে terminal-এ দেখুন",
+        "একটা ফাইলে কিছু লিখুন, অর্ধেক stage করুন (অধ্যায় ৫-এর add -p ), তারপর git diff , git diff --staged আর git diff HEAD তিনটা চালিয়ে পার্থক্য খাতায় লিখুন",
+        "একটু কঠিন: প্রজেক্টকে দ্বিতীয় commit-এর অবস্থায় নিয়ে যান, ls দিয়ে দেখুন কোন ফাইলগুলো আছে আর কোনগুলো নেই, তারপর main -এ ফিরে আসুন। কোন ফাইলগুলো \"গায়েব\" হয়ে আবার ফিরে এলো, আর কেন?"
+      ]
+    }
+  ]
+}

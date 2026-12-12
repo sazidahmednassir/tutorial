@@ -1,0 +1,549 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-2",
+  "label": "অধ্যায় ৫",
+  "title": "বাক্সের রকমফের",
+  "pageStart": 43,
+  "pageEnd": 50,
+  "codeCount": 24,
+  "partTitle": "জাদুর বাক্স",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একটা website এর form এ তোমাকে বয়স জিজ্ঞেস করা হলো। তুমি লিখলে ২৫। কোড চায় আগামী বছরের বয়স দেখাতে:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst boyosh = prompt(\"তোমার বয়স কত?\" ); // তুমি লিখলে 25\nconsole.log(\"আগামী বছর তোমার বয়স হবে:\" , boyosh + 1);\n// → আগামী বছর তোমার বয়স হবে: 251",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "২৫১ বছর? JavaScript কি যোগ করতেও জানে না?"
+    },
+    {
+      "type": "paragraph",
+      "text": "জানে। 2 + 3 লিখলে ঠিকই 5 দেয়। সমস্যাটা যোগে না, সমস্যা হলো boyosh বাক্সে আসলে সংখ্যা রাখা নেই। রাখা আছে লেখা , মানে \"25\" । আর লেখার সাথে কিছু \"যোগ\" করলে JavaScript সেটা পাশাপাশি জুড়ে দেয়: \"25\" আর 1 মিলে \"251\" ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাক্সে কী ধরনের জিনিস আছে, সেটা না জানলে এরকম ভুল প্রতিদিন হবে। এই অধ্যায়ে আমরা JavaScript এর শহরে যত রকম জিনিস আছে সেগুলো চিনব।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৫-১-শহরের-জিনিসপত্র-data-type",
+      "level": 2,
+      "text": "৫.১ শহরের জিনিসপত্র: data type"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ প্রতিটা মানের একটা ধরন (type) আছে। মোট আট ধরনের জিনিস:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরন উদাহরণ কী রাখে"
+    },
+    {
+      "type": "paragraph",
+      "text": "string \"জাদু\" , 'ঢাকা' লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "number 25 , 3.14 , -7 সংখ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "boolean true , false হ্যাঁ বা না"
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined undefined এখনো কিছু রাখা হয়নি"
+    },
+    {
+      "type": "paragraph",
+      "text": "null null ইচ্ছা করে খালি রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "bigint 9007199254740993n বিশাল পূর্ণসংখ্যা"
+    },
+    {
+      "type": "paragraph",
+      "text": "symbol Symbol(\"id\") অনন্য চিহ্ন"
+    },
+    {
+      "type": "paragraph",
+      "text": "object { naam: \"ইফতে\" } , [1, 2, 3] অনেক জিনিসের সংগ্রহ"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম সাতটাকে বলে primitive, মানে মৌলিক জিনিস, যা আর ভাঙা যায় না। শেষেরটা, object , সম্পূর্ণ আলাদা জাতের, অনেক জিনিস একসাথে রাখার ট্রাংক। Array, function, date, সবই আসলে object এর আত্মীয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন এক এক করে দেখি। String আর number নিয়ে পুরো দুটো অধ্যায় আছে সামনে (৭ আর ৮), তাই এখানে সংক্ষেপে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-string-লেখা",
+      "level": 3,
+      "text": "string: লেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "উদ্ধৃতিচিহ্নের ভেতরে যা থাকে, তাই string:"
+    },
+    {
+      "type": "code",
+      "code": "const naam = \"ইফতে\";\nconst shohor = 'ঢাকা';\nconst phone = \"01712345678\";",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষেরটা খেয়াল করো। Phone number দেখতে সংখ্যার মতো, কিন্তু উদ্ধৃতিচিহ্নের ভেতরে থাকায় এটা string। এবং এটাই ঠিক, কারণ phone number দিয়ে কেউ যোগ-বিয়োগ করে না। অধ্যায় ৮ এ দেখবে, একে number বানালে শুরুর 0 টা হারিয়ে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-number-সংখ্যা",
+      "level": 3,
+      "text": "number: সংখ্যা"
+    },
+    {
+      "type": "code",
+      "code": "const dam = 450;\nconst ojon = 1.5;\nconst tapmatra = -3;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক ভাষায় পূর্ণসংখ্যা আর দশমিক সংখ্যার জন্য আলাদা ধরন থাকে। JavaScript এ দুটোই number ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-boolean-হ্যাঁ-অথবা-না",
+      "level": 3,
+      "text": "boolean: হ্যাঁ অথবা না"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাত্র দুটো মান হতে পারে: true (সত্য) অথবা false (মিথ্যা):"
+    },
+    {
+      "type": "code",
+      "code": "const isPaid = true;\nconst hasStock = false;\nconsole.log(10 > 5); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের প্রতিটা সুইচ হয় চালু, নয় বন্ধ। মাঝামাঝি কিছু নেই। অধ্যায় ৯ এ সিদ্ধান্ত নেওয়ার সময় boolean ই হবে মূল অস্ত্র।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "true আর \"true\" এক জিনিস না। প্রথমটা boolean, দ্বিতীয়টা চার অক্ষরের একটা লেখা। Form বা URL থেকে আসা \"true\" সবসময় string হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৫-২-দুই-রকম-শূন্যতা-undefined-ও-null",
+      "level": 2,
+      "text": "৫.২ দুই রকম শূন্যতা: undefined ও null"
+    },
+    {
+      "type": "paragraph",
+      "text": "JavaScript এ \"কিছু নেই\" বোঝানোর দুটো আলাদা উপায় আছে, আর নতুনরা প্রায়ই দুটো গুলিয়ে ফেলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "undefined মানে বাক্স আছে, কিন্তু কেউ কিছু রাখেনি। এটা JavaScript নিজে দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "let thikana;\nconsole.log(thikana); // → undefined",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "null মানে তুমি নিজে ইচ্ছা করে বাক্সটা খালি রেখেছ:"
+    },
+    {
+      "type": "code",
+      "code": "let selectedProduct = null; // এখনো কেউ কিছু বাছেনি",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা হোটেলের কথা ভাবো। নতুন হোটেলে রুম বানানো হয়েছে, কিন্তু কোনোদিন কাউকে বুক করা হয়নি, সেটা undefined । আর রিসেপশনিস্ট খাতায় লিখে রেখেছেন \"এই রুম এখন খালি\", সেটা null । দুটোতেই কেউ নেই, কিন্তু দ্বিতীয়টা একটা সচেতন ঘোষণা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: নিজে থেকে কোনো বাক্স খালি রাখতে চাইলে null ব্যবহার করবে। undefined JavaScript এর জন্য রেখে দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৫-৩-বাকি-দুই-bigint-ও-symbol",
+      "level": 2,
+      "text": "৫.৩ বাকি দুই: bigint ও symbol"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই দুটো নিয়মিত কাজে কম লাগে, শুধু চিনে রাখো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "bigint খুব বড় পূর্ণসংখ্যার জন্য। সংখ্যার শেষে n লিখলে bigint হয়। number একটা সীমার পরে নির্ভুল থাকে না (অধ্যায় ৮ এ দেখবে), তখন bigint লাগে।"
+    },
+    {
+      "type": "code",
+      "code": "const bishal = 9007199254740993n;",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "symbol এমন একটা মান যা পুরো শহরে অনন্য, আর কারো সাথে কখনো মিলবে না। অধ্যায় ৩৫ এ এর ব্যবহার দেখবে।"
+    },
+    {
+      "type": "code",
+      "code": "const id = Symbol(\"id\");",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৫-৪-জিনিস-চেনার-যন্ত্র-typeof",
+      "level": 2,
+      "text": "৫.৪ জিনিস চেনার যন্ত্র: typeof"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো বাক্সে কী ধরনের জিনিস আছে জানতে typeof ব্যবহার করো:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof \"জাদু\"); // → string\nconsole.log(typeof 450); // → number\nconsole.log(typeof true); // → boolean\nconsole.log(typeof undefined); // → undefined\nconsole.log(typeof 10n); // → bigint\nconsole.log(typeof Symbol()); // → symbol\nconsole.log(typeof { a: 1 }); // → object",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর সমস্যাটা এবার ধরা যাক:"
+    },
+    {
+      "type": "code",
+      "code": "// 🌐 browser\nconst boyosh = prompt(\"তোমার বয়স কত?\" );\nconsole.log(typeof boyosh); // → string",
+      "language": "javascript",
+      "runtime": "browser"
+    },
+    {
+      "type": "paragraph",
+      "text": "prompt যা ফেরত দেয় তা সবসময় string, তুমি সংখ্যা লিখলেও। Form এর input থেকে আসা মানও সবসময় string। এটা মাথায় গেঁথে রাখো, কারণ এই ভুল পেশাদার developer রাও করে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-typeof-এর-দুটো-অদ্ভুততা",
+      "level": 3,
+      "text": "typeof এর দুটো অদ্ভুততা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(typeof null); // → object 😵\nconsole.log(typeof [1, 2, 3]); // → object\nconsole.log(typeof function () {}); // → function",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "typeof null কেন \"object\" ? এটা JavaScript এর একটা পুরনো ভুল, ১৯৯৫ সালের প্রথম সংস্করণ থেকে আছে। ঠিক করার প্রস্তাব এসেছিল, কিন্তু ততদিনে লাখো website এই ভুলের উপর নির্ভর করে চলছিল, তাই আর বদলানো হয়নি। শুধু মনে রাখো: null আসলে object না, এটা primitive।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো মান null কিনা পরীক্ষা করতে সরাসরি তুলনা করো:"
+    },
+    {
+      "type": "code",
+      "code": "let x = null;\nconsole.log(x === null); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Array এর জন্য \"object\" । Array আসলে একটা বিশেষ ধরনের object, তাই typeof আলাদা করতে পারে না। Array কিনা জানতে:"
+    },
+    {
+      "type": "code",
+      "code": "console.log(Array.isArray([1, 2, 3])); // → true",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Function এর জন্য \"function\" । Function ও আসলে object, কিন্তু typeof এর জন্য JavaScript একটা বিশেষ ব্যতিক্রম রেখেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৫-৫-বাক্স-বদলায়-রূপ-dynamic-typing",
+      "level": 2,
+      "text": "৫.৫ বাক্স বদলায় রূপ: dynamic typing"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু ভাষায় বাক্স বানানোর সময় বলে দিতে হয়, \"এই বাক্সে শুধু সংখ্যা থাকবে।\" JavaScript এ এমন বাধ্যবাধকতা নেই:"
+    },
+    {
+      "type": "code",
+      "code": "let jinish = 450;\nconsole.log(typeof jinish); // → number\n\njinish = \"চারশো পঞ্চাশ\";\nconsole.log(typeof jinish); // → string\n\njinish = true;\nconsole.log(typeof jinish); // → boolean",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই বাক্সে যা খুশি রাখা যায়। একে বলে dynamically typed: ধরন ঠিক হয় বাক্সে এখন কী আছে তা দিয়ে, বাক্স দিয়ে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুবিধা হলো দ্রুত লেখা যায়। অসুবিধা হলো, ভুল ধরা পড়ে দেরিতে, কখনো কখনো কাস্টমারের সামনে গিয়ে। boyosh + 1 এর ভুল কোনো error দেয়নি, চুপচাপ ২৫১ দেখিয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো অভ্যাস: একটা বাক্সে সবসময় একই ধরনের জিনিস রাখো। সংখ্যার বাক্সে সংখ্যা, লেখার বাক্সে লেখা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৫-৬-ফটোকপি-আর-ঠিকানার-চিরকুট-primitive-বনাম-obje",
+      "level": 2,
+      "text": "৫.৬ ফটোকপি আর ঠিকানার চিরকুট: primitive বনাম object"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ অংশ এটা। মন দিয়ে পড়ো, কারণ React, Vue সহ সামনের অনেক কিছু এর উপর দাঁড়িয়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-primitive-ফটোকপি",
+      "level": 3,
+      "text": "Primitive: ফটোকপি"
+    },
+    {
+      "type": "code",
+      "code": "let a = 10;\nlet b = a;\nb = 20;\n\nconsole.log(a); // → 10\nconsole.log(b); // → 20",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "let b = a লাইনে a এর ভেতরের মানের একটা ফটোকপি b তে রাখা হয়েছে। এরপর b যা খুশি করুক, a এর গায়ে আঁচড় লাগবে না। দুটো আলাদা বাক্সে দুটো আলাদা ১০।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-object-ঠিকানার-চিরকুট",
+      "level": 3,
+      "text": "Object: ঠিকানার চিরকুট"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার একই কাজ object দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "const dokan1 = { naam: \"জাদুর দোকান\" };\nconst dokan2 = dokan1;\ndokan2.naam = \"নতুন দোকান\" ;\n\nconsole.log(dokan1.naam); // → নতুন দোকান 😲",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "আমরা শুধু dokan2 বদলেছিলাম, অথচ dokan1 ও বদলে গেছে!"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ object সরাসরি বাক্সে থাকে না। Object থাকে শহরের গুদামের একটা আলাদা ঘরে, আর বাক্সে থাকে শুধু সেই ঘরের ঠিকানা লেখা একটা চিরকুট । const dokan2 = dokan1 লিখলে চিরকুটটার ফটোকপি হয়, ঘরের না। এখন দুটো বাক্সে দুটো চিরকুট, কিন্তু দুটোতেই একই ঠিকানা। যে চিরকুট ধরেই যাও, একই ঘরে পৌঁছাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ঠিকানাকে বলে reference। তাই object কে বলা হয় reference type।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন অধ্যায় ৪ এর রহস্যটাও মিলে গেল। const এর তালা লাগে বাক্সের চিরকুটে। চিরকুট বদলানো যাবে না, কিন্তু চিরকুটের ঠিকানায় যে ঘর, তার ভেতরের জিনিস বদলানো যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-তুলনার-সময়ও-একই-কথা",
+      "level": 3,
+      "text": "তুলনার সময়ও একই কথা"
+    },
+    {
+      "type": "code",
+      "code": "console.log(5 === 5); // → true\nconsole.log(\"জাদু\" === \"জাদু\"); // → true\nconsole.log({ a: 1 } === { a: 1 }); // → false 😲",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো object এর ভেতরে হু বহু একই জিনিস, তবুও false । কারণ দুটো আলাদা ঘর, আলাদা ঠিকানা। JavaScript object তুলনা করার সময় ভেতরের জিনিস দেখে না, ঠিকানা মেলায়।"
+    },
+    {
+      "type": "code",
+      "code": "const x = { a: 1 };\nconst y = x;\nconsole.log(x === y); // → true (একই ঠিকানা)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-primitive-বদলানো-যায়-না",
+      "level": 3,
+      "text": "Primitive বদলানো যায় না"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ একটা ব্যাপার। Primitive মান নিজে কখনো বদলায় না:"
+    },
+    {
+      "type": "code",
+      "code": "let shobdo = \"জাদু\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → জাদু",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "String এর প্রথম অক্ষর বদলানোর চেষ্টা কাজ করেনি, কোনো error ও দেয়নি। String বদলাতে চাইলে পুরো নতুন একটা string বানিয়ে বাক্সে রাখতে হয়। একে বলে immutable। বাক্সের জিনিস বদলানো যায় (যদি let হয়), কিন্তু জিনিসটা নিজে বদলায় না।"
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "React এ একটা বিখ্যাত নিয়ম আছে: state সরাসরি বদলাবে না, নতুন object বানাবে।",
+        "```jsx // ❌ ভুল: React বুঝবেই না কিছু বদলেছে user.naam = \"নতুন নাম\"; setUser(user);",
+        "// ✅ ঠিক: নতুন ঘর, নতুন ঠিকানা setUser({ ...user, naam: \"নতুন নাম\" }); ```",
+        "কেন? কারণ React ৫.৬ এর মতো করেই তুলনা করে: পুরনো ঠিকানা আর নতুন ঠিকানা একই কিনা। প্রথম উদাহরণে তুমি একই ঘরের ভেতরের জিনিস বদলেছ, ঠিকানা একই আছে, তাই React ভাবে কিছুই বদলায়নি আর screen আপডেট করে না। ( ...user এর মানে অধ্যায় ১৮ তে শিখবে।)",
+        "আর Angular এ কাজ করা হয় TypeScript দিয়ে, যেখানে বাক্সের ধরন আগে থেকে বলে দেওয়া যায়:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "let boyosh: number = 25; boyosh = \"পঁচিশ\"; // ❌ TypeScript লেখার সময়ই ধরিয়ে দেবে",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "৫.৫ এর dynamic typing এর ঝুঁকি কমাতেই TypeScript এর জন্ম।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-ভুলের-তালিকা",
+      "level": 2,
+      "text": "ভুলের তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Form বা prompt এর মানকে সংখ্যা ভাবা। এগুলো সবসময় string। পরের অধ্যায়ে রূপান্তর শিখবে।",
+        "true আর \"true\" গুলিয়ে ফেলা।",
+        "typeof null দিয়ে null পরীক্ষা। \"object\" আসবে। সরাসরি x === null লেখো।",
+        "typeof দিয়ে array চেনার চেষ্টা। Array.isArray() ব্যবহার করো।",
+        "Object কপি করতে = ব্যবহার। শুধু ঠিকানা কপি হয়, দুটো বাক্স একই জিনিস বদলায়।",
+        "দুটো object === দিয়ে তুলনা করে ভেতরের জিনিস মেলানোর আশা। ঠিকানা মেলে, ভেতরের জিনিস না।",
+        "Phone number বা NID কে number হিসেবে রাখা। যা দিয়ে হিসাব হয় না, তা string।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-সারসংক্ষেপ",
+      "level": 2,
+      "text": "সারসংক্ষেপ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "JavaScript এ আট ধরনের মান: সাতটা primitive (string, number, boolean, undefined, null, bigint, symbol) আর object।",
+        "undefined মানে কিছু রাখা হয়নি, null মানে ইচ্ছা করে খালি।",
+        "typeof দিয়ে ধরন জানা যায়। typeof null ভুল করে \"object\" বলে।",
+        "JavaScript dynamically typed: একই বাক্সে যেকোনো ধরনের জিনিস রাখা যায়।",
+        "Primitive কপি হয় ফটোকপির মতো। Object এর বেলায় কপি হয় শুধু ঠিকানা (reference)।",
+        "Object তুলনায় ঠিকানা মেলানো হয়, ভেতরের জিনিস না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিচের প্রতিটার typeof কী হবে, আগে লেখো, তারপর চালিয়ে মেলাও:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "\"450\"\n\n\"false\"\nfalse\nnull\nundefined\n[]\n{}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা অনলাইন অর্ডারের তথ্য রাখতে কোনটা কোন ধরনে রাখবে, কারণসহ লেখো: কাস্টমারের নাম, phone number, পণ্যের সংখ্যা, মোট দাম, payment হয়েছে কিনা, delivery এর তারিখ (এখনো ঠিক হয়নি), cupon কোড (কাস্টমার দেয়নি)।",
+        "নিচের কোড চালানোর আগে লেখো কী দেখাবে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "let x = \"জাদু\";\nlet y = x;\ny = \"মন্ত্র\";\nconsole.log(x);\n\nconst p = { shohor: \"ঢাকা\" };\nconst q = p;\nq.shohor = \"রাজশাহী\";\nconsole.log(p.shohor);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "তোমার দোকানের কোডে একটা bug পাওয়া গেছে। কাস্টমার \"রহিম\" এর অর্ডার বদলাতে গিয়ে \"করিম\" এর অর্ডারও বদলে যাচ্ছে:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "const defaultOrder = { poriman: 1, delivery: \"ঢাকা\" };\n\nconst rahimerOrder = defaultOrder;\nconst karimerOrder = defaultOrder;\n\nrahimerOrder.poriman = 5;\n\nconsole.log(karimerOrder.poriman); // করিম তো ১টা চেয়েছিল!",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক. কেন করিমের অর্ডারে ৫ দেখাচ্ছে? ঠিকানার চিরকুটের ভাষায় ব্যাখ্যা করো, আর একটা ছবি এঁকে দেখাও কয়টা বাক্স আর কয়টা ঘর আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ. এখন পর্যন্ত যা শিখেছ শুধু তা দিয়ে (নতুন কোনো কৌশল ছাড়া) কোডটা এমনভাবে ঠিক করো যেন দুজনের অর্ডার আলাদা থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "গ. নিচের লাইনটা চালালে কী আসবে, আর কেন?"
+    },
+    {
+      "type": "code",
+      "code": "console.log(rahimerOrder === karimerOrder);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তোমার সমাধান করা কোডে একই লাইন চালালে উত্তর বদলাবে কি?"
+    }
+  ]
+}

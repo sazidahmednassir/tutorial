@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { TocData } from '../types/content';
+import type { CourseId, TocData } from '../types/content';
 
 export interface SidebarProps {
   toc: TocData | null;
+  courseId?: CourseId;
+  courseTitle?: string;
   currentSlug?: string;
   isCompleted: (slug: string) => boolean;
   open: boolean;
@@ -16,12 +18,15 @@ export interface SidebarProps {
  */
 export const Sidebar: React.FC<SidebarProps> = ({
   toc,
+  courseId = 'js',
+  courseTitle,
   currentSlug,
   isCompleted,
   open,
   onClose,
 }) => {
   const [filter, setFilter] = useState('');
+  const activeCourseTitle = courseTitle ?? toc?.bookTitle;
 
   const filteredParts = useMemo(() => {
     if (!toc) return [];
@@ -59,6 +64,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className={`sidebar${open ? ' sidebar-open' : ''}`}
         aria-label="অধ্যায় তালিকা"
       >
+        {activeCourseTitle && (
+          <div className="sidebar-course-header">
+            <span className="sidebar-course-title">{activeCourseTitle}</span>
+          </div>
+        )}
         <div className="sidebar-filter-wrap">
           <input
             type="search"
@@ -91,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     return (
                       <li key={ch.id}>
                         <Link
-                          to={`/chapter/${ch.slug}`}
+                          to={`/course/${courseId}/${ch.slug}`}
                           className={`sidebar-link${isActive ? ' active' : ''}`}
                           aria-current={isActive ? 'page' : undefined}
                           onClick={onClose}

@@ -1,0 +1,451 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৫",
+  "title": "Conflict সামলানো",
+  "pageStart": 123,
+  "pageEnd": 131,
+  "codeCount": 19,
+  "partTitle": "Branch",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "রমজান আসছে। রহিম ভাই দুজনকে দুটো কাজ দিলেন, দুজনই জানালো না অন্যজনকে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "আপনি ramadan branch-এ দোকানের সময় বদলালেন রমজানের জন্য: বিকাল ৪টা থেকে রাত ১২টা",
+        "এর মধ্যে main -এ সাধারণ সময়সূচিও বদলে গেলো: সকাল ১১টা থেকে রাত ১০টা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো কাজই একই ফাইলের একই লাইনে। এবার merge:"
+    },
+    {
+      "type": "code",
+      "code": "git merge ramadan\n\nAuto-merging index.html\nCONFLICT (content): Merge conflict in index.html\nAutomatic merge failed; fix conflicts and then commit the result.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমবার এই লাল লেখা দেখলে মনে হয় কিছু ভেঙে গেছে। ভাঙেনি। Git শুধু বলছে, \"দুজন একই জায়গায় আলাদা কথা লিখেছে, কোনটা ঠিক আমি জানি না, তুমি বলে দাও।\" এটা Git- এর ব্যর্থতা না, সততা। আন্দাজে একটা বেছে নিয়ে অন্যজনের কাজ চুপচাপ মুছে দেওয়ার চেয়ে জিজ্ঞেস করাটাই ভালো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৫-১-কখন-conflict-হয়-কখন-না",
+      "level": 3,
+      "text": "১৫.১ কখন conflict হয়, কখন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিস্থিতি Conflict?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই branch আলাদা ফাইল বদলেছে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই ফাইল, কিন্তু অনেক দূরের আলাদা লাইন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই লাইন, বা একদম পাশাপাশি লাইন হ্যাঁ"
+    },
+    {
+      "type": "paragraph",
+      "text": "একজন ফাইল মুছেছে, অন্যজন সেই ফাইল বদলেছে হ্যাঁ অধ্যায় ১৪-এর three-way merge-এ Git merge base-এর সাথে দুই দিক তুলনা করে। যেখানে শুধু এক দিক বদলেছে, সেখানে সেটা নেয়। যেখানে দুই দিকই বদলেছে, সেখানে থামে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৫-২-অবস্থা-বোঝা",
+      "level": 3,
+      "text": "১৫.২ অবস্থা বোঝা"
+    },
+    {
+      "type": "code",
+      "code": "git status\n\nOn branch main\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>--.\" to mark resolution)\n    both modified: index.html\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git আপনাকে দুটো রাস্তা দেখাচ্ছে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Conflict ঠিক করে git add , তারপর git commit",
+        "সব বাতিল করে merge-এর আগে ফেরা: git merge --abort"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট রূপে:"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n\nUU index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "UU মানে \"Unmerged, দুই দিকেই বদলেছে\"। অনেক ফাইলের মধ্যে কোনগুলোতে conflict, এক নজরে খুঁজতে এটা কাজের।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৫-৩-conflict-marker-পড়া",
+      "level": 3,
+      "text": "১৫.৩ Conflict marker পড়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলটা খুলুন:"
+    },
+    {
+      "type": "code",
+      "code": "<h1>রহিমের দোকান-/h1>\n<<<<<<< HEAD\n<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>\n=======\n<p>খোলা: বিকাল ৪টা - রাত ১২টা (রমজান)-/p>\n>>>>>>> ramadan\n<p>ফোন: ০১৮১১-১১১১১১-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git conflict-এর জায়গায় তিনটা চিহ্ন বসিয়েছে:"
+    },
+    {
+      "type": "code",
+      "code": "<<<<<<< HEAD ← এখান থেকে: আপনি যে branch-এ আছেন (main)\n--.\n======= ← মাঝের দেয়াল\n--.\n>>>>>>> ramadan ← এখান পর্যন্ত: যে branch আনছেন",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের আর নিচের লাইন ( <h1> আর ফোন) conflict-এর বাইরে, ওগুলো দুই দিকে এক ছিল, Git নিজেই রেখে দিয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge base-ও দেখতে চাইলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো দুই দিক দেখে বোঝা যায় না আসলে কে কী বদলেছিল। আগে কী ছিল সেটাও দেখাতে Git-কে বলুন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global merge.conflictStyle diff3",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরপর conflict এভাবে আসবে:"
+    },
+    {
+      "type": "code",
+      "code": "<<<<<<< HEAD\n<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>\n||||||| 0110872\n<p>খোলা: সকাল ১০টা - রাত ৯টা-/p>\n=======\n<p>খোলা: বিকাল ৪টা - রাত ১২টা (রমজান)-/p>\n>>>>>>> ramadan",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাঝের ||||||| অংশ হলো মূল লেখা, যেখান থেকে দুই দিক আলাদা হয়েছিল। এখন পরিষ্কার: দুজনই \"সকাল ১০টা - রাত ৯টা\" বদলেছে, দুই ভাবে। অনেক অভিজ্ঞ developer এই সেটিং সবসময় চালু রাখেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৫-৪-সমাধান-চারটা-পথ",
+      "level": 3,
+      "text": "১৫.৪ সমাধান: চারটা পথ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conflict সমাধান মানে ফাইলটাকে যেমন হওয়া উচিত তেমন করে লেখা, আর তিনটা চিহ্ন মুছে দেওয়া। কী রাখবেন সেটা আপনার সিদ্ধান্ত, Git-এর না:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শুধু আমার দিক (এখানে নতুন সাধারণ সময়)"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শুধু ওদের দিক (রমজানের সময়)"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<p>খোলা: বিকাল ৪টা - রাত ১২টা (রমজান)-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "দুটোই"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>\n<p>খোলা: বিকাল ৪টা - রাত ১২টা (রমজান)-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নতুন কিছু, দুটো মিলিয়ে"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>\n<p>রমজানে: বিকাল ৪টা - রাত ১২টা-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে চার নম্বরটাই ঠিক: সারা বছরের সময় আর রমজানের সময় দুটোই কাস্টমারের জানা দরকার। প্রায়ই সঠিক উত্তর হয় এরকম, দুই দিকের কাজ বুঝে মেলানো। তাই conflict-এ যান্ত্রিকভাবে একটা বেছে নেবেন না, কোডটা আসলে কী করছে বুঝে নিন। দরকার হলে অন্যজনকে জিজ্ঞেস করুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলটা এখন এরকম, কোনো চিহ্ন ছাড়া:"
+    },
+    {
+      "type": "code",
+      "code": "<h1>রহিমের দোকান-/h1>\n<p>খোলা: সকাল ১১টা - রাত ১০টা-/p>\n<p>রমজানে: বিকাল ৪টা - রাত ১২টা-/p>\n<p>ফোন: ০১৮১১-১১১১১১-/p>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৫-৫-git-কে-জানানো-আর-merge-শেষ-করা",
+      "level": 3,
+      "text": "১৫.৫ Git-কে জানানো, আর merge শেষ করা"
+    },
+    {
+      "type": "code",
+      "code": "git add index.html\ngit status\n\nOn branch main\nAll conflicts fixed but you are still merging.\n  (use \"git commit\" to conclude merge)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে git add মানে \"এই ফাইলের conflict মিটেছে\"। সব conflict-ওয়ালা ফাইলে এটা করার পরে:"
+    },
+    {
+      "type": "code",
+      "code": "git commit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Editor-এ আগে থেকে লেখা Merge branch 'ramadan' রেখে সেভ করুন।"
+    },
+    {
+      "type": "code",
+      "code": "[main 468e598] Merge branch 'ramadan'\n\ngit log --oneline --graph -4\n\n* 468e598 Merge branch 'ramadan'\n|\\\n| * f0b10fb রমজানের সময়সূচি\n* | 8ed420c নতুন সময়সূচি\n|/\n* 0110872 শুরু",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ। Conflict-ওয়ালা merge আর সাধারণ merge-এর ফলাফল দেখতে একই, শুধু মাঝে আপনার একটা সিদ্ধান্ত ছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১-এর stash conflict-এর সাথে পার্থক্য: stash pop -এ conflict হলে সমাধানের পরে git restore --staged দিয়েছিলাম, commit না, কারণ stash ফেরত আনা মানে অর্ধেক কাজ ফোল্ডারে ফেরা। Merge-এ সমাধানের পরে git add আর git commit , কারণ merge নিজেই একটা commit বানানোর কাজ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৫-৬-ভুলে-চিহ্ন-রেখে-দেওয়া-ঠেকানো",
+      "level": 3,
+      "text": "১৫.৬ ভুলে চিহ্ন রেখে দেওয়া ঠেকানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে বিব্রতকর ভুল: <<<<<<< চিহ্নসহ ফাইল commit করে ফেলা, যেটা পরে লাইভ সাইটে দেখা যায়। git add এর পরে, commit-এর আগে চেক করুন:"
+    },
+    {
+      "type": "code",
+      "code": "git diff --cached --check\n\nindex.html:2: leftover conflict marker\nindex.html:4: leftover conflict marker\nindex.html:6: leftover conflict marker",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু না এলে পরিষ্কার। এলে ফাইলে ফিরে যান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৫-৭-পুরো-একটা-দিক-বেছে-নেওয়া",
+      "level": 3,
+      "text": "১৫.৭ পুরো একটা দিক বেছে নেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো একটা ফাইলের জন্য সোজা সিদ্ধান্ত: \"পুরোটা আমারটা\" বা \"পুরোটা ওদেরটা\"। প্রতিটা conflict হাতে না মিটিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --ours index.html # আমার branch-এর (HEAD) সংস্করণ\ngit restore --theirs index.html # যেটা আনছি তার সংস্করণ\ngit add index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাবধান: এটা পুরো ফাইলের জন্য, শুধু conflict অংশের জন্য না। ফাইলের অন্য জায়গায় অন্য দিকের যে ভালো পরিবর্তনগুলো Git নিজে মিলিয়েছিল, সেগুলোও হারাবেন। ছবি বা অন্য binary ফাইলে (যেখানে লাইন ধরে মেলানো যায় না) এটা খুব কাজের।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৫-৮-vs-code-দিয়ে-সমাধান",
+      "level": 3,
+      "text": "১৫.৮ VS Code দিয়ে সমাধান"
+    },
+    {
+      "type": "paragraph",
+      "text": "Terminal-এ marker পড়া শিখে রাখা জরুরি, কিন্তু প্রতিদিনের কাজে VS Code অনেক সহজ করে দেয়। Conflict-ওয়ালা ফাইল খুললে প্রতিটা conflict-এর উপরে কয়েকটা ক্লিক করা যায় এমন অপশন দেখাবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অপশন মানে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Accept Current Change আমার দিক (HEAD), ১৫.৪-এর পথ ১"
+    },
+    {
+      "type": "paragraph",
+      "text": "Accept Incoming Change যেটা আনছি, পথ ২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Accept Both Changes দুটোই, পথ ৩"
+    },
+    {
+      "type": "paragraph",
+      "text": "Compare Changes পাশাপাশি তুলনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "পথ ৪ (নিজে মিলিয়ে লেখা) এর জন্য সরাসরি ফাইলে লিখুন। বাম পাশের Source Control প্যানেলে conflict-ওয়ালা ফাইলগুলো আলাদা করে দেখায়। সব মিটলে সেখান থেকেই stage আর commit করা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন ভার্সনের VS Code-এ একটা পূর্ণ Merge Editor-ও আছে, যেখানে তিন ভাগে আমার দিক, ওদের দিক আর ফলাফল পাশাপাশি দেখা যায়। বড় conflict-এ এটা খুব আরামের।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে যা-ই হোক, VS Code ঠিক এই অধ্যায়ের command-গুলোই চালাচ্ছে। Terminal- এর পদ্ধতি জানা থাকলে কোনো tool-এ আটকাবেন না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৫-৯-পিছিয়ে-আসা-git-merge-abort",
+      "level": 3,
+      "text": "১৫.৯ পিছিয়ে আসা: git merge --abort"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conflict দেখে মনে হলো এখন সামলানোর সময় নেই, বা অন্যজনের সাথে কথা বলা দরকার আগে:"
+    },
+    {
+      "type": "code",
+      "code": "git merge --abort\ngit status -s",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো output নেই, ফাইল merge-এর আগের অবস্থায়, যেন কিছুই হয়নি। পরে প্রস্তুত হলে আবার git merge দিন, একই conflict আবার আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-১৫-১০-conflict-কম-হওয়ার-অভ্যাস",
+      "level": 3,
+      "text": "১৫.১০ Conflict কম হওয়ার অভ্যাস"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conflict পুরো বন্ধ করা যায় না, কিন্তু অনেক কমানো যায়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Branch ছোট আর স্বল্পায়ু রাখুন। তিন দিনের branch-এ conflict কম, তিন সপ্তাহের branch-এ অনেক",
+        "মাঝেমধ্যে main নিজের branch-এ আনুন (অধ্যায় ১৪.৬)। ছোট ছোট conflict তাড়াতাড়ি মেটানো সহজ",
+        "দলে কথা বলুন। \"আমি আজ হেডারে কাজ করছি\" এক লাইনের বার্তা অনেক ঝামেলা বাঁচায়",
+        "Format-এর যুদ্ধ এড়ান। একজন tab দেয়, আরেকজন space, তাহলে পুরো ফাইল conflict। দলে একটা formatter (Prettier, Black) ঠিক করে নিন"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Marker সহ commit ১৫.৬-এর git diff --cached --check অভ্যাস করুন।",
+        "আতঙ্কে git reset --hard Conflict দেখে সব মুছে ফেলা। git merge -- abort হলো নিরাপদ আর সঠিক পথ।",
+        "চোখ বুজে \"Accept Incoming\" বা \"Accept Current\" অন্যজনের কাজ চুপচাপ মুছে যায়। প্রতিটা conflict পড়ে সিদ্ধান্ত নিন।",
+        "একটা ফাইল মিটিয়ে commit, অন্য ফাইলের conflict ভুলে যাওয়া চিন্তা নেই, Git commit করতেই দেবে না:"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "error: Committing is not possible because you have unmerged files.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git status -s দেখে বাকি UU ফাইলগুলো মেটান।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Merge-এর পরে কোড চালিয়ে না দেখা Conflict ছাড়া merge হলেও কোড ভাঙতে পারে: একজন একটা function-এর নাম বদলেছে, আরেকজন অন্য ফাইলে পুরনো নামে ডেকেছে। লাইনে কোনো সংঘর্ষ নেই, কিন্তু প্রোগ্রাম চলবে না। Merge-এর পরে সবসময় একবার সাইট বা test চালান।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা নতুন repo-তে ১৫ অধ্যায়ের ঘটনা হুবহু তৈরি করুন: এক লাইনের একটা ফাইল, দুই branch-এ সেই লাইন দুইভাবে বদলানো, তারপর merge",
+        "Conflict দেখে git merge --abort দিন। ফাইলের অবস্থা দেখুন। তারপর আবার merge করুন",
+        "diff3 style চালু করে conflict কেমন দেখায় তুলনা করুন",
+        "চার নম্বর পথে (দুটো মিলিয়ে নতুন কিছু ) সমাধান করুন। ইচ্ছা করে একটা marker রেখে git add দিন, তারপর git diff --cached --check চালিয়ে ধরুন, ঠিক করুন, commit করুন",
+        "একটু কঠিন: দুই branch-এ তিনটা ফাইলে conflict তৈরি করুন। একটায় হাতে মেটান, একটায় --ours , একটায় --theirs । Commit-এর পরে git show দিয়ে merge commit দেখুন আর মিলিয়ে নিন তিনটা ফাইলে কী গেলো"
+      ]
+    }
+  ]
+}

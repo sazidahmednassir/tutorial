@@ -1,0 +1,373 @@
+{
+  "id": "ch-25",
+  "slug": "ch-25",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৫",
+  "title": "প্রথম open source contribution",
+  "pageStart": 223,
+  "pageEnd": 230,
+  "codeCount": 8,
+  "partTitle": "Team-এ কাজ",
+  "prevSlug": "ch-24",
+  "nextSlug": "ch-26",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "আপনি প্রতিদিন যে সফটওয়্যার ব্যবহার করেন, তার একটা বড় অংশ বানিয়েছে এমন মানুষেরা যাদের আপনি কখনো দেখেননি: Django, React, VS Code, Python, Git নিজেও। এগুলো open source: কোড সবার জন্য খোলা, আর যে কেউ উন্নতিতে অংশ নিতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"যে কেউ\" মানে আপনিও। আর এর জন্য বিশাল কোনো programmer হতে হয় না। বানান ঠিক করা, ডকুমেন্টেশনে একটা অস্পষ্ট লাইন পরিষ্কার করা, বাংলা অনুবাদ যোগ করা, একটা ছোট বাগ ঠিক করা, সবই সত্যিকারের অবদান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২২-এ fork আর PR-এর যন্ত্রপাতি শিখেছি। এই অধ্যায় সেই যন্ত্রপাতি দিয়ে একটা অচেনা প্রজেক্টে, অচেনা মানুষদের সাথে প্রথম অবদান রাখা নিয়ে: কোথায় খুঁজবেন, কীভাবে শুরু করবেন, আর কোন ভুলগুলো এড়াবেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৫-১-কেন-করবেন",
+      "level": 3,
+      "text": "২৫.১ কেন করবেন"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "শেখা। বড়, ভালো করে লেখা প্রজেক্টের কোড পড়া আর অভিজ্ঞ maintainer-দের review পাওয়া, কোনো কোর্সে এটা মেলে না",
+        "Portfolio। অধ্যায় ২১.৬-এ বলেছিলাম, merge হওয়া open source PR দেখায় আপনি অন্যের কোডে, অন্যের নিয়মে কাজ করতে পারেন। চাকরির ইন্টারভিউয়ে এটা নিয়ে কথা বলার মতো একটা গল্প",
+        "পরিচিতি। একই প্রজেক্টে নিয়মিত কাজ করলে দুনিয়াজুড়ে মানুষ আপনাকে চেনে",
+        "ফেরত দেওয়া। যে tool দিয়ে আপনি রোজগার করছেন, সেটাকে একটু ভালো করা"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২৫-২-কোথা-থেকে-শুরু-প্রজেক্ট-খোঁজা",
+      "level": 3,
+      "text": "২৫.২ কোথা থেকে শুরু: প্রজেক্ট খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে ভালো প্রথম প্রজেক্ট হলো যেটা আপনি নিজে ব্যবহার করেন। আপনি জানেন এটা কী করে, কোথায় অসুবিধা হয়, আর ডকুমেন্টেশনের কোন অংশ পড়ে আটকেছিলেন। সেটাই হয়তো আপনার প্রথম অবদান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এছাড়া:"
+    },
+    {
+      "type": "paragraph",
+      "text": "good first issue label"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৩.৩-এর default label। Maintainer-রা নতুনদের জন্য সহজ কাজে এই label দেন। GitHub-এর search ঘরে:"
+    },
+    {
+      "type": "code",
+      "code": "is:issue is:open label:\"good first issue\" language:python",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "language: বদলে নিজের ভাষা দিন। আরো ছোট করতে label:\"help wanted\" , বা নির্দিষ্ট একটা repo-তে খুঁজতে repo:django/django ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য জায়গা"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কোনো প্রজেক্টের Issues tab-এ label দিয়ে ছেঁ কে নেওয়া ( good first issue , documentation , help wanted )",
+        "github.com/topics: নির্দিষ্ট বিষয়ের প্রজেক্ট, যেমন topics/bangla বা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "topics/django"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "নতুনদের জন্য issue বাছাই করে দেয় এমন কিছু ওয়েবসাইটও আছে (যেমন goodfirstissue.dev), সেগুলো ঘুরে দেখতে পারেন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টটা কি \"জীবিত\"?"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা issue বেছে নেওয়ার আগে দেখে নিন:"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখুন ভালো লক্ষণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ commit কবে গত কয়েক সপ্তাহের মধ্যে"
+    },
+    {
+      "type": "paragraph",
+      "text": "খোলা PR-গুলোর কী হচ্ছে Review হচ্ছে, merge হচ্ছে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Issue-তে maintainer-রা উত্তর দেন? হ্যাঁ, ভদ্রভাবে"
+    },
+    {
+      "type": "code",
+      "code": "CONTRIBUTING.md  আছে? আছে, পরিষ্কার নির্দেশনা সহ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই বছর কেউ কোনো PR merge করেনি এমন প্রজেক্টে আপনার PR-ও পড়ে থাকবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৫-৩-কোড-ছাড়া-অবদান",
+      "level": 3,
+      "text": "২৫.৩ কোড ছাড়া অবদান"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম অবদান কোড না হলেই বরং ভালো, কারণ প্রক্রিয়াটা শেখা হয়ে যায় কম চাপে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ডকুমেন্টেশন: বানান ভুল, ভাঙা লিংক, পুরনো command, অস্পষ্ট ব্যাখ্যা। নতুন হিসেবে আপনার চোখে এগুলো সবচেয়ে বেশি ধরা পড়ে, কারণ আপনি এখনো ধরে নেন না যে \"সবাই এটা জানে\"",
+        "বাংলা অনুবাদ: অনেক প্রজেক্ট (বিশেষ করে ওয়েব অ্যাপ, tool, documentation সাইট) অনুবাদ চায়। বাংলা প্রায়ই অনুপস্থিত বা অসম্পূর্ণ। এখানে আপনার একটা বিশেষ সুবিধা আছে, যেটা অনেক maintainer-এর নেই",
+        "বাগ রিপোর্ট: অধ্যায় ২৩.২-এর মতো গুছিয়ে লেখা একটা বাগ রিপোর্ট নিজেই একটা অবদান",
+        "অন্যদের সাহায্য: Issue-তে কেউ প্রশ্ন করলে উত্তর দেওয়া",
+        "Test যোগ: কোনো function-এর test নেই? লিখে দেওয়া"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৫-৪-শুরুর-আগে-পড়ুন",
+      "level": 3,
+      "text": "২৫.৪ শুরুর আগে: পড়ুন"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা প্রজেক্টে প্রথম PR পাঠানোর আগে তিনটা ফাইল পড়ুন, যদি থাকে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল কী জানবেন"
+    },
+    {
+      "type": "code",
+      "code": "README.md প্রজেক্টটা কী, কীভাবে চালাতে হয়\n\nCONTRIBUTING.md তাদের নিয়ম: branch-এর নাম, commit-এর ধরন, test কীভাবে চালাতে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "হয়, PR-এর template (অধ্যায় ২৪.৭-এর মতো, কিন্তু তাদের)"
+    },
+    {
+      "type": "code",
+      "code": "CODE_OF_CONDUCT.md আচরণের নিয়ম: কীভাবে অন্যদের সাথে কথা বলবেন",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা প্রজেক্টের নিজস্ব নিয়ম। একজন বলে commit message feat: দিয়ে শুরু করতে, আরেকজন বলে না। একজন চায় PR-এর আগে issue খুলতে, আরেকজন ছোট ঠিক করার জন্য সরাসরি PR নেয়। তাদের নিয়ম মানুন, নিজেরটা না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু বড় প্রজেক্ট প্রথম PR-এর আগে একটা চুক্তিতে সই করতে বলে (CLA, Contributor License Agreement), বা প্রতিটা commit-এ Signed-off-by: লাইন চায়। git commit -s দিলে Git নিজে বসিয়ে দেয়, অধ্যায় ৩-এর নাম আর email থেকে:"
+    },
+    {
+      "type": "code",
+      "code": "fix: convert ০ correctly\n\nSigned-off-by: Rahima Akter <rahima@example.com>",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন নিয়ম থাকলে CONTRIBUTING.md -তে উল্লেখ থাকবে, আর PR খোলার পরে GitHub-এর একটা স্বয়ংক্রিয় check-ও মনে করিয়ে দেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২৫-৫-কাজ-দাবি-করা",
+      "level": 3,
+      "text": "২৫.৫ কাজ \"দাবি\" করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা issue পছন্দ হলো। কাজ শুরুর আগে issue-তে একটা comment দিন:"
+    },
+    {
+      "type": "code",
+      "code": "Hi! I'd like to work on this. My plan is to update the date parser\nso that \"০\" is converted correctly, and add a test for it.\nDoes that sound right?",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "হয়তো অন্য কেউ ইতিমধ্যে কাজ করছে",
+        "হয়তো maintainer-এর মাথায় অন্য সমাধান আছে",
+        "দুই দিন কাজ করে PR পাঠিয়ে শোনার চেয়ে আগে জিজ্ঞেস করা ভালো যে \"আমরা এভাবে চাই না\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ভাষা নিয়ে ভয় পাবেন না। সহজ, পরিষ্কার ইংরেজি যথেষ্ট, নিখুঁত ব্যাকরণের দরকার নেই। দুনিয়ার open source-এর অনেক মানুষেরই প্রথম ভাষা ইংরেজি না। ছোট বাক্য, সরাসরি কথা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর আসতে কয়েক দিন লাগতে পারে। Maintainer-রা প্রায়ই নিজের সময়ে, বিনা পারিশ্রমিকে কাজ করেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৫-৬-কাজ-আর-pr",
+      "level": 3,
+      "text": "২৫.৬ কাজ আর PR"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার অধ্যায় ২২-এর fork প্রক্রিয়া, হুবহু:"
+    },
+    {
+      "type": "code",
+      "code": "# GitHub-এ Fork চাপার পরে\ngit clone git@github.com:rahima-akter/bangla-date.git\ncd bangla-date\ngit remote add upstream git@github.com:owner/bangla-date.git\n\n# প্রজেক্ট চালানো, README আর CONTRIBUTING অনুযায়ী\n# (dependency install, test চালানো)\n\ngit switch -c fix-zero-digit\n# কাজ\n# প্রজেক্টের test চালিয়ে নিশ্চিত হওয়া যে কিছু ভাঙেনি\ngit commit -m \"fix: convert ০ correctly in date parser\"\ngit push -u origin fix-zero-digit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর PR। বিবরণে:"
+    },
+    {
+      "type": "code",
+      "code": "Fixes #23\n\n-# What\n`to_bangla()` returned an empty string for `0`. It now returns `০`.\n\n-# How\nHandled the zero case separately before the digit loop.\n\n-# Testing\n- Added `test_zero_digit`\n- All existing tests pass locally (`pytest`)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন issue, কী বদলালো, কীভাবে পরীক্ষা করলেন। Maintainer পাঁচ মিনিটে বুঝবেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "PR খোলার পরে"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Checks দেখুন (অধ্যায় ২২.৪)। প্রজেক্টের স্বয়ংক্রিয় test লাল হলে কারণ খুঁজে ঠিক করুন, maintainer বলার আগেই",
+        "Review এলে অধ্যায় ২৩.৮: প্রতিটা comment-এর জবাব, ঠিক করে push, re- request review",
+        "main এগিয়ে গেলে অধ্যায় ২২.৮: sync, rebase, --force-with-lease"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৫-৭-অপেক্ষা-প্রত্যাখ্যান-আর-ধৈর্য",
+      "level": 3,
+      "text": "২৫.৭ অপেক্ষা, প্রত্যাখ্যান, আর ধৈর্য"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার PR হয়তো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "এক দিনে merge হবে",
+        "এক মাস পড়ে থাকবে",
+        "অনেক পরিবর্তনের অনুরোধ নিয়ে ফেরত আসবে",
+        "বন্ধ হয়ে যাবে, merge ছাড়া"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "চারটাই স্বাভাবিক।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অপেক্ষার সময়: এক-দুই সপ্তাহ কোনো উত্তর না এলে একবার ভদ্রভাবে মনে করিয়ে দেওয়া চলে: \"Hi, just checking if there's anything I can improve here. Thanks!\" রোজ মনে করাবেন না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রত্যাখ্যান হলে: Maintainer হয়তো বলবেন, \"ধন্যবাদ, কিন্তু আমরা এই ফিচার চাই না\" বা \"অন্য একটা PR-এ এটা ইতিমধ্যে ঠিক হয়েছে।\" এটা আপনার ব্যর্থতা না। প্রজেক্টের দিক ঠিক করার অধিকার তাদের। ধন্যবাদ দিন, শিখুন কী ভালো হতে পারতো, আর পরের issue-তে যান। (এজন্যই ২৫.৫-এ আগে জিজ্ঞেস করার কথা বলেছি।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge হলে: অভিনন্দন। আপনার নাম এখন ঐ প্রজেক্টের history-তে চিরকালের জন্য। আর অধ্যায় ২১.৫ অনুযায়ী আপনার contribution graph-এও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২৫-৮-যা-করবেন-না",
+      "level": 3,
+      "text": "২৫.৮ যা করবেন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানহীন PR দিয়ে সংখ্যা বাড়ানো। প্রতি বছর কিছু অনুষ্ঠানে (যেমন অক্টোবরে Hacktoberfest-এর মতো open source উৎসব, যেখানে নির্দিষ্ট সংখ্যক PR দিলে পুরস্কার থাকে) maintainer-দের কাছে হাজার হাজার অর্থহীন PR আসে: README-তে একটা শব্দ বদলানো, একটা space যোগ, নিজের নাম একটা তালিকায় বসানো। এতে maintainer-দের সময় নষ্ট হয়, অনেক প্রজেক্ট এমন PR-কে \"spam\" label দিয়ে বন্ধ করে, আর আপনার profile-এ সেটা ভালো দেখায় না। এক মাসে দশটা অর্থহীন PR-এর চেয়ে একটা সত্যিকারের কাজের PR অনেক মূল্যবান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI দিয়ে বানানো PR না বুঝে পাঠানো। AI coding agent দিয়ে কাজ করা ঠিক আছে (অধ্যায় ২৮), কিন্তু পাঠানোর আগে প্রতিটা লাইন আপনাকে বুঝতে হবে, পরীক্ষা করতে হবে, আর review-এর প্রশ্নের উত্তর দিতে পারতে হবে। Maintainer আপনার সাথে কথা বলছেন, আপনার tool-এর সাথে না। কিছু প্রজেক্টের AI-সহায়তা নিয়ে নিজস্ব নিয়মও থাকে, CONTRIBUTING.md -তে দেখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসাথে অনেক issue দাবি করা। একটা শেষ করুন, তারপর আরেকটা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারো নির্দে শনা ছাড়া বড় পরিবর্তন। পুরো প্রজেক্টের formatting বদলানো, folder-এর গঠন বদলানো, নতুন library যোগ করা। আগে issue-তে আলোচনা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "CONTRIBUTING.md না পড়ে PR তাদের নিয়মের বাইরে commit message, test না চালানো, ভুল branch। প্রথম review-এর অর্ধেক comment এগুলো নিয়েই আসে।",
+        "Fork-এর main -এ কাজ অধ্যায় ২২-এর সাধারণ ভুল ১। Fork-এ সবসময় নতুন branch।",
+        "লাল Check উপেক্ষা করা \"Maintainer দেখে নেবেন\" ভেবে বসে থাকা। আগে নিজে ঠিক করুন, না পারলে comment-এ জিজ্ঞেস করুন।",
+        "Review-এর পরে চুপ হয়ে যাওয়া Maintainer পরিবর্তনের অনুরোধ করলেন, আপনি আর ফিরলেন না। কিছু সপ্তাহ পরে PR বন্ধ হয়ে যায়। সময় না থাকলে বলুন: \"Sorry, I won't be able to continue this. Feel free to close it or let someone else take over.\"",
+        "প্রথম দিনেই সবচেয়ে বড় প্রজেক্ট Linux kernel বা React-এ প্রথম PR প্রক্রিয়া শেখার জন্য সবচেয়ে কঠিন জায়গা। ছোট বা মাঝারি প্রজেক্ট দিয়ে শুরু করুন, যেখানে maintainer- রা নতুনদের সাথে সময় দেন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "আপনি নিয়মিত ব্যবহার করেন এমন তিনটা open source tool বা library-র তালিকা বানান। প্রতিটার GitHub repo খুঁজে ২৫.২-এর \"জীবিত কিনা\" টেবিলটা পূরণ করুন",
+        "GitHub search দিয়ে আপনার পছন্দের ভাষায় good first issue খুঁজুন। তিনটা issue বেছে নিন যেগুলো আপনার মনে হয় পারবেন, আর লিখুন কেন",
+        "বেছে নেওয়া একটা প্রজেক্টের README.md আর CONTRIBUTING.md পড়ে নিজের কম্পিউটারে প্রজেক্টটা চালান আর test চালান। কোথায় আটকালেন? আটকানোর জায়গাটাই হয়তো আপনার প্রথম ডকুমেন্টেশন PR",
+        "একটা issue-তে ২৫.৫-এর মতো ভদ্র একটা comment দিয়ে কাজটা দাবি করুন",
+        "একটু কঠিন (আসল কাজ): একটা ছোট, সত্যিকারের অবদান রাখুন: ডকুমেন্টেশনের একটা ভুল, একটা অনুবাদ, বা একটা good first issue । ২৫.৬-এর পুরো প্রক্রিয়া মেনে PR পাঠান। Merge হোক বা না হোক, পুরো অভিজ্ঞতাটা থেকে তিনটা শিক্ষা খাতায় লিখুন"
+      ]
+    }
+  ]
+}

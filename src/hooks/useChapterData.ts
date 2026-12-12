@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { ChapterData } from '../types/content';
+import type { ChapterData, CourseId } from '../types/content';
+import { makeProgressKey } from './useProgress';
 
 const chapterCache = new Map<string, ChapterData>();
 
 interface FetchState {
-  slug: string | undefined;
+  cacheKey: string | undefined;
   chapter: ChapterData | null;
   loading: boolean;
   error: string | null;
@@ -15,20 +16,24 @@ export function clearChapterCache(): void {
   chapterCache.clear();
 }
 
-/** Lazily fetches and caches chapter JSON data for the given slug. */
-export function useChapterData(slug: string | undefined): {
+/** Lazily fetches and caches chapter JSON data for the given course and slug. */
+export function useChapterData(
+  courseId: CourseId | undefined,
+  slug: string | undefined
+): {
   chapter: ChapterData | null;
   loading: boolean;
   error: string | null;
   retry: () => void;
 } {
+  const cacheKey = courseId && slug ? makeProgressKey(courseId, slug) : undefined;
   const [retryCount, setRetryCount] = useState(0);
   const [state, setState] = useState<FetchState>(() => {
-    const cached = slug ? chapterCache.get(slug) ?? null : null;
+    const cached = cacheKey ? chapterCache.get(cacheKey) ?? null : null;
     return {
-      slug,
+      cacheKey,
       chapter: cached,
-      loading: Boolean(slug && !cached),
+      loading: Boolean(cacheKey && !cached),
       error: null,
     };
   });
@@ -38,54 +43,59 @@ export function useChapterData(slug: string | undefined): {
   }, []);
 
   useEffect(() => {
-    if (!slug || chapterCache.has(slug)) {
+    if (!courseId || !slug || !cacheKey || chapterCache.has(cacheKey)) {
       return;
     }
 
     const controller = new AbortController();
     let cancelled = false;
 
-    setState({ slug, chapter: null, loading: true, error: null });
+    setState({ cacheKey, chapter: null, loading: true, error: null });
 
-    async function loadChapter(targetSlug: string): Promise<void> {
+    async function loadChapter(
+      targetCourseId: CourseId,
+      targetSlug: string,
+      targetKey: string
+    ): Promise<void> {
       try {
-        const response = await fetch(`/data/chapters/${encodeURIComponent(targetSlug)}.json`, {
-          signal: controller.signal,
-        });
+        const response = await fetch(
+          `/data/courses/${encodeURIComponent(targetCourseId)}/chapters/${encodeURIComponent(targetSlug)}.json`,
+          { signal: controller.signal }
+        );
         if (!response.ok) {
           throw new Error(`Failed to load chapter (${response.status})`);
         }
         const data = (await response.json()) as ChapterData;
-        chapterCache.set(targetSlug, data);
         if (!cancelled && !controller.signal.aborted) {
-          setState({ slug: targetSlug, chapter: data, loading: false, error: null });
+          chapterCache.set(targetKey, data);
+          setState({ cacheKey: targetKey, chapter: data, loading: false, error: null });
         }
       } catch (err) {
         if (cancelled || controller.signal.aborted) return;
         if (err instanceof Error && err.name === 'AbortError') return;
         const message = err instanceof Error ? err.message : 'Failed to load chapter';
-        setState({ slug: targetSlug, chapter: null, loading: false, error: message });
+        setState({ cacheKey: targetKey, chapter: null, loading: false, error: message });
       }
     }
 
-    void loadChapter(slug);
+    void loadChapter(courseId, slug, cacheKey);
 
     return () => {
       cancelled = true;
       controller.abort();
     };
-  }, [slug, retryCount]);
+  }, [courseId, slug, cacheKey, retryCount]);
 
-  if (!slug) {
+  if (!cacheKey) {
     return { chapter: null, loading: false, error: null, retry };
   }
 
-  const cached = chapterCache.get(slug);
+  const cached = chapterCache.get(cacheKey);
   if (cached) {
     return { chapter: cached, loading: false, error: null, retry };
   }
 
-  if (state.slug !== slug) {
+  if (state.cacheKey !== cacheKey) {
     return { chapter: null, loading: true, error: null, retry };
   }
 

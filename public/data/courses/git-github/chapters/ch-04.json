@@ -1,0 +1,262 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-2",
+  "label": "অধ্যায় ৪",
+  "title": "প্রথম repository",
+  "pageStart": 27,
+  "pageEnd": 32,
+  "codeCount": 9,
+  "partTitle": "নিজের কম্পিউটারে Git",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের মিরপুরে একটা ছোট কাপড়ের দোকান। তিনি চান দোকানের একটা সাধারণ ওয়েবসাইট: নাম, ঠিকানা, ফোন নম্বর আর কয়েকটা ছবি। কাজটা আপনি পেয়েছেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার আর dokan_final.zip না। শুরু থেকেই Git দিয়ে কাজ করবেন। পার্ট ২-এর পুরোটা জুড়ে আমরা এই দোকানের সাইটটাই ধাপে ধাপে বানাবো, আর প্রতিটা ধাপে একটা করে Git-এর ধারণা শিখবো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা সাধারণ ফোল্ডারকে Git repository বানানো",
+        "git status দিয়ে Git-এর চোখে প্রজেক্টের অবস্থা দেখা",
+        ".git ফোল্ডারের ভেতরে আসলে কী আছে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪-১-repository-মানে-কী",
+      "level": 3,
+      "text": "৪.১ Repository মানে কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repository (সংক্ষেপে repo) হলো এমন একটা ফোল্ডার, যার history Git রাখছে। দেখতে একদম সাধারণ ফোল্ডারের মতো, আপনার ফাইলগুলো যেমন ছিল তেমনই থাকে। পার্থক্য শুধু একটা: ভেতরে একটা লুকানো .git ফোল্ডার থাকে, যেখানে Git পুরো history জমা রাখে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো ফোল্ডারকে repo বানানো যায়, নতুন বা পুরনো, খালি বা ফাইলে ভরা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪-২-git-init-ফোল্ডারকে-repo-বানানো",
+      "level": 3,
+      "text": "৪.২ git init : ফোল্ডারকে repo বানানো"
+    },
+    {
+      "type": "code",
+      "code": "mkdir dokan\ncd dokan\ngit init\nInitialized empty Git repository in /home/rahima/dokan/.git/",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যাস, এটুকুই। dokan এখন একটা Git repo। (অধ্যায় ৩-এ init.defaultBranch main সেট করা না থাকলে এখানে একটা লম্বা hint দেখবেন। ক্ষতি নেই, কিন্তু setting টা দিয়ে নিন।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জরুরি সতর্কতা: git init চালান প্রজেক্টের ফোল্ডারের ভেতরে, home ফোল্ডারে বা Desktop-এ না। ভুল করে home-এ git init দিলে Git আপনার পুরো কম্পিউটারের সব ফাইলকে একটা প্রজেক্ট ভাবতে শুরু করবে। কোথায় আছেন নিশ্চিত হতে আগে pwd চালিয়ে দেখুন। ভুল জায়গায় দিয়ে ফেললে ঐ ফোল্ডার থেকে লুকানো .git ফোল্ডারটা মুছে দিলেই সমাধান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৪-৩-git-ফোল্ডারে-উঁকি",
+      "level": 3,
+      "text": "৪.৩ .git ফোল্ডারে উঁকি"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোল্ডারে কী আছে দেখুন। লুকানো ফাইলও দেখতে -a দিন:"
+    },
+    {
+      "type": "code",
+      "code": "ls -a\n\n.\n-.\n.git",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার .git -এর ভেতরে:"
+    },
+    {
+      "type": "code",
+      "code": "ls .git\nHEAD\nbranches\nconfig\ndescription\nhooks\ninfo\nobjects\nrefs",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবকিছু এখনই বোঝার দরকার নেই। শুধু তিনটা জিনিস চিনে রাখুন, পুরো বইয়ে বারবার আসবে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "জিনিস কী রাখে"
+    },
+    {
+      "type": "code",
+      "code": "objects/ আপনার প্রতিটা ফাইলের প্রতিটা ভার্সন আর প্রতিটা commit, সংকুচিত অবস্থায়। এটাই",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git-এর আসল \"গুদাম\""
+    },
+    {
+      "type": "code",
+      "code": "refs/ Branch আর tag-গুলো কোন commit-কে নির্দেশ করছে (পার্ট ৪)\n\nHEAD আপনি এই মুহূর্তে কোন branch-এ আছেন\n\nconfig শুধু এই repo-র setting (অধ্যায় ৩-এ  --global  ছাড়া যা দিয়েছিলেন)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা কথা খুব পরিষ্কার মনে রাখুন: .git ফোল্ডার মানেই আপনার পুরো history। এটা মুছলে ফাইলগুলো থাকবে, কিন্তু সব commit, সব পুরনো ভার্সন চিরতরে চলে যাবে। তাই কখনো হাত দিয়ে এর ভেতরের কিছু বদলাবেন না বা মুছবেন না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windows/Mac-এ .git দেখা যাচ্ছে না? ডট দিয়ে শুরু হওয়া ফোল্ডার লুকানো থাকে। Windows File Explorer-এ View → Show → Hidden items, Mac-এর Finder-এ Cmd + Shift + . চাপলে দেখা যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৪-৪-git-status-git-কে-জিজ্ঞেস-করা-এখন-কী-অবস্থা",
+      "level": 3,
+      "text": "৪.৪ git status : Git-কে জিজ্ঞেস করা \"এখন কী অবস্থা?\""
+    },
+    {
+      "type": "paragraph",
+      "text": "Git শেখার সবচেয়ে কাজের অভ্যাস হলো ঘনঘন git status চালানো। এটা কিছু বদলায় না, শুধু দেখায়। যখনই সন্দেহ, git status ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খালি repo-তে:"
+    },
+    {
+      "type": "code",
+      "code": "git status\n\nOn branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use \"git add\" to track)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা লাইন, তিনটা খবর:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "আপনি main branch-এ আছেন",
+        "এখনো কোনো commit হয়নি",
+        "রাখার মতো কিছু নেই, আর পরামর্শ: ফাইল বানিয়ে git add দিন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "লক্ষ্য করুন, Git নিজেই বলে দিচ্ছে পরের ধাপ কী। Git-এর বেশিরভাগ বার্তায় এরকম পরামর্শ থাকে, পড়ার অভ্যাস করুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম ফাইল"
+    },
+    {
+      "type": "paragraph",
+      "text": "দোকানের হোমপেজ বানাই:"
+    },
+    {
+      "type": "code",
+      "code": "echo \"<h1>রহিমের দোকান-/h1>\" > index.html\ngit status\n\nOn branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>--.\" to include in what will be committed)\n    index.html\n\nnothing added to commit but untracked files present (use \"git add\"\nto track)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Untracked মানে Git ফাইলটা দেখছে, কিন্তু এখনো এর history রাখছে না। নতুন যেকোনো ফাইল শুরুতে untracked থাকে। Git নিজে থেকে কোনো ফাইল track করা শুরু করে না, আপনাকে বলতে হয়। কীভাবে বলবেন, সেটাই পরের অধ্যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৪-৫-পুরনো-প্রজেক্টকে-repo-বানানো",
+      "level": 3,
+      "text": "৪.৫ পুরনো প্রজেক্টকে repo বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন প্রজেক্ট না, অনেকদিনের পুরনো কোনো প্রজেক্টেও Git শুরু করা যায়। প্রজেক্টের ফোল্ডারে গিয়ে একই কাজ:"
+    },
+    {
+      "type": "code",
+      "code": "cd ~/projects/purono-project\ngit init\ngit status",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব ফাইল untracked দেখাবে। কিছু হারায় না, কিছু বদলায় না। শুধু এখন থেকে history রাখা শুরু হবে। আগের history (যদি ঐ zip ফাইলগুলোর মধ্যে থেকে থাকে) Git জানবে না, ওটা আজ থেকেই শুরু।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট পরামর্শ: পুরনো প্রজেক্টে git init এর পর প্রথম commit করার আগে অধ্যায় ৮ (.gitignore) পড়ে নিন। নইলে node_modules , venv বা .env -এর মতো জিনিস ভুল করে history-তে ঢুকে যেতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৪-৬-একটা-repo-র-ভেতরে-আরেকটা-repo-না",
+      "level": 3,
+      "text": "৪.৬ একটা repo-র ভেতরে আরেকটা repo না"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা repo-র ভেতরের কোনো ফোল্ডারে আবার git init দেবেন না। যেমন dokan repo-র ভেতরে dokan/admin -এ আলাদা git init । এতে বাইরের repo ভেতরের ফোল্ডারের ফাইল ঠিকমতো রাখতে পারে না, আর ব্যাপারটা খুব বিভ্রান্তিকর হয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো ফোল্ডার আগে থেকেই repo-র অংশ কিনা জানতে:"
+    },
+    {
+      "type": "code",
+      "code": "git rev-parse --show-toplevel",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র ভেতরে থাকলে এটা repo-র মূল ফোল্ডারের ঠিকানা দেখাবে। Repo-র বাইরে থাকলে fatal: not a git repository বলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Home ফোল্ডারে git init উপরের ৪.২-এর সতর্কতা দেখুন। লক্ষণ: git status চালালে Documents, Downloads, Desktop সব untracked দেখায়। সমাধান: home থেকে .git ফোল্ডার মুছুন (শুধু ঐ ফোল্ডারটা, আর কিছু না)।",
+        "fatal: not a git repository আপনি repo-র বাইরে কোনো Git command চালাচ্ছেন। pwd দিয়ে দেখুন কোথায় আছেন, তারপর cd দিয়ে প্রজেক্টের ফোল্ডারে যান।",
+        ".git ফোল্ডার কপি না করে প্রজেক্ট সরানো প্রজেক্ট অন্য জায়গায় নিতে চাইলে পুরো ফোল্ডারটা (লুকানো .git সহ) একসাথে সরান। শুধু দৃশ্যমান ফাইল কপি করলে history পেছনে পড়ে থাকবে।",
+        "Untracked দেখে ভাবা \"Git আমার ফাইল রাখছে\" Untracked ফাইল Git-এর কাছে অচেনা। এখন মুছে ফেললে Git ফেরাতে পারবে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ঠিক এই অধ্যায়ের মতো dokan repo বানান, index.html যোগ করুন, আর git status চালান। আপনার output বইয়ের সাথে মেলে কিনা দেখুন। এই repo-টাই পরের চার অধ্যায়ে লাগবে, মুছবেন না",
+        "অধ্যায় ১-এর অনুশীলনে যে পুরনো, এলোমেলো প্রজেক্ট ফোল্ডারটা খুঁজে বের করেছিলেন, সেটার একটা কপি বানান। কপিটায় git init দিন আর git status দেখুন। (আসল ফোল্ডারে না, কপিতে। অধ্যায় ৮ পড়ার পর ওটায় প্রথম commit করবেন।)",
+        "git rev-parse --show-toplevel চালান তিন জায়গায়: dokan -এর ভেতরে, dokan -এর ভেতরের কোনো ফোল্ডারে (একটা বানিয়ে নিন), আর home ফোল্ডারে। তিনটার output-এর পার্থক্য খাতায় লিখুন"
+      ]
+    }
+  ]
+}

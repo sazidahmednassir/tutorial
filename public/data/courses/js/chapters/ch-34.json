@@ -1,0 +1,525 @@
+{
+  "id": "ch-34",
+  "slug": "ch-34",
+  "partId": "part-8",
+  "label": "অধ্যায় ৩৪",
+  "title": "🛠 প্রজেক্ট ২: আবহাওয়ার জাদু",
+  "pageStart": 348,
+  "pageEnd": 359,
+  "codeCount": 17,
+  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "prevSlug": "ch-33",
+  "nextSlug": "ch-35",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৮ এর জাদুর খাতা ছিল একটা বন্ধ শহর: সব তথ্য browser এর ভেতরে, কোনো চিঠি বাইরে যায় না। এবার শহরের দরজা খোলো। এই প্রজেক্টে তোমার app প্রথমবার দূরের একটা আসল server থেকে আসল তথ্য আনবে, আর বাস্তব জগতের সব বিশৃঙ্খলা সামলাবে: ধীর internet, বন্ধ server, অধৈর্য ব্যবহারকারী।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বানাব আবহাওয়ার জাদু: বাংলাদেশের আটটা বিভাগের এখনকার আবহাওয়া আর আগামী সাত দিনের পূর্বাভাস, সব বাংলায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তথ্য আসবে Open-Meteo থেকে, একটা ফ্রি আবহাওয়ার API, যার জন্য কোনো account বা গোপন চাবি লাগে না (অধ্যায় ৩৩.৮ এর চাবির সমস্যা নেই), আর যা browser থেকে সরাসরি ব্যবহারের অনুমতি দেয় (CORS এর সমস্যাও নেই)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো কোড আছে projects/abohawar-jadu/ folder এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩৪-১-কী-বানাব",
+      "level": 2,
+      "text": "৩৪.১ কী বানাব"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা dropdown থেকে বিভাগ বাছাই",
+        "এখনকার তাপমাত্রা, আবহাওয়ার বাংলা বর্ণনা আর emoji, বাতাসের গতি",
+        "সাত দিনের পূর্বাভাস: \"আজ\", \"আগামীকাল\", তারপর বারের নাম, প্রতিদিনের সর্বোচ্চ আর সর্বনিম্ন তাপমাত্রা",
+        "\"📍 আমার এলাকা\" বোতাম, যা browser থেকে ব্যবহারকারীর অবস্থান জেনে সেখানকার আবহাওয়া দেখায়"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এবার অদৃশ্য গুণের তালিকা আরো লম্বা, কারণ এবার আমরা নিয়ন্ত্রণের বাইরের জিনিসের উপর নির্ভর করছি:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "তিন অবস্থা (অধ্যায় ৩৩.১০): অপেক্ষার সময় skeleton, ব্যর্থ হলে সহজ বাংলায় কারণ আর \"আবার চেষ্টা করুন\", সফল হলে তথ্য",
+        "Cache: একই এলাকার তথ্য ৩০ মিনিটের মধ্যে আবার চাইলে server এ যাবে না",
+        "পুরনো তথ্য, খালি হাতের চেয়ে ভালো: internet না থাকলে, আগে কখনো আনা তথ্য থাকলে সেটাই দেখাও, সাথে সতর্কবার্তা",
+        "দ্রুত বদলে race condition নেই: খুলনা থেকে রংপুরে দ্রুত গেলে খুলনার দেরিতে আসা তথ্য রংপুরের জায়গায় বসবে না",
+        "মনে রাখা: শেষবার কোন এলাকা দেখেছিলে, পরের বার খুললে সেটাই"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩৪-২-নকশা-পাঁচ-file-পাঁচ-দায়িত্ব",
+      "level": 2,
+      "text": "৩৪.২ নকশা: পাঁচ file, পাঁচ দায়িত্ব"
+    },
+    {
+      "type": "code",
+      "code": "abohawar-jadu/\n├── index.html\n├── style.css\n└── src/\n    ├── api.js ← server এর সাথে কথা (অধ্যায় ৩৩)\n    ├── storage.js ←  মেয়াদ সহ স্মৃতিঘর (অধ্যায় ২৭)\n    ├── weather.js ← আবহাওয়ার তথ্য আর নিয়ম, DOM জানে না\n    └── app.js ← DOM, ঘটনা, সব জোড়া লাগানো",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নির্ভরতার দিক (অধ্যায় ২৩.৭):"
+    },
+    {
+      "type": "code",
+      "code": "app.js → weather.js → api.js\n   └───→ storage.js",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "weather.js জানে Open-Meteo কী, কীভাবে URL বানাতে হয়, আর কাঁচা উত্তর থেকে কাজের তথ্য কীভাবে বের করতে হয়। কিন্তু সে জানে না কোনো page আছে। তাই কাল এই আবহাওয়ার তথ্য দিয়ে একটা Telegram bot বানাতে চাইলে weather.js আর api.js হুবহু Node এ নিয়ে যেতে পারবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৪-৩-ধাপ-১-server-এর-ভাষা-বোঝা",
+      "level": 2,
+      "text": "৩৪.৩ ধাপ ১: server এর ভাষা বোঝা"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেকোনো API দিয়ে কাজ শুরুর আগে প্রথম কাজ: কোড না লিখে, হাতে একবার চিঠি পাঠিয়ে দেখো উত্তর কেমন আসে। Browser এর address bar এ এটা বসাও:"
+    },
+    {
+      "type": "code",
+      "code": "https://api.open-meteo.com/v1/forecast?\nlatitude=23.81&longitude=90.41&current=temperature_2m,weather_code,wind_speed_10m&daily=\nweather_code,temperature_2m_max,temperature_2m_min&timezone=Asia/Dhaka&forecast_days=7",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তরের আকার মোটামুটি এমন (আসল সংখ্যা সেদিনের আবহাওয়া অনুযায়ী):"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"current\": {\n    \"time\": \"2026-09-21T14:00\",\n    \"temperature_2m\": 31.6,\n    \"weather_code\": 63,\n    \"wind_speed_10m\": 12.2\n  },\n  \"daily\": {\n    \"time\": [\"2026-09-21\", \"2026-09-22\", \"...\"],\n    \"weather_code\": [63, 2, \"...\"],\n    \"temperature_2m_max\": [32.1, 33.4, \"...\"],\n    \"temperature_2m_min\": [26.0, 26.2, \"...\"]\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো জিনিস খেয়াল করো:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "daily এর আকার অদ্ভুত। প্রতিদিনের জন্য একটা object এর বদলে, প্রতিটা তথ্যের জন্য একটা আলাদা array, আর একই index এ একই দিন। অধ্যায় ১৮ এর শুরুতে যে \"তিনটা আলাদা তাক\" দেখে অভিযোগ করেছিলে, ঠিক সেই আকার! (API গুলো প্রায়ই এভাবে পাঠায়, কারণ এতে data একটু ছোট হয়।)",
+        "আবহাওয়া একটা সংখ্যা ( weather_code : 63)। এগুলো WMO (বিশ্ব আবহাওয়া সংস্থা) এর আন্তর্জাতিক কোড: ০ মানে পরিষ্কার আকাশ, ৬১-৬৭ বৃষ্টি, ৯৫-৯৯ বজ্রঝড়, এমন।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো সমস্যাই আমরা একটা জায়গায় সমাধান করব, server এর কাঁচা উত্তর app এর বাকি অংশে পৌঁছানোর আগেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩৪-৪-ধাপ-২-weather-js-অনুবাদকের-কাজ",
+      "level": 2,
+      "text": "৩৪.৪ ধাপ ২: weather.js , অনুবাদকের কাজ"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-কোড-থেকে-বাংলা",
+      "level": 3,
+      "text": "কোড থেকে বাংলা"
+    },
+    {
+      "type": "code",
+      "code": "const KOD = [\n  { kod: [0], lekha: \"ঝকঝকে আকাশ\", emoji: \"☀\" },\n  { kod: [1], lekha: \"প্রায় পরিষ্কার\", emoji: \"🌤\" },\n  { kod: [2], lekha: \"আংশিক মেঘলা\" , emoji: \"⛅\" },\n  { kod: [3], lekha: \"মেঘলা\" , emoji: \"☁\" },\n  { kod: [45, 48], lekha: \"কুয়াশা\", emoji: \"🌫\" },\n  { kod: [51, 53, 55, 56, 57], lekha: \"ড়ি গুঁ ড়ি বৃষ্টিগুঁ      \" , emoji: \"🌦\" },\n  { kod: [61, 63, 65, 66, 67], lekha: \"বৃষ্টি\", emoji: \"🌧\" },\n  { kod: [71, 73, 75, 77, 85, 86], lekha: \"তুষারপাত\", emoji: \"❄\" },\n  { kod: [80, 81, 82], lekha: \"দমকা বৃষ্টি\", emoji: \"🌧\" },\n  { kod: [95, 96, 99], lekha: \"বজ্রসহ বৃষ্টি\", emoji: \"⛈\" },\n];\n\nexport function kodBojho(kod) {\n  return KOD.find((k) => k.kod.includes(kod)) ?? { lekha: \"অজানা\", emoji: \"❔\" };\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "find আর includes (অধ্যায় ১৭), আর না পেলে ?? দিয়ে নিরাপদ ডিফল্ট (অধ্যায় ৯)। Open-Meteo ভবিষ্যতে নতুন কোনো কোড যোগ করলেও app ভাঙবে না, শুধু \"অজানা\" দেখাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(তুষারপাত বাংলাদেশে হয় না, কিন্তু \"📍 আমার এলাকা\" দিয়ে কেউ বিদেশ থেকে দেখলে? তালিকা সম্পূর্ণ রাখাই নিরাপদ।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-url-বানানো",
+      "level": 3,
+      "text": "URL বানানো"
+    },
+    {
+      "type": "code",
+      "code": "export function urlBanao(lat, lon) {\n  const url = new URL(\"https://api.open-meteo.com/v1/forecast\");\n  url.search = new URLSearchParams({\n    latitude: lat,\n    longitude: lon,\n    current: \"temperature_2m,weather_code,wind_speed_10m\",\n    daily: \"weather_code,temperature_2m_max,temperature_2m_min\",\n    timezone: \"Asia/Dhaka\",\n    forecast_days: 7,\n  });\n  return url;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "হাতে লম্বা URL না লিখে URLSearchParams (অধ্যায় ৩৩.৬)। timezone না দিলে Open-Meteo দিন গোনে GMT ধরে, আর বাংলাদেশের রাত ১২টা থেকে সকাল ৬টা পর্যন্ত \"আজ\" হয়ে যেত গতকাল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-কাঁচা-থেকে-পরিষ্কার-sajao",
+      "level": 3,
+      "text": "কাঁচা থেকে পরিষ্কার: sajao"
+    },
+    {
+      "type": "code",
+      "code": "export function sajao(data) {\n  const { current, daily } = data;\n  return {\n    ekhon: {\n      tapmatra: Math.round(current.temperature_2m),\n      batash: Math.round(current.wind_speed_10m),\n      ...kodBojho(current.weather_code),\n    },\n    din: daily.time.map((tarikh, i) => ({\n      tarikh,\n      sorbochcho: Math.round(daily.temperature_2m_max[i]),\n      sorbonimno: Math.round(daily.temperature_2m_min[i]),\n      ...kodBojho(daily.weather_code[i]),\n    })),\n  };\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ নকশার সিদ্ধান্ত এটা। Server এর আকার (তিনটা আলাদা তাক, ইংরেজি নাম, সংখ্যার কোড) এখানেই শেষ। এর পর থেকে app এর বাকি সব কোড দেখে শুধু আমাদের নিজের পরিষ্কার আকার: din এর array, প্রতিটায় tarikh , sorbochcho , sorbonimno , lekha , emoji ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "map এর দ্বিতীয় parameter i (অধ্যায় ১৭.১) দিয়ে তিনটা তাক থেকে একই দিনের তথ্য জোড়া লাগানো হচ্ছে। আর ...kodBojho(...) spread (অধ্যায় ১৮.৭) দিয়ে lekha আর emoji সরাসরি object এ ঢালা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাল যদি Open-Meteo ছেড়ে অন্য কোনো আবহাওয়ার API তে যেতে হয়, বদলাতে হবে শুধু urlBanao আর sajao । app.js এর একটা লাইনও না। একে বলে adapter, বাইরের জগতের আকারকে নিজের ভেতরের আকারে রূপান্তরের একটা পাতলা স্তর।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর যেহেতু sajao একটা pure function, একটা নকল data দিয়ে Node এ সহজেই পরীক্ষা করা যায়, internet ছাড়াই।"
+    },
+    {
+      "type": "code",
+      "code": "export async function abohawaAno(lat, lon, options) {\n  const data = await getJSON(urlBanao(lat, lon), options);\n  return sajao(data);\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাইরের জগতের জন্য weather.js এর একটাই প্রধান দরজা: অক্ষাংশ আর দ্রাঘিমাংশ দাও, পরিষ্কার আবহাওয়া নাও।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৩৪-৫-ধাপ-৩-api-js-চিঠির-ডাকঘর",
+      "level": 2,
+      "text": "৩৪.৫ ধাপ ৩: api.js , চিঠির ডাকঘর"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩৩ এর কঠিন ধাঁধার একটা ছোট সংস্করণ:"
+    },
+    {
+      "type": "code",
+      "code": "export class HttpError extends Error {\n  constructor(status) {\n    super(`Server উত্তর দিয়েছে ${status}`);\n    this.name = \"HttpError\";\n    this.status = status;\n  }\n}\n\nexport async function getJSON(url, { timeout = 10000, signal } = {}) {\n  const shimaSignal = AbortSignal.timeout(timeout);\n  const combined = signal ? AbortSignal.any([signal, shimaSignal]) : shimaSignal;\n\n  const response = await fetch(url, { signal: combined });\n\n  if (!response.ok) {\n    throw new HttpError(response.status);\n  }\n\n  const dhoron = response.headers.get(\"content-type\") ?? \"\";\n  if (!dhoron.includes(\"application/json\")) {\n    throw new Error(\"Server JSON পাঠায়নি\");\n  }\n\n  return response.json();\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন একটা জিনিস: AbortSignal.any । এখানে দুটো কারণে request বাতিল হতে পারে: সময়সীমা পার হলে, অথবা বাইরে থেকে কেউ ( app.js ) বাতিল করলে। fetch নেয় একটাই signal । AbortSignal.any([a, b]) দুটো signal জুড়ে একটা বানায়, যা যেকোনো একটা বাতিল হলেই বাতিল। অধ্যায় ৩১ এর Promise.any এর মতো নাম, কিন্তু signal এর জন্য। (এটা বেশ নতুন, ২০২৪ থেকে সব বড় browser এ আছে।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parameter এর { timeout = 10000, signal } = {} খেয়াল করো: destructuring সহ ডিফল্ট (অধ্যায় ১৮.৬), আর শেষের = {} যেন কেউ দ্বিতীয় argument না দিলেও ভাঙে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৩৪-৬-ধাপ-৪-storage-js-মেয়াদ-সহ-স্মৃতি",
+      "level": 2,
+      "text": "৩৪.৬ ধাপ ৪: storage.js , মেয়াদ সহ স্মৃতি"
+    },
+    {
+      "type": "code",
+      "code": "export function rakho(key, man) {\n  try {\n    localStorage.setItem(key, JSON.stringify({ man, somoy: Date.now() }));\n  } catch {\n    // জায়গা নেই বা private mode: cache ছাড়াই চলবে\n  }\n}\nexport function porao(key) {\n  try {\n    const raw = localStorage.getItem(key);\n    if (raw === null) return null;\n    const { man, somoy } = JSON.parse(raw);\n    if (typeof somoy !== \"number\") return null;\n    return { man, boyosh: Date.now() - somoy };\n  } catch {\n    return null;\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৭ এর কঠিন ধাঁধার মেয়াদের ধারণা, কিন্তু একটা গুরুত্বপূর্ণ পার্থক্য: porao নিজে মেয়াদ পার হওয়া তথ্য মুছে ফেলে না। শুধু বলে দেয় তথ্যটার বয়স কত। কেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ \"পুরনো\" তথ্যের দুই রকম ব্যবহার আছে। ৩০ মিনিটের বেশি পুরনো হলে সেটা দিয়ে server এ না গিয়ে কাজ চালানো উচিত না। কিন্তু server এ গিয়ে ব্যর্থ হলে? তখন দুই ঘণ্টা পুরনো তথ্যও কিছু না থাকার চেয়ে অনেক ভালো। বয়সটা জানলে app.js নিজে ঠিক করতে পারে কখন কোনটা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-৩৪-৭-ধাপ-৫-app-js-হৃদয়ের-কাজ",
+      "level": 2,
+      "text": "৩৪.৭ ধাপ ৫: app.js , হৃদয়ের কাজ"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-মূল-function-dekhao",
+      "level": 3,
+      "text": "মূল function: dekhao"
+    },
+    {
+      "type": "code",
+      "code": "let agerNiyontrok = null;\n\nasync function dekhao(elaka) {\n  const cacheKey = `abohawa:${elaka.id}`;\n  const cache = porao(cacheKey);\n\n  // তাজা cache থাকলে server এ যাওয়ার দরকারই নেই\n  if (cache && cache.boyosh < CACHE_MEYAD) {\n    agerNiyontrok?.abort();\n    folDekhao(elaka.naam, cache.man, cache.boyosh);\n    return;\n  }\n\n  agerNiyontrok?.abort();\n  const niyontrok = new AbortController();\n  agerNiyontrok = niyontrok;\n\n  obosthaDekhao(\"opekkha\");\n\n  try {\n    const tothyo = await abohawaAno(elaka.lat, elaka.lon, { signal: niyontrok.signal });\n    rakho(cacheKey, tothyo);\n    folDekhao(elaka.naam, tothyo, 0);\n  } catch (error) {\n    if (error.name === \"AbortError\") return;\n\n    if (cache) {\n      folDekhao(elaka.naam, cache.man, cache.boyosh, true);\n    } else {\n      borthoDekhao(error);\n    }\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা সম্ভাব্য পথ ধরে দেখো, কী ঘটে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অবস্থা কী দেখায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাজা cache আছে সাথে সাথে তথ্য, server এ যায় না"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cache নেই বা পুরনো, server সফল Skeleton, তারপর নতুন তথ্য, cache আপডেট"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server ব্যর্থ, পুরনো cache আছে পুরনো তথ্য, সাথে সতর্কবার্তা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server ব্যর্থ, কোনো cache নেই Error আর \"আবার চেষ্টা করুন\""
+    },
+    {
+      "type": "paragraph",
+      "text": "অপেক্ষার মাঝে অন্য এলাকা বাছা হলো পুরনো request বাতিল, চুপচাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাজা cache এর পথেও agerNiyontrok?.abort() কেন? ধরো কাস্টমার খুলনা বাছল (cache নেই, request গেল), তারপর সাথে সাথে ঢাকা বাছল (তাজা cache আছে)। ঢাকার তথ্য সাথে সাথে দেখাল। কিন্তু খুলনার request টা তখনো পথে! সেটা দেরিতে এসে ঢাকার জায়গায় খুলনা বসিয়ে দিত। তাই যেকোনো নতুন বাছাইয়ে আগের চিঠি বাতিল। বানানোর সময় এই সূক্ষ্ম race condition টা প্রথমে চোখ এড়িয়ে গিয়েছিল, পরীক্ষায় ধরা পড়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-error-কে-মানুষের-ভাষায়",
+      "level": 3,
+      "text": "Error কে মানুষের ভাষায়"
+    },
+    {
+      "type": "code",
+      "code": "function borthoBarta(error) {\n  if (error.name === \"TimeoutError\") return \"Server অনেকক্ষণ সাড়া দিচ্ছে না। internet ধীর হতে পারে।\";\n  if (error instanceof HttpError) {\n    if (error.status === 429) return \"অনেক ঘনঘন চাওয়া হয়েছে, একটু পরে চেষ্টা করুন।\" ;\n    if (error.status >= 500) return \"আবহাওয়ার server এ সমস্যা হচ্ছে, একটু পরে চেষ্টা করুন।\" ;\n    return \"তথ্য আনতে সমস্যা হলো।\";\n  }\n  if (error.code === 1) return \"অবস্থান জানার অনুমতি পাওয়া যায়নি। তালিকা থেকে এলাকা বাছুন।\" ;\n  if (!navigator.onLine) return \"internet সংযোগ নেই।\" ;\n  if (error.name === \"TypeError\") return \"Server এর সাথে যোগাযোগ করা যায়নি। internet সংযোগ\nদেখুন।\" ;\n  return \"কিছু একটা গোলমাল হয়েছে। আবার চেষ্টা করুন।\" ;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩৩.৪ এর তিন রকম ব্যর্থতা, আর অধ্যায় ২২ এর instanceof দিয়ে জাত চেনা। কাস্টমার কখনো \"TypeError: Failed to fetch\" দেখবে না। প্রতিটা বার্তা বলে কী হয়েছে, আর সম্ভব হলে কী করা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "navigator.onLine হলো browser এর নিজের ধারণা, device টা internet এ যুক্ত কিনা। পুরোপুরি নির্ভরযোগ্য না (Wi-Fi তে যুক্ত কিন্তু Wi-Fi এর নিজের internet নেই, এমন অবস্থায় true বলে), তাই শুধু একটা ইঙ্গিত হিসেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-তিন-অবস্থা-এক-function-এ",
+      "level": 3,
+      "text": "তিন অবস্থা এক function এ"
+    },
+    {
+      "type": "code",
+      "code": "function obosthaDekhao(nam) {\n  opekkhaBox.hidden = nam !== \"opekkha\";\n  borthoBox.hidden = nam !== \"bortho\";\n  folBox.hidden = nam !== \"fol\";\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা অংশ HTML এ আগে থেকেই আছে, এক সাথে একটাই দেখা যায়। প্রতিটা অবস্থা বদলের জায়গায় তিনটা hidden আলাদা করে লিখলে কোথাও একটা ভুলে যাওয়া প্রায় নিশ্চিত, আর দুটো অবস্থা একসাথে দেখা যেত।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-৩৪-৮-ধাপ-৬-আমার-এলাকা-পুরনো-callback-কে-promise-",
+      "level": 2,
+      "text": "৩৪.৮ ধাপ ৬: \"আমার এলাকা\", পুরনো callback কে promise বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser ব্যবহারকারীর অবস্থান জানাতে পারে, অনুমতি নিয়ে। কিন্তু এর API টা পুরনো দিনের, callback ধারার (অধ্যায়"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        ":"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "navigator.geolocation.getCurrentPosition(\n  (obosthan) => { /* সফল */ },\n  (error) => { /* ব্যর্থ */ },\n  { timeout: 10000 }\n);",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৩১.৩ এর promisify দিয়ে একে আধুনিক বানাও:"
+    },
+    {
+      "type": "code",
+      "code": "function obosthanJano() {\n  return new Promise((resolve, reject) => {\n    if (!(\"geolocation\" in navigator)) {\n      reject(new Error(\"এই browser অবস্থান জানাতে পারে না\"));\n      return;\n    }\n    navigator.geolocation.getCurrentPosition(resolve, reject, {\n      timeout: 10000,\n      maximumAge: 10 * 60 * 1000,\n    });\n  });\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "সুন্দর কৌশল: resolve আর reject নিজেরাই function, তাই সরাসরি callback হিসেবে দিয়ে দেওয়া যায়। maximumAge বলে, ১০ মিনিটের মধ্যে আগে জানা অবস্থান থাকলে সেটাই দাও, নতুন করে GPS চালু করার দরকার নেই (ফোনের battery বাঁচে)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন await দিয়ে সাধারণ কোডের মতো ব্যবহার:"
+    },
+    {
+      "type": "code",
+      "code": "async function amarElakaDekhao() {\n  amarElakaBtn.disabled = true;\n  obosthaDekhao(\"opekkha\");\n  try {\n    const { coords } = await obosthanJano();\n    const lat = Number(coords.latitude.toFixed(2));\n    const lon = Number(coords.longitude.toFixed(2));\n    await dekhao({ id: `gps-${lat}-${lon}`, naam: \"📍 আপনার এলাকা\", lat, lon });\n  } catch (error) {\n    borthoDekhao(error);\n  } finally {\n    amarElakaBtn.disabled = false;\n  }\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো সিদ্ধান্ত:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অবস্থান দুই দশমিকে গোল করা (প্রায় এক কিলোমিটার)। আবহাওয়ার জন্য এর চেয়ে নিখুঁত অবস্থান লাগে না, আর এতে একই এলাকার cache কাজে লাগে। সাথে একটা গোপনীয়তার দিকও আছে: ব্যবহারকারীর ঠিক বাড়ির অবস্থান কোথাও (URL এ, cache এ) রাখার দরকার নেই।",
+        "অপেক্ষার সময় বোতাম disabled , আর finally তে ফিরিয়ে দেওয়া। অধীর আঙুলের বারবার চাপ আটকাতে (অধ্যায় ১৪ এর চিরচেনা সমস্যা), আর error হলেও বোতাম চিরকাল অচল থাকবে না।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Browser প্রথমবার অনুমতি চাইবে। ব্যবহারকারী \"না\" বললে reject আসে একটা error নিয়ে যার code হলো 1 , আর borthoBarta সেটা চিনে বলে দেয় তালিকা থেকে বাছতে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ",
+      "content": [
+        "Geolocation শুধু নিরাপদ পাতায় কাজ করে: https:// দিয়ে শুরু, অথবা নিজের কম্পিউটারে localhost / 127.0.0.1 । Live Server দিয়ে চললে সমস্যা নেই। কিন্তু site upload করার পর http:// দিয়ে খুললে বোতাম কাজ করবে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-৩৪-৯-ধাপ-৭-বাংলায়-দিনের-নাম",
+      "level": 2,
+      "text": "৩৪.৯ ধাপ ৭: বাংলায় দিনের নাম"
+    },
+    {
+      "type": "code",
+      "code": "function dinerNaam(tarikh, i) {\n  if (i === 0) return \"আজ\";\n  if (i === 1) return \"আগামীকাল\";\n  return new Date(`${tarikh}T12:00:00`).toLocaleDateString(\"bn-BD\", { weekday: \"long\" })\n;\n}",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "Server দেয় \"2026-09-23\" এর মতো লেখা। new Date(\"2026-09-23\") লিখলে JavaScript এটাকে GMT এর রাত ১২টা ধরে। বাংলাদেশে সেটা সকাল ৬টা, একই দিন, সমস্যা নেই। কিন্তু আমেরিকার কেউ দেখলে (যার ঘড়ি GMT এর পেছনে) সেটা হয়ে যেত আগের দিনের সন্ধ্যা, আর \"বুধবার\" এর জায়গায় দেখাত \"মঙ্গলবার\"!"
+    },
+    {
+      "type": "paragraph",
+      "text": "T12:00:00 যোগ করলে সময় অঞ্চল ছাড়া স্থানীয় দুপুর ১২টা ধরা হয়। পৃথিবীর যেখানেই থাকো, দুপুর ১২টা কখনো অন্য দিনে গড়িয়ে যায় না। তারিখ আর সময় অঞ্চল programming এর সবচেয়ে কুখ্যাত bug এর উৎসগুলোর একটা, আর এমন ছোট কৌশলগুলো অভিজ্ঞতা থেকেই আসে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-16-৩৪-১০-পরীক্ষার-তালিকা",
+      "level": 2,
+      "text": "৩৪.১০ পরীক্ষার তালিকা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Page খুললেই skeleton দেখা যায়, তারপর ঢাকার তথ্য?",
+        "সাত দিনের তালিকায় প্রথমটা \"আজ\", দ্বিতীয়টা \"আগামীকাল\", বাকিগুলো বাংলা বারের নাম? সব সংখ্যা বাংলা অঙ্কে?",
+        "সিলেট বাছো। DevTools এর Network tab এ একটা নতুন request গেল? এবার ঢাকায় ফেরো। নতুন request গেল, নাকি cache থেকে এলো?",
+        "সিলেট বাছো, তারপর page reload। সিলেট দিয়েই খুলল?",
+        "Network tab এর উপরে \"No throttling\" লেখা dropdown থেকে \"Offline\" বাছো। তারপর আগে কখনো দেখোনি এমন একটা এলাকা বাছো। Error আর \"আবার চেষ্টা করুন\" এলো? বোতাম চাপো, আবার error? এবার Offline বন্ধ করে বোতাম চাপো। তথ্য এলো?",
+        "আবার Offline। এবার আগে দেখা একটা এলাকা বাছো (৩০ মিনিটের বেশি পুরনো হলে ভালো, নইলে DevTools এর Application tab থেকে cache এর somoy হাতে কমিয়ে দাও)। পুরনো তথ্য আর সতর্কবার্তা দেখাল?",
+        "Throttling এ \"Slow 3G\" বাছো। একটা নতুন এলাকা বাছো, আর skeleton চলার মধ্যেই আরেকটা বাছো। শেষে দ্বিতীয়টার তথ্যই দেখাচ্ছে? Network tab এ প্রথম request টা \"(canceled)\" লেখা?",
+        "\"📍 আমার এলাকা\" চাপো, অনুমতি দাও। তারপর browser এর site setting থেকে অনুমতি বন্ধ করে আবার চাপো। বোধগম্য বার্তা এলো?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🪟 পাশের শহরের জানালা",
+      "content": [
+        "এই প্রজেক্টের app.js এর অনেকটা জুড়ে আছে একটা কাজ: server এর data এর তিন অবস্থা, cache, পুরনো request বাতিল, আর পুরনো cache দিয়ে ব্যর্থতা ঢাকা। এটা এত সাধারণ সমস্যা যে React এর দুনিয়ায় পুরো একটা library তৈরি হয়েছে শুধু এর জন্য, অধ্যায় ৩১ থেকে যার নাম বারবার শুনছ:",
+        "```jsx function Abohawa({ elaka }) { const { data, isPending, error, refetch } = useQuery({ queryKey: [\"abohawa\", elaka.id], queryFn: ({ signal }) => abohawaAno(elaka.lat, elaka.lon, { signal }), staleTime: 30 * 60 * 1000, });",
+        "if (isPending) return ; if (error) return ; return ; } ``` staleTime হলো আমাদের CACHE_MEYAD । signal নিজে থেকে দেওয়া হয়, আর এলাকা বদলালে পুরনো request নিজে বাতিল হয়। আর দেখো, আমাদের abohawaAno কোনো বদল ছাড়াই সরাসরি ব্যবহার হচ্ছে, কারণ weather.js কখনো DOM বা page এর উপর নির্ভর করেনি। ভালো নকশার পুরস্কার আবারও।",
+        "HTMX দিয়ে বানালে: dropdown এ hx-get=\"/abohawa\" hx-trigger=\"change\" hx-target=\"#fol\" hx-indicator=\"#opekkha\" , আর সব কাজ server এ। Django নিজে Open-Meteo কে ডাকত, নিজের cache এ রাখত (সব ব্যবহারকারীর জন্য একটাই cache, তাই ১০০০ জন ঢাকার আবহাওয়া দেখলেও Open- Meteo তে যেত একবার), আর বাংলা HTML বানিয়ে পাঠাত। কিন্তু \"📍 আমার এলাকা\" এর জন্য browser এর geolocation লাগবেই, সেটা server জানতে পারে না। তাই HTMX এর app এও কিছু JavaScript থাকে। কোন অংশ কোথায় থাকবে, সেই সিদ্ধান্তই পর্ব ১০ এর শেষ অধ্যায়ের বিষয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-17-সারসংক্ষেপ-পর্ব-৮-এর-পুরো-ছবি",
+      "level": 2,
+      "text": "সারসংক্ষেপ: পর্ব ৮ এর পুরো ছবি"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পর্বে শহরের সময়ের রহস্য খুলেছ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একজন কেরানি, সাহায্যকারী কর্মচারী, দুটো সারি, আর চিরকাল ঘুরতে থাকা ঘড়িঘর (অধ্যায় ২৯)",
+        "\"এলে জানিও\" ধারার callback, আর তার পিরামিড আর বিশ্বাসের সংকট (অধ্যায় ৩০)",
+        "ভবিষ্যতের রসিদ, শিকল, আর একসাথে অনেকগুলোর মন্ত্র (অধ্যায় ৩১)",
+        "সাধারণ কোডের মতো async লেখা, আর অকারণে একটার পর একটার ফাঁদ (অধ্যায় ৩২)",
+        "দূর শহরে আসল চিঠি: HTTP, fetch , বাতিল, CORS, গোপন চাবি (অধ্যায় ৩৩)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আর এই অধ্যায়ে সব মিলিয়ে একটা app যা বাস্তব জগতের বিশৃঙ্খলা সামলায়। সবচেয়ে বড় শিক্ষাটা কোনো একটা মন্ত্র না, একটা মনোভাব: বাইরের জগৎ ব্যর্থ হবেই। Internet চলে যাবে, server ব্যস্ত থাকবে, ব্যবহারকারী অধৈর্য হবে, অনুমতি দেবে না। ভালো app সফলের পথের জন্য লেখা হয় না, লেখা হয় ব্যর্থতার সব পথের জন্য।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-18-অনুশীলন",
+      "level": 2,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এখনকার আবহাওয়ায় আরো দুটো তথ্য যোগ করো: আর্দ্রতা ( relative_humidity_2m ) আর \"অনুভূত তাপমাত্রা\" ( apparent_temperature )। কোন কোন file এ হাত দিতে হলো? app.js এ কতটুকু?",
+        "সাত দিনের তালিকায় প্রতিদিন বৃষ্টির সম্ভাবনা যোগ করো ( precipitation_probability_max )। ৭০% এর বেশি হলে পাশে \"☂ ছাতা নিন\"।",
+        "একটা \"🔄\" বোতাম যোগ করো, যা cache উপেক্ষা করে সাথে সাথে নতুন তথ্য আনে। dekhao এ একটা { jor: true } option যোগ করে করতে পারো।",
+        "Page খোলা থাকলে প্রতি ৩০ মিনিটে নিজে নিজে আপডেট হবে। কিন্তু browser এর tab লুকানো থাকলে (অন্য tab এ গেলে) আপডেট করবে না, আবার tab এ ফিরলে তথ্য পুরনো হলে সাথে সাথে আপডেট। (ইঙ্গিত: document.visibilityState আর visibilitychange event।)"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা",
+      "content": [
+        "ক. আট বিভাগ এক নজরে",
+        "একটা নতুন অংশ বানাও: \"সারা দেশ\", যেখানে আটটা বিভাগের এখনকার তাপমাত্রা আর emoji একটা grid এ, একসাথে। শর্ত:",
+        "1.আটটা request একসাথে যাবে, একটার পর একটা না (অধ্যায় ৩২.৩)",
+        "2.কোনো একটা বিভাগের request ব্যর্থ হলে বাকি সাতটা ঠিকঠাক দেখাবে, আর ব্যর্থটার ঘরে \"—\" (কোন combinator লাগবে? all না allSettled ?)",
+        "3.প্রতিটা বিভাগের cache আলাদা আলাদা কাজে লাগবে: তাজা cache থাকলে সেই বিভাগের জন্য request যাবে না",
+        "4.সবচেয়ে গরম আর সবচেয়ে ঠান্ডা বিভাগ আলাদা রঙে",
+        "তারপর Open-Meteo এর documentation ( open-meteo.com/en/docs ) খুলে দেখো: একটা request এ কয়েকটা অবস্থানের তথ্য একসাথে চাওয়া যায় কিনা ( latitude আর longitude এ কমা দিয়ে কয়েকটা মান)। গেলে, আটটা request এর বদলে একটা দিয়ে কাজ করো। এতে কী লাভ, আর কী দাম (ইঙ্গিত: শর্ত ২ আর ৩ কী হবে)?",
+        "খ. Offline-first",
+        "এখন app টা আগে server এ যায়, ব্যর্থ হলে cache দেখায়। উল্টোটা করো, যাকে বলে stale-while-revalidate:",
+        "1.Cache থাকলে (পুরনো হলেও) সাথে সাথে সেটা দেখাও, কোনো skeleton ছাড়া",
+        "2.Cache পুরনো হলে একই সাথে পেছনে নতুন তথ্য আনো",
+        "3.নতুন তথ্য এলে চুপচাপ screen আপডেট করো, আর \"শেষ আপডেট\" লেখাটা বদলাও",
+        "4.পেছনের আনা ব্যর্থ হলে কিছুই করো না, পুরনো তথ্য যেমন আছে থাকুক (শুধু \"শেষ আপডেট\" এর বয়স দেখে কাস্টমার বুঝবে)",
+        "এতে কাস্টমারের অভিজ্ঞতা কীভাবে বদলায়, বিশেষ করে ধীর internet এ? কোন ধরনের app এ এই পদ্ধতি ভালো (আবহাওয়া, খবর), আর কোথায় বিপজ্জনক (ব্যাংকের balance, পণ্যের stock)? কেন?",
+        "এই দুটো শেষ হলে তোমার app এমন একটা মানে পৌঁছাবে যা অনেক পেশাদার app ও পৌঁছায় না। আর পরের পর্বে দেখবে, JavaScript এর শহরে আরো কিছু গোপন কৌশল বাকি আছে।"
+      ]
+    }
+  ]
+}

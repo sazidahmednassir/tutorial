@@ -1,0 +1,295 @@
+{
+  "id": "history-undo",
+  "slug": "history-undo",
+  "partId": "part-1",
+  "label": "ধাপ ২",
+  "title": "History ও ভুল শোধরানো",
+  "pageStart": 3,
+  "pageEnd": 3,
+  "codeCount": 0,
+  "partTitle": "Git ও GitHub কুইক রেফারেন্স",
+  "prevSlug": "setup-daily",
+  "nextSlug": "branch-github",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "History ও ভুল শোধরানো",
+      "content": [
+        "History ও ভুল শোধরানো যা commit হয়েছে, তা প্রায় কখনো হারায় না"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "History দেখা অধ্যায় ৭"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git log --oneline",
+          "এক লাইনে এক commit (বের হতে q)"
+        ],
+        [
+          "git log --oneline -5",
+          "শুধু শেষ ৫টা"
+        ],
+        [
+          "git log --stat",
+          "প্রতিটা commit-এ কোন ফাইল"
+        ],
+        [
+          "git log -p",
+          "প্রতিটা commit- এর পুরো diff"
+        ],
+        [
+          "git log --oneline -- ফাইল",
+          "একটা ফাইলের history"
+        ],
+        [
+          "git log --grep=\"শব্দ\"",
+          "Message-এ খোঁজা"
+        ],
+        [
+          "git log --author=\"নাম\"",
+          "কারো commit"
+        ],
+        [
+          "git log --since=\"2 weeks ago\"",
+          "নির্দিষ্ট সময় থেকে"
+        ],
+        [
+          "git log --oneline --graph --all",
+          "সব branch-এর"
+        ],
+        [
+          "--decorate",
+          "ছবি"
+        ],
+        [
+          "git show <hash>",
+          "একটা commit- এর ভেতরে"
+        ],
+        [
+          "git show HEAD~3:ফাইল",
+          "ফাইলটা ৩ commit আগে কেমন ছিল"
+        ],
+        [
+          "git switch --detach <hash>",
+          "পুরো প্রজেক্ট পুরনো অবস্থায় দেখা"
+        ],
+        [
+          "git switch main",
+          "আবার আজকের অবস্থায়"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "HEAD = এখন যেখানে · HEAD~1 = এক commit আগে · HEAD~2 = দুই"
+    },
+    {
+      "type": "paragraph",
+      "text": "commit আগে"
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": "Commit-এর আগের ভুল অধ্যায় ৯"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git restore ফাইল",
+          "ফাইলের বদল বাতিল ⚠"
+        ],
+        [
+          "git restore .",
+          "সব ফাইলের বদল বাতিল ⚠"
+        ],
+        [
+          "git restore -p ফাইল",
+          "শুধু একটা অংশ বাতিল"
+        ],
+        [
+          "git restore --staged",
+          "Staging থেকে নামানো,কাজ"
+        ],
+        [
+          "ফাইল",
+          "নিরাপদ"
+        ],
+        [
+          "git restore",
+          "পুরনো commit থেকে ফাইল"
+        ],
+        [
+          "--source=HEAD~2 ফাইল",
+          "আনা"
+        ],
+        [
+          "git clean -nd",
+          "কোন untracked ফাইল মুছবে— শুধু দেখায়"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "Commit-এর পরের ভুল অধ্যায় ১০"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git reset --soft HEAD~1",
+          "শেষ commit ভাঙো,কাজ staged থাকুক"
+        ],
+        [
+          "git reset HEAD~1",
+          "শেষ commit ভাঙো,কাজ unstaged থাকুক"
+        ],
+        [
+          "git reset --hard HEAD~1",
+          "শেষ commit আর কাজ দুটোই ফেলো ⚠"
+        ],
+        [
+          "git revert <hash>",
+          "উল্টো commit — push করা commit-এর জন্য"
+        ],
+        [
+          "git revert HEAD~2-.HEAD",
+          "শেষ দুটো commit উল্টানো"
+        ],
+        [
+          "git revert -m 1 <merge-hash>",
+          "একটা merge বাতিল"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সোনালি নিয়ম: push করা commit-এ reset/amend না, revert।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-4",
+      "level": 3,
+      "text": "Stash: কাজ সরিয়ে রাখা অধ্যায় ১১"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git stash push -u -m",
+          "নতুন ফাইলসহ,নাম দিয়ে সরাও"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "\"নাম\""
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git stash list",
+          "তাকে কী কী আছে"
+        ],
+        [
+          "git stash show -p stash@{1}",
+          "ভেতরে কী আছে"
+        ],
+        [
+          "git stash pop",
+          "ফেরত আনো,তাক থেকে মোছো"
+        ],
+        [
+          "git stash apply stash@{1}",
+          "ফেরত আনো,তাকেও রাখো"
+        ],
+        [
+          "git stash drop stash@{1}",
+          "একটা মোছা"
+        ],
+        [
+          "git stash branch নাম",
+          "Stash থেকে নতুন branch"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-5",
+      "level": 3,
+      "text": "সব হারিয়ে ফেলেছি? অধ্যায় ১২"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git reflog",
+          "HEAD-এর চলাফেরার পুরো খাতা"
+        ],
+        [
+          "git reset --hard <hash>",
+          "হারানো commit-এ ফেরা"
+        ],
+        [
+          "git branch উদ্ধার <hash>",
+          "মুছে যাওয়া branch ফেরত"
+        ],
+        [
+          "git reset --hard",
+          "ঠিক আগের rebase/merge"
+        ],
+        [
+          "ORIG_HEAD",
+          "বাতিল"
+        ],
+        [
+          "git fsck --lost-found",
+          "শুধু add করা কাজের শেষ আশা"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit না করা, add-ও না করা কাজ কোনো উপায়েই ফেরে না। তাই ঘনঘন"
+    },
+    {
+      "type": "paragraph",
+      "text": "commit।"
+    }
+  ]
+}

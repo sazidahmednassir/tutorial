@@ -1,0 +1,375 @@
+{
+  "id": "ch-24",
+  "slug": "ch-24",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৪",
+  "title": "Team workflow: দলের নিয়ম",
+  "pageStart": 214,
+  "pageEnd": 222,
+  "codeCount": 11,
+  "partTitle": "Team-এ কাজ",
+  "prevSlug": "ch-23",
+  "nextSlug": "ch-25",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আপনি সব হাতিয়ার শিখেছেন: branch, merge, rebase, push, Pull Request, review। কিন্তু হাতিয়ার জানা আর দলে কাজ করা এক না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের সাইটে এখন পাঁচজন। আর প্রত্যেকে নিজের মতো কাজ করে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "আপনি branch-এর নাম দেন fix-price , করিম দেন karim2 , সুমি দেন new",
+        "কেউ PR-এ squash করে, কেউ merge commit, কেউ সরাসরি main -এ push করে ফেলে",
+        "একজন review ছাড়াই নিজের PR merge করে দেয়, কারণ \"ছোট কাজ তো\"",
+        "আর শুক্রবার রাতে কেউ একজন main -এ git push --force দিয়ে দুই দিনের কাজ উড়িয়ে দিলো"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রত্যেকে Git জানে। সমস্যা হলো কোনো একটা নিয়ম সবাই মিলে ঠিক করা হয়নি। এই অধ্যায় সেই নিয়ম নিয়ে: একটা workflow বেছে নেওয়া, আর GitHub-কে দিয়ে সেটা পাহারা দেওয়ানো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৪-১-github-flow-সবচেয়ে-সহজ-বেশিরভাগ-দলের-জন্য",
+      "level": 3,
+      "text": "২৪.১ GitHub Flow: সবচেয়ে সহজ, বেশিরভাগ দলের জন্য"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-যথেষ্ট",
+      "level": 3,
+      "text": "যথেষ্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম একটাই, বাকি সব তার থেকে আসে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "main সবসময় চালু অবস্থায় থাকবে, যেকোনো মুহূর্তে লাইভে দেওয়া যায় এমন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই কেউ সরাসরি main -এ কাজ করবে না। প্রতিটা কাজ এই চক্রে:"
+    },
+    {
+      "type": "code",
+      "code": "   ┌───────────────────────────────────────────────────────┐\n   │ │\n   ▼ │\n main থেকে ──→ commit ──→ Pull Request ──→ review ──→ merge ──→\ndeploy\nনতুন branch (যত খুশি) (তাড়াতাড়ি খুলুন) (অন্তত একজন) (squash)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপে ধাপে, যেগুলো আগের অধ্যায়গুলোতে শিখেছি:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধাপ Command / কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "১. হালনাগাদ  main        git switch main -& git pull -& git switch -  ১৩,\nথেকে branch           c fix/cart-total                ১৯\n\n২. কাজ আর commit git commit  যত খুশি, ছোট ছোট ৬\n\n৩. Push আর PR git push -u origin fix/cart-total , তারপর PR ১৯, ২২",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Review অন্তত একজন Approve ২৩",
+        "Merge Squash and merge, তারপর branch মোছা ২২.৬"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "৬. Deploy main  আপডেট হলেই লাইভ (পার্ট ৭-এ স্বয়ংক্রিয়) ২৭",
+      "language": "text",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো পরামর্শ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "PR তাড়াতাড়ি খুলুন, দরকার হলে draft হিসেবে। দলের সবাই দেখতে পায় কে কী নিয়ে কাজ করছে",
+        "Branch-এর আয়ু ছোট রাখুন, এক থেকে তিন দিন। অধ্যায় ১৫.১০-এর conflict কমানোর সবচেয়ে বড় উপায় এটাই"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "পাঁচজনের দল হোক বা পঞ্চাশজনের, বেশিরভাগ ওয়েবসাইট আর অ্যাপের জন্য এটুকুই যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৪-২-branch-এর-নাম-সবাই-একই-ধরনে",
+      "level": 3,
+      "text": "২৪.২ Branch-এর নাম: সবাই একই ধরনে"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রচলিত একটা নিয়ম হলো সামনে কাজের ধরন, তারপর / , তারপর ছোট বিবরণ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "সামনে কখন উদাহরণ"
+    },
+    {
+      "type": "code",
+      "code": "feature/ নতুন ফিচার feature/bkash-payment\n\nfix/ বাগ ঠিক fix/cart-total\n\nhotfix/ লাইভ সাইটের জরুরি ঠিক hotfix/checkout-crash\n\ndocs/ শুধু ডকুমেন্টেশন docs/setup-guide\n\nchore/ ভেতরের কাজ, ব্যবহারকারী দেখে না chore/update-django",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক দল issue নম্বরও যোগ করে: fix/12-cart-total । তাহলে branch দেখেই বোঝা যায় কোন issue।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git-এর দুটো সীমা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch-এর নামে কিছু জিনিস চলে না:"
+    },
+    {
+      "type": "code",
+      "code": "git check-ref-format --branch \"fix price\"\n\nfatal: 'fix price' is not a valid branch name",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Space, -. , আর কিছু বিশেষ চিহ্ন চলে না। ছোট হাতের অক্ষর, সংখ্যা, - আর / দিয়েই কাজ সারুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর একটা অদ্ভুত নিয়ম: feature নামে একটা branch থাকলে feature/x বানানো যায় না, আর উল্টোটাও:"
+    },
+    {
+      "type": "code",
+      "code": "fatal: cannot lock ref 'refs/heads/feature/x': 'refs/heads/feature'\nexists; cannot create 'refs/heads/feature/x'",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কারণ Git ভেতরে branch রাখে ফাইল হিসেবে (অধ্যায় ১৩.১), আর একই নামে একটা ফাইল আর একটা ফোল্ডার একসাথে থাকতে পারে না। তাই feature , fix এগুলো কখনো নিজে branch-এর নাম হিসেবে দেবেন না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৪-৩-commit-message-এর-নিয়ম-ঐচ্ছিক",
+      "level": 3,
+      "text": "২৪.৩ Commit message-এর নিয়ম (ঐচ্ছিক)"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬-এর নিয়মের উপর অনেক দল একটা বাড়তি ধরন মানে, যার নাম Conventional Commits:"
+    },
+    {
+      "type": "code",
+      "code": "feat: বিকাশ পেমেন্ট যোগ\nfix: কার্টে মোট দাম ভুল দেখানো ঠিক\ndocs: README-তে setup-এর ধাপ যোগ\nchore: Django 5.1-এ আপডেট",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সামনের শব্দটা দিয়ে এক নজরে বোঝা যায় commit কী ধরনের। কিছু tool এটা পড়ে নিজে নিজে CHANGELOG বানায়, বা ঠিক করে পরের version নম্বর কী হবে (অধ্যায় ১৭.২: fix → PATCH, feat → MINOR)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট দলে বাধ্যতামূলক না। তবে Squash and merge ব্যবহার করলে শুধু PR-এর শিরোনামটাই main -এ commit হয়, তাই অন্তত PR শিরোনামে এই ধরন মানলে main - এর history খুব পরিষ্কার থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২৪-৪-protected-branch-github-কে-পাহারাদার-বানানো",
+      "level": 3,
+      "text": "২৪.৪ Protected branch: GitHub-কে পাহারাদার বানানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"কেউ সরাসরি main -এ push করবে না\" নিয়মটা কাগজে লিখে রাখলে একদিন কেউ না কেউ ভুলবে। তার চেয়ে GitHub-কে বলে দিন নিয়মটা মানতে বাধ্য করতে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র Settings → Branches-এ গিয়ে main branch-এর জন্য একটা protection rule বানান। মূল অপশনগুলো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অপশন কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Require a pull request before merging সরাসরি push বন্ধ, শুধু PR দিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Required approvals কতজনের Approve লাগবে, সাধারণত ১"
+    },
+    {
+      "type": "paragraph",
+      "text": "Require status checks to pass স্বয়ংক্রিয় test পাস না করলে merge না (অধ্যায় ২৬)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Require conversation resolution সব review comment resolve না হলে merge না"
+    },
+    {
+      "type": "paragraph",
+      "text": "Require linear history Merge commit নিষেধ, শুধু squash বা rebase"
+    },
+    {
+      "type": "paragraph",
+      "text": "Allow force pushes Default ভাবে বন্ধ। বন্ধই রাখুন"
+    },
+    {
+      "type": "code",
+      "code": "Allow deletions Default ভাবে বন্ধ।  main  মুছে ফেলা যাবে না",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর জন্য একটা ভালো মিশ্রণ: PR বাধ্যতামূলক, ১ জনের approval, force push আর deletion বন্ধ। শুক্রবার রাতের ঘটনা আর ঘটবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ এখন একই কাজের একটা নতুন, বেশি নমনীয় ব্যবস্থাও আছে, নাম Rulesets (Settings → Rules)। একটা branch-এ একটার বেশি protection rule দেওয়া যায় না, কিন্তু একাধিক ruleset দেওয়া যায়। ছোট দলের জন্য দুটোই চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা সীমা: বিনামূল্যের GitHub account-এ protected branch শুধু public repo-তে পাওয়া যায়। Private repo-তে চাইলে paid plan (Pro, Team ইত্যাদি) লাগবে। ক্লায়েন্টের private প্রজেক্টে free plan-এ থাকলে নিয়মটা দলের মধ্যে কথায় ঠিক রাখতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৪-৫-codeowners-কোন-অংশের-দায়িত্ব-কার",
+      "level": 3,
+      "text": "২৪.৫ CODEOWNERS: কোন অংশের দায়িত্ব কার"
+    },
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের সাইটে পেমেন্টের কোড সবচেয়ে স্পর্শকাতর, আর সেটা ভালো জানে করিম। নিয়ম চান: পেমেন্টের ফাইলে কেউ হাত দিলে করিমকে review করতেই হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-তে .github/CODEOWNERS নামে একটা ফাইল:"
+    },
+    {
+      "type": "code",
+      "code": "# সবকিছুর default মালিক\n* @rahima-akter\n\n# পেমেন্টের সব কোড\n/payments/ @karim-dev\n\n# সব CSS\n*.css @sumi-design",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন যে PR /payments/ -এর কোনো ফাইল বদলায়, GitHub নিজে নিজে করিমের কাছে review-এর অনুরোধ পাঠাবে। ২৪.৪-এর protection rule-এ Require review from Code Owners চালু করলে করিমের approval ছাড়া merge-ই হবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা কথা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ফাইলটা থাকতে পারে .github/ , repo-র মূলে, বা docs/ -এ",
+        "একাধিক নিয়ম মিললে শেষের নিয়মটা খাটে, তাই সাধারণ নিয়ম উপরে, নির্দিষ্টগুলো নিচে",
+        "এক লাইনে কয়েকজন মালিক থাকলে যেকোনো একজনের approval যথেষ্ট",
+        "Protected branch-এর মতোই, free plan-এ শুধু public repo-তে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৪-৬-git-flow-আর-অন্যান্য-কখন-বেশি-জটিল-কিছু-লাগ",
+      "level": 3,
+      "text": "২৪.৬ Git Flow আর অন্যান্য: কখন বেশি জটিল কিছু লাগে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইন্টারনেটে Git Flow নামে আরেকটা জনপ্রিয় workflow দেখবেন:"
+    },
+    {
+      "type": "code",
+      "code": "main ──●──────────────●──────────●── (শুধু release)\n            \\ / /\nrelease \\ ●───● /\n              \\ / /\ndevelop ─────●──●──●──●──●──●──●── (প্রতিদিনের কাজ)\n               \\ / \\ /\nfeature ●─● ●─●",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে দুটো স্থায়ী branch ( main আর develop ), সাথে feature/ , release/ , hotfix/ branch, প্রত্যেকটার আলাদা নিয়ম কোথা থেকে শুরু হবে আর কোথায় merge হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা বানানো হয়েছিল এমন সফটওয়্যারের জন্য যার নির্দিষ্ট সংস্করণ বের হয়, আর একসাথে কয়েকটা পুরনো সংস্করণ চালু রাখতে হয়: যেমন একটা মোবাইল অ্যাপ, যেটার v2 আর v3 দুটোই ব্যবহারকারীর ফোনে আছে, আর দুটোতেই বাগ ঠিক করতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ওয়েবসাইটের ক্ষেত্রে সাধারণত লাইভে একটাই সংস্করণ, তাই Git Flow বেশিরভাগ সময় অপ্রয়োজনীয় জটিলতা। সন্দেহ হলে GitHub Flow দিয়ে শুরু করুন। সত্যিই দরকার হলে পরে বদলানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খুব অভিজ্ঞ দলগুলোতে উল্টো দিকের একটা পদ্ধতিও দেখবেন, trunk-based development: সবাই দিনে কয়েকবার খুব ছোট ছোট পরিবর্তন সরাসরি বা কয়েক ঘণ্টার PR দিয়ে main -এ দেয়। এর জন্য শক্ত স্বয়ংক্রিয় test আর অভিজ্ঞতা লাগে, শুরুতে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২৪-৭-দলের-চুক্তি-লিখে-রাখা",
+      "level": 3,
+      "text": "২৪.৭ দলের চুক্তি লিখে রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব নিয়ম ঠিক হলে একটা ছোট ফাইলে লিখে রাখুন, CONTRIBUTING.md (অধ্যায় ২০.৫), যাতে নতুন সদস্য প্রথম দিনেই জানে:"
+    },
+    {
+      "type": "code",
+      "code": "# এই প্রজেক্টে কাজ করার নিয়ম\n\n-# Branch\n- `main` থেকে নতুন branch: `feature/--.`, `fix/--.`, `hotfix/--.`\n- সম্ভব হলে issue নম্বর সহ: `fix/12-cart-total`\n\n-# Commit ও PR\n- PR শিরোনাম: `feat: --.`, `fix: --.`, `docs: --.`\n- বিবরণে `Closes #নম্বর`\n- একটা PR = একটা কাজ\n\n-# Review\n- অন্তত একজনের Approve\n- নিজের PR নিজে merge না\n- পেমেন্টের কোডে করিমের review লাগবে\n\n-# Merge\n- Squash and merge\n- Merge-এর পরে branch মুছে ফেলুন\n\n-# কখনো না\n- `main`-এ সরাসরি push\n- শেয়ার করা branch-এ force push\n- `.env` বা কোনো key commit",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক পাতা। কিন্তু এই এক পাতা থাকলে অধ্যায়ের শুরুর প্রায় সব সমস্যা মিটে যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিয়ম আছে, কিন্তু GitHub-এ চালু করা নেই \"সবাই জানে main -এ push করা যাবে না\" যথেষ্ট না। Protected branch চালু করুন (public repo বা paid plan হলে)।",
+        "Admin-রা নিয়মের বাইরে Protection rule-এ default ভাবে admin-রা কখনো বাইপাস করতে পারেন। দলের প্রধান নিজেই নিয়ম ভাঙলে বাকিরাও ভাঙে। নিজের জন্যও নিয়ম চালু রাখুন।",
+        "ছোট দলে অতিরিক্ত জটিল workflow তিনজনের দলে Git Flow, তিনজনের approval, পাঁচ রকম branch-এর ধরন। কাজের চেয়ে নিয়ম মানতেই সময় চলে যায়। দরকার যতটুকু, ততটুকুই।",
+        "দীর্ঘজীবী feature branch তিন সপ্তাহ পুরনো branch মানে বিশাল PR, অনেক conflict, আর ক্লান্ত reviewer। ২৪.১-এর পরামর্শ: এক থেকে তিন দিন।",
+        "feature নামে branch বানানো তারপর আর কেউ feature/--. বানাতে পারে না। ২৪.২ দেখুন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "dokan repo-র জন্য একটা CONTRIBUTING.md লিখুন, ২৪.৭-এর মতো, কিন্তু আপনার নিজের দলের বাস্তবতা অনুযায়ী",
+        "GitHub Flow মেনে একটা পূর্ণ চক্র করুন: issue খোলা → fix/<নম্বর----. branch → commit → fix: --. শিরোনামে PR → বন্ধুর review → squash and merge → branch মোছা → নিজের কম্পিউটারে pull আর branch -d",
+        "একটা public অনুশীলনের repo-তে main -এর জন্য protection rule চালু করুন: PR বাধ্যতামূলক, ১ approval। তারপর সরাসরি git push দিয়ে দেখুন কী বার্তা আসে",
+        "একই repo-তে একটা .github/CODEOWNERS বানান, যেখানে একটা ফোল্ডারের মালিক আপনার বন্ধু। ঐ ফোল্ডারে পরিবর্তন করে PR খুলুন আর দেখুন বন্ধুর কাছে নিজে নিজে review অনুরোধ যায় কিনা",
+        "একটু কঠিন: তিনটা কাল্পনিক দল নিয়ে ভাবুন: (ক) দুইজনের ফ্রিল্যান্স দল, একটা ক্লায়েন্টের ওয়েবসাইট; (খ) দশজনের একটা স্টার্টআপ, একটা ওয়েব অ্যাপ; (গ) একটা মোবাইল অ্যাপ কোম্পানি, যাদের অ্যাপের তিনটা পুরনো সংস্করণ এখনো চালু রাখতে হয়। প্রতিটার জন্য কোন workflow, কয়জনের approval, আর কোন protection rule বেছে নেবেন? খাতায় কারণসহ লিখুন"
+      ]
+    }
+  ]
+}
