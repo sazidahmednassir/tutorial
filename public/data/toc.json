@@ -46,7 +46,7 @@
           "title": "প্রথম মন্ত্র",
           "pageStart": 13,
           "pageEnd": 21,
-          "codeCount": 24
+          "codeCount": 25
         },
         {
           "id": "ch-03",
@@ -56,7 +56,7 @@
           "title": "শহরের নিয়মকানুন",
           "pageStart": 22,
           "pageEnd": 32,
-          "codeCount": 30
+          "codeCount": 31
         }
       ]
     },
@@ -84,7 +84,7 @@
           "title": "বাক্সের রকমফের",
           "pageStart": 43,
           "pageEnd": 50,
-          "codeCount": 23
+          "codeCount": 24
         },
         {
           "id": "ch-06",
@@ -94,7 +94,7 @@
           "title": "চেহারা বদলের জাদু",
           "pageStart": 51,
           "pageEnd": 59,
-          "codeCount": 27
+          "codeCount": 28
         },
         {
           "id": "ch-07",
@@ -104,7 +104,7 @@
           "title": "কথার জাদু",
           "pageStart": 60,
           "pageEnd": 68,
-          "codeCount": 32
+          "codeCount": 33
         },
         {
           "id": "ch-08",
@@ -132,7 +132,7 @@
           "title": "মোড়ে মোড়ে সিদ্ধান্ত",
           "pageStart": 80,
           "pageEnd": 91,
-          "codeCount": 32
+          "codeCount": 36
         },
         {
           "id": "ch-10",
@@ -152,7 +152,7 @@
           "title": "ভুলের ফাঁদ",
           "pageStart": 102,
           "pageEnd": 112,
-          "codeCount": 17
+          "codeCount": 18
         }
       ]
     },
@@ -170,7 +170,7 @@
           "title": "মন্ত্র বানানো",
           "pageStart": 114,
           "pageEnd": 125,
-          "codeCount": 29
+          "codeCount": 30
         },
         {
           "id": "ch-13",
@@ -180,7 +180,7 @@
           "title": "মন্ত্রের সীমানা",
           "pageStart": 126,
           "pageEnd": 135,
-          "codeCount": 19
+          "codeCount": 20
         },
         {
           "id": "ch-14",
@@ -286,7 +286,7 @@
           "title": "কারখানার নকশা",
           "pageStart": 223,
           "pageEnd": 234,
-          "codeCount": 23
+          "codeCount": 22
         },
         {
           "id": "ch-23",
@@ -314,7 +314,7 @@
           "title": "দালানের নকশা",
           "pageStart": 246,
           "pageEnd": 254,
-          "codeCount": 18
+          "codeCount": 19
         },
         {
           "id": "ch-25",
@@ -324,7 +324,7 @@
           "title": "দালান বদলানো",
           "pageStart": 255,
           "pageEnd": 263,
-          "codeCount": 24
+          "codeCount": 23
         },
         {
           "id": "ch-26",
@@ -382,7 +382,7 @@
           "title": "ডাকঘরের চিঠি",
           "pageStart": 308,
           "pageEnd": 316,
-          "codeCount": 14
+          "codeCount": 13
         },
         {
           "id": "ch-31",
@@ -412,7 +412,7 @@
           "title": "দূর শহরে চিঠি",
           "pageStart": 336,
           "pageEnd": 347,
-          "codeCount": 14
+          "codeCount": 15
         },
         {
           "id": "ch-34",

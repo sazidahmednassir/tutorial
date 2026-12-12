@@ -5,6 +5,7 @@ const REPH_SENTINEL = '\uE001'; // visually AFTER consonant cluster -> logical �
 const PRE_I = '\uE002';         // visually BEFORE consonant cluster -> logical ি AFTER cluster
 const PRE_E = '\uE003';         // visually BEFORE consonant cluster -> logical ে AFTER cluster
 const PRE_AI = '\uE004';        // visually BEFORE consonant cluster -> logical ৈ AFTER cluster
+const CARRY_PREFIX = '\uE005';  // non-final combining GID (গু/শু/দ্রু) stranded at line end -> carry to next line
 
 const HIND_TOKENS = {
   A: 'অ', AA: 'আ', I: 'ই', II: 'ঈ', U: 'উ', UU: 'ঊ',
@@ -71,11 +72,21 @@ const BALOO_DIGITS = {
   Five: '৫', Six: '৬', Seven: '৭', Eight: '৮', Nine: '৯',
 };
 
+const FREESERIF_CONS = {
+  k: 'ক', ka: 'ক', kh: 'খ', kha: 'খ', g: 'গ', ga: 'গ', gh: 'ঘ', gha: 'ঘ', ng: 'ঙ', nga: 'ঙ',
+  c: 'চ', ca: 'চ', ch: 'ছ', cha: 'ছ', j: 'জ', ja: 'জ', jh: 'ঝ', jha: 'ঝ', ny: 'ঞ', nya: 'ঞ',
+  tt: 'ট', tta: 'ট', tth: 'ঠ', ttha: 'ঠ', dd: 'ড', dda: 'ড', ddh: 'ঢ', ddha: 'ঢ', nn: 'ণ', nna: 'ণ',
+  t: 'ত', ta: 'ত', th: 'থ', tha: 'থ', d: 'দ', da: 'দ', dh: 'ধ', dha: 'ধ', n: 'ন', na: 'ন',
+  p: 'প', pa: 'প', ph: 'ফ', pha: 'ফ', b: 'ব', ba: 'ব', bh: 'ভ', bha: 'ভ', m: 'ম', ma: 'ম',
+  y: 'য', ya: 'য', r: 'র', ra: 'র', l: 'ল', la: 'ল',
+  sh: 'শ', sha: 'শ', ss: 'ষ', ssa: 'ষ', s: 'স', sa: 'স', h: 'হ', ha: 'হ',
+  rr: 'ড়', rd: 'ড়', rh: 'ঢ়', yy: 'য়',
+};
+
 export function decodeHindGlyphName(name) {
   if (!name || !name.startsWith('bn')) return null;
   const base = name.slice(2).split('.')[0];
   if (!base || base === 'Null') return '';
-  // Standalone visual pre-base matras -> sentinels
   if (base === 'mI') return PRE_I;
   if (base === 'mE') return PRE_E;
   if (base === 'mAI') return PRE_AI;
@@ -196,6 +207,80 @@ export function decodeBalooGlyphName(name) {
   return out || null;
 }
 
+/**
+ * Decode a FreeSerif `bn_*` glyph name to Bengali Unicode.
+ */
+export function decodeFreeSerifGlyphName(name) {
+  if (!name || !name.startsWith('bn_')) return null;
+  const isHalf = name.includes('.half');
+  const base = name.slice(3).split('.')[0];
+
+  // Exact special glyphs
+  if (base === 'initekaar') return PRE_E;
+  if (base === 'initaikaar') return PRE_AI;
+  if (base === 'repha') return REPH_SENTINEL;
+  if (base === 'dahri') return '।';
+  if (base === 'dahridbl') return '॥';
+  if (base === 'urdha_comma') return '\u2019';
+  if (base === 'ta_hasanta') return 'ৎ';
+  if (base === 'yaphala' || base === 'yaphala1') return '্য';
+  if (base === 'ba_falaa') return '্ব';
+  if (base === 'la_falaa' || base === 'la' || base === 'la1') return '্ল';
+  if (base === 'ma_falaa' || base === 'ma_falaa1') return '্ম';
+  if (base.startsWith('ra_folaa')) return '্র';
+  if (base === 'ukaar' || base === 'ukaar1') return 'ু';
+  if (base === 'uukaar' || base === 'uukaar1') return 'ূ';
+  if (base === 'rikaar' || base === 'rikaar1') return 'ৃ';
+  if (base === 'below_ba' || base === 'below_ba1' || base === 'post_ba') return '্ব';
+  if (base === 'below_da') return '্দ';
+  if (base === 'below_dha') return '্ধ';
+  if (base === 'below_na' || base === 'below_na1') return '্ন';
+  if (base === 'below_ta') return '্ত';
+  if (base === 'below_tha') return '্থ';
+  if (base === 'below_t_ra') return '্ত্র';
+  if (base === 'below_t_ukaar') return '্তু';
+  if (base === 'above_la') return 'ল্';
+  if (base === 'above_na') return 'ন্';
+  if (base === 'post_ka') return '্ক';
+  if (base === 'pre_sa1') return 'স্';
+  if (base === 'pre_ssa1') return 'ষ্';
+
+  // Strip variant suffixes like _transp, _trad, _alt, _vert, _horiz
+  const cleaned = base.replace(/(?:_transp|_trad|_alt|_vert|_horiz|_asami)+$/g, '');
+  const parts = cleaned.split('_').filter(Boolean);
+  if (parts.length === 0) return null;
+
+  let out = '';
+  let prevWasCons = false;
+  for (const rawPart of parts) {
+    const part = rawPart.replace(/\d+$/, '');
+    if (part === 'ukaar') { out += 'ু'; prevWasCons = false; continue; }
+    if (part === 'uukaar') { out += 'ূ'; prevWasCons = false; continue; }
+    if (part === 'rikaar') { out += 'ৃ'; prevWasCons = false; continue; }
+    if (part === 'falaa') { continue; }
+    // Handle reph + consonant prefixes like rn_ya, rs_ya, rsh_ya, rss_ya
+    if (/^r(?:n|s|sh|ss)$/.test(part)) {
+      const c = FREESERIF_CONS[part.slice(1)];
+      if (c) {
+        out += 'র্' + c;
+        prevWasCons = true;
+        continue;
+      }
+    }
+    const cons = FREESERIF_CONS[part];
+    if (cons) {
+      if (prevWasCons) out += '্';
+      out += cons;
+      prevWasCons = true;
+      continue;
+    }
+    return null;
+  }
+  if (!out) return null;
+  if (isHalf) out += '্';
+  return out;
+}
+
 function parseTtfPostTable(ttf) {
   if (!ttf || ttf.length < 12) return new Map();
   const numTables = ttf.readUInt16BE(4);
@@ -250,7 +335,11 @@ export function buildPdfFontDecoders(pdfBuffer) {
   while ((m = fdRegex.exec(latin)) !== null) {
     const fontName = m[1];
     const ffId = Number(m[2]);
-    if (fontName.includes('Hind-Siliguri') || fontName.includes('Baloo-Da-2')) {
+    if (
+      fontName.includes('Hind-Siliguri') ||
+      fontName.includes('Baloo-Da-2') ||
+      fontName.includes('FreeSerif')
+    ) {
       fontToFfId.set(fontName, ffId);
     }
   }
@@ -259,6 +348,7 @@ export function buildPdfFontDecoders(pdfBuffer) {
   const decoders = new Map();
   let defaultHindDecoder = null;
   let defaultBalooDecoder = null;
+  let defaultFreeSerifDecoder = null;
 
   for (const [fontName, ffId] of fontToFfId.entries()) {
     let gidMap = ffCache.get(ffId);
@@ -280,10 +370,13 @@ export function buildPdfFontDecoders(pdfBuffer) {
             const postNames = parseTtfPostTable(ttf);
             gidMap = new Map();
             const isHind = fontName.includes('Hind-Siliguri');
+            const isFreeSerif = fontName.includes('FreeSerif');
             for (const [gid, glyphName] of postNames.entries()) {
               const decoded = isHind
                 ? decodeHindGlyphName(glyphName)
-                : decodeBalooGlyphName(glyphName);
+                : isFreeSerif
+                  ? decodeFreeSerifGlyphName(glyphName)
+                  : decodeBalooGlyphName(glyphName);
               if (decoded !== null) {
                 gidMap.set(gid, decoded);
               }
@@ -299,6 +392,7 @@ export function buildPdfFontDecoders(pdfBuffer) {
       decoders.set(fontName, gidMap);
       if (fontName.includes('Hind-Siliguri') && !defaultHindDecoder) defaultHindDecoder = gidMap;
       if (fontName.includes('Baloo-Da-2') && !defaultBalooDecoder) defaultBalooDecoder = gidMap;
+      if (fontName.includes('FreeSerif') && !defaultFreeSerifDecoder) defaultFreeSerifDecoder = gidMap;
     }
   }
 
@@ -308,12 +402,30 @@ export function buildPdfFontDecoders(pdfBuffer) {
         decoders.set(fontName, defaultHindDecoder);
       } else if (fontName.includes('Baloo-Da-2') && defaultBalooDecoder) {
         decoders.set(fontName, defaultBalooDecoder);
+      } else if (fontName.includes('FreeSerif') && defaultFreeSerifDecoder) {
+        decoders.set(fontName, defaultFreeSerifDecoder);
       }
     }
   }
 
   return decoders;
 }
+
+// Hind-Siliguri GIDs that fall in the Unicode combining-mark range (U+0300..U+036F)
+// and are NEVER standalone word-final syllables, so pdfjs-dist's synthetic trailing space
+// must be stripped to prevent "গু লো", "শু ধু", "দ্রু ত" word-splitting.
+const HIND_NON_FINAL_COMBINING_GIDS = new Set([
+  0x0303, // bnGA_mU (গু)
+  0x0304, // bnSHA_mU (শু)
+  0x0306, // bnJ_RA_mU (জ্রু)
+  0x0307, // bnD_RA_mU (দ্রু)
+  0x0308, // bnM_RA_mU (ম্রু)
+  0x030c, // bnBH_RA_mU (ভ্রু)
+  0x030f, // bnS_RA_mU (স্রু)
+  0x0311, // bnS_LA_mU (স্লু)
+  0x0331, // bnmE.init (ে)
+  0x0332, // bnmAI.init (ৈ)
+]);
 
 /**
  * Decode unmapped GIDs and mark visual pre-base matras (ি, ে, ৈ) from Bengali PDF fonts
@@ -323,30 +435,39 @@ export function decodePdfFontString(str, fontName, decoders) {
   if (!str) return '';
   const map = decoders.get(fontName);
   if (!map) return str;
+  const isHind = fontName.includes('Hind-Siliguri');
 
   let out = '';
   for (let i = 0; i < str.length; i++) {
     const code = str.charCodeAt(i);
-    // Visual pre-base matras in PDF glyph stream -> sentinels
     if (code === 0x09bf) { out += PRE_I; continue; }
     if (code === 0x09c7) { out += PRE_E; continue; }
     if (code === 0x09c8) { out += PRE_AI; continue; }
 
+    // Keep standard ASCII, Bengali block (0980-09FF), and Devanagari danda (0964-0965) untouched
     if (
       (code >= 0x0020 && code <= 0x007e) ||
       (code >= 0x0980 && code <= 0x09ff) ||
       code === 0x0964 ||
-      code === 0x0965 ||
-      code >= 0x2000
+      code === 0x0965
     ) {
       out += str[i];
       continue;
     }
+
     const replacement = map.get(code);
     if (replacement !== undefined) {
-      out += replacement;
-      // pdfjs-dist inserts a synthetic space after zero-width combining marks like U+0331 (bnmE.init) and U+0304 (bnSHA_mU = শু)
-      if ((replacement === PRE_E || code === 0x0304) && str[i + 1] === ' ') {
+      if (isHind && HIND_NON_FINAL_COMBINING_GIDS.has(code) && replacement !== PRE_E && replacement !== PRE_AI && i === str.length - 1) {
+        out += CARRY_PREFIX + replacement;
+      } else {
+        out += replacement;
+      }
+      if (
+        (replacement === PRE_E ||
+          replacement === PRE_AI ||
+          (isHind && HIND_NON_FINAL_COMBINING_GIDS.has(code))) &&
+        str[i + 1] === ' '
+      ) {
         i++;
       }
     } else {
@@ -357,11 +478,9 @@ export function decodePdfFontString(str, fontName, decoders) {
 }
 
 const CONS = '[\\u0995-\\u09B9\\u09DC\\u09DD\\u09DF]';
-// Consonant + optional nukta (in case decomposed), joined by virama
 const CLUSTER = `(?:${CONS}\\u09BC?(?:\\u09CD${CONS}\\u09BC?)*)`;
-// Visual pre-base sentinel + optional stray space (from zero-width combining GIDs like U+0331) + cluster
+const PRE_BEFORE_BULLET_CLUSTER = new RegExp(`([${PRE_I}${PRE_E}${PRE_AI}])\\s*([•▪▸])\\s*(${CLUSTER})`, 'g');
 const PRE_MATRA_BEFORE_CLUSTER = new RegExp(`([${PRE_I}${PRE_E}${PRE_AI}])\\s*(${CLUSTER})`, 'g');
-// Visual Reph sentinel placed AFTER a consonant cluster (and possibly after a matra)
 const REPH_AFTER_CLUSTER = new RegExp(`(${CLUSTER}[\\u09BE-\\u09CC\\u09D7]*)${REPH_SENTINEL}`, 'g');
 
 const SENTINEL_TO_MATRA = {
@@ -375,17 +494,20 @@ const SENTINEL_TO_MATRA = {
  */
 export function finalizeVisualBengali(input) {
   if (!input) return '';
-  // Normalize decomposed nukta (ড+় -> ড়, য+় -> য়) first so CLUSTER matches cleanly
   let text = input
     .replace(/\u09A1\u09BC/g, '\u09DC')
     .replace(/\u09A2\u09BC/g, '\u09DD')
     .replace(/\u09AF\u09BC/g, '\u09DF');
 
+  // 0. If a visual pre-base sentinel landed before a bullet symbol, move it onto the cluster after the bullet
+  text = text.replace(PRE_BEFORE_BULLET_CLUSTER, (_, sentinel, bullet, cluster) => {
+    return `${bullet} ${cluster}${SENTINEL_TO_MATRA[sentinel]}`;
+  });
+
   // 1. Reorder visual pre-base matras (ি, ে, ৈ) to AFTER their consonant cluster
   text = text.replace(PRE_MATRA_BEFORE_CLUSTER, (_, sentinel, cluster) => {
     return cluster + SENTINEL_TO_MATRA[sentinel];
   });
-  // Fallback for any remaining unattached sentinels
   text = text
     .replaceAll(PRE_I, '\u09BF')
     .replaceAll(PRE_E, '\u09C7')
@@ -405,24 +527,34 @@ export function finalizeVisualBengali(input) {
   text = text.replace(/\u09C7\u09BE/g, '\u09CB');
   text = text.replace(/\u09C7\u09D7/g, '\u09CC');
 
-  // 5. Collapse spurious spaces right before combining vowel signs/virama/candrabindu
+  // 5. Collapse spurious spaces right before combining vowel signs/virama/candrabindu and strip carry sentinel
+  text = text.replaceAll(CARRY_PREFIX, '');
   text = text.replace(/[ \t]+([\u09BE-\u09CD\u09D7\u0981-\u0983])/g, '$1');
 
   return text.normalize('NFC');
 }
 
 /**
- * Carry any visual pre-base matra sentinel stranded at the end of a line
- * (due to pdfjs-dist attaching zero-width U+0331 to the previous line)
- * onto the beginning of the next line.
+ * Carry any visual pre-base matra sentinel or non-final combining-range syllable (গু/শু/দ্রু)
+ * stranded at the end of a line onto the beginning of the next line — placing it AFTER any
+ * leading bullet/list marker.
  */
 export function carryTrailingPreBaseMatras(lines) {
-  const trailingRe = new RegExp(`([${PRE_I}${PRE_E}${PRE_AI}]+)\\s*$`);
+  const trailingRe = new RegExp(`(?:[${PRE_I}${PRE_E}${PRE_AI}]+|${CARRY_PREFIX}[^\\s]+)\\s*$`);
+  const listPrefixRe = /^(\s*(?:[•▪▸]\s*|[\d০-৯]+[.)]\s*))/;
   for (let i = 0; i < lines.length - 1; i++) {
     const m = lines[i].rawText.match(trailingRe);
     if (m) {
+      const carried = m[0].trimEnd().replaceAll(CARRY_PREFIX, '');
       lines[i].rawText = lines[i].rawText.slice(0, m.index).trimEnd();
-      lines[i + 1].rawText = m[1] + lines[i + 1].rawText.replace(/^\s+/, '');
+      const nextRaw = lines[i + 1].rawText;
+      const prefixMatch = nextRaw.match(listPrefixRe);
+      if (prefixMatch) {
+        const prefix = prefixMatch[1];
+        lines[i + 1].rawText = prefix + carried + nextRaw.slice(prefix.length).replace(/^\s+/, '');
+      } else {
+        lines[i + 1].rawText = carried + nextRaw.replace(/^\s+/, '');
+      }
     }
   }
   return lines;

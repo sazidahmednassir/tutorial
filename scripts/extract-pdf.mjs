@@ -82,18 +82,22 @@ async function extractPageLines(doc, pageNum, decoders, { includeMargins = false
     const maxFontSize = Math.max(...nonSpaceItems.map((it) => it.fontSize));
     const hasMono = nonSpaceItems.some((it) => it.shortFont.includes('JetBrains-Mono'));
     const hasBaloo = nonSpaceItems.some((it) => it.shortFont.includes('Baloo-Da-2'));
+    const hasBodyHind = nonSpaceItems.some(
+      (it) => it.shortFont.includes('Hind-Siliguri') && it.fontSize >= 9.5
+    );
     const allBoxOrMono = nonSpaceItems.every(
       (it) =>
         it.shortFont.includes('JetBrains-Mono') ||
         it.shortFont.includes('Noto-Color-Emoji') ||
         it.shortFont.includes('DejaVu-Sans') ||
         it.shortFont.includes('Unifont') ||
+        it.shortFont.includes('FreeSerif') ||
         (it.shortFont.includes('Hind-Siliguri') && it.fontSize <= 8.9)
     );
 
     const isCode =
       (hasMono && maxFontSize <= 8.9 && minX >= 66) ||
-      (allBoxOrMono && hasMono && maxFontSize <= 9.0 && minX >= 66);
+      (allBoxOrMono && hasMono && !hasBodyHind && maxFontSize <= 9.5);
 
     const isHeading = !isCode && hasBaloo && maxFontSize >= 12;
 
@@ -101,6 +105,9 @@ async function extractPageLines(doc, pageNum, decoders, { includeMargins = false
     let joined = '';
     for (let k = 0; k < row.items.length; k++) {
       const it = row.items[k];
+      if (!isCode && it.str === ' ' && /\uE005[^\s]+$/.test(joined)) {
+        continue;
+      }
       if (k > 0) {
         const prev = row.items[k - 1];
         const prevEnd = prev.x + prev.width;
@@ -111,7 +118,12 @@ async function extractPageLines(doc, pageNum, decoders, { includeMargins = false
             const spaces = Math.max(1, Math.round(gap / (it.fontSize * 0.6)));
             joined += ' '.repeat(Math.min(spaces, 16));
           }
-        } else if (gap > it.fontSize * 0.28 && !joined.endsWith(' ') && !it.str.startsWith(' ')) {
+        } else if (
+          gap > it.fontSize * 0.28 &&
+          !joined.endsWith(' ') &&
+          !it.str.startsWith(' ') &&
+          !/\uE005[^\s]+$/.test(joined)
+        ) {
           joined += ' ';
         }
       }
@@ -175,6 +187,7 @@ async function extractPageLines(doc, pageNum, decoders, { includeMargins = false
       isCode: rl.isCode,
       isHeading: rl.isHeading,
       fontSize: rl.fontSize,
+      minX: rl.minX,
       paragraphBreakAfterPrevious,
       pageNum,
       y: rl.y,
@@ -395,6 +408,14 @@ async function main() {
       if (allLines.length > 0 && pageLines.length > 0) {
         const lastPrev = allLines[allLines.length - 1];
         const firstCurr = pageLines[0];
+        // Carry stranded non-final combining-range syllable (গু/শু/দ্রু) across page breaks
+        if (!lastPrev.isCode && !firstCurr.isCode && /[^\s](?:শু|গু|দ্রু)$/.test(lastPrev.text)) {
+          const mCarry = lastPrev.text.match(/(শু|গু|দ্রু)$/);
+          if (mCarry) {
+            lastPrev.text = lastPrev.text.slice(0, -mCarry[1].length);
+            firstCurr.text = mCarry[1] + firstCurr.text;
+          }
+        }
         // Mark paragraph break across page boundary if previous line ended a sentence or was code/heading
         if (
           lastPrev.isCode ||

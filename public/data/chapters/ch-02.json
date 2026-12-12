@@ -6,7 +6,7 @@
   "title": "প্রথম মন্ত্র",
   "pageStart": 13,
   "pageEnd": 21,
-  "codeCount": 24,
+  "codeCount": 25,
   "partTitle": "শহরের দরজা",
   "prevSlug": "ch-01",
   "nextSlug": "ch-03",
@@ -107,11 +107,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "Chrome এর console এ প্রথমবার কোনো কোড paste করতে গেলে Chrome একটা সতর্কবার্তা",
-        "দেখাতে পারে, আর বলবে allow pasting লিখতে। এটা Chrome এর নিরাপত্তা ব্যবস্থা, কারণ প্রতারকরা",
-        "মানুষকে দিয়ে console এ ক্ষতিকর কোড paste করায়। নিজের লেখা বা এই বইয়ের কোড হলে",
-        "allow pasting লিখে Enter দিয়ে এগিয়ে যাও। কিন্তু অচেনা কেউ console এ কিছু paste করতে বললে",
-        "কখনো করবে না।"
+        "Chrome এর console এ প্রথমবার কোনো কোড paste করতে গেলে Chrome একটা সতর্কবার্তা দেখাতে পারে, আর বলবে allow pasting লিখতে। এটা Chrome এর নিরাপত্তা ব্যবস্থা, কারণ প্রতারকরা মানুষকে দিয়ে console এ ক্ষতিকর কোড paste করায়। নিজের লেখা বা এই বইয়ের কোড হলে allow pasting লিখে Enter দিয়ে এগিয়ে যাও। কিন্তু অচেনা কেউ console এ কিছু paste করতে বললে কখনো করবে না।"
       ]
     },
     {
@@ -119,8 +115,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "Console এ উপরের তীর (↑) চাপলে আগের লেখা কোড আবার চলে আসে। একই কোড একটু",
-        "বদলে বারবার চালাতে এটা খুব কাজের। আর Ctrl + L চাপলে console পরিষ্কার হয়ে যায়।"
+        "Console এ উপরের তীর (↑) চাপলে আগের লেখা কোড আবার চলে আসে। একই কোড একটু বদলে বারবার চালাতে এটা খুব কাজের। আর Ctrl + L চাপলে console পরিষ্কার হয়ে যায়।"
       ]
     },
     {
@@ -141,16 +136,10 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "code.visualstudio.com থেকে তোমার operating system এর জন্য download করে install করো।"
+        "code.visualstudio.com থেকে তোমার operating system এর জন্য download করে install করো।",
+        "VS Code খোলো। বাম পাশের Extensions আইকনে (চারটা ছোট বর্গ) ক্লিক করো।",
+        "দুটো extension install করো: - Live Server: HTML page খুলে দেয়, আর file save করলেই page নিজে নিজে refresh হয় - Prettier: তোমার কোড সুন্দর করে সাজিয়ে দেয়"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "2.VS Code খোলো। বাম পাশের Extensions আইকনে (চারটা ছোট বর্গ) ক্লিক করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.দুটো extension install করো: - Live Server: HTML page খুলে দেয়, আর file save করলেই page নিজে নিজে refresh হয় - Prettier: তোমার কোড সুন্দর করে সাজিয়ে দেয়"
     },
     {
       "type": "paragraph",
@@ -179,7 +168,7 @@
     {
       "type": "code",
       "code": "<!-- 🌐 browser -->\n<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম মন্ত্র</title>\n</head>\n<body>\n  <h1>জাদুর শহর</h1>\n  <p id=\"barta\">এখনো কোনো জাদু হয়নি। </p>\n\n  <script>\n    console.log(\"page এর ভেতর থেকে বলছি!\" );\n    document.getElementById(\"barta\").textContent = \"জাদু হয়ে গেছে! ✨\" ;\n  </script>\n</body>\n</html>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "browser"
     },
     {
@@ -195,8 +184,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "<meta charset=\"UTF-8\"> লাইনটা বাদ দিও না। এটা না থাকলে অনেক সময় বাংলা",
-        "লেখা ভেঙে অদ্ভুত চিহ্ন হয়ে যায়।"
+        "<meta charset=\"UTF-8\"> লাইনটা বাদ দিও না। এটা না থাকলে অনেক সময় বাংলা লেখা ভেঙে অদ্ভুত চিহ্ন হয়ে যায়।"
       ]
     },
     {
@@ -241,7 +229,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখানে একটা গু রুত্বপূর্ণ ফাঁদ আছে। ধরো তুমি script tag টা <body> এর নিচে না রেখে <head> এর ভেতরে রাখলে:"
+      "text": "এখানে একটা গুরুত্বপূর্ণ ফাঁদ আছে। ধরো তুমি script tag টা <body> এর নিচে না রেখে <head> এর ভেতরে রাখলে:"
     },
     {
       "type": "code",
@@ -299,20 +287,10 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "nodejs.org এ যাও, আর LTS লেখা সংস্করণটা download করে install করো। LTS মানে Long Term Support,"
+        "nodejs.org এ যাও, আর LTS লেখা সংস্করণটা download করে install করো। LTS মানে Long Term Support, এটা স্থিতিশীল আর দীর্ঘদিন সাপোর্ট পায়।",
+        "Install শেষে VS Code এ Terminal → New Terminal খোলো।",
+        "লেখো:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এটা স্থিতিশীল আর দীর্ঘদিন সাপোর্ট পায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Install শেষে VS Code এ Terminal → New Terminal খোলো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে3.লখো:"
     },
     {
       "type": "code",
@@ -491,9 +469,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "alert , prompt , confirm শেখার জন্য মজার, কিন্তু আসল website এ এগুলো প্রায় কেউ ব্যবহার",
-        "করে না। এগুলো দেখতে সেকেলে, আর চলার সময় পুরো page আটকে রাখে। পর্ব ৭ এ আমরা সত্যিকারের form",
-        "আর button দিয়ে এই কাজগুলো করব।"
+        "alert , prompt , confirm শেখার জন্য মজার, কিন্তু আসল website এ এগুলো প্রায় কেউ ব্যবহার করে না। এগুলো দেখতে সেকেলে, আর চলার সময় পুরো page আটকে রাখে। পর্ব ৭ এ আমরা সত্যিকারের form আর button দিয়ে এই কাজগুলো করব।"
       ]
     },
     {
@@ -501,12 +477,8 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "যে Node.js এইমাত্র install করলে, React আর Vue তে কাজ শুরু করতে সেটাই লাগবে। আধুনিক React বা Vue প্রজেক্ট সাধারণত এভাবে তৈরি করা হয়:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যে Node.js এইমাত্র install করলে, React আর Vue তে কাজ শুরু করতে সেটাই লাগবে। আধুনিক React বা Vue প্রজেক্ট সাধারণত এভাবে তৈরি করা হয়:"
     },
     {
       "type": "code",
@@ -529,39 +501,32 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.File save না করে page refresh করা। VS Code এ tab এর নামের পাশে সাদা গোল বিন্দু থাকলে বুঝবে file save হয়নি। Ctrl + S এর অভ্যাস করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Script এর নাম বা path ভুল। Web server এর চোখে Script.js আর script.js আলাদা file। Windows এ নিজের কম্পিউটারে হয়তো চলে যাবে, কারণ Windows ছোট-বড় হাতের পার্থক্য ধরে না, কিন্তু Linux server এ upload করলেই ভাঙবে। ভুল হলে console এ Failed to load resource বা 404 দেখাবে।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "defer ছাড়া <head> এ script রাখা। ফলাফল: Cannot read properties of null ।"
+        "File save না করে page refresh করা। VS Code এ tab এর নামের পাশে সাদা গোল বিন্দু থাকলে বুঝবে file save হয়নি। Ctrl + S এর অভ্যাস করো।",
+        "Script এর নাম বা path ভুল। Web server এর চোখে Script.js আর script.js আলাদা file। Windows এ নিজের কম্পিউটারে হয়তো চলে যাবে, কারণ Windows ছোট-বড় হাতের পার্থক্য ধরে না, কিন্তু Linux server এ upload করলেই ভাঙবে। ভুল হলে console এ Failed to load resource বা 404 দেখাবে।",
+        "defer ছাড়া <head> এ script রাখা। ফলাফল: Cannot read properties of null ।",
+        "Node এ document বা alert ব্যবহার। ফলাফল: ReferenceError: ... is not defined ।",
+        "বাঁকা উদ্ধৃতিচিহ্ন। Facebook, Word বা Google Docs থেকে কোড copy করলে অনেক সময় সোজা \" এর বদলে বাঁকা “ ” চলে আসে। JavaScript এটা চেনে না:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "4.Node এ document বা alert ব্যবহার। ফলাফল: ReferenceError: ... is not defined ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.বাঁকা উদ্ধৃতিচিহ্ন। Facebook, Word বা Google Docs থেকে কোড copy করলে অনেক সময় সোজা \" এর বদলে বাঁকা “ ” চলে আসে। JavaScript এটা চেনে না:"
-    },
-    {
-      "type": "paragraph",
-      "text": "js console.log(“হ⣄ালো”); // → SyntaxError: Invalid or unexpected token"
+      "type": "code",
+      "code": "console.log(“হ্যালো”); // → SyntaxError: Invalid or unexpected token",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
       "text": "কোড সবসময় সরাসরি code editor এ লিখবে।"
     },
     {
-      "type": "paragraph",
-      "text": "1.বড় হাতের C। Console.log(...) লিখলে ReferenceError: Console is not defined । JavaScript ছোট-বড় হাতের অক্ষর আলাদা ধরে, পরের অধ্যায়ে এটা নিয়ে আরো কথা হবে।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বড় হাতের C। Console.log(...) লিখলে ReferenceError: Console is not defined । JavaScript ছোট-বড় হাতের অক্ষর আলাদা ধরে, পরের অধ্যায়ে এটা নিয়ে আরো কথা হবে।"
+      ]
     },
     {
       "type": "heading",
@@ -573,29 +538,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Browser console ( Ctrl + Shift + J ) দ্রু ত পরীক্ষার জন্য সবচেয়ে সহজ জায়গা।",
-        "console.log() দিয়ে যেকোনো কিছু দেখানো যায়। console.warn , console.error , console.table ও"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কাজের।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "HTML এ <script> tag দিয়ে JavaScript যোগ করা হয়, সরাসরি ভেতরে লিখে অথবা src দিয়ে আলাদা file"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "থেকে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Browser console ( Ctrl + Shift + J ) দ্রুত পরীক্ষার জন্য সবচেয়ে সহজ জায়গা।",
+        "console.log() দিয়ে যেকোনো কিছু দেখানো যায়। console.warn , console.error , console.table ও কাজের।",
+        "HTML এ <script> tag দিয়ে JavaScript যোগ করা হয়, সরাসরি ভেতরে লিখে অথবা src দিয়ে আলাদা file থেকে।",
         "Script হয় </body> এর আগে রাখো, নয়তো <head> এ defer দিয়ে রাখো।",
         "Node.js দিয়ে browser ছাড়াই node file.js লিখে JavaScript চালানো যায়।",
         "Browser এ document , alert আছে। Node এ নেই।"
@@ -612,46 +557,18 @@
       "ordered": true,
       "items": [
         "Browser console এ তোমার নাম, বয়স আর শহরের নাম একটা console.log দিয়ে, কমা ব্যবহার করে দেখাও।",
-        "একটা index.html বানাও যেখানে একটা <h1> আছে যাতে লেখা \"অপেক্ষা করো...\"। আলাদা script.js file"
+        "একটা index.html বানাও যেখানে একটা <h1> আছে যাতে লেখা \"অপেক্ষা করো...\"। আলাদা script.js file দিয়ে লেখাটা বদলে তোমার নাম বসাও। Script টা <head> এ defer দিয়ে রাখবে।",
+        "prompt দিয়ে ব্যবহারকারীর প্রিয় খাবারের নাম জিজ্ঞেস করো, তারপর alert দিয়ে দেখাও: \"ওহ, তুমি [খাবার] পছন্দ করো!\"",
+        "অনুশীলন ১ এর কোডটা একটা .js file এ রেখে Node দিয়ে চালাও। তারপর একই file এ একটা alert(\"হ্যালো\") যোগ করে আবার চালাও। কী error আসে, আর কেন, এক লাইনে লেখো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিয়ে লেখাটা বদলে তোমার নাম বসাও। Script টা <head> এ defer দিয়ে রাখবে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "prompt দিয়ে ব্যবহারকারীর প্রিয় খাবারের নাম জিজ্ঞেস করো, তারপর alert দিয়ে দেখাও: \"ওহ, তুমি [খাবার] পছন্দ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "করো!\""
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অনুশীলন ১ এর কোডটা একটা .js file এ রেখে Node দিয়ে চালাও। তারপর একই file এ একটা alert(\"হ⣄ালো\")"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যোগ করে আবার চালাও। কী error আসে, আর কেন, এক লাইনে লেখো।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "তোমার বন্ধু এই page টা বানিয়ে একটা Linux server এ upload করেছে, কিন্তু বলছে \"কিছুই কাজ করছে না\":"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার বন্ধু এই page টা বানিয়ে একটা Linux server এ upload করেছে, কিন্তু বলছে \"কিছুই কাজ করছে না\":"
     },
     {
       "type": "code",

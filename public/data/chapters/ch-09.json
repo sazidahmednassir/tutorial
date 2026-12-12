@@ -6,7 +6,7 @@
   "title": "মোড়ে মোড়ে সিদ্ধান্ত",
   "pageStart": 80,
   "pageEnd": 91,
-  "codeCount": 32,
+  "codeCount": 36,
   "partTitle": "শহরের রাস্তা",
   "prevSlug": "ch-08",
   "nextSlug": "ch-10",
@@ -600,20 +600,15 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "প্রতিটা framework এ \"কিছু একটা দেখাবে কিনা\" সিদ্ধান্ত নেওয়ার নিজস্ব উপায় আছে।",
+        "React এ সরাসরি JavaScript: ternary আর && ।"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "প্রতিটা framework এ \"কিছু একটা দেখাবে কিনা\" সিদ্ধান্ত নেওয়ার নিজস্ব উপায় আছে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "React এ সরাসরি JavaScript: ternary আর && ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "jsx {isPaid ? <p>পিরেশাধিত ✅</p> : <p>বাকি ⏳</p>} {hasStock && <button>কিনুন</button>}"
+      "type": "code",
+      "code": " jsx {isPaid ? <p>পরিশোধিত ✅</p> : <p>বাকি ⏳</p>} {hasStock && <button>কিনুন</button>}",
+      "language": "css",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -624,16 +619,20 @@
       "text": "Vue তে HTML এর ভেতরে বিশেষ attribute:"
     },
     {
-      "type": "paragraph",
-      "text": "html <p v-if=\"isPaid\">পিরেশাধিত ✅</p> <p v-else>বাকি ⏳</p>"
+      "type": "code",
+      "code": " html <p v-if=\"isPaid\">পরিশোধিত ✅</p> <p v-else>বাকি ⏳</p>",
+      "language": "html",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
       "text": "Angular এর নতুন ধারায়:"
     },
     {
-      "type": "paragraph",
-      "text": "html @if (isPaid) { <p>পিরেশাধিত ✅</p> } @else { <p>বাকি ⏳</p> }"
+      "type": "code",
+      "code": " html @if (isPaid) { <p>পরিশোধিত ✅</p> } @else { <p>বাকি ⏳</p> }",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -646,12 +645,17 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.শর্তে = লেখা। এটা তুলনা না, মান রাখা:"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শর্তে = লেখা। এটা তুলনা না, মান রাখা:"
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "js let x = 0; if (x = 5) { console.log(\"এটা সবসময় চলেব!\"); }"
+      "type": "code",
+      "code": "let x = 0; if (x = 5) { console.log(\"এটা সবসময় চলবে!\"); }",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -687,39 +691,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা পরীক্ষার নম্বর থেকে গ্রেড বের করো: ৮০+ হলে A+, ৭০+ A, ৬০+ A-, ৫০+ B, ৪০+ C, ৩৩+ D, নইলে F। নম্বর ০"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "থেকে ১০০ এর বাইরে হলে \"ভুল নম্বর\" দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা বছর অধিবর্ষ (leap year) কিনা বের করো। নিয়ম: ৪ দিয়ে বিভাজ্য হলে অধিবর্ষ, কিন্তু ১০০ দিয়ে বিভাজ্য হলে না,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তবে ৪০০ দিয়ে বিভাজ্য হলে আবার অধিবর্ষ। ২০২৪, ১৯০০, ২০০০, ২০২৬ দিয়ে পরীক্ষা করো। (ইঙ্গিত: % আর && , || ।)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "সপ্তাহের দিনের নম্বর (১ থেকে ৭, ১ = শনিবার) থেকে দিনের নাম দেখাও switch দিয়ে। শুক্রবার হলে সাথে \"🕌 জুমার"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিন\" লেখাও দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা পরীক্ষার নম্বর থেকে গ্রেড বের করো: ৮০+ হলে A+, ৭০+ A, ৬০+ A-, ৫০+ B, ৪০+ C, ৩৩+ D, নইলে F। নম্বর ০ থেকে ১০০ এর বাইরে হলে \"ভুল নম্বর\" দেখাও।",
+        "একটা বছর অধিবর্ষ (leap year) কিনা বের করো। নিয়ম: ৪ দিয়ে বিভাজ্য হলে অধিবর্ষ, কিন্তু ১০০ দিয়ে বিভাজ্য হলে না, তবে ৪০০ দিয়ে বিভাজ্য হলে আবার অধিবর্ষ। ২০২৪, ১৯০০, ২০০০, ২০২৬ দিয়ে পরীক্ষা করো। (ইঙ্গিত: % আর && , || ।)",
+        "সপ্তাহের দিনের নম্বর (১ থেকে ৭, ১ = শনিবার) থেকে দিনের নাম দেখাও switch দিয়ে। শুক্রবার হলে সাথে \"🕌 জুমার দিন\" লেখাও দেখাও।",
         "এই কোডটা ternary দিয়ে এক লাইনে লেখো:"
       ]
     },
@@ -747,51 +721,22 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "তোমার দোকানের পুরো delivery আর ছাড়ের নিয়ম এখানে। if , else if , switch , && , || , ?? , যেটা যেখানে মানায় সেটা ব্যবহার করে কোডটা লেখো।",
+        "তথ্য (বাক্সে রাখো): mot (অর্ডারের মোট টাকা), shohor , din (সপ্তাহের দিনের নাম), isMember (true/false), couponCode (খালিও হতে পারে)।",
+        "Delivery এর নিয়ম:",
+        "•১০০০ টাকার বেশি অর্ডারে ফ্রি",
+        "•নাহলে ঢাকায় ৬০, চট্টগ্রামে ৯০, বাকি সব জায়গায় ১২০",
+        "•Member হলে যেকোনো delivery charge অর্ধেক",
+        "•শুক্রবারে delivery হয় না: তখন delivery charge এর বদলে বার্তা দেখাবে \"শনিবার পাঠানো হবে\"",
+        "ছাড়ের নিয়ম:",
+        "•৫০০০+ তে ২০%, ২০০০+ তে ১০%, ১০০০+ তে ৫%"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার দোকানের পুরো delivery আর ছাড়ের নিয়ম এখানে। if , else if , switch , && , || , ?? , যেটা যেখানে মানায় সেটা ব্যবহার করে কোডটা লেখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "তথ্য (বাক্সে রাখো): mot (অর্ডারের মোট টাকা), shohor , din (সপ্তাহের দিনের নাম), isMember (true/false), couponCode (খালিও হতে পারে)।"
-    },
-    {
-      "type": "paragraph",
-      "text": "Delivery এর নিয়ম:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "১০০০ টাকার বেশি অর্ডারে ফ্রি",
-        "নাহলে ঢাকায় ৬০, চট্টগ্রামে ৯০, বাকি সব জায়গায় ১২০",
-        "Member হলে যেকোনো delivery charge অর্ধেকশু",
-        "ক্রবারে delivery হয় না: তখন delivery charge এর বদলে বার্তা দেখাবে \"শনিবার পাঠানো হবে\""
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ছাড়ের নিয়ম:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "৫০০০+ তে ২০%, ২০০০+ তে ১০%, ১০০০+ তে ৫%",
-        "couponCode যদি \"JADU50\" হয়, আরো ৫০ টাকা ছাড় (বড় বা ছোট হাতে লিখলেও কাজ করবে, দুই পাশে ফাঁকা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "থাকলেও)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "couponCode যদি \"JADU50\" হয়, আরো ৫০ টাকা ছাড় (বড় বা ছোট হাতে লিখলেও কাজ করবে, দুই পাশে ফাঁকা থাকলেও)",
         "কিন্তু মোট ছাড় কখনো অর্ডারের ২৫% এর বেশি হবে না"
       ]
     },

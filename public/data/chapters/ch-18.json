@@ -274,12 +274,8 @@
       "text": "১৮.৫ সিন্দুকের সব খোপে"
     },
     {
-      "type": "paragraph",
-      "text": "for...in"
-    },
-    {
       "type": "code",
-      "code": "const pondo = { naam: \"টুপি\", dam: 250 };\n\nfor (const chabi in pondo) {\n  console.log(chabi, pondo[chabi]);\n}\n// → naam টুপি\n// → dam 250",
+      "code": "for...in\n\nconst pondo = { naam: \"টুপি\", dam: 250 };\n\nfor (const chabi in pondo) {\n  console.log(chabi, pondo[chabi]);\n}\n// → naam টুপি\n// → dam 250",
       "language": "javascript",
       "runtime": "both"
     },
@@ -292,9 +288,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "অধ্যায় ১০ এ বলেছিলাম for...of আর for...in গুলিয়ো না। for...in object এর জন্য।",
-        "Array তে ব্যবহার করলে index গু লো string হিসেবে দেয় ( \"0\" , \"1\" ), আর কিছু অবস্থায় অপ্রত্যাশিত",
-        "জিনিসও দেখায়। Array তে সবসময় for...of ।"
+        "অধ্যায় ১০ এ বলেছিলাম for...of আর for...in গুলিয়ো না। for...in object এর জন্য। Array তে ব্যবহার করলে index গুলো string হিসেবে দেয় ( \"0\" , \"1\" ), আর কিছু অবস্থায় অপ্রত্যাশিত জিনিসও দেখায়। Array তে সবসময় for...of ।"
       ]
     },
     {
@@ -463,7 +457,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখন argument এর ক্রম আর গু রুত্বপূর্ণ না (দ্বিতীয় ডাকে ক্রম উল্টো, তবুও ঠিক)। অধ্যায় ১২ এর \"ক্রম উল্টে দেওয়া\" ফাঁদ শেষ। আর ডাকার জায়গা পড়লেই বোঝা যায় কোন মান কী। ৪-৫টার বেশি parameter হলে সবসময় এই ধারা।"
+      "text": "এখন argument এর ক্রম আর গুরুত্বপূর্ণ না (দ্বিতীয় ডাকে ক্রম উল্টো, তবুও ঠিক)। অধ্যায় ১২ এর \"ক্রম উল্টে দেওয়া\" ফাঁদ শেষ। আর ডাকার জায়গা পড়লেই বোঝা যায় কোন মান কী। ৪-৫টার বেশি parameter হলে সবসময় এই ধারা।"
     },
     {
       "type": "paragraph",
@@ -497,7 +491,7 @@
     },
     {
       "type": "paragraph",
-      "text": "খোপগুলো বাম থেকে ডানে বসে। একই key দুবার এলে পরেরটা জেতে। তাই ক্রম গু রুত্বপূর্ণ:"
+      "text": "খোপগুলো বাম থেকে ডানে বসে। একই key দুবার এলে পরেরটা জেতে। তাই ক্রম গুরুত্বপূর্ণ:"
     },
     {
       "type": "code",
@@ -622,26 +616,12 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "এই অধ্যায়ের destructuring আর spread ছাড়া আধুনিক React কোডের একটা লাইনও পড়া যায় না:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "এই অধ্যায়ের destructuring আর spread ছাড়া আধুনিক React কোডের একটা লাইনও পড়া যায় না:"
-    },
-    {
       "type": "code",
-      "code": " jsx function ProductCard({ naam, dam, chhar = 0, onBuy }) { return ( <div>",
-      "language": "javascript",
-      "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "<h3>{naam}</h3> <p>{dam - chhar} টাকা</p> <button onClick={() => onBuy(naam)}>কিনুন</"
-    },
-    {
-      "type": "code",
-      "code": " button> </div> ); }",
+      "code": " jsx function ProductCard({ naam, dam, chhar = 0, onBuy }) { return ( <div>\n <h3>{naam}</h3> <p>{dam - chhar} টাকা</p> <button onClick={() => onBuy(naam)}>কিনুন</\n button> </div> ); }",
       "language": "javascript",
       "runtime": "both"
     },
@@ -650,8 +630,10 @@
       "text": "Props destructuring, ডিফল্ট মান, আর callback (অধ্যায় ১৫), সব একসাথে। আর state আপডেট:"
     },
     {
-      "type": "paragraph",
-      "text": "jsx setUser({ ...user, thikana: { ...user.thikana, shohor: \"খুলনা\" } });"
+      "type": "code",
+      "code": " jsx setUser({ ...user, thikana: { ...user.thikana, shohor: \"খুলনা\" } });",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -668,39 +650,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.বাক্সের key বিন্দু দিয়ে খোলা। obj.chabi না, obj[chabi] ।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "!== undefined দিয়ে খোপের অস্তিত্ব দেখা। Object.hasOwn ব্যবহার করো।"
+        "বাক্সের key বিন্দু দিয়ে খোলা। obj.chabi না, obj[chabi] ।",
+        "!== undefined দিয়ে খোপের অস্তিত্ব দেখা। Object.hasOwn ব্যবহার করো।",
+        "Array তে for...in । for...of ব্যবহার করো।",
+        "Object destructuring এ ক্রমের উপর নির্ভর করা। Object এ নাম মেলে, array এ অবস্থান।",
+        "Spread এ ক্রম উল্টো। { dam: 800, ...mul } দিলে পুরনো দাম জিতে যায়। বদলানোটা শেষে দাও।",
+        "Spread কে পুরো কপি ভাবা। ভেতরের object এখনো ভাগাভাগি। দরকারে structuredClone ।",
+        "Function এ পাঠানো object বদলে ফেলা। বাইরেরটাও বদলায়।",
+        "Strict mode ছাড়া freeze এর উপর ভরসা। চুপচাপ উপেক্ষা করে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Array তে for...in । for...of ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Object destructuring এ ক্রমের উপর নির্ভর করা। Object এ নাম মেলে, array এ অবস্থান।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Spread এ ক্রম উল্টো। { dam: 800, ...mul } দিলে পুরনো দাম জিতে যায়। বদলানোটা শেষে দাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Spread কে পুরো কপি ভাবা। ভেতরের object এখনো ভাগাভাগি। দরকারে structuredClone ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.Function এ পাঠানো object বদলে ফেলা। বাইরেরটাও বদলায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Strict mode ছাড়া freeze এর উপর ভরসা। চুপচাপ উপেক্ষা করে।"
     },
     {
       "type": "heading",
@@ -713,17 +674,8 @@
       "ordered": false,
       "items": [
         "Object হলো নাম দেওয়া খোপের সিন্দুক: { key: value } । Array এ ক্রম, object এ নাম।",
-        "মান পাওয়া যায় বিন্দু ( obj.key ) বা বর্গ বন্ধনী ( obj[key] ) দিয়ে। Key বাক্সে থাকলে বর্গ বন্ধনী।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•খাপ যোগ, বদল, delete দিয়ে মোছা যায়। অস্তিত্ব দেখতে in বা Object.hasOwn ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "মান পাওয়া যায় বিন্দু ( obj.key ) বা বর্গ বন্ধনী ( obj[key] ) দিয়ে। Key বাক্সে থাকলে বর্গ বন্ধনী।",
+        "খোপ যোগ, বদল, delete দিয়ে মোছা যায়। অস্তিত্ব দেখতে in বা Object.hasOwn ।",
         "শর্টকাট: { naam } , { [key]: man } , আর method swagotom() {} ।",
         "Object.keys , values , entries দিয়ে object থেকে array। fromEntries দিয়ে ফেরত।",
         "Destructuring দিয়ে object বা array থেকে সরাসরি বাক্সে মান বের করা যায়, ডিফল্ট আর নাম বদল সহ।",
@@ -741,24 +693,10 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "তোমার নিজের একটা profile object বানাও: নাম, শহর, পছন্দের খাবারের array, আর একটা thikana object"
+        "তোমার নিজের একটা profile object বানাও: নাম, শহর, পছন্দের খাবারের array, আর একটা thikana object (এলাকা, পোস্ট কোড)। তারপর destructuring দিয়ে নাম, শহর আর পোস্ট কোড এক লাইনে বের করো।",
+        "Object.entries আর for...of দিয়ে একটা object এর সব খোপ এভাবে দেখাও: naam: রহিম , boyosh: 25 ।",
+        "এই function টা এমনভাবে বদলাও যেন একটা object parameter নেয় (destructuring দিয়ে), আর shohor এর ডিফল্ট \"ঢাকা\" হয়:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "(এলাকা, পোস্ট কোড)। তারপর destructuring দিয়ে নাম, শহর আর পোস্ট কোড এক লাইনে বের করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Object.entries আর for...of দিয়ে একটা object এর সব খোপ এভাবে দেখাও: naam: রিহম , boyosh: 25 ।",
-        "এই function টা এমনভাবে বদলাও যেন একটা object parameter নেয় (destructuring দিয়ে), আর shohor এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ডিফল্ট \"ঢাকা\" হয়:"
     },
     {
       "type": "code",
@@ -770,17 +708,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা settingMelao(defaultGulo, userGulo) লেখো, যা দুটো মিলিয়ে নতুন setting দেয়, user এর মান"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "জিতবে। কোনোটাই বদলাবে না।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা settingMelao(defaultGulo, userGulo) লেখো, যা দুটো মিলিয়ে নতুন setting দেয়, user এর মান জিতবে। কোনোটাই বদলাবে না।",
         "এই কোড চালানোর আগে লেখো প্রতিটা console.log কী দেখাবে:"
       ]
     },
@@ -795,16 +723,9 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. গভীর তুলনা",
+        "অধ্যায় ৫ থেকে জানো, { a: 1 } === { a: 1 } হলো false । অধ্যায় ১৬ এর অনুশীলনে দুটো array তুলনার function বানিয়েছিলে। এবার এমন একটা gobhirSoman(a, b) বানাও, যা যেকোনো দুটো মান ভেতরের সব স্তর পর্যন্ত তুলনা করবে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. গভীর তুলনা"
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ৫ থেকে জানো, { a: 1 } === { a: 1 } হলো false । অধ্যায় ১৬ এর অনুশীলনে দুটো array তুলনার function বানিয়েছিলে। এবার এমন একটা gobhirSoman(a, b) বানাও, যা যেকোনো দুটো মান ভেতরের সব স্তর পর্যন্ত তুলনা করবে:"
     },
     {
       "type": "code",
@@ -831,19 +752,13 @@
       "text": "একটা function লেখো stockBodlao(dokan, shohor, pondo, notunStock) , যা র্নিদিষ্ট শাখার র্নিদিষ্ট পণ্যের stock বদলে একটা নতুন dokan ফেরত দেবে। শর্ত:"
     },
     {
-      "type": "paragraph",
-      "text": "1.মূল dokan এর কোনো স্তরে কিছু বদলাবে না।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "structuredClone ব্যবহার করবে না। শুধু spread আর array method।"
+        "মূল dokan এর কোনো স্তরে কিছু বদলাবে না।",
+        "structuredClone ব্যবহার করবে না। শুধু spread আর array method।",
+        "যে অংশগুলো বদলায়নি, সেগুলো নতুন আর পুরনো dokan এ একই object হবে (নতুন কপি না)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.যে অংশগুলো বদলায়নি, সেগুলো নতুন আর পুরনো dokan এ একই object হবে (নতুন কপি না)।"
     },
     {
       "type": "paragraph",
@@ -857,7 +772,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শেষ তিনটা লাইন কেন গু রুত্বপূর্ণ? React এর মতো framework ঠিক এই === তুলনা করে বোঝে screen এর কোন অংশ আবার আঁকতে হবে। structuredClone দিলে সব কিছু নতুন হয়ে যেত, আর React পুরো page আবার আঁকত, এমনকি যা বদলায়নি সেটাও।"
+      "text": "শেষ তিনটা লাইন কেন গুরুত্বপূর্ণ? React এর মতো framework ঠিক এই === তুলনা করে বোঝে screen এর কোন অংশ আবার আঁকতে হবে। structuredClone দিলে সব কিছু নতুন হয়ে যেত, আর React পুরো page আবার আঁকত, এমনকি যা বদলায়নি সেটাও।"
     }
   ]
 }

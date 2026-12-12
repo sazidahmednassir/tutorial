@@ -183,25 +183,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "gonona() ডাকলে function এর ভেতরের কোনো লাইনই চলে না। ফেরত আসে একটা generator object, যা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আসলে একটা iterator (তার next() আছে)।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.প্রথম next() : function শুরু হয়, প্রথম yield পর্যন্ত চলে, সেখানে থামে, আর yield এর মানটা দেয়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.দ্বিতীয় next() : ঠিক থেমে যাওয়া জায়গা থেকে আবার চলে, পরের yield পর্যন্ত।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "gonona() ডাকলে function এর ভেতরের কোনো লাইনই চলে না। ফেরত আসে একটা generator object, যা আসলে একটা iterator (তার next() আছে)।",
+        "প্রথম next() : function শুরু হয়, প্রথম yield পর্যন্ত চলে, সেখানে থামে, আর yield এর মানটা দেয়।",
+        "দ্বিতীয় next() : ঠিক থেমে যাওয়া জায়গা থেকে আবার চলে, পরের yield পর্যন্ত।",
         "return এ পৌঁছালে done: true ।"
       ]
     },
@@ -448,10 +432,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "নতুন feature ব্যবহারের আগে দেখে নাও তোমার ব্যবহারকারীদের browser এ আছে কিনা।",
-        "caniuse.com এ নাম লিখে খুঁজলে প্রতিটা browser এর কোন সংস্করণ থেকে আছে দেখা যায়। বাংলাদেশে",
-        "অনেকে পুরনো Android ফোনে পুরনো browser ব্যবহার করে, তাই এটা এখানে বিশেষ গু রুত্বপূর্ণ। Vite এর মতো",
-        "tool (অধ্যায় ৩৮) নতুন কোড পুরনো browser এর উপযোগী করে রূপান্তরও করতে পারে।"
+        "নতুন feature ব্যবহারের আগে দেখে নাও তোমার ব্যবহারকারীদের browser এ আছে কিনা। caniuse.com এ নাম লিখে খুঁজলে প্রতিটা browser এর কোন সংস্করণ থেকে আছে দেখা যায়। বাংলাদেশে অনেকে পুরনো Android ফোনে পুরনো browser ব্যবহার করে, তাই এটা এখানে বিশেষ গুরুত্বপূর্ণ। Vite এর মতো tool (অধ্যায় ৩৮) নতুন কোড পুরনো browser এর উপযোগী করে রূপান্তরও করতে পারে।"
       ]
     },
     {
@@ -459,20 +440,10 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Vue 3 এর reactivity, মানে state বদলালে screen নিজে থেকে বদলানো, পুরোটা ৩৫.৫ এর Proxy এর উপর দাঁড়িয়ে। reactive({ count: 0 }) লিখলে Vue তোমার object এর সামনে একটা Proxy বসায়। কোনো component count পড়লে get ফাঁদ মনে রাখে \"এই component এর count লাগে।\" পরে count বদলালে set ফাঁদ সেই component গুলোকে আবার আঁকতে বলে। অধ্যায় ১৬ আর ১৮ এর জানালায় বলেছিলাম Vue তে cart.push() সরাসরি কাজ করে, React এ করে না। কারণটা এটাই: Vue আয়না দিয়ে প্রতিটা বদল দেখতে পায়। (Vue 2 তে Proxy ছিল না, তখন অন্য একটা পুরনো কৌশল ব্যবহার হতো, যা নতুন খোপ যোগ হলে টের পেত না। Vue 2 এর বিখ্যাত Vue.set এর কারণ সেটাই।)",
+        "Generator এর সবচেয়ে বিখ্যাত ব্যবহার ছিল React এর দুনিয়ায় Redux-Saga নামের library তে, যা জটিল async কাজ (login, তারপর data আনা, মাঝে বাতিল) generator দিয়ে লিখত। async / await আসার পর এর জনপ্রিয়তা কমেছে, কিন্তু পুরনো বড় প্রজেক্টে দেখবে।",
+        "আর Symbol? React নিজের ভেতরে প্রতিটা JSX element এর $$typeof নামের খোপে একটা বিশেষ symbol রেখে চিহ্নিত করে, যাতে server থেকে আসা কোনো JSON কে কেউ নকল React element হিসেবে চালিয়ে দিতে না পারে। JSON এ symbol থাকতে পারে না (৩৫.১), তাই এই চিহ্ন নকল করা অসম্ভব। একটা নিরাপত্তার কৌশল, যা পরের দুই অধ্যায়ের বিষয়ের দিকে ইঙ্গিত করে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue 3 এর reactivity, মানে state বদলালে screen নিজে থেকে বদলানো, পুরোটা ৩৫.৫ এর Proxy এর উপর দাঁড়িয়ে। reactive({ count: 0 }) লিখলে Vue তোমার object এর সামনে একটা Proxy বসায়। কোনো component count পড়লে get ফাঁদ মনে রাখে \"এই component এর count লাগে।\" পরে count বদলালে set ফাঁদ সেই component গু লোকে আবার আঁকতে বলে। অধ্যায় ১৬ আর ১৮ এর জানালায় বলেছিলাম Vue তে cart.push() সরাসরি কাজ করে, React এ করে না। কারণটা এটাই: Vue আয়না দিয়ে প্রতিটা বদল দেখতে পায়। (Vue 2 তে Proxy ছিল না, তখন অন্য একটা পুরনো কৌশল ব্যবহার হতো, যা নতুন খোপ যোগ হলে টের পেত না। Vue 2 এর বিখ্যাত Vue.set এর কারণ সেটাই।)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Generator এর সবচেয়ে বিখ্যাত ব্যবহার ছিল React এর দুনিয়ায় Redux-Saga নামের library তে, যা জটিল async কাজ (login, তারপর data আনা, মাঝে বাতিল) generator দিয়ে লিখত। async / await আসার পর এর জনপ্রিয়তা কমেছে, কিন্তু পুরনো বড় প্রজেক্টে দেখবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর Symbol? React নিজের ভেতরে প্রতিটা JSX element এর $$typeof নামের খোপে একটা বিশেষ symbol রেখে চিহ্নিত করে, যাতে server থেকে আসা কোনো JSON কে কেউ নকল React element হিসেবে চালিয়ে দিতে না পারে। JSON এ symbol থাকতে পারে না (৩৫.১), তাই এই চিহ্ন নকল করা অসম্ভব। একটা নিরাপত্তার কৌশল, যা পরের দুই অধ্যায়ের বিষয়ের দিকে ইঙ্গিত করে।"
     },
     {
       "type": "heading",
@@ -481,39 +452,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.সাধারণ object এ for...of । Object.entries(obj) এর উপর ঘোরো, বা Symbol.iterator দাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Symbol key JSON এ থাকবে ভাবা। Object.keys আর JSON.stringify symbol দেখে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Generator ডাকলে ভেতরের কোড চলবে ভাবা। শুধু generator object আসে, next() ডাকলে চলে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.অসীম generator কে spread বা Array.from । Browser জমে যাবে। আগে take বা নিজের সীমা।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "function* এর বদলে function লিখে yield ব্যবহার। SyntaxError।"
+        "সাধারণ object এ for...of । Object.entries(obj) এর উপর ঘোরো, বা Symbol.iterator দাও।",
+        "Symbol key JSON এ থাকবে ভাবা। Object.keys আর JSON.stringify symbol দেখে না।",
+        "Generator ডাকলে ভেতরের কোড চলবে ভাবা। শুধু generator object আসে, next() ডাকলে চলে।",
+        "অসীম generator কে spread বা Array.from । Browser জমে যাবে। আগে take বা নিজের সীমা।",
+        "function* এর বদলে function লিখে yield ব্যবহার। SyntaxError।",
+        "Async generator এ সাধারণ for...of । for await...of লাগবে।",
+        "নতুন feature পুরনো browser এ না দেখে ব্যবহার। caniuse.com দেখো।",
+        "সব কিছুতে Proxy। শক্তিশালী কিন্তু ধীর আর বিভ্রান্তিকর। সাধারণত framework এর কাজ, রোজকার কোডে কম লাগে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Async generator এ সাধারণ for...of । for await...of লাগবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.নতুন feature পুরনো browser এ না দেখে ব্যবহার। caniuse.com দেখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.সব কিছুতে Proxy। শক্তিশালী কিন্তু ধীর আর বিভ্রান্তিকর। সাধারণত framework এর কাজ, রোজকার কোডে কম লাগে।"
     },
     {
       "type": "heading",
@@ -526,29 +476,15 @@
       "ordered": false,
       "items": [
         "Symbol হলো অনন্য মান। Key হিসেবে কখনো সংঘর্ষ হয় না, আর সাধারণ তালিকায় দেখা যায় না।",
-        "Symbol.iterator নামের দরজা থাকলে জিনিসটা iterable। সেই দরজা একটা iterator দেয়, যার next() দেয়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "{ value, done } ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Symbol.iterator নামের দরজা থাকলে জিনিসটা iterable। সেই দরজা একটা iterator দেয়, যার next() দেয় { value, done } ।",
         "for...of , spread, array destructuring, Array.from সবাই এই চুক্তি ব্যবহার করে।",
         "Generator ( function* ) yield এ থামে, next() এ আবার চলে। সহজে iterator বানানো যায়।",
         "Generator অসীম হতে পারে, কারণ সে lazy: যতটুকু চাওয়া হয় ততটুকুই।",
         "yield* অন্য iterable এর সব মান দেয়।",
         "Async generator ( async function* ) আর for await...of দিয়ে পাতা করে আসা data সহজে ঘোরা যায়।",
         "Proxy দিয়ে একটা object এর সব পড়া আর লেখার মাঝে কাজ বসানো যায়। Vue এর reactivity এর ভিত্তি।",
-        "Object.groupBy , ??= , with , findLast , Promise.withResolvers এর মতো নতুন মন্ত্র রোজকার"
+        "Object.groupBy , ??= , with , findLast , Promise.withResolvers এর মতো নতুন মন্ত্র রোজকার কোড ছোট করে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কোড ছোট করে।"
     },
     {
       "type": "heading",
@@ -560,39 +496,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা ultoPorisor(shuru, shesh) generator লেখো, যা বড় থেকে ছোট সংখ্যা দেয় ( 10, 9, 8... )।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর একটা lafie(shuru, shesh, dhap) যা লাফিয়ে দেয় ( 0, 5, 10, 15... )।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা Fibonacci generator লেখো (অধ্যায় ১৫), অসীম। তারপর nao দিয়ে প্রথম ২০টা নাও। অধ্যায় ১৫ এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "memoization লাগল? কেন না?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ২২ এর Cart class এ *[Symbol.iterator]() যোগ করো, যেন for (const item of cart) দিয়ে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "cart এর প্রতিটা পণ্য পাওয়া যায়, আর [...cart] দিয়ে array।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা ultoPorisor(shuru, shesh) generator লেখো, যা বড় থেকে ছোট সংখ্যা দেয় ( 10, 9, 8... )। তারপর একটা lafie(shuru, shesh, dhap) যা লাফিয়ে দেয় ( 0, 5, 10, 15... )।",
+        "একটা Fibonacci generator লেখো (অধ্যায় ১৫), অসীম। তারপর nao দিয়ে প্রথম ২০টা নাও। অধ্যায় ১৫ এর memoization লাগল? কেন না?",
+        "অধ্যায় ২২ এর Cart class এ *[Symbol.iterator]() যোগ করো, যেন for (const item of cart) দিয়ে cart এর প্রতিটা পণ্য পাওয়া যায়, আর [...cart] দিয়ে array।",
         "চালানোর আগে লেখো কী দেখাবে:"
       ]
     },
@@ -611,20 +517,10 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. গাছের পায়ে হাঁটা",
+        "অধ্যায় ২৪ এর কঠিন ধাঁধায় recursion দিয়ে DOM গাছ দেখিয়েছিলে। এবার একটা generator লেখো *shobElement(element) , যা একটা element আর তার সব বংশধরকে এক এক করে yield করে, yield* আর recursion দিয়ে।",
+        "তারপর এটা দিয়ে এক লাইনে বের করো:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. গাছের পায়ে হাঁটা"
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ২৪ এর কঠিন ধাঁধায় recursion দিয়ে DOM গাছ দেখিয়েছিলে। এবার একটা generator লেখো *shobElement(element) , যা একটা element আর তার সব বংশধরকে এক এক করে yield করে, yield* আর recursion দিয়ে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর এটা দিয়ে এক লাইনে বের করো:"
     },
     {
       "type": "code",
@@ -653,20 +549,17 @@
       "text": "তারপর:"
     },
     {
-      "type": "paragraph",
-      "text": "1.প্রথম ২৫টা post এর title দেখাও। Network tab এ দেখো কয়টা request গেল। ৩টা? ১০টা?"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রথম ২৫টা post এর title দেখাও। Network tab এ দেখো কয়টা request গেল। ৩টা? ১০টা?",
+        "প্রথম যে post এর title এ \"qui\" শব্দ আছে সেটা খুঁজে থামো। কয়টা পাতা আনতে হলো?",
+        "প্রতিটা request এর মাঝে ৫০০ms বিরতি যোগ করো (server এর প্রতি ভদ্রতা), আর একটা পাতা আনা ব্যর্থ হলে অধ্যায় ৩২ এর abarCheshta দিয়ে আবার চেষ্টা।"
+      ]
     },
     {
       "type": "paragraph",
-      "text": "2.প্রথম যে post এর title এ \"qui\" শব্দ আছে সেটা খুঁজে থামো। কয়টা পাতা আনতে হলো?"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.প্রতিটা request এর মাঝে ৫০০ms বিরতি যোগ করো (server এর প্রতি ভদ্রতা), আর একটা পাতা আনা ব্যর্থ হলে অধ্যায় ৩২ এর abarCheshta দিয়ে আবার চেষ্টা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "যে কোড post গু লো ব্যবহার করছে, সে কি জানে পাতা, বিরতি বা আবার চেষ্টার কথা? এই যে জটিলতা এক জায়গায় লুকিয়ে ফেলা গেল, এটাই generator এর আসল উপহার।"
+      "text": "যে কোড post গুলো ব্যবহার করছে, সে কি জানে পাতা, বিরতি বা আবার চেষ্টার কথা? এই যে জটিলতা এক জায়গায় লুকিয়ে ফেলা গেল, এটাই generator এর আসল উপহার।"
     }
   ]
 }

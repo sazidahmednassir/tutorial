@@ -99,7 +99,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সব data নষ্ট! কারণ localStorage শুধু string রাখতে পারে। অন্য কিছু দিলে নিজে থেকে string বানিয়ে নেয়, আর অধ্যায় ১৯ এ দেখেছ, object কে string বানালে হয় অর্থহীন \"[object Object]\" ।"
+      "text": "সব data নষ্ট! কারণ localStorage শুধুstringরাখতে পারে। অন্য কিছু দিলে নিজে থেকে string বানিয়ে নেয়, আর অধ্যায় ১৯ এ দেখেছ, object কে string বানালে হয় অর্থহীন \"[object Object]\" ।"
     },
     {
       "type": "paragraph",
@@ -140,16 +140,13 @@
       "text": "প্রতিবার JSON.stringify আর JSON.parse লেখা ক্লান্তিকর। তার উপর তিনটা বিপদ আছে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.Key না থাকলে getItem দেয় null । প্রথমবার আসা কাস্টমারের cart নেই, null নিয়ে কাজ করতে গেলে error।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Data ভাঙা থাকলে JSON.parse error ছুঁড়ে দেয়। কেউ DevTools থেকে হাতে কিছু বদলে দিলে, বা তোমার কোডের পুরনো সংস্করণ ভিন্ন ধারায় রেখে থাকলে, পুরো page crash।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.রাখার জায়গা ফুরিয়ে গেলে setItem error ছুঁড়ে দেয়। প্রতিটা origin মোটামুটি ৫ MB এর মতো পায় (browser ভেদে আলাদা)। আর কিছু browser এর private mode এ localStorage খুব সীমিত বা একদম কাজ করে না।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Key না থাকলে getItem দেয় null । প্রথমবার আসা কাস্টমারের cart নেই, null নিয়ে কাজ করতে গেলে error।",
+        "Data ভাঙা থাকলে JSON.parse error ছুঁড়ে দেয়। কেউ DevTools থেকে হাতে কিছু বদলে দিলে, বা তোমার কোডের পুরনো সংস্করণ ভিন্ন ধারায় রেখে থাকলে, পুরো page crash।",
+        "রাখার জায়গা ফুরিয়ে গেলে setItem error ছুঁড়ে দেয়। প্রতিটা origin মোটামুটি ৫ MB এর মতো পায় (browser ভেদে আলাদা)। আর কিছু browser এর private mode এ localStorage খুব সীমিত বা একদম কাজ করে না।"
+      ]
     },
     {
       "type": "paragraph",
@@ -173,16 +170,14 @@
     },
     {
       "type": "paragraph",
-      "text": "কখনো crash করবে না। প্রথমবার আসা কাস্টমার খালি cart পাবে, ভাঙা data থাকলেও খালি cart, আর জায়গা ফুরালেশু ধু console এ একটা বার্তা, page চলতে থাকবে।"
+      "text": "কখনো crash করবে না। প্রথমবার আসা কাস্টমার খালি cart পাবে, ভাঙা data থাকলেও খালি cart, আর জায়গা ফুরালে শুধু console এ একটা বার্তা, page চলতে থাকবে।"
     },
     {
       "type": "callout",
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "porao এর ভেতরে খেয়াল করো if (raw === null) আলাদা করে দেখছি। কেন? কারণ",
-        "JSON.parse(null) কোনো error দেয় না, চুপচাপ null ফেরত দেয়। ডিফল্ট মান আর কখনো আসত না।",
-        "অধ্যায় ১১ এর শিক্ষা: যেখানে error আসা উচিত কিন্তু আসে না, সেখানেই bug লুকায়।"
+        "porao এর ভেতরে খেয়াল করো if (raw === null) আলাদা করে দেখছি। কেন? কারণ JSON.parse(null) কোনো error দেয় না, চুপচাপ null ফেরত দেয়। ডিফল্ট মান আর কখনো আসত না। অধ্যায় ১১ এর শিক্ষা: যেখানে error আসা উচিত কিন্তু আসে না, সেখানেই bug লুকায়।"
       ]
     },
     {
@@ -310,7 +305,7 @@
     },
     {
       "type": "paragraph",
-      "text": "sessionStorage tab বন্ধ করা পর্যন্তশু ধু সেই একটা tab"
+      "text": "sessionStorage tab বন্ধ করা পর্যন্তশুধু সেই একটা tab"
     },
     {
       "type": "paragraph",
@@ -346,7 +341,7 @@
     },
     {
       "type": "paragraph",
-      "text": "e.key বলে কোন key বদলেছে, e.newValue দেয় নতুন মান (string হিসেবে)। মজার ব্যাপার, যে tab বদলেছে তার নিজের কাছে এই event আসে না, শুধু অন্য tab গু লোতে। (নিজে তো জানেই কী বদলেছে।)"
+      "text": "e.key বলে কোন key বদলেছে, e.newValue দেয় নতুন মান (string হিসেবে)। মজার ব্যাপার, যে tab বদলেছে তার নিজের কাছে এই event আসে না, শুধু অন্য tab গুলোতে। (নিজে তো জানেই কী বদলেছে।)"
     },
     {
       "type": "heading",
@@ -380,17 +375,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Server HttpOnly চিহ্ন দিয়ে cookie রাখলে JavaScript সেটা পড়তেই পারে না। Login এর cookie এভাবেই রাখা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "উচিত। কেন? অধ্যায় ২৫ এর XSS মনে করো। দুষ্টু কোড তোমার page এ চলতে পারলে সে localStorage এর সব কিছু পড়তে পারবে, কিন্তু HttpOnly cookie পারবে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Server HttpOnly চিহ্ন দিয়ে cookie রাখলে JavaScript সেটা পড়তেই পারে না। Login এর cookie এভাবেই রাখা উচিত। কেন? অধ্যায় ২৫ এর XSS মনে করো। দুষ্টু কোড তোমার page এ চলতে পারলে সে localStorage এর সব কিছু পড়তে পারবে, কিন্তু HttpOnly cookie পারবে না।",
         "Cookie এর আকার খুব ছোট (প্রায় ৪ KB), আর প্রতিটা request এ যায়, তাই বড় data রাখার জন্য না।"
       ]
     },
@@ -402,7 +387,7 @@
     },
     {
       "type": "paragraph",
-      "text": "স্মৃতিঘর ব্যবহারকারীর কম্পিউটারে। আর অধ্যায় ১৪ আর ২৬ এর শিক্ষাটা এখানে সবচেয়ে বেশি গু রুত্বপূর্ণ: ব্যবহারকারীর কম্পিউটারের সব কিছু তার নিয়ন্ত্রণে।"
+      "text": "স্মৃতিঘর ব্যবহারকারীর কম্পিউটারে। আর অধ্যায় ১৪ আর ২৬ এর শিক্ষাটা এখানে সবচেয়ে বেশি গুরুত্বপূর্ণ: ব্যবহারকারীর কম্পিউটারের সব কিছু তার নিয়ন্ত্রণে।"
     },
     {
       "type": "paragraph",
@@ -435,36 +420,14 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এ state কে localStorage এর সাথে মিলিয়ে রাখার জনপ্রিয় উপায় হলো একটা নিজের hook বানানো, যার ভেতরে ঠিক এই অধ্যায়ের porao আর rakho :",
+        "```jsx function useLocalStorage(key, defaultMan) { const [man, setMan] = useState(() => porao(key, defaultMan));",
+        "useEffect(() => { rakho(key, man); }, [key, man]);",
+        "return [man, setMan]; }",
+        "// ব্যবহার, useState এর মতোই const [cart, setCart] = useLocalStorage(\"jadur-dokan:cart\", []); ```",
+        "useEffect বলে, \" man বদলালে এই কাজটা করো\", ঠিক ২৭.৪ এর \"state বদলালে স্মৃতিতে রাখো\"। Vue তে একই কাজ করে watch । আর state ব্যবস্থাপনার জনপ্রিয় library গুলোর (যেমন Zustand, Pinia) প্রায় সবার একটা \"persist\" সুবিধা আছে, যা এক লাইনে পুরো state localStorage এ রাখে।",
+        "HTMX ধারায় cart এর মতো state সাধারণত browser এ থাকেই না। Cart থাকে server এর session এ (যেমন Django এর session, যা একটা cookie দিয়ে চেনে কোন ব্যবহারকারী)। কাস্টমার যে device থেকেই আসুক, login করলে cart পাবে। দাম বদলের ঝুঁকিও নেই, কারণ সব হিসাব server এ। অবশ্য প্রতিটা বদলে server এ যেতে হয়। আবারও সেই পুরনো প্রশ্ন: কতটা browser এ, কতটা server এ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "React এ state কে localStorage এর সাথে মিলিয়ে রাখার জনপ্রিয় উপায় হলো একটা নিজের hook বানানো, যার ভেতরে ঠিক এই অধ্যায়ের porao আর rakho :"
-    },
-    {
-      "type": "paragraph",
-      "text": "```jsx function useLocalStorage(key, defaultMan) { const [man, setMan] = useState(() => porao(key, defaultMan));"
-    },
-    {
-      "type": "paragraph",
-      "text": "useEffect(() => { rakho(key, man); }, [key, man]);"
-    },
-    {
-      "type": "paragraph",
-      "text": "return [man, setMan]; }"
-    },
-    {
-      "type": "paragraph",
-      "text": "// ব্যবহার, useState এর মতোই const [cart, setCart] = useLocalStorage(\"jadur-dokan:cart\", []); ```"
-    },
-    {
-      "type": "paragraph",
-      "text": "useEffect বলে, \" man বদলালে এই কাজটা করো\", ঠিক ২৭.৪ এর \"state বদলালে স্মৃতিতে রাখো\"। Vue তে একই কাজ করে watch । আর state ব্যবস্থাপনার জনপ্রিয় library গু লোর (যেমন Zustand, Pinia) প্রায় সবার একটা \"persist\" সুবিধা আছে, যা এক লাইনে পুরো state localStorage এ রাখে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX ধারায় cart এর মতো state সাধারণত browser এ থাকেই না। Cart থাকে server এর session এ (যেমন Django এর session, যা একটা cookie দিয়ে চেনে কোন ব্যবহারকারী)। কাস্টমার যে device থেকেই আসুক, login করলে cart পাবে। দাম বদলের ঝুঁকিও নেই, কারণ সব হিসাব server এ। অবশ্য প্রতিটা বদলে server এ যেতে হয়। আবারও সেই পুরনো প্রশ্ন: কতটা browser এ, কতটা server এ।"
     },
     {
       "type": "heading",
@@ -473,33 +436,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Object বা array সরাসরি setItem । [object Object] হয়ে যায়। JSON.stringify করো।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "Object বা array সরাসরি setItem । [object Object] হয়ে যায়। JSON.stringify করো।",
         "getItem এর ফল সংখ্যা ভাবা। সবসময় string (বা null )।",
         "null না দেখে JSON.parse । Error দেয় না, চুপচাপ null দেয়।",
-        "JSON.parse কে try...catch ছাড়া চালানো। ভাঙা data পুরো page crash করায়।"
+        "JSON.parse কে try...catch ছাড়া চালানো। ভাঙা data পুরো page crash করায়।",
+        "Key এর নামে app এর পরিচয় না দেওয়া। \"cart\" এর বদলে \"jadur-dokan:cart\" ।",
+        "Data এর version না রাখা। কোড বদলালে পুরনো data ভাঙে।",
+        "দাম, password, admin তথ্য localStorage এ রাখা, বা সেখানকার তথ্য বিশ্বাস করা।",
+        "Live Server আর আসল site এ একই data আশা করা। আলাদা origin।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Key এর নামে app এর পরিচয় না দেওয়া। \"cart\" এর বদলে \"jadur-dokan:cart\" ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Data এর version না রাখা। কোড বদলালে পুরনো data ভাঙে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.দাম, password, admin তথ্য localStorage এ রাখা, বা সেখানকার তথ্য বিশ্বাস করা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Live Server আর আসল site এ একই data আশা করা। আলাদা origin।"
     },
     {
       "type": "heading",
@@ -512,8 +460,8 @@
       "ordered": false,
       "items": [
         "localStorage browser এর স্থায়ী key-value সিন্দুক, reload আর browser বন্ধ করার পরেও থাকে।",
-        "প্রতিটা origin এর আলাদা, মোটামুটি ৫ MB এর মতো।শু",
-        "ধু string রাখা যায়। Object আর array এর জন্য JSON.stringify আর JSON.parse ।",
+        "প্রতিটা origin এর আলাদা, মোটামুটি ৫ MB এর মতো।",
+        "শুধু string রাখা যায়। Object আর array এর জন্য JSON.stringify আর JSON.parse ।",
         "try...catch আর ডিফল্ট মান সহ একটা নিরাপদ module বানাও।",
         "পদ্ধতি: শুরুতে স্মৃতি থেকে state পড়ো, প্রতিটা বদলে স্মৃতিতে রাখো।",
         "Data এর সাথে version রাখো, পুরনো ধারা নতুনে রূপান্তর করো।",
@@ -533,77 +481,24 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা dark mode এর বোতাম বানাও। চাপলে body তে dark class লাগবে বা সরবে (অধ্যায় ২৫ এর toggle ),"
+        "একটা dark mode এর বোতাম বানাও। চাপলে body তে dark class লাগবে বা সরবে (অধ্যায় ২৫ এর toggle ), আর পছন্দটা localStorage এ থাকবে। Page reload করলে শেষ পছন্দটাই দেখাবে।",
+        "একটা \"কতবার এসেছেন\" counter: প্রতিবার page খুললে এক বাড়বে, আর \"আপনি ৫ম বার এলেন!\" দেখাবে (বাংলা অঙ্কে)। তারপর DevTools এর Application tab থেকে হাতে মানটা বদলে \"অনেক\" লিখে দাও, আর reload করো। তোমার কোড কি ভাঙল? porao ব্যবহার করে এমনভাবে ঠিক করো যেন কখনো না ভাঙে।",
+        "একটা লম্বা textarea বানাও, যেখানে লেখার সাথে সাথে (debounce দিয়ে, অধ্যায় ২৬) লেখাটা sessionStorage এ থাকবে। Reload করলে লেখা ফিরে আসবে। Tab বন্ধ করে নতুন tab এ খুললে ফিরবে না। দুটোই পরীক্ষা করো।",
+        "একই page দুটো tab এ খোলো। অনুশীলন ১ এর dark mode এ storage event যোগ করো, যেন এক tab এ বদলালে অন্য tab এও সাথে সাথে বদলায়।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আর পছন্দটা localStorage এ থাকবে। Page reload করলে শেষ পছন্দটাই দেখাবে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা \"কতবার এসেছেন\" counter: প্রতিবার page খুললে এক বাড়বে, আর \"আপিন ৫ম বার এলেন!\" দেখাবে (বাংলা অঙ্কে)।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর DevTools এর Application tab থেকে হাতে মানটা বদলে \"অনেক\" লিখে দাও, আর reload করো। তোমার কোড কি ভাঙল? porao ব্যবহার করে এমনভাবে ঠিক করো যেন কখনো না ভাঙে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা লম্বা textarea বানাও, যেখানে লেখার সাথে সাথে (debounce দিয়ে, অধ্যায় ২৬) লেখাটা sessionStorage"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এ থাকবে। Reload করলে লেখা ফিরে আসবে। Tab বন্ধ করে নতুন tab এ খুললে ফিরবে না। দুটোই পরীক্ষা করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একই page দুটো tab এ খোলো। অনুশীলন ১ এর dark mode এ storage event যোগ করো, যেন এক tab এ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বদলালে অন্য tab এও সাথে সাথে বদলায়।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "অধ্যায় ২৬ এর দোকানের cart এ স্মৃতি যোগ করো, পেশাদার মানের।",
+        "ক. স্মৃতির মডিউল",
+        "src/utils/storage.js বানাও ২৭.৩ এর মতো, তবে সাথে একটা বাড়তি ক্ষমতা: মেয়াদ । rakho(key, man, { meyadMinute }) দিলে data সেই সময় পরে আপনা থেকে অবৈধ হয়ে যাবে। porao মেয়াদ পার হওয়া data পেলে সেটা মুছে ডিফল্ট মান দেবে। (ইঙ্গিত: data এর সাথে Date.now() রাখো, অধ্যায় ১৪ এর কঠিন ধাঁধার মতো।)",
+        "Cart এর মেয়াদ রাখো ৭ দিন। কেন cart চিরকাল রাখা ভালো না, ভাবো: এক বছর পরে এসে কাস্টমার এমন পণ্য দেখবে যা আর বিক্রিই হয় না।",
+        "খ. Version আর migration",
+        "ধরে নাও তোমার দোকানের আগের সংস্করণ cart রাখত এই ধারায় (কোনো version ছাড়া):"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ২৬ এর দোকানের cart এ স্মৃতি যোগ করো, পেশাদার মানের।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. স্মৃতির মডিউল"
-    },
-    {
-      "type": "paragraph",
-      "text": "src/utils/storage.js বানাও ২৭.৩ এর মতো, তবে সাথে একটা বাড়তি ক্ষমতা: মেয়াদ । rakho(key, man, { meyadMinute }) দিলে data সেই সময় পরে আপনা থেকে অবৈধ হয়ে যাবে। porao মেয়াদ পার হওয়া data পেলে সেটা মুছে ডিফল্ট মান দেবে। (ইঙ্গিত: data এর সাথে Date.now() রাখো, অধ্যায় ১৪ এর কঠিন ধাঁধার মতো।)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Cart এর মেয়াদ রাখো ৭ দিন। কেন cart চিরকাল রাখা ভালো না, ভাবো: এক বছর পরে এসে কাস্টমার এমন পণ্য দেখবে যা আর বিক্রিই হয় না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. Version আর migration"
-    },
-    {
-      "type": "paragraph",
-      "text": "ধরে নাও তোমার দোকানের আগের সংস্করণ cart রাখত এই ধারায় (কোনো version ছাড়া):"
     },
     {
       "type": "code",
@@ -626,20 +521,14 @@
       "text": "একটা cartPorao() function লেখো, যা:"
     },
     {
-      "type": "paragraph",
-      "text": "1.নতুন ধারা পেলে সরাসরি দেয়"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.পুরনো ধারা পেলে নতুনে রূপান্তর করে (নাম থেকে products এর id খুঁজে, একই নাম কয়বার আছে গু নে, অধ্যায় ১৯ এর Map মনে করো), আর রূপান্তরিত data সাথে সাথে নতুন ধারায় রেখে দেয়, যেন পরের বার আর রূপান্তর না লাগে"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.পুরনো ধারায় এমন নাম থাকলে যে পণ্য আর নেই, সেটা বাদ দেয়"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.অচেনা কিছু পেলে খালি cart দেয় পরীক্ষার জন্য DevTools থেকে হাতে পুরনো ধারার data বসাও, reload করো।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নতুন ধারা পেলে সরাসরি দেয়",
+        "পুরনো ধারা পেলে নতুনে রূপান্তর করে (নাম থেকে products এর id খুঁজে, একই নাম কয়বার আছে গুনে, অধ্যায় ১৯ এর Map মনে করো), আর রূপান্তরিত data সাথে সাথে নতুন ধারায় রেখে দেয়, যেন পরের বার আর রূপান্তর না লাগে",
+        "পুরনো ধারায় এমন নাম থাকলে যে পণ্য আর নেই, সেটা বাদ দেয়",
+        "অচেনা কিছু পেলে খালি cart দেয় পরীক্ষার জন্য DevTools থেকে হাতে পুরনো ধারার data বসাও, reload করো।"
+      ]
     },
     {
       "type": "paragraph",
@@ -654,12 +543,9 @@
       "ordered": true,
       "items": [
         "poriman কে -5 বা \"অনেক\" বানিয়ে দাও",
-        "id এমন একটা দাও যে পণ্য নেই"
+        "id এমন একটা দাও যে পণ্য নেই",
+        "একই id দুবার রাখো"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.একই id দুবার রাখো"
     },
     {
       "type": "paragraph",

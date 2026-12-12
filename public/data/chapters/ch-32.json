@@ -77,7 +77,7 @@
     },
     {
       "type": "paragraph",
-      "text": "await getCustomer(phone) promise দেয় না, সরাসরি { id: 7, naam: \"রিহম\" } দেয়। তাই সাধারণ বাক্সে রাখা যায়, আর পরের লাইনে customer.id লেখা যায়। আর শেষ লাইনে customer আর pondo দুটোই হাতের কাছে, কারণ দুটোই একই function এর সাধারণ বাক্স। প্রথম সমস্যা শেষ।"
+      "text": "await getCustomer(phone) promise দেয় না, সরাসরি { id: 7, naam: \"রহিম\" } দেয়। তাই সাধারণ বাক্সে রাখা যায়, আর পরের লাইনে customer.id লেখা যায়। আর শেষ লাইনে customer আর pondo দুটোই হাতের কাছে, কারণ দুটোই একই function এর সাধারণ বাক্স। প্রথম সমস্যা শেষ।"
     },
     {
       "type": "heading",
@@ -103,7 +103,7 @@
     },
     {
       "type": "code",
-      "code": "async function kaj() {\n  console.log(\"২. kaj  শুরু\" );\n  await opekkha(1000);\n  console.log(\"৪. এক সেকেন্ড পরে\" );\n}\n\nconsole.log(\"১.  শুরু\" );\nkaj();\nconsole.log(\"৩. kaj  থেমে আছে, কিন্তু আমি চলছি\" );\n১.  শুরু\n২. kaj  শুরু\n৩. kaj  থেমে আছে, কিন্তু আমি চলছি\n৪. এক সেকেন্ড পরে",
+      "code": "async function kaj() {\n  console.log(\"২. kaj  শুরু\" );\n  await opekkha(1000);\n  console.log(\"৪. এক সেকেন্ড পরে\" );\n}\n\nconsole.log(\"১.  শুরু\" );\nkaj();\nconsole.log(\"৩. kaj  থেমে আছে, কিন্তু আমি চলছি\" );\n১.\n২. শুরুkaj\n৩. শুরুkaj  থেমে আছে, কিন্তু আমি চলছি\n৪. এক সেকেন্ড পরে",
       "language": "javascript",
       "runtime": "both"
     },
@@ -221,7 +221,7 @@
     },
     {
       "type": "paragraph",
-      "text": "নিয়ম: প্রতিটা await এর আগে নিজেকে জিজ্ঞেস করো, \"পরের কাজটার কি এই ফলাফল লাগবে?\" না লাগলে একসাথে চালাও। এক পাতায় ১০টা await থাকলে, আর সবগুলো স্বাধীন হলে, Promise.all দিয়ে সেটা ১০ গু ণ দ্রু ত হতে পারে।"
+      "text": "নিয়ম: প্রতিটা await এর আগে নিজেকে জিজ্ঞেস করো, \"পরের কাজটার কি এই ফলাফল লাগবে?\" না লাগলে একসাথে চালাও। এক পাতায় ১০টা await থাকলে, আর সবগুলো স্বাধীন হলে, Promise.all দিয়ে সেটা ১০ গুণ দ্রুত হতে পারে।"
     },
     {
       "type": "heading",
@@ -237,7 +237,7 @@
     },
     {
       "type": "paragraph",
-      "text": "খালি! কারণ forEach প্রতিটা element এর জন্য তোমার async function ডাকে, কিন্তু তার ফেরত দেওয়া promiseগু লোর দিকে তাকায়ও না। তিনটা function শুরু হয়ে প্রথম await এ থেমে যায়, forEach শেষ, আর console.log চলে যায় কোনো নাম আসার অনেক আগে।"
+      "text": "খালি! কারণ forEach প্রতিটা element এর জন্য তোমার async function ডাকে, কিন্তু তার ফেরত দেওয়া promise গুলোর দিকে তাকায়ও না। তিনটা function শুরু হয়ে প্রথম await এ থেমে যায়, forEach শেষ, আর console.log চলে যায় কোনো নাম আসার অনেক আগে।"
     },
     {
       "type": "paragraph",
@@ -305,7 +305,7 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা গু রুত্বপূর্ণ বোঝাপড়া: async / await নতুন কোনো জাদু না। এটা promise এর উপর একটা সুন্দর মোড়ক, অধ্যায় ২২ এ class যেমন prototype এর মোড়ক ছিল। ভেতরে সেই একই promise, একই microtask, একই ঘড়িঘর।"
+      "text": "একটা গুরুত্বপূর্ণ বোঝাপড়া: async / await নতুন কোনো জাদু না। এটা promise এর উপর একটা সুন্দর মোড়ক, অধ্যায় ২২ এ class যেমন prototype এর মোড়ক ছিল। ভেতরে সেই একই promise, একই microtask, একই ঘড়িঘর।"
     },
     {
       "type": "paragraph",
@@ -329,20 +329,12 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এ component লোড হওয়ার সময় data আনার কাজ হয় useEffect এর ভেতরে। কিন্তু একটা অদ্ভুত নিয়ম আছে: useEffect এর function নিজে async হতে পারে না।"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "React এ component লোড হওয়ার সময় data আনার কাজ হয় useEffect এর ভেতরে। কিন্তু একটা অদ্ভুত নিয়ম আছে: useEffect এর function নিজে async হতে পারে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "jsx // ❌ কাজ কের না useEffect(async () => { const data = await getPondo(id);"
-    },
-    {
       "type": "code",
-      "code": " setPondo(data); }, [id]);",
+      "code": " jsx // ❌ কাজ করে না useEffect(async () => { const data = await getPondo(id);\n setPondo(data); }, [id]);",
       "language": "javascript",
       "runtime": "both"
     },
@@ -364,7 +356,7 @@
     },
     {
       "type": "paragraph",
-      "text": "batil বাক্সটা খেয়াল করো। কাস্টমার দ্রু ত পণ্য ১ থেকে পণ্য ২ এ গেল। পণ্য ১ এর request টা ধীর, পণ্য ২ এরদ্রু ত। পণ্য ২ এর তথ্য আগে এসে দেখাল, তারপর পণ্য ১ এর দেরিতে আসা তথ্য এসে সেটা মুছে দিল! কাস্টমার দেখছে পণ্য ২ এর page, কিন্তু তথ্য পণ্য ১ এর। এই bug এর নাম race condition, আর এটা frontend এর সবচেয়ে সাধারণ async bug গু লোর একটা। পরিষ্কারের function পুরনো request এর ফলাফল বাতিল করে দেয়। (পরের অধ্যায়ে এর আরো ভালো সমাধান দেখবে: request টাই বাতিল করে দেওয়া।)"
+      "text": "batil বাক্সটা খেয়াল করো। কাস্টমার দ্রুত পণ্য ১ থেকে পণ্য ২ এ গেল। পণ্য ১ এর request টা ধীর, পণ্য ২ এর দ্রুত। পণ্য ২ এর তথ্য আগে এসে দেখাল, তারপর পণ্য ১ এর দেরিতে আসা তথ্য এসে সেটা মুছে দিল! কাস্টমার দেখছে পণ্য ২ এর page, কিন্তু তথ্য পণ্য ১ এর। এই bug এর নাম race condition, আর এটা frontend এর সবচেয়ে সাধারণ async bug গুলোর একটা। পরিষ্কারের function পুরনো request এর ফলাফল বাতিল করে দেয়। (পরের অধ্যায়ে এর আরো ভালো সমাধান দেখবে: request টাই বাতিল করে দেওয়া।)"
     },
     {
       "type": "paragraph",
@@ -381,45 +373,14 @@
       "ordered": true,
       "items": [
         "async function এর ফল await ছাড়া ব্যবহার। Promise পাবে, data না।",
-        "async ছাড়া function এ await । SyntaxError।"
+        "async ছাড়া function এ await । SyntaxError।",
+        "স্বাধীন কাজগুলো একটার পর একটা await । অকারণে ধীর। Promise.all ব্যবহার করো।",
+        "forEach , map , filter এর ভেতরে await দিয়ে অপেক্ষার আশা। for...of বা Promise.all(arr.map(...)) ব্যবহার করো।",
+        "try...catch ছাড়া await । Error ধরা না পড়লে \"Uncaught (in promise)\"।",
+        "Loading spinner লুকানো finally তে না রেখে শুধু সফলের পথে রাখা। Error হলে spinner চিরকাল ঘোরে।",
+        "await কে পুরো program আটকানো ভাবা। শুধু এই function থামে।",
+        "দ্রুত বদলানো অবস্থায় পুরনো request এর ফলাফল দেখানো (race condition)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.স্বাধীন কাজগুলো একটার পর একটা await । অকারণে ধীর। Promise.all ব্যবহার করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "forEach , map , filter এর ভেতরে await দিয়ে অপেক্ষার আশা। for...of বা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Promise.all(arr.map(...)) ব্যবহার করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "try...catch ছাড়া await । Error ধরা না পড়লে \"Uncaught (in promise)\"।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Loading spinner লুকানো finally তে না রেখে শুধু সফলের পথে রাখা। Error হলে spinner চিরকাল ঘোরে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "await কে পুরো program আটকানো ভাবা। শুধু এই function থামে।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "8.দ্রুত বদলানো অবস্থায় পুরনো request এর ফলাফল দেখানো (race condition)।"
     },
     {
       "type": "heading",
@@ -452,28 +413,8 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "অধ্যায় ৩১ এর countdown এবার async / await আর for loop দিয়ে লেখো। তিন সংস্করণ (callback, then,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "await) পাশাপাশি রাখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "তিনটা নকল function বানাও: getDam() (৫০০ms), getStock() (৮০০ms), getReview() (৩০০ms),"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "প্রত্যেকে একটা মান দেয়। প্রথমে একটার পর একটা await করো, আর Date.now() দিয়ে মোট সময় মাপো। তারপর Promise.all দিয়ে। সময়ের পার্থক্য কত? কেন ঠিক এই সংখ্যাগুলো?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "অধ্যায় ৩১ এর countdown এবার async / await আর for loop দিয়ে লেখো। তিন সংস্করণ (callback, then, await) পাশাপাশি রাখো।",
+        "তিনটা নকল function বানাও: getDam() (৫০০ms), getStock() (৮০০ms), getReview() (৩০০ms), প্রত্যেকে একটা মান দেয়। প্রথমে একটার পর একটা await করো, আর Date.now() দিয়ে মোট সময় মাপো। তারপর Promise.all দিয়ে। সময়ের পার্থক্য কত? কেন ঠিক এই সংখ্যাগুলো?",
         "এই কোডে তিনটা ভুল আছে, খুঁজে ঠিক করো:"
       ]
     },
@@ -487,57 +428,28 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা async function লেখো nirapodAno(id) , যা পণ্য আনে, ৩ সেকেন্ডের বেশি লাগলে \"সময় শেষ\" error দেয়"
+        "একটা async function লেখো nirapodAno(id) , যা পণ্য আনে, ৩ সেকেন্ডের বেশি লাগলে \"সময় শেষ\" error দেয় (অধ্যায় ৩১ এর somoySima ), আর যেকোনো error এ null ফেরত দেয় (throw না করে)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "(অধ্যায় ৩১ এর somoySima ), আর যেকোনো error এ null ফেরত দেয় (throw না করে)।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. আবার চেষ্টা, বুদ্ধি খাটিয়ে",
+        "Server মাঝে মাঝে ব্যস্ত থাকে, প্রথম চেষ্টায় ব্যর্থ হয়, একটু পরে আবার চাইলে কাজ করে। abarCheshta(kaj, { bar = 3, shuruOpekkha = 500 }) লেখো:",
+        "• kaj হলো একটা function যা promise দেয়",
+        "•ব্যর্থ হলে একটু অপেক্ষা করে আবার চেষ্টা, সর্বোচ্চ bar বার",
+        "•প্রতিবার অপেক্ষার সময় দ্বিগুণ হবে: ৫০০ms, ১০০০ms, ২০০০ms... (একে বলে exponential backoff। কেন দ্বিগুণ? কারণ server সত্যিই ব্যস্ত হলে, হাজারো ব্যবহারকারী সবাই সাথে সাথে বারবার চেষ্টা করলে সে আরো ডুবে যাবে।)",
+        "•সব চেষ্টা ব্যর্থ হলে শেষ error টা throw করো",
+        "•প্রতিটা চেষ্টার আগে console এ দেখাও: \"চেষ্টা ২/৩, ১০০০ms অপেক্ষার পরে...\"",
+        "পরীক্ষার জন্য একটা নকল kaj বানাও, যা প্রথম দুইবার ব্যর্থ হয়, তৃতীয়বার সফল। (ইঙ্গিত: closure এ একটা counter।)",
+        "বাড়তি চ্যালেঞ্জ: অপেক্ষার সময়ে একটু এলোমেলো যোগ করো (যেমন ০ থেকে ২০০ms)। একে বলে jitter। কেন এটা"
       ]
     },
     {
       "type": "paragraph",
-      "text": "ক. আবার চেষ্টা, বুদ্ধি খাটিয়ে"
-    },
-    {
-      "type": "paragraph",
-      "text": "Server মাঝে মাঝে ব্যস্ত থাকে, প্রথম চেষ্টায় ব্যর্থ হয়, একটু পরে আবার চাইলে কাজ করে। abarCheshta(kaj, { bar = 3, shuruOpekkha = 500 }) লেখো:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "kaj হলো একটা function যা promise দেয়",
-        "ব্যর্থ হলে একটু অপেক্ষা করে আবার চেষ্টা, সর্বোচ্চ bar বার",
-        "প্রতিবার অপেক্ষার সময় দ্বিগুণ হবে: ৫০০ms, ১০০০ms, ২০০০ms... (একে বলে exponential backoff। কেন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দ্বিগুণ? কারণ server সত্যিই ব্যস্ত হলে, হাজারো ব্যবহারকারী সবাই সাথে সাথে বারবার চেষ্টা করলে সে আরো ডুবে যাবে।)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "সব চেষ্টা ব্যর্থ হলে শেষ error টা throw করো",
-        "প্রতিটা চেষ্টার আগে console এ দেখাও: \"চেষ্টা ২/৩, ১০০০ms অপেক্ষার পরে...\""
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পরীক্ষার জন্য একটা নকল kaj বানাও, যা প্রথম দুইবার ব্যর্থ হয়, তৃতীয়বার সফল। (ইঙ্গিত: closure এ একটা counter।)"
-    },
-    {
-      "type": "paragraph",
-      "text": "বাড়তি চ্যালেঞ্জ: অপেক্ষার সময়ে একটু এলোমেলো যোগ করো (যেমন ০ থেকে ২০০ms)। একে বলে jitter। কেন এটা দরকার হতে পারে? ভাবো: server এক মুহূর্তের জন্য বন্ধ হলো, এক হাজার ব্যবহারকারী একই সাথে ব্যর্থ হলো। Jitter ছাড়া তারা সবাই ঠিক একই মুহূর্তে আবার চেষ্টা করবে।"
+      "text": "দরকার হতে পারে? ভাবো: server এক মুহূর্তের জন্য বন্ধ হলো, এক হাজার ব্যবহারকারী একই সাথে ব্যর্থ হলো। Jitter ছাড়া তারা সবাই ঠিক একই মুহূর্তে আবার চেষ্টা করবে।"
     },
     {
       "type": "paragraph",

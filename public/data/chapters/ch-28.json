@@ -21,7 +21,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"আরে, todo list? এ তো সবাই বানায়!\" ঠিক, আর সেটাই কারণ। Todo list এত জনপ্রিয় কারণ ছোট হলেও এর ভেতরে একটা আসল app এর প্রায় সব সমস্যা আছে: data যোগ, বদল, মোছা, বাছাই, মনে রাখা, ব্যবহারকারীর ভুল সামলানো। এতটাই যে TodoMVC নামে একটা বিখ্যাত প্রজেক্ট আছে, যেখানে একই todo app ডজনখানেক framework এ বানিয়ে পাশাপাশি রাখা হয়েছে, যাতে developer রা framework গু লো তুলনা করতে পারে।"
+      "text": "\"আরে, todo list? এ তো সবাই বানায়!\" ঠিক, আর সেটাই কারণ। Todo list এত জনপ্রিয় কারণ ছোট হলেও এর ভেতরে একটা আসল app এর প্রায় সব সমস্যা আছে: data যোগ, বদল, মোছা, বাছাই, মনে রাখা, ব্যবহারকারীর ভুল সামলানো। এতটাই যে TodoMVC নামে একটা বিখ্যাত প্রজেক্ট আছে, যেখানে একই todo app ডজনখানেক framework এ বানিয়ে পাশাপাশি রাখা হয়েছে, যাতে developer রা framework গুলো তুলনা করতে পারে।"
     },
     {
       "type": "paragraph",
@@ -38,64 +38,31 @@
       "text": "জাদুর খাতায় থাকবে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.নতুন কাজ যোগ করা (লিখে Enter বা button)"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Checkbox দিয়ে কাজ শেষ চিহ্নিত করা"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.কাজ মুছে ফেলা"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Double-click করে কাজের লেখা বদলানো। Enter এ রাখো, Escape এ বাতিল, লেখা খালি করলে কাজটাই মুছে যাবে"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Filter: সব, বাকি, শেষ"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.কয়টা কাজ বাকি, বাংলা অঙ্কে"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.\"শেষ হওয়াগুলো মুছুন\" button (শুধু শেষ হওয়া কাজ থাকলে দেখাবে)"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Reload বা browser বন্ধ করলেও সব মনে থাকবে"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.দুই tab এ খুললে এক tab এর বদল অন্যটায় সাথে সাথে"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "/ চাপলে লেখার ঘরে চলে যাবে"
+        "নতুন কাজ যোগ করা (লিখে Enter বা button)",
+        "Checkbox দিয়ে কাজ শেষ চিহ্নিত করা",
+        "কাজ মুছে ফেলা",
+        "Double-click করে কাজের লেখা বদলানো। Enter এ রাখো, Escape এ বাতিল, লেখা খালি করলে কাজটাই মুছে যাবে",
+        "Filter: সব, বাকি, শেষ",
+        "কয়টা কাজ বাকি, বাংলা অঙ্কে",
+        "\"শেষ হওয়াগুলো মুছুন\" button (শুধু শেষ হওয়া কাজ থাকলে দেখাবে)",
+        "Reload বা browser বন্ধ করলেও সব মনে থাকবে",
+        "দুই tab এ খুললে এক tab এর বদল অন্যটায় সাথে সাথে",
+        "/ চাপলে লেখার ঘরে চলে যাবে",
+        "আজকের তারিখ, বাংলায়"
       ]
     },
     {
       "type": "paragraph",
-      "text": "11.আজকের তারিখ, বাংলায়"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর কিছু অদৃশ্য গু ণ, যা কাস্টমার দেখে না কিন্তু পেশাদার app এর জন্য বাধ্যতামূলক:"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কউ কাজ হিসেবে HTML কোড লিখলে সেটা চলবে না (XSS, অধ্যায় ২৫)"
+      "text": "আর কিছু অদৃশ্য গুণ, যা কাস্টমার দেখে না কিন্তু পেশাদার app এর জন্য বাধ্যতামূলক:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
+        "কেউ কাজ হিসেবে HTML কোড লিখলে সেটা চলবে না (XSS, অধ্যায় ২৫)",
         "localStorage এর data ভাঙা বা হাতে বদলানো থাকলেও app crash করবে না (অধ্যায় ২৭)"
       ]
     },
@@ -117,7 +84,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কোড লেখার আগে সবচেয়ে গু রুত্বপূর্ণ সিদ্ধান্ত হলো data দেখতে কেমন হবে। বাকি সব এর উপর দাঁড়াবে।"
+      "text": "কোড লেখার আগে সবচেয়ে গুরুত্বপূর্ণ সিদ্ধান্ত হলো data দেখতে কেমন হবে। বাকি সব এর উপর দাঁড়াবে।"
     },
     {
       "type": "heading",
@@ -143,35 +110,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "তালিকা খালি: <ul id=\"talika\"></ul> । একটাও কাজ HTML এ লেখা নেই। সব আসবে state থেকে (অধ্যায়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "২৫ এর মূল নিয়ম)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "প্রতিটা কাজের ছাঁচ <template> এ (অধ্যায় ২৫.৬)। লেখা দেখানোর জন্য <span> , আর বদলানোর সময়ের জন্য"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা লুকানো <input> ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "তালিকা খালি: <ul id=\"talika\"></ul> । একটাও কাজ HTML এ লেখা নেই। সব আসবে state থেকে (অধ্যায় ২৫ এর মূল নিয়ম)।",
+        "প্রতিটা কাজের ছাঁচ <template> এ (অধ্যায় ২৫.৬)। লেখা দেখানোর জন্য <span> , আর বদলানোর সময়ের জন্য একটা লুকানো <input> ।",
         "Filter button এ data-filter (অধ্যায় ২৪.৬)। পরে একটাই listener দিয়ে জানা যাবে কোন button চাপা হলো।",
-        "aria-label : যারা screen reader দিয়ে web ব্যবহার করেন (দৃষ্টি প্রতিবন্ধী ব্যবহারকারী), তাদের জন্য। \"✕\" চিহ্ন"
+        "aria-label : যারা screen reader দিয়ে web ব্যবহার করেন (দৃষ্টি প্রতিবন্ধী ব্যবহারকারী), তাদের জন্য। \"✕\" চিহ্ন screen reader পড়তে পারে না, aria-label বলে দেয় এর মানে \"মুছুন\"।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "screen reader পড়তে পারে না, aria-label বলে দেয় এর মানে \"মুছুন\"।"
     },
     {
       "type": "paragraph",
@@ -251,7 +194,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এই function গু লোর কোনোটা DOM, localStorage বা বাইরের কোনো বাক্স জানে না। তাই এগুলো Node এ, console এ, যেকোনো জায়গায় পরীক্ষা করা যায়। Bug হলে এক নজরে খুঁজে পাবে।"
+      "text": "এই function গুলোর কোনোটা DOM, localStorage বা বাইরের কোনো বাক্স জানে না। তাই এগুলো Node এ, console এ, যেকোনো জায়গায় পরীক্ষা করা যায়। Bug হলে এক নজরে খুঁজে পাবে।"
     },
     {
       "type": "heading",
@@ -274,16 +217,13 @@
       "text": "তিন লাইনে পুরো পর্বের দর্শন:"
     },
     {
-      "type": "paragraph",
-      "text": "1.State বদলাও (অধ্যায় ১৮ এর spread দিয়ে, নতুন object)"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.স্মৃতিতে রাখো (অধ্যায় ২৭)"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.ছবি আঁকো (অধ্যায় ২৫)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "State বদলাও (অধ্যায় ১৮ এর spread দিয়ে, নতুন object)",
+        "স্মৃতিতে রাখো (অধ্যায় ২৭)",
+        "ছবি আঁকো (অধ্যায় ২৫)"
+      ]
     },
     {
       "type": "paragraph",
@@ -319,40 +259,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "chach.content.cloneNode(true).querySelector(\".kaj\") : ছাঁচের কপি একটা অদৃশ্য পাত্র (fragment),"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তার ভেতর থেকে আসল <li> টা বের করে নিচ্ছি, যাতে সরাসরি dataset আর classList বসানো যায়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "chach.content.cloneNode(true).querySelector(\".kaj\") : ছাঁচের কপি একটা অদৃশ্য পাত্র (fragment), তার ভেতর থেকে আসল <li> টা বের করে নিচ্ছি, যাতে সরাসরি dataset আর classList বসানো যায়।",
         "textContent : কাজের লেখা ব্যবহারকারীর দেওয়া, তাই কখনো innerHTML না।",
-        "classList.toggle(\"hoyeche\", task.hoyeche) : অধ্যায় ২৫.৪ এর দুই argument এর toggle। শর্ত সত্য"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "হলে লাগাও, মিথ্যা হলে সরাও।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "দুই রকম খালি অবস্থা: একদম কোনো কাজ নেই, আর কাজ আছে কিন্তু এই filter এ দেখানোর মতো কিছু নেই। দুটো"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আলাদা বার্তা। এমন ছোট মনোযোগই ভালো app কে সাধারণ app থেকে আলাদা করে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "classList.toggle(\"hoyeche\", task.hoyeche) : অধ্যায় ২৫.৪ এর দুই argument এর toggle। শর্ত সত্য হলে লাগাও, মিথ্যা হলে সরাও।",
+        "দুই রকম খালি অবস্থা: একদম কোনো কাজ নেই, আর কাজ আছে কিন্তু এই filter এ দেখানোর মতো কিছু নেই। দুটো আলাদা বার্তা। এমন ছোট মনোযোগই ভালো app কে সাধারণ app থেকে আলাদা করে।",
         "bangla(n) : n.toLocaleString(\"bn-BD\") (অধ্যায় ৮)।"
       ]
     },
@@ -449,9 +359,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "১: blur ভেসে ওঠে না। একটা ঘর থেকে focus চলে গেলে blur event ঘটে। কিন্তু blur অল্প কয়েকটা event",
-        "এর একটা যা bubbling করে না (অধ্যায় ২৬.৫)। তাই <ul> এ delegation দিয়ে শোনা যায় না। এর যমজ focusout",
-        "ঠিক একই সময়ে ঘটে, কিন্তু bubbling করে। তাই এখানে focusout ।"
+        "১: blur ভেসে ওঠে না। একটা ঘর থেকে focus চলে গেলে blur event ঘটে। কিন্তু blur অল্প কয়েকটা event এর একটা যা bubbling করে না (অধ্যায় ২৬.৫)। তাই <ul> এ delegation দিয়ে শোনা যায় না। এর যমজ focusout ঠিক একই সময়ে ঘটে, কিন্তু bubbling করে। তাই এখানে focusout ।"
       ]
     },
     {
@@ -459,11 +367,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "২: দুবার চলা। Enter চাপলে editShesh চলে, সে stateBodlao ডাকে, render() পুরো তালিকা নতুন করে",
-        "বানায়। পুরনো <input> টা DOM থেকে সরে যায়, আর সরে যাওয়ার সময় browser তার জন্য একটা focusout ঘটায়!",
-        "ফলে editShesh আবার চলতে চায়। সমাধান হলো শুরুতেই editBox.hidden = true করে দেওয়া, আর প্রথম",
-        "লাইনে দেখা: আগে থেকেই লুকানো থাকলে মানে কাজ শেষ, ফিরে যাও। Escape এর বেলায়ও একই, নইলে Escape চাপার",
-        "পরে focusout এসে বাতিল করা লেখাটাই রেখে দিত।"
+        "২: দুবার চলা। Enter চাপলে editShesh চলে, সে stateBodlao ডাকে, render() পুরো তালিকা নতুন করে বানায়। পুরনো <input> টা DOM থেকে সরে যায়, আর সরে যাওয়ার সময় browser তার জন্য একটা focusout ঘটায়! ফলে editShesh আবার চলতে চায়। সমাধান হলো শুরুতেই editBox.hidden = true করে দেওয়া, আর প্রথম লাইনে দেখা: আগে থেকেই লুকানো থাকলে মানে কাজ শেষ, ফিরে যাও। Escape এর বেলায়ও একই, নইলে Escape চাপার পরে focusout এসে বাতিল করা লেখাটাই রেখে দিত।"
       ]
     },
     {
@@ -496,17 +400,7 @@
       "items": [
         "porao নিজেই ভাঙা JSON সামলায় ( try...catch )",
         "Version না মিললে, বা কাঠামো অচেনা হলে, খালি state",
-        "প্রতিটা কাজ আলাদা করে যাচাই, অবৈধগুলো বাদ। কেউ DevTools থেকে একটা কাজের id কে সংখ্যা বানিয়ে দিলে,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বা লেখা খালি করে দিলে, সেই একটা কাজ বাদ যাবে, পুরো app না"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "প্রতিটা কাজ আলাদা করে যাচাই, অবৈধগুলো বাদ। কেউ DevTools থেকে একটা কাজের id কে সংখ্যা বানিয়ে দিলে, বা লেখা খালি করে দিলে, সেই একটা কাজ বাদ যাবে, পুরো app না",
         "filter এ কেউ \"hack\" লিখে দিলে \"shob\""
       ]
     },
@@ -573,12 +467,8 @@
       "text": "অনেকগুলো জিনিস একবারে মোছার আগে নিশ্চিত হওয়া। অধ্যায় ২ তে বলেছিলাম confirm সেকেলে, আর আসল app এ সুন্দর একটা নিজস্ব dialog থাকে। কিন্তু প্রথম প্রজেক্টের জন্য এটা যথেষ্ট, আর অনুশীলনে নিজের dialog বানাতে পারবে।"
     },
     {
-      "type": "paragraph",
-      "text": "শুরু:"
-    },
-    {
       "type": "code",
-      "code": "render();",
+      "code": "শুরু:render();",
       "language": "javascript",
       "runtime": "both"
     },
@@ -597,49 +487,19 @@
       "text": "App বানানো শেষ মনে হলে এই তালিকা ধরে একটা একটা পরীক্ষা করো। প্রতিটা নিজের হাতে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.কিছু না লিখে, বা শুধু space দিয়ে \"যোগ করুন\" চাপো। কিছু যোগ হওয়া উচিত না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.তিনটা কাজ যোগ করো। গণনা বলছে \"৩ টা কাজ বাকি\"?"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.একটা tick দাও। লেখা কেটে গেল? গণনা \"২\"? \"শেষ হওয়াগুলো মুছুন\" দেখা যাচ্ছে?"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.\"বাকি\" filter এ দুটো, \"শেষ\" এ একটা?"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.\"শেষ\" filter এ থাকা অবস্থায় সেই কাজের tick তুলে দাও। তালিকা থেকে সরে গেল, আর \"এই তালিকায় কিছু নেই\" দেখাচ্ছে?"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.একটা কাজে double-click করে বদলাও, Enter চাপো। আরেকটায় বদলে Escape চাপো, আগের লেখা ফিরল? আরেকটায় পুরো লেখা মুছে Enter, কাজটা মুছে গেল?"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.কাজ হিসেবে লেখো <b>⢝মাটা</b> আর <img src=x onerror=alert(1)> । বাঁকা বন্ধনী সহ লেখা হিসেবে দেখাচ্ছে, কোনো alert নেই?"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Reload করো। সব আছে? Filter ও?"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.দুটো tab এ খোলো। এক tab এ যোগ করো, অন্যটায় দেখা যাচ্ছে?"
-    },
-    {
-      "type": "paragraph",
-      "text": "10.DevTools → Application → Local Storage এ গিয়ে data টা হাতে ভেঙে দাও (যেমন শুরুর { মুছে দাও)। Reload করো। App খালি অবস্থায় চালু হলো, crash না করে?"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "কিছু না লিখে, বা শুধু space দিয়ে \"যোগ করুন\" চাপো। কিছু যোগ হওয়া উচিত না।",
+        "তিনটা কাজ যোগ করো। গণনা বলছে \"৩ টা কাজ বাকি\"?",
+        "একটা tick দাও। লেখা কেটে গেল? গণনা \"২\"? \"শেষ হওয়াগুলো মুছুন\" দেখা যাচ্ছে?",
+        "\"বাকি\" filter এ দুটো, \"শেষ\" এ একটা?",
+        "\"শেষ\" filter এ থাকা অবস্থায় সেই কাজের tick তুলে দাও। তালিকা থেকে সরে গেল, আর \"এই তালিকায় কিছু নেই\" দেখাচ্ছে?",
+        "একটা কাজে double-click করে বদলাও, Enter চাপো। আরেকটায় বদলে Escape চাপো, আগের লেখা ফিরল? আরেকটায় পুরো লেখা মুছে Enter, কাজটা মুছে গেল?",
+        "কাজ হিসেবে লেখো <b>মোটা</b> আর <img src=x onerror=alert(1)> । বাঁকা বন্ধনী সহ লেখা হিসেবে দেখাচ্ছে, কোনো alert নেই?",
+        "Reload করো। সব আছে? Filter ও?",
+        "দুটো tab এ খোলো। এক tab এ যোগ করো, অন্যটায় দেখা যাচ্ছে?",
+        "DevTools → Application → Local Storage এ গিয়ে data টা হাতে ভেঙে দাও (যেমন শুরুর { মুছে দাও)। Reload করো। App খালি অবস্থায় চালু হলো, crash না করে?",
         "/ চাপো, লেখার ঘরে গেল? এবার লেখার ঘরে / লেখো, লেখা হলো?"
       ]
     },
@@ -652,47 +512,14 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "এই app টা যেমন বানালে, ঠিক সেটাই React এ:",
+        "```jsx function JadurKhata() { const [state, setState] = useLocalStorage(\"jadur-khata:v1\", khaliState()); const dekhano = dekhanoTasks(state.tasks, state.filter); return (",
+        "{dekhano.map((t) => ( • setState({ ...state, tasks: kajUlta(state.tasks, t.id) })} /> {t.lekha}",
+        "))}",
+        "); } ```",
+        "খেয়াল করো কী কী হু বহু এক: kajUlta , dekhanoTasks এর মতো pure function গুলো, state এর নকশা, id দিয়ে key । শুধু render() , <template> আর stateBodlao এর কাজটা React নিজে করে দিচ্ছে। এই অধ্যায়ের ২৮.৫ অংশটা (নিয়মের function) React, Vue, Angular যেকোনোটায় কোনো বদল ছাড়াই চলবে। ভালো নকশার পুরস্কার এটাই: নিয়ম framework এর উপর নির্ভর করে না।",
+        "HTMX দিয়ে বানালে ছবিটা একদম আলাদা হতো। তালিকা থাকত server এর database এ, প্রতিটা tick বা মোছা একটা request ( hx-post=\"/task/5/toggle\" ), আর server নতুন <li> এর HTML পাঠাত। Browser এ state নেই, localStorage নেই, delegation নেই। যেকোনো device থেকে login করলেই নিজের খাতা। কিন্তু internet না থাকলে একটা tick ও দেওয়া যাবে না, আর তোমার এই app টা offline দিব্যি চলে। দুই পথের এই দামাদামি নিয়েই পর্ব ১০ এর শেষ অধ্যায়।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই app টা যেমন বানালে, ঠিক সেটাই React এ:"
-    },
-    {
-      "type": "paragraph",
-      "text": "```jsx function JadurKhata() { const [state, setState] = useLocalStorage(\"jadur-khata:v1\", khaliState()); const dekhano = dekhanoTasks(state.tasks, state.filter); return ("
-    },
-    {
-      "type": "paragraph",
-      "text": "{dekhano.map((t) => ("
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        ""
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "setState({ ...state, tasks: kajUlta(state.tasks, t.id) })} /> {t.lekha}"
-    },
-    {
-      "type": "paragraph",
-      "text": "))}"
-    },
-    {
-      "type": "paragraph",
-      "text": "); } ```"
-    },
-    {
-      "type": "paragraph",
-      "text": "খেয়াল করো কী কী হু বহু এক: kajUlta , dekhanoTasks এর মতো pure function গু লো, state এর নকশা, id দিয়ে key । শুধু render() , <template> আর stateBodlao এর কাজটা React নিজে করে দিচ্ছে। এই অধ্যায়ের ২৮.৫ অংশটা (নিয়মের function) React, Vue, Angular যেকোনোটায় কোনো বদল ছাড়াই চলবে। ভালো নকশার পুরস্কার এটাই: নিয়ম framework এর উপর নির্ভর করে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX দিয়ে বানালে ছবিটা একদম আলাদা হতো। তালিকা থাকত server এর database এ, প্রতিটা tick বা মোছা একটা request ( hx-post=\"/task/5/toggle\" ), আর server নতুন <li> এর HTML পাঠাত। Browser এ state নেই, localStorage নেই, delegation নেই। যেকোনো device থেকে login করলেই নিজের খাতা। কিন্তু internet না থাকলে একটা tick ও দেওয়া যাবে না, আর তোমার এই app টা offline দিব্যি চলে। দুই পথের এই দামাদামি নিয়েই পর্ব ১০ এর শেষ অধ্যায়।"
     },
     {
       "type": "heading",
@@ -712,7 +539,7 @@
     },
     {
       "type": "paragraph",
-      "text": "তথ্য একদিকে প্রবাহিত হয়: ঘটনা থেকে state, state থেকে ছবি। কখনো উল্টো দিকে না। DOM কখনো তথ্যের উৎস না,শু ধু আয়না। এই ধারাটা মাথায় গেঁথে নিলে যেকোনো frontend app, যেকোনো framework এ, তোমার কাছে পরিচিত লাগবে।"
+      "text": "তথ্য একদিকে প্রবাহিত হয়: ঘটনা থেকে state, state থেকে ছবি। কখনো উল্টো দিকে না। DOM কখনো তথ্যের উৎস না, শুধু আয়না। এই ধারাটা মাথায় গেঁথে নিলে যেকোনো frontend app, যেকোনো framework এ, তোমার কাছে পরিচিত লাগবে।"
     },
     {
       "type": "heading",
@@ -724,98 +551,26 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "প্রতিটা কাজের পাশে তৈরির সময় দেখাও, \"২ ঘণ্টা আগে\", \"গতকাল\" ধরনের বাংলা লেখায়। (ইঙ্গিত: Date.now() -"
+        "প্রতিটা কাজের পাশে তৈরির সময় দেখাও, \"২ ঘণ্টা আগে\", \"গতকাল\" ধরনের বাংলা লেখায়। (ইঙ্গিত: Date.now() - task.toiri থেকে মিনিট, ঘণ্টা, দিন বের করো।)",
+        "\"সব শেষ চিহ্নিত করুন\" নামে একটা button যোগ করো। সব কাজ শেষ থাকলে সেটা \"সব বাকি করুন\" হয়ে যাবে। নতুন নিয়মটা আগে একটা pure function হিসেবে লেখো।",
+        "confirm এর বদলে নিজের একটা সুন্দর dialog বানাও। (HTML এর <dialog> element আর তার showModal() method দেখে নাও।)",
+        "কাজের সংখ্যা ১০ এর বেশি হলে একটা search box দেখাও, যা debounce দিয়ে কাজ খোঁজে (অধ্যায় ২৬)। খোঁজার লেখা কি state এ রাখা উচিত, আর localStorage এ রাখা উচিত? কেন?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "task.toiri থেকে মিনিট, ঘণ্টা, দিন বের করো।)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "\"সব শেষ চিহ্নিত করুন\" নামে একটা button যোগ করো। সব কাজ শেষ থাকলে সেটা \"সব বাকি করুন\" হয়ে যাবে। নতুন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নিয়মটা আগে একটা pure function হিসেবে লেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "confirm এর বদলে নিজের একটা সুন্দর dialog বানাও। (HTML এর <dialog> element আর তার"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "showModal() method দেখে নাও।)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "কাজের সংখ্যা ১০ এর বেশি হলে একটা search box দেখাও, যা debounce দিয়ে কাজ খোঁজে (অধ্যায় ২৬)। খোঁজার"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "লেখা কি state এ রাখা উচিত, আর localStorage এ রাখা উচিত? কেন?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. Undo"
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা \"↩ ফিরিয়ে দাও\" button যোগ করো, আর Ctrl + Z , যা শেষ বদলটা বাতিল করে। কাজ যোগ, মোছা, tick, edit, সব কিছু undo করা যাবে। পরপর কয়েকবার চাপলে কয়েক ধাপ পেছনে যাবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ইঙ্গিত: এর জন্য আগের state গু লো মনে রাখতে হবে। অধ্যায় ১৬ এর stack ( push আর pop ) মনে করো, থালা- বাসনের স্তূপ। stateBodlao এর ভেতরে, state বদলানোর আগে পুরনো state টা স্তূপে রাখো। Undo চাপলে স্তূপ থেকে তুলে আনো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর এখানে তোমার আগের সব সিদ্ধান্তের পুরস্কার পাবে। তুমি কখনো state এর ভেতরে সরাসরি কিছু বদলাওনি, সবসময় নতুন object বানিয়েছ (অধ্যায় ১৮)। তাই পুরনো state গু লো অক্ষত আছে, সেগুলো রেখে দিলেই হলো। যদি কোথাও state.tasks.push() লিখতে, undo এর স্তূপের সব state আসলে একই তালিকা হতো, আর undo কাজই করত না। নিজে পরীক্ষা করে দেখো!"
-    },
-    {
-      "type": "paragraph",
-      "text": "ভাবার প্রশ্ন: স্তূপ কত বড় হতে দেবে? হাজার বার বদলালে হাজারটা state memory তে। একটা সীমা বসাও, ধরো ৫০। আর filter বদলানো কি undo এর স্তূপে যাওয়া উচিত, নাকি শুধু কাজের বদল?"
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. রপ্তানি আর আমদানি"
-    },
-    {
-      "type": "paragraph",
-      "text": "দুটো button:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "\"খাতা download করুন\": পুরো state একটা .json file হিসেবে download হবে। (ইঙ্গিত: new Blob([json],"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "{ type: \"application/json\" }) , URL.createObjectURL , আর একটা অদৃশ্য <a download=\"jadur- khata.json\"> তৈরি করে তার click() ।)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "\"খাতা upload করুন\": একটা <input type=\"file\"> দিয়ে সেই file বেছে নিলে তার কাজগুলো খাতায় আসবে।"
+        "ক. Undo",
+        "একটা \"↩ ফিরিয়ে দাও\" button যোগ করো, আর Ctrl + Z , যা শেষ বদলটা বাতিল করে। কাজ যোগ, মোছা, tick, edit, সব কিছু undo করা যাবে। পরপর কয়েকবার চাপলে কয়েক ধাপ পেছনে যাবে।",
+        "ইঙ্গিত: এর জন্য আগের state গুলো মনে রাখতে হবে। অধ্যায় ১৬ এর stack ( push আর pop ) মনে করো, থালা- বাসনের স্তূপ। stateBodlao এর ভেতরে, state বদলানোর আগে পুরনো state টা স্তূপে রাখো। Undo চাপলে স্তূপ থেকে তুলে আনো।",
+        "আর এখানে তোমার আগের সব সিদ্ধান্তের পুরস্কার পাবে। তুমি কখনো state এর ভেতরে সরাসরি কিছু বদলাওনি, সবসময় নতুন object বানিয়েছ (অধ্যায় ১৮)। তাই পুরনো state গুলো অক্ষত আছে, সেগুলো রেখে দিলেই হলো। যদি কোথাও state.tasks.push() লিখতে, undo এর স্তূপের সব state আসলে একই তালিকা হতো, আর undo কাজই করত না। নিজে পরীক্ষা করে দেখো!",
+        "ভাবার প্রশ্ন: স্তূপ কত বড় হতে দেবে? হাজার বার বদলালে হাজারটা state memory তে। একটা সীমা বসাও, ধরো ৫০। আর filter বদলানো কি undo এর স্তূপে যাওয়া উচিত, নাকি শুধু কাজের বদল?",
+        "খ. রপ্তানি আর আমদানি",
+        "দুটো button:",
+        "•\"খাতা download করুন\": পুরো state একটা .json file হিসেবে download হবে। (ইঙ্গিত: new Blob([json], { type: \"application/json\" }) , URL.createObjectURL , আর একটা অদৃশ্য <a download=\"jadur- khata.json\"> তৈরি করে তার click() ।)",
+        "•\"খাতা upload করুন\": একটা <input type=\"file\"> দিয়ে সেই file বেছে নিলে তার কাজগুলো খাতায় আসবে।"
       ]
     },
     {
@@ -823,12 +578,12 @@
       "text": "(ইঙ্গিত: file.text() দিয়ে file এর লেখা পাওয়া যায়, কিন্তু এটা অপেক্ষা করতে হয়, অধ্যায় ২৩.৬ এর মতো await লাগবে।) Upload এর সময় দুটো প্রশ্নের সিদ্ধান্ত তোমার:"
     },
     {
-      "type": "paragraph",
-      "text": "1.বর্তমান কাজগুলো মুছে দেবে, নাকি নতুনগুলো যোগ করবে? একই id দুই জায়গায় থাকলে কী হবে?"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে2.কউ ইচ্ছা করে ভুল বা ক্ষতিকর file দিলে? stateLoad এর যাচাইয়ের নিয়ম এখানেও কীভাবে ব্যবহার করবে? (ইঙ্গিত: যাচাইয়ের অংশটা আলাদা একটা function বানিয়ে ফেলো, যা যেকোনো data নেয়।)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বর্তমান কাজগুলো মুছে দেবে, নাকি নতুনগুলো যোগ করবে? একই id দুই জায়গায় থাকলে কী হবে?",
+        "কেউ ইচ্ছা করে ভুল বা ক্ষতিকর file দিলে? stateLoad এর যাচাইয়ের নিয়ম এখানেও কীভাবে ব্যবহার করবে? (ইঙ্গিত: যাচাইয়ের অংশটা আলাদা একটা function বানিয়ে ফেলো, যা যেকোনো data নেয়।)"
+      ]
     },
     {
       "type": "paragraph",

@@ -1,7 +1,7 @@
 import { normalizeBengaliText } from './bengali-normalizer.mjs';
 
 export function detectRuntime(code) {
-  if (/\/\/\s*🌐\s*browser/i.test(code) || /document\.(querySelector|getElementById|body|createElement)/.test(code)) {
+  if (/\/\/\s*🌐\s*browser/i.test(code) || /<!--\s*🌐\s*browser/i.test(code) || /document\.(querySelector|getElementById|body|createElement)/.test(code)) {
     return 'browser';
   }
   if (/\/\/\s*🟢\s*node/i.test(code) || /\brequire\(['"](fs|path|http|os)['"]\)/.test(code)) {
@@ -12,7 +12,7 @@ export function detectRuntime(code) {
 
 export function detectCodeLanguage(code) {
   const trimmed = code.trim();
-  if (/^<!doctype\s+html|^<html|^<div|^<button|^<script|^<p[\s>]/i.test(trimmed)) {
+  if (/^(?:html\s+)?(?:<!doctype\s+html|<!--|<html|<div|<button|<script|<p[\s>]|<span|<h[1-6]|<ul|<li|<form|<input|<section)/i.test(trimmed)) {
     return 'html';
   }
   if (/^[.#a-z][\w-]*\s*\{[^}]*:[^}]*\}/im.test(trimmed) && !/\b(const|let|var|function)\b/.test(trimmed)) {
@@ -36,6 +36,14 @@ export function detectCalloutVariant(text) {
     return { variant: 'puzzle', title: '🔥 কঠিন ধাঁধা' };
   }
   return null;
+}
+
+const UNORDERED_BULLET_RE = /^[•▪▸]\s*/;
+// Matches "1. foo", "১. foo", "1.\"Java...", "1.নতুন..." without matching decimals like "3.14"
+const ORDERED_BULLET_RE = /^[\d০-৯]+[.)](?:\s+|(?=[^\d০-৯\s]))/;
+
+function isListLine(text) {
+  return UNORDERED_BULLET_RE.test(text) || ORDERED_BULLET_RE.test(text);
 }
 
 function slugifyHeading(text, index) {
@@ -67,13 +75,16 @@ export function classifyLinesToBlocks(lines) {
         codeLines.push(lines[i].rawText ?? lines[i].text);
         i++;
       }
-      const code = codeLines.join('\n').trimEnd();
-      if (code.trim()) {
+      const rawCode = codeLines.join('\n').trimEnd();
+      if (rawCode.trim()) {
+        const language = detectCodeLanguage(rawCode);
+        // Strip leading inline language-badge prefix ("js ", "ts ", "jsx ", "html ") if present
+        const cleanedCode = rawCode.replace(/^(?:js|ts|jsx|html)\s+(?=\S)/i, '');
         blocks.push({
           type: 'code',
-          code,
-          language: detectCodeLanguage(code),
-          runtime: detectRuntime(code),
+          code: cleanedCode,
+          language,
+          runtime: detectRuntime(cleanedCode),
         });
       }
       continue;
@@ -84,23 +95,63 @@ export function classifyLinesToBlocks(lines) {
     // 2. Callout box
     const callout = detectCalloutVariant(text);
     if (callout) {
+      const headerX = typeof line.minX === 'number' ? line.minX : null;
+      const isIndentedBox = headerX !== null && headerX >= 70;
+      const isPuzzle = callout.variant === 'puzzle';
       const content = [];
-      const remainder = text.replace(/^(?:🪄|⚠|⚠️|🪟|🔥)?\s*(?:জাদুর\s+কৌশল|ফাঁদ|পাশের\s+শহরের\s+জানালা|কঠিন\s+ধাঁধা)\s*[:：]?\s*/, '').trim();
-      if (remainder) content.push(remainder);
+      const remainder = text
+        .replace(/^(?:🪄|⚠|⚠️|🪟|🔥)?\s*(?:জাদুর\s+কৌশল|ফাঁদ|পাশের\s+শহরের\s+জানালা|কঠিন\s+ধাঁধা)\s*[:：]?\s*/, '')
+        .trim();
+      let currentPara = remainder ? [remainder] : [];
       i++;
-      while (
-        i < lines.length &&
-        !lines[i].isCode &&
-        !lines[i].isHeading &&
-        !detectCalloutVariant(normalizeBengaliText(lines[i].text)) &&
-        !/^[•▪▸\-]\s+/.test(lines[i].text.trim()) &&
-        !lines[i].paragraphBreakAfterPrevious
-      ) {
-        const nextNorm = normalizeBengaliText(lines[i].text);
-        if (nextNorm) content.push(nextNorm);
+
+      while (i < lines.length) {
+        const nextLine = lines[i];
+        const nextRaw = (nextLine.text || '').trim();
+        if (!nextRaw) {
+          i++;
+          continue;
+        }
+        if (nextLine.isCode || nextLine.isHeading) break;
+        const nextNorm = normalizeBengaliText(nextRaw);
+        if (!nextNorm) {
+          i++;
+          continue;
+        }
+        if (detectCalloutVariant(nextNorm)) break;
+        if (isListLine(nextNorm) && !isIndentedBox && !isPuzzle) break;
+
+        // For indented callout boxes (x >= 70), stop once layout returns to outer body margin (x < 68)
+        if (isIndentedBox && typeof nextLine.minX === 'number' && nextLine.minX < 68) {
+          break;
+        }
+
+        const hasCollectedAnything = content.length > 0 || currentPara.length > 0;
+        if (nextLine.paragraphBreakAfterPrevious) {
+          if (hasCollectedAnything) {
+            if (currentPara.length) {
+              content.push(currentPara.join(' '));
+              currentPara = [];
+            }
+            // For non-indented non-puzzle callouts (e.g. inline single-paragraph callouts),
+            // stop after collecting the first paragraph when a paragraph break occurs.
+            if (!isIndentedBox && !isPuzzle) {
+              break;
+            }
+          }
+          // Note: when hasCollectedAnything is false (gap immediately after callout header),
+          // we do NOT abort — we proceed to collect the callout's body paragraph!
+        }
+
+        currentPara.push(nextNorm);
         i++;
-        if (content.length >= 6) break;
+        if (content.length >= 8) break;
       }
+
+      if (currentPara.length) {
+        content.push(currentPara.join(' '));
+      }
+
       blocks.push({
         type: 'callout',
         variant: callout.variant,
@@ -123,16 +174,32 @@ export function classifyLinesToBlocks(lines) {
       continue;
     }
 
-    // 4. Unordered or ordered list
-    if (/^[•▪▸]\s*/.test(text) || /^[\d০-৯]+[.)]\s+/.test(text)) {
-      const ordered = /^[\d০-৯]+[.)]\s+/.test(text);
+    // 4. Unordered or ordered list (with wrapped continuation line merging)
+    if (isListLine(text)) {
+      const ordered = ORDERED_BULLET_RE.test(text);
+      const bulletRe = ordered ? ORDERED_BULLET_RE : UNORDERED_BULLET_RE;
       const items = [];
       while (i < lines.length && !lines[i].isCode && !lines[i].isHeading) {
         const t = normalizeBengaliText(lines[i].text);
-        const isBullet = ordered ? /^[\d০-৯]+[.)]\s+/.test(t) : /^[•▪▸]\s*/.test(t);
-        if (!isBullet) break;
-        items.push(t.replace(/^(?:[•▪▸]\s*|[\d০-৯]+[.)]\s+)/, '').trim());
-        i++;
+        if (!t) {
+          i++;
+          continue;
+        }
+        if (detectCalloutVariant(t)) break;
+        if (bulletRe.test(t)) {
+          items.push(t.replace(bulletRe, '').trim());
+          i++;
+        } else if (
+          items.length > 0 &&
+          !lines[i].paragraphBreakAfterPrevious &&
+          !isListLine(t)
+        ) {
+          // Wrapped continuation line of the current list item
+          items[items.length - 1] = `${items[items.length - 1]} ${t}`;
+          i++;
+        } else {
+          break;
+        }
       }
       if (items.length) {
         blocks.push({ type: 'list', ordered, items });
@@ -149,8 +216,7 @@ export function classifyLinesToBlocks(lines) {
       !lines[i].isHeading &&
       !lines[i].paragraphBreakAfterPrevious &&
       !detectCalloutVariant(normalizeBengaliText(lines[i].text)) &&
-      !/^[•▪▸]\s*/.test(normalizeBengaliText(lines[i].text)) &&
-      !/^[\d০-৯]+[.)]\s+/.test(normalizeBengaliText(lines[i].text))
+      !isListLine(normalizeBengaliText(lines[i].text))
     ) {
       const nextText = normalizeBengaliText(lines[i].text);
       if (nextText) paraParts.push(nextText);

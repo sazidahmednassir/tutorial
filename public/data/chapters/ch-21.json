@@ -208,7 +208,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার দ্বিতীয় সমস্যার সমাধান। Method গু লো একটা পূর্বপুরুষ object এ রাখো, আর প্রতিটা পণ্য সেখান থেকে ধার নেবে:"
+      "text": "এবার দ্বিতীয় সমস্যার সমাধান। Method গুলো একটা পূর্বপুরুষ object এ রাখো, আর প্রতিটা পণ্য সেখান থেকে ধার নেবে:"
     },
     {
       "type": "code",
@@ -245,27 +245,14 @@
       "text": "আগের অধ্যায়ে বলেছিলাম, new দিয়ে ডাকলে this হয় একটা নতুন object। আসলে new Pondo(\"টুপি\", 250) চারটা কাজ করে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.একটা নতুন খালি object বানায়"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে2.সই object এর prototype বানায় Pondo.prototype"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "Pondo function টা চালায়, this হিসেবে সেই নতুন object দিয়ে। ফলে this.naam = naam নতুন object এ"
+        "একটা নতুন খালি object বানায়",
+        "সেই object এর prototype বানায় Pondo.prototype",
+        "Pondo function টা চালায়, this হিসেবে সেই নতুন object দিয়ে। ফলে this.naam = naam নতুন object এ খোপ বসায়",
+        "নতুন object টা ফেরত দেয় (function নিজে অন্য কোনো object ফেরত না দিলে)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "খোপ বসায়"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.নতুন object টা ফেরত দেয় (function নিজে অন্য কোনো object ফেরত না দিলে)"
     },
     {
       "type": "paragraph",
@@ -290,12 +277,8 @@
       ]
     },
     {
-      "type": "paragraph",
-      "text": "js \"use strict\"; const vul = Pondo(\"টুপি\", 250); // → TypeError: Cannot set"
-    },
-    {
       "type": "code",
-      "code": " properties of undefined (setting 'naam')",
+      "code": " js \"use strict\"; const vul = Pondo(\"টুপি\", 250); // → TypeError: Cannot set\n properties of undefined (setting 'naam')",
       "language": "javascript",
       "runtime": "both"
     },
@@ -368,16 +351,9 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "পরের অধ্যায়ের class যেহেতু prototype এর মোড়ক, যেকোনো framework যেখানে class আছে (Angular এর component, React এর পুরনো class component), তার ভেতরে এই অধ্যায়ের বংশতালিকা চলছে। React এর পুরনো class component এ this.setState কোথা থেকে আসে? extends React.Component লেখার কারণে তোমার component এর বংশতালিকায় React.Component.prototype ঢুকে গেছে, আর setState সেখানে রাখা।",
+        "Vue এর পুরনো সংস্করণে (Vue 2) plugin লেখার জনপ্রিয় উপায় ছিল Vue.prototype.$http = ... , যাতে সব component এ this.$http পাওয়া যায়। ঠিক ২১.৩ এর ধারণা, এক জায়গায় রাখো, সবাই পাবে। Vue 3 এ এটা বদলে app.config.globalProperties হয়েছে, ২১.৫ এর মতো সবার ভাগের জিনিসে হাত দেওয়ার ঝুঁকি কমাতে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পরের অধ্যায়ের class যেহেতু prototype এর মোড়ক, যেকোনো framework যেখানে class আছে (Angular এর component, React এর পুরনো class component), তার ভেতরে এই অধ্যায়ের বংশতালিকা চলছে। React এর পুরনো class component এ this.setState কোথা থেকে আসে? extends React.Component লেখার কারণে তোমার component এর বংশতালিকায় React.Component.prototype ঢুকে গেছে, আর setState সেখানে রাখা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue এর পুরনো সংস্করণে (Vue 2) plugin লেখার জনপ্রিয় উপায় ছিল Vue.prototype.$http = ... , যাতে সব component এ this.$http পাওয়া যায়। ঠিক ২১.৩ এর ধারণা, এক জায়গায় রাখো, সবাই পাবে। Vue 3 এ এটা বদলে app.config.globalProperties হয়েছে, ২১.৫ এর মতো সবার ভাগের জিনিসে হাত দেওয়ার ঝুঁকি কমাতে।"
     },
     {
       "type": "heading",
@@ -386,35 +362,16 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.পূর্বপুরুষের খোপকে নিজের ভাবা। Object.keys আর Object.hasOwn শুধু নিজেরগুলো দেখে, in আর for...in পুরো বংশ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.হাজার object এ একই method আলাদা করে রাখা। Prototype এ একবার রাখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Constructor function new ছাড়া ডাকা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Built-in prototype ( Array.prototype , String.prototype ) এ কিছু যোগ করা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Prototype chain আর scope chain গু লিয়ে ফেলা। একটা খোঁজে object এর খোপ, আরেকটা খোঁজে variable।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "__proto__ ব্যবহার। পুরনো কোডে obj.__proto__ দেখবে, prototype দেখার পুরনো উপায়। নতুন কোডে"
+        "পূর্বপুরুষের খোপকে নিজের ভাবা। Object.keys আর Object.hasOwn শুধু নিজেরগুলো দেখে, in আর for...in পুরো বংশ।",
+        "হাজার object এ একই method আলাদা করে রাখা। Prototype এ একবার রাখো।",
+        "Constructor function new ছাড়া ডাকা।",
+        "Built-in prototype ( Array.prototype , String.prototype ) এ কিছু যোগ করা।",
+        "Prototype chain আর scope chain গুলিয়ে ফেলা। একটা খোঁজে object এর খোপ, আরেকটা খোঁজে variable।",
+        "__proto__ ব্যবহার। পুরনো কোডে obj.__proto__ দেখবে, prototype দেখার পুরনো উপায়। নতুন কোডে Object.getPrototypeOf ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Object.getPrototypeOf ।"
     },
     {
       "type": "heading",
@@ -429,7 +386,7 @@
         "প্রতিটা object এর একটা লুকানো পূর্বপুরুষ (prototype) আছে।",
         "নিজের খোপে কিছু না পেলে object পূর্বপুরুষের কাছে খোঁজে, তারপর তার পূর্বপুরুষের কাছে। এটাই prototype chain।",
         "সব সাধারণ object এর আদি পুরুষ Object.prototype , তার পরে null ।",
-        "Array এর method গু লো থাকে Array.prototype এ, সব array ভাগাভাগি করে।",
+        "Array এর method গুলো থাকে Array.prototype এ, সব array ভাগাভাগি করে।",
         "Object.create(x) দিয়ে x কে পূর্বপুরুষ বানিয়ে নতুন object তৈরি হয়।",
         "Constructor function আর new : নতুন object বানায়, prototype জোড়ে, this দিয়ে ভরে, ফেরত দেয়।",
         "Method prototype এ থাকলেও this হলো যে ডেকেছে সে।",
@@ -446,17 +403,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা prani object বানাও যার একটা method dako() আছে, যা ${this.naam} ডাকেছ: ${this.shobdo}"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ফেরত দেয়। তারপর Object.create দিয়ে biral আর kukur বানাও, প্রত্যেকের নিজের naam আর shobdo । দুটোর dako() চালাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা prani object বানাও যার একটা method dako() আছে, যা ${this.naam} ডাকছে: ${this.shobdo} ফেরত দেয়। তারপর Object.create দিয়ে biral আর kukur বানাও, প্রত্যেকের নিজের naam আর shobdo । দুটোর dako() চালাও।",
         "এই কোড চালানোর আগে লেখো প্রতিটা লাইন কী দেখাবে:"
       ]
     },
@@ -474,43 +421,19 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা constructor function Customer(naam, phone) লেখো। Prototype এ একটা method porichoy()"
+        "একটা constructor function Customer(naam, phone) লেখো। Prototype এ একটা method porichoy() যোগ করো। তিনজন customer বানিয়ে প্রমাণ করো যে তিনজনের porichoy আসলে একই function।",
+        "[] থেকে Object.getPrototypeOf ধরে ধরে null পর্যন্ত পুরো বংশতালিকা একটা loop দিয়ে দেখাও। কয় ধাপ লাগে?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যোগ করো। তিনজন customer বানিয়ে প্রমাণ করো যে তিনজনের porichoy আসলে একই function।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "[] থেকে Object.getPrototypeOf ধরে ধরে null পর্যন্ত পুরো বংশতালিকা একটা loop দিয়ে দেখাও। কয় ধাপ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "লাগে?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "এই অধ্যায়ের দুটো জাদুকে নিজের হাতে বানাও। এটা করতে পারলে বুঝবে prototype এর আর কোনো রহস্য তোমার কাছে বাকি নেই।",
+        "ক. নিজের new",
+        "২১.৪ এ new এর চারটা ধাপ দেখেছ। একটা function লেখো amarNew(Constructor, ...args) , যা new শব্দটা ব্যবহার না করে ঠিক একই কাজ করে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই অধ্যায়ের দুটো জাদুকে নিজের হাতে বানাও। এটা করতে পারলে বুঝবে prototype এর আর কোনো রহস্য তোমার কাছে বাকি নেই।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. নিজের new"
-    },
-    {
-      "type": "paragraph",
-      "text": "২১.৪ এ new এর চারটা ধাপ দেখেছ। একটা function লেখো amarNew(Constructor, ...args) , যা new শব্দটা ব্যবহার না করে ঠিক একই কাজ করে:"
     },
     {
       "type": "code",

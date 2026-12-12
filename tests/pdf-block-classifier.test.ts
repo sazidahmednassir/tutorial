@@ -2,14 +2,25 @@ import { describe, it, expect } from 'vitest';
 import {
   classifyLinesToBlocks,
   detectRuntime,
+  detectCodeLanguage,
   detectCalloutVariant,
 } from '../scripts/pdf-block-classifier.mjs';
 
 describe('detectRuntime', () => {
   it('detects browser, node, and universal runtime annotations', () => {
     expect(detectRuntime('// 🌐 browser\ndocument.title = "hi";')).toBe('browser');
+    expect(detectRuntime('<!-- 🌐 browser -->\n<p>hi</p>')).toBe('browser');
     expect(detectRuntime('// 🟢 node\nconst fs = require("fs");')).toBe('node');
     expect(detectRuntime('console.log(2 + 2);')).toBe('both');
+  });
+});
+
+describe('detectCodeLanguage', () => {
+  it('detects HTML comments and HTML/CSS/JS snippets', () => {
+    expect(detectCodeLanguage('<!-- 🌐 browser -->\n<button id="b">Click</button>')).toBe('html');
+    expect(detectCodeLanguage('html <!-- Vue -->\n<p>{{ name }}</p>')).toBe('html');
+    expect(detectCodeLanguage('.box { color: red; }')).toBe('css');
+    expect(detectCodeLanguage('const x = 42;')).toBe('javascript');
   });
 });
 
@@ -48,5 +59,66 @@ describe('classifyLinesToBlocks', () => {
       items: ['প্রথম আইটেম', 'দ্বিতীয় আইটেম'],
     });
     expect(blocks[4]).toMatchObject({ type: 'callout', variant: 'tip' });
+  });
+
+  it('collects multi-paragraph callout body even when a vertical gap follows the callout header', () => {
+    const lines = [
+      { text: '🪟 পাশের শহরের জানালা', isHeading: false, fontSize: 11, isCode: false, minX: 75 },
+      {
+        text: 'React ও Vue জাভাস্ক্রিপ্টের উপর তৈরি।',
+        isHeading: false,
+        fontSize: 11,
+        isCode: false,
+        minX: 75,
+        paragraphBreakAfterPrevious: true,
+      },
+      {
+        text: 'তাই আগে জাভাস্ক্রিপ্ট ভালো করে শেখো।',
+        isHeading: false,
+        fontSize: 11,
+        isCode: false,
+        minX: 75,
+        paragraphBreakAfterPrevious: true,
+      },
+      {
+        text: 'এটি বাইরের সাধারণ অনুচ্ছেদ।',
+        isHeading: false,
+        fontSize: 11,
+        isCode: false,
+        minX: 57,
+        paragraphBreakAfterPrevious: true,
+      },
+    ];
+    const blocks = classifyLinesToBlocks(lines);
+    expect(blocks.map((b) => b.type)).toEqual(['callout', 'paragraph']);
+    expect(blocks[0]).toEqual({
+      type: 'callout',
+      variant: 'framework',
+      title: '🪟 পাশের শহরের জানালা',
+      content: [
+        'React ও Vue জাভাস্ক্রিপ্টের উপর তৈরি।',
+        'তাই আগে জাভাস্ক্রিপ্ট ভালো করে শেখো।',
+      ],
+    });
+  });
+
+  it('merges wrapped list continuation lines and handles tight-spaced numbered lists without matching decimals', () => {
+    const lines = [
+      { text: '1.নতুন আইটেম শুরু হলো', isHeading: false, fontSize: 11, isCode: false },
+      { text: 'এবং পরের লাইনে চলতে থাকল।', isHeading: false, fontSize: 11, isCode: false, paragraphBreakAfterPrevious: false },
+      { text: '2."Java আর JavaScript আলাদা।"', isHeading: false, fontSize: 11, isCode: false, paragraphBreakAfterPrevious: true },
+      { text: '3.14 হলো পাই এর মান।', isHeading: false, fontSize: 11, isCode: false, paragraphBreakAfterPrevious: true },
+    ];
+    const blocks = classifyLinesToBlocks(lines);
+    expect(blocks.map((b) => b.type)).toEqual(['list', 'paragraph']);
+    expect(blocks[0]).toEqual({
+      type: 'list',
+      ordered: true,
+      items: ['নতুন আইটেম শুরু হলো এবং পরের লাইনে চলতে থাকল।', '"Java আর JavaScript আলাদা।"'],
+    });
+    expect(blocks[1]).toEqual({
+      type: 'paragraph',
+      text: '3.14 হলো পাই এর মান।',
+    });
   });
 });

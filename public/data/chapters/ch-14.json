@@ -72,16 +72,9 @@
       "ordered": true,
       "items": [
         "bahir() ডাকা হলো। তার ভেতরে gopon বাক্স তৈরি হলো, আর bhitor function তৈরি হলো।",
-        "bahir শেষ হলো, bhitor কে ফেরত দিয়ে। নিয়ম অনুযায়ী bahir এর বাড়ি এখন ভেঙে ফেলার কথা, gopon"
+        "bahir শেষ হলো, bhitor কে ফেরত দিয়ে। নিয়ম অনুযায়ী bahir এর বাড়ি এখন ভেঙে ফেলার কথা, gopon সহ।",
+        "তারপর আমরা pawaFunction() ডাকলাম, যা আসলে bhitor । আর সে gopon ফেরত দিল!"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সহ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.তারপর আমরা pawaFunction() ডাকলাম, যা আসলে bhitor । আর সে gopon ফেরত দিল!"
     },
     {
       "type": "paragraph",
@@ -167,7 +160,7 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা সূক্ষ্ম কিন্তু গু রুত্বপূর্ণ ব্যাপার:"
+      "text": "একটা সূক্ষ্ম কিন্তু গুরুত্বপূর্ণ ব্যাপার:"
     },
     {
       "type": "code",
@@ -360,40 +353,15 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এর hooks পুরোটাই closure এর উপর দাঁড়িয়ে। আর React এর সবচেয়ে বিভ্রান্তিকর bug গুলোর একটার নাম stale closure, মানে বাসি স্মৃতি:",
+        "```jsx function Counter() { const [count, setCount] = useState(0);",
+        "useEffect(() => { const id = setInterval(() => { setCount(count + 1); // ❌ count সবসময় 0 দেখে }, 1000); return () => clearInterval(id); }, []);",
+        "return",
+        "{count}",
+        "; } ```",
+        "Screen এ ১ দেখিয়ে আটকে যায়। কারণ setInterval এর function টা জন্মেছিল প্রথম render এ, যখন count ছিল ০। অধ্যায় ১৩ এর জানালায় দেখেছিলে, প্রতিটা render একটা আলাদা বাড়ি, আলাদা count বাক্স নিয়ে। এই function এর ব্যাগে আটকে আছে প্রথম বাড়ির count , যা কখনো বদলায় না। তাই সে প্রতিবার 0 + 1 হিসাব করে।",
+        "সমাধান: পুরনো মানের উপর নির্ভর না করে React কে জিজ্ঞেস করো সর্বশেষ মান কত।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "React এর hooks পুরোটাই closure এর উপর দাঁড়িয়ে। আর React এর সবচেয়ে বিভ্রান্তিকর bug গু লোর একটার নাম stale closure, মানে বাসি স্মৃতি:"
-    },
-    {
-      "type": "paragraph",
-      "text": "```jsx function Counter() { const [count, setCount] = useState(0);"
-    },
-    {
-      "type": "paragraph",
-      "text": "useEffect(() => { const id = setInterval(() => { setCount(count + 1); // ❌ count সবসময় 0 দেখে }, 1000); return () => clearInterval(id); }, []);"
-    },
-    {
-      "type": "paragraph",
-      "text": "return"
-    },
-    {
-      "type": "paragraph",
-      "text": "{count}"
-    },
-    {
-      "type": "paragraph",
-      "text": "; } ```"
-    },
-    {
-      "type": "paragraph",
-      "text": "Screen এ ১ দেখিয়ে আটকে যায়। কারণ setInterval এর function টা জন্মেছিল প্রথম render এ, যখন count ছিল ০। অধ্যায় ১৩ এর জানালায় দেখেছিলে, প্রতিটা render একটা আলাদা বাড়ি, আলাদা count বাক্স নিয়ে। এই function এর ব্যাগে আটকে আছে প্রথম বাড়ির count , যা কখনো বদলায় না। তাই সে প্রতিবার 0 + 1 হিসাব করে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "সমাধান: পুরনো মানের উপর নির্ভর না করে React কে জিজ্ঞেস করো সর্বশেষ মান কত।"
     },
     {
       "type": "code",
@@ -412,28 +380,16 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Function ফেরত দেওয়ার সময় বন্ধনী দেওয়া। return bhitor() দিলে function এর ফলাফল যায়, function টা না। Function পাঠাতে return bhitor ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Closure এর বাক্সকে ফটোকপি ভাবা। বাক্সের মান পরে বদলালে function নতুন মানটাই দেখে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.কারখানা function একবার ডেকে সবার জন্য ব্যবহার। আলাদা counter চাইলে আলাদা করে ডাকো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Loop এ var আর পরে চলা function। সব function একই বাক্স দেখে। let ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Closure এর ব্যাগে বিশাল data রেখে দেওয়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.React এ পুরনো state এর উপর ভিত্তি করে নতুন state হিসাব। Function দিয়ে আপডেট করো: setCount(c => c + 1) ।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Function ফেরত দেওয়ার সময় বন্ধনী দেওয়া। return bhitor() দিলে function এর ফলাফল যায়, function টা না। Function পাঠাতে return bhitor ।",
+        "Closure এর বাক্সকে ফটোকপি ভাবা। বাক্সের মান পরে বদলালে function নতুন মানটাই দেখে।",
+        "কারখানা function একবার ডেকে সবার জন্য ব্যবহার। আলাদা counter চাইলে আলাদা করে ডাকো।",
+        "Loop এ var আর পরে চলা function। সব function একই বাক্স দেখে। let ব্যবহার করো।",
+        "Closure এর ব্যাগে বিশাল data রেখে দেওয়া।",
+        "React এ পুরনো state এর উপর ভিত্তি করে নতুন state হিসাব। Function দিয়ে আপডেট করো: setCount(c => c + 1) ।"
+      ]
     },
     {
       "type": "heading",
@@ -445,17 +401,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Function তৈরির সময় তার চারপাশের বাক্সগুলোর সাথে সংযোগ নিয়ে জন্মায়। এই function আর তার স্মৃতির জুটিই"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "closure।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Function তৈরির সময় তার চারপাশের বাক্সগুলোর সাথে সংযোগ নিয়ে জন্মায়। এই function আর তার স্মৃতির জুটিই closure।",
         "বাইরের function শেষ হয়ে গেলেও ভেতরের function তার বাক্সগুলো ব্যবহার করতে পারে।",
         "ব্যাগে থাকে বাক্সটাই, ফটোকপি না। মান বদলালে function নতুন মান দেখে।",
         "Closure দিয়ে এমন data রাখা যায় যা বাইরে থেকে ছোঁয়া যায় না (private data)।",
@@ -474,17 +420,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা countdownBanao(shuru) লেখো, যা একটা function ফেরত দেয়। প্রতিবার ডাকলে এক কমবে, আর ০ তে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পৌঁছালে প্রতিবার \"🚀 উড়াল!\" ফেরত দেবে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা countdownBanao(shuru) লেখো, যা একটা function ফেরত দেয়। প্রতিবার ডাকলে এক কমবে, আর ০ তে পৌঁছালে প্রতিবার \"🚀 উড়াল!\" ফেরত দেবে।",
         "একটা greetingBanao(sombodhon) লেখো, যা দিয়ে এভাবে কাজ হবে:"
       ]
     },
@@ -498,17 +434,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "১৪.৩ এর wallet এ আরো দুটো জিনিস যোগ করো: itihas() , যা মোট কতবার জমা আর কতবার খরচ হয়েছে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ফেরত দেবে; আর একটা নিয়ম, যেন একবারে ৫০০০ টাকার বেশি খরচ না করা যায়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "১৪.৩ এর wallet এ আরো দুটো জিনিস যোগ করো: itihas() , যা মোট কতবার জমা আর কতবার খরচ হয়েছে ফেরত দেবে; আর একটা নিয়ম, যেন একবারে ৫০০০ টাকার বেশি খরচ না করা যায়।",
         "এই কোডটা চালানোর আগে লেখো কী দেখাবে। তারপর চালাও।"
       ]
     },
@@ -523,28 +449,12 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. OTP পাঠানোর সীমা"
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার দোকানের login এ OTP পাঠাতে হয়। কিন্তু কেউ যেন বারবার চেপে তোমার SMS এর টাকা খরচ করাতে না পারে, তাই একটা সীমা লাগবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা function লেখো limiterBanao(sorbochcho) , যা একটা function ফেরত দেবে। সেই function:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "প্রথম sorbochcho বার ডাকলে true দেবে (মানে \"OTP পাঠাও\")",
-        "তারপর থেকে false দেবে",
-        "সাথে বাকি কতবার চেষ্টা আছে সেটা জানার একটা উপায়ও থাকবে"
+        "ক. OTP পাঠানোর সীমা",
+        "তোমার দোকানের login এ OTP পাঠাতে হয়। কিন্তু কেউ যেন বারবার চেপে তোমার SMS এর টাকা খরচ করাতে না পারে, তাই একটা সীমা লাগবে।",
+        "একটা function লেখো limiterBanao(sorbochcho) , যা একটা function ফেরত দেবে। সেই function:",
+        "•প্রথম sorbochcho বার ডাকলে true দেবে (মানে \"OTP পাঠাও\")",
+        "•তারপর থেকে false দেবে",
+        "•সাথে বাকি কতবার চেষ্টা আছে সেটা জানার একটা উপায়ও থাকবে"
       ]
     },
     {

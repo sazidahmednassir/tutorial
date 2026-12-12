@@ -6,7 +6,7 @@
   "title": "দালানের নকশা",
   "pageStart": 246,
   "pageEnd": 254,
-  "codeCount": 18,
+  "codeCount": 19,
   "partTitle": "শহরের দালানকোঠা",
   "prevSlug": "ch-23",
   "nextSlug": "ch-25",
@@ -22,7 +22,7 @@
     {
       "type": "code",
       "code": "<h1>জাদুর দোকান </h1>\n<p>আজকের offer: ২০% ছাড়</p>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -72,7 +72,7 @@
       "ordered": false,
       "items": [
         "Element node: প্রতিটা tag, যেমন <h1> , <ul> , <li>",
-        "Text node: tag এর ভেতরের লেখা, যেমন \"শাট⢟\""
+        "Text node: tag এর ভেতরের লেখা, যেমন \"শার্ট\""
       ]
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২১ এর বংশতালিকার মতো, DOM এর node গু লোর মধ্যেও পারিবারিক সম্পর্ক আছে:"
+      "text": "অধ্যায় ২১ এর বংশতালিকার মতো, DOM এর node গুলোর মধ্যেও পারিবারিক সম্পর্ক আছে:"
     },
     {
       "type": "list",
@@ -117,9 +117,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "Elements tab এ কোনো element এ ক্লিক করে select করো। তারপর Console tab এ গিয়ে",
-        "লেখো $0 । সেই element টা JavaScript object হিসেবে হাতে চলে আসবে।",
-        "$0.textContent = \"বদেল ⢝গল!\" লিখে দেখো। কোনো page এর কোড লেখার আগে পরীক্ষা করতে এটা দারুণ।"
+        "Elements tab এ কোনো element এ ক্লিক করে select করো। তারপর Console tab এ গিয়ে লেখো $0 । সেই element টা JavaScript object হিসেবে হাতে চলে আসবে। $0.textContent = \"বদলে গেল!\" লিখে দেখো। কোনো page এর কোড লেখার আগে পরীক্ষা করতে এটা দারুণ।"
       ]
     },
     {
@@ -152,7 +150,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১ আর ২ এ এটাই ব্যবহার করেছিলে। id পুরো page এ অনন্য হওয়ার কথা, তাই এটা সবচেয়ে দ্রু ত আর নিশ্চিত। নামে # লাগে না, শুধু id টা।"
+      "text": "অধ্যায় ১ আর ২ এ এটাই ব্যবহার করেছিলে। id পুরো page এ অনন্য হওয়ার কথা, তাই এটা সবচেয়ে দ্রুত আর নিশ্চিত। নামে # লাগে না, শুধু id টা।"
     },
     {
       "type": "heading",
@@ -235,12 +233,12 @@
       "text": "Error না, null । আর তারপর .textContent খুঁজতে গেলেই অধ্যায় ২ এর সেই পুরনো error: Cannot read properties of null । এর দুটো সাধারণ কারণ:"
     },
     {
-      "type": "paragraph",
-      "text": "1.Selector এ বানান ভুল ( #shironam এর বদলে #shiromam ), বা . আর # গুলিয়ে ফেলা"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Script টা element তৈরি হওয়ার আগে চলেছে (অধ্যায় ২ এর defer এর গল্প)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Selector এ বানান ভুল ( #shironam এর বদলে #shiromam ), বা . আর # গুলিয়ে ফেলা",
+        "Script টা element তৈরি হওয়ার আগে চলেছে (অধ্যায় ২ এর defer এর গল্প)"
+      ]
     },
     {
       "type": "heading",
@@ -352,7 +350,7 @@
     },
     {
       "type": "paragraph",
-      "text": "textContent ভেতরের সব লেখা দেয়, tag গু লো ফেলে দিয়ে। innerHTML ভেতরের HTML টা হু বহু লেখা হিসেবে দেয়।"
+      "text": "textContent ভেতরের সব লেখা দেয়, tag গুলো ফেলে দিয়ে। innerHTML ভেতরের HTML টা হু বহু লেখা হিসেবে দেয়।"
     },
     {
       "type": "paragraph",
@@ -423,24 +421,16 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React আর Vue তে এই অধ্যায়ের querySelector প্রায় কখনো লিখতে হয় না। তুমি DOM খুঁজে বদলাও না, বরং বলে দাও data অনুযায়ী page দেখতে কেমন হবে, আর framework নিজেই DOM খুঁজে বদলায় (পরের অধ্যায়ের জানালায় আরো বিস্তারিত)।",
+        "তবু মাঝে মাঝে সরাসরি একটা element লাগে, যেমন page খুলতেই একটা input এ cursor বসাতে। তখন React এ useRef , Vue তে template ref , যা আসলে এই অধ্যায়ের element object টাই হাতে দেয়।",
+        "আর HTMX এ এই অধ্যায়ের CSS selector সরাসরি HTML এ লেখা হয়:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "React আর Vue তে এই অধ্যায়ের querySelector প্রায় কখনো লিখতে হয় না। তুমি DOM খুঁজে বদলাও না, বরং বলে দাও data অনুযায়ী page দেখতে কেমন হবে, আর framework নিজেই DOM খুঁজে বদলায় (পরের অধ্যায়ের জানালায় আরো বিস্তারিত)।"
-    },
-    {
-      "type": "paragraph",
-      "text": "তবু মাঝে মাঝে সরাসরি একটা element লাগে, যেমন page খুলতেই একটা input এ cursor বসাতে। তখন React এ useRef , Vue তে template ref , যা আসলে এই অধ্যায়ের element object টাই হাতে দেয়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর HTMX এ এই অধ্যায়ের CSS selector সরাসরি HTML এ লেখা হয়:"
-    },
-    {
-      "type": "paragraph",
-      "text": "html <button hx-get=\"/pondo/102\" hx-target=\"#talika\">টুপি ⢝দখাও</button>"
+      "type": "code",
+      "code": " html <button hx-get=\"/pondo/102\" hx-target=\"#talika\">টুপি দেখাও</button>",
+      "language": "html",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -456,37 +446,15 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "getElementById এ # দেওয়া। getElementById(\"#shironam\") না, getElementById(\"shironam\") ।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "querySelector এ # লাগে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "getElementById এ # দেওয়া। getElementById(\"#shironam\") না, getElementById(\"shironam\") । querySelector এ # লাগে।",
         ". আর # গুলিয়ে ফেলা। . মানে class, # মানে id।",
-        "querySelector থেকে সব পাওয়ার আশা। সে শুধু প্রথমটা দেয়। সবগুলোর জন্য querySelectorAll ।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "4.NodeList এ map , filter । আগে [...nodeList] ।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "querySelector থেকে সব পাওয়ার আশা। সে শুধু প্রথমটা দেয়। সবগুলোর জন্য querySelectorAll ।",
+        "NodeList এ map , filter । আগে [...nodeList] ।",
         "null যাচাই না করা। Element নাও থাকতে পারে।",
         "childNodes , firstChild ব্যবহার। ফাঁকা জায়গার text node আসে। নামে Element আছে এমনগুলো নাও।",
-        "dataset বা value কে সংখ্যা ভাবা। সবসময় string।"
+        "dataset বা value কে সংখ্যা ভাবা। সবসময় string।",
+        "Input এর বর্তমান মান getAttribute(\"value\") দিয়ে পড়া। .value ব্যবহার করো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Input এর বর্তমান মান getAttribute(\"value\") দিয়ে পড়া। .value ব্যবহার করো।"
     },
     {
       "type": "heading",
@@ -500,30 +468,10 @@
       "items": [
         "Browser HTML পড়ে প্রতিটা tag এর জন্য একটা object বানায়, আর গাছের মতো সাজায়। এটাই DOM।",
         "DOM এর object বদলালে browser screen এ সেটা দেখায়।",
-        "document গাছের শিকড়। Element খোঁজা হয় getElementById , querySelector , querySelectorAll"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিয়ে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "document গাছের শিকড়। Element খোঁজা হয় getElementById , querySelector , querySelectorAll দিয়ে।",
         "querySelector CSS selector নেয়, প্রথম মিলটা দেয়। না পেলে null ।",
         "querySelectorAll NodeList দেয়। map এর জন্য আগে array বানাও।",
-        "parentElement , children , nextElementSibling দিয়ে গাছে ঘোরা যায়। closest উপরে উঠে পূর্বপুরুষ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "খোঁজে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "parentElement , children , nextElementSibling দিয়ে গাছে ঘোরা যায়। closest উপরে উঠে পূর্বপুরুষ খোঁজে।",
         "textContent শুধু লেখা, innerHTML HTML সহ। Input এর মান .value তে।",
         "data-* attribute নিজের তথ্য রাখার জন্য, পাওয়া যায় dataset দিয়ে। সব মান string।"
       ]
@@ -542,65 +490,21 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "তিনটা আলাদা উপায়ে \"টুপি\" লেখা <li> টা ধরো: একবার class দিয়ে, একবার data-id দিয়ে, একবার #talika"
+        "তিনটা আলাদা উপায়ে \"টুপি\" লেখা <li> টা ধরো: একবার class দিয়ে, একবার data-id দিয়ে, একবার #talika এর দ্বিতীয় সন্তান হিসেবে।",
+        "সব পণ্যের data-dam পড়ে মোট দাম বের করো। (NodeList → array → reduce , আর string থেকে সংখ্যা মনে রেখো।) উত্তর 2550 হওয়া উচিত।",
+        "যে পণ্যগুলোর দাম ৫০০ এর বেশি, শুধু তাদের নাম console এ দেখাও। জিন্স এর নাম নেওয়ার সময় \"নতুন\" লেখাটা যেন না আসে, কীভাবে করবে?",
+        "যেকোনো website (ধরো একটা খবরের site) খোলো। Console এ document.querySelectorAll(\"a\").length লিখে দেখো page এ কয়টা link আছে। তারপর document.querySelectorAll(\"img\").length দিয়ে কয়টা ছবি।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এর দ্বিতীয় সন্তান হিসেবে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "সব পণ্যের data-dam পড়ে মোট দাম বের করো। (NodeList → array → reduce , আর string থেকে সংখ্যা মনে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "রেখো।) উত্তর 2550 হওয়া উচিত।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "যে পণ্যগুলোর দাম ৫০০ এর বেশি, শুধু তাদের নাম console এ দেখাও। জিন্স এর নাম নেওয়ার সময় \"নতুন\" লেখাটা যেন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "না আসে, কীভাবে করবে?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "যেকোনো website (ধরো একটা খবরের site) খোলো। Console এ document.querySelectorAll(\"a\").length"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "লিখে দেখো page এ কয়টা link আছে। তারপর document.querySelectorAll(\"img\").length দিয়ে কয়টা ছবি।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "অধ্যায় ১৫ তে বলেছিলাম, কিছু data নিজেই \"ভাঁজের ভেতরে ভাঁজ\", আর তখন recursion সবচেয়ে ভালো কাজ করে। DOM গাছ ঠিক এমন: প্রতিটা element এর ভেতরে element, তার ভেতরে আরো, কত গভীর আগে থেকে জানা নেই।",
+        "ক. গাছ আঁকা",
+        "একটা function লেখো gachDekhao(element, gobhirota = 0) , যা যেকোনো element থেকে শুরু করে তার নিচের পুরো গাছ console এ এভাবে দেখায়, প্রতি স্তরে দুই space বেশি সরিয়ে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ১৫ তে বলেছিলাম, কিছু data নিজেই \"ভাঁজের ভেতরে ভাঁজ\", আর তখন recursion সবচেয়ে ভালো কাজ করে। DOM গাছ ঠিক এমন: প্রতিটা element এর ভেতরে element, তার ভেতরে আরো, কত গভীর আগে থেকে জানা নেই।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. গাছ আঁকা"
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা function লেখো gachDekhao(element, gobhirota = 0) , যা যেকোনো element থেকে শুরু করে তার নিচের পুরো গাছ console এ এভাবে দেখায়, প্রতি স্তরে দুই space বেশি সরিয়ে:"
     },
     {
       "type": "code",
@@ -630,12 +534,8 @@
       "items": [
         "mot(element) : element সহ তার নিচে মোট কয়টা element",
         "gobhirota(element) : সবচেয়ে গভীর শাখা কত স্তর নিচে",
-        "khojo(element, shorto) : নিজের একটা querySelectorAll বানাও, যা গাছ ঘুরে ঘুরে যেসব element এর"
+        "khojo(element, shorto) : নিজের একটা querySelectorAll বানাও, যা গাছ ঘুরে ঘুরে যেসব element এর জন্য shorto function true দেয়, তাদের array ফেরত দেয়"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "জন্য shorto function true দেয়, তাদের array ফেরত দেয়"
     },
     {
       "type": "paragraph",
@@ -643,7 +543,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শেষে একটা বড় website (যেমন কোনো খবরের site) এর console এ তোমার mot(document.body) আর gobhirota(document.body) চালাও। একটা সাধারণ page এ কত হাজার element, আর কত স্তর গভীর? এই সংখ্যাগুলো পরের অধ্যায়ে গু রুত্বপূর্ণ হবে, যখন দেখবে DOM বদলানো কেন \"দামি\" কাজ।"
+      "text": "শেষে একটা বড় website (যেমন কোনো খবরের site) এর console এ তোমার mot(document.body) আর gobhirota(document.body) চালাও। একটা সাধারণ page এ কত হাজার element, আর কত স্তর গভীর? এই সংখ্যাগুলো পরের অধ্যায়ে গুরুত্বপূর্ণ হবে, যখন দেখবে DOM বদলানো কেন \"দামি\" কাজ।"
     }
   ]
 }

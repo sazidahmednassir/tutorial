@@ -17,7 +17,7 @@
     },
     {
       "type": "paragraph",
-      "text": "২০১৪ সালে তিনি প্রকাশ করলেন Vue (উচ্চারণ \"ভিউ\", ইংরেজি view এর মতো)। কোনো বড় কোম্পানির পৃষ্ঠপোষকতা ছাড়া, মূলত একজন মানুষের প্রজেক্ট হিসেবে শুরু, আর আজ পৃথিবীর সবচেয়ে জনপ্রিয় framework গু লোর একটা। বিশেষ করে এশিয়ায়, চীনে, আর Laravel এর দুনিয়ায় (Laravel এর সাথে দীর্ঘদিন ধরে Vue এর জুটি জনপ্রিয়) এর ব্যাপক ব্যবহার।"
+      "text": "২০১৪ সালে তিনি প্রকাশ করলেন Vue (উচ্চারণ \"ভিউ\", ইংরেজি view এর মতো)। কোনো বড় কোম্পানির পৃষ্ঠপোষকতা ছাড়া, মূলত একজন মানুষের প্রজেক্ট হিসেবে শুরু, আর আজ পৃথিবীর সবচেয়ে জনপ্রিয় framework গুলোর একটা। বিশেষ করে এশিয়ায়, চীনে, আর Laravel এর দুনিয়ায় (Laravel এর সাথে দীর্ঘদিন ধরে Vue এর জুটি জনপ্রিয়) এর ব্যাপক ব্যবহার।"
     },
     {
       "type": "paragraph",
@@ -44,24 +44,15 @@
       "text": "অধ্যায় ৪০ এর vanilla সংস্করণের সাথে তুলনা করো। কী নেই :"
     },
     {
-      "type": "paragraph",
-      "text": "ে•কানো querySelector নেই"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কানো addEventListener নেই"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কানো createElement , replaceChildren নেই"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কানো render() function নেই, কেউ ডাকেও না"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কানো stateBodlao নেই"
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কোনো querySelector নেই",
+        "কোনো addEventListener নেই",
+        "কোনো createElement , replaceChildren নেই",
+        "কোনো render() function নেই, কেউ ডাকেও না",
+        "কোনো stateBodlao নেই"
+      ]
     },
     {
       "type": "paragraph",
@@ -106,7 +97,7 @@
     {
       "type": "code",
       "code": "<li v-for=\"p in dekhano\" :key=\"p.id\">",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -152,7 +143,7 @@
     {
       "type": "code",
       "code": "<form @submit.prevent=\"pathao\"> <!-- preventDefault নিজে থেকে -->\n<input @keyup.enter=\"khojo\"> <!--  শুধু Enter চাপলে -->\n<button @click.once=\"orderKoro\"> <!--  শুধু একবার (অধ্যায় ১৪ এর once) -->",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -180,7 +171,7 @@
     {
       "type": "code",
       "code": "<input v-model.trim=\"khoj\">",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -239,7 +230,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Template এর ভেতরে Vue নিজে থেকে .value খুলে দেয়। শুধু JavaScript এর অংশে .value লিখতে হয়। শুরুতে এটা গু লিয়ে ফেলা খুব সাধারণ।"
+      "text": "Template এর ভেতরে Vue নিজে থেকে .value খুলে দেয়। শুধু JavaScript এর অংশে .value লিখতে হয়। শুরুতে এটা গুলিয়ে ফেলা খুব সাধারণ।"
     },
     {
       "type": "heading",
@@ -324,7 +315,7 @@
     {
       "type": "code",
       "code": "<!-- PondoSari.vue -->\n<script setup>\nimport { taka } from \"./products.js\";\n\nconst props = defineProps({\n  pondo: { type: Object, required: true },\n});\n\nconst emit = defineEmits([\"kinun\"]);\n</script>\n\n<template>\n  <li>\n    {{ pondo.naam }}: {{ taka(pondo.dam) }}\n    <button @click=\"emit('kinun', pondo.id)\">কিনুন</button>\n  </li>\n</template>\n\n<style scoped>\nli {\n  padding: 0.5rem 0;\n}\n</style>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -334,7 +325,7 @@
     {
       "type": "code",
       "code": "<!-- App.vue -->\n<script setup>\nimport { ref } from \"vue\";\nimport PondoSari from \"./PondoSari.vue\";\n\nconst cart = ref([]);\n</script>\n\n<template>\n  <ul>\n    <PondoSari\n      v-for=\"p in dekhano\"\n      :key=\"p.id\"\n      :pondo=\"p\"\n      @kinun=\"(id) => cart.push(id)\"\n    />\n  </ul>\n</template>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -345,45 +336,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "<script setup> : উপরের CDN সংস্করণের setup() { ... return { ... } } এর ছোট রূপ। এখানে যা"
+        "<script setup> : উপরের CDN সংস্করণের setup() { ... return { ... } } এর ছোট রূপ। এখানে যা বানাবে, template নিজে থেকে দেখতে পায় (অধ্যায় ১৩ এর জানালায় দেখেছিলে)। আর template এর ভেতরেও .value লাগে না, তাই cart.push(id) ।",
+        "defineProps : বাইরে থেকে কী আসবে। অধ্যায় ১২ এর parameter, component এর জন্য। Props শুধু পড়া যায়, সন্তান component বাবার দেওয়া props বদলাতে পারে না।",
+        "defineEmits : সন্তান কীভাবে বাবাকে খবর দেবে। emit('kinun', pondo.id) মানে \"বাবা, কেউ কিনুন চেপেছে, id এই।\" আর বাবা শোনে @kinun । অধ্যায় ২৬ এর event এর মতো, কিন্তু component এর নিজের ঘটনা।",
+        "<style scoped> : এই CSS শুধু এই component এর উপর খাটে। অন্য কোথাও li এর চেহারা বদলাবে না। Vue ভেতরে ভেতরে প্রতিটা element এ একটা অনন্য attribute বসিয়ে এটা করে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বানাবে, template নিজে থেকে দেখতে পায় (অধ্যায় ১৩ এর জানালায় দেখেছিলে)। আর template এর ভেতরেও .value লাগে না, তাই cart.push(id) ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "defineProps : বাইরে থেকে কী আসবে। অধ্যায় ১২ এর parameter, component এর জন্য। Props শুধু পড়া যায়,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সন্তান component বাবার দেওয়া props বদলাতে পারে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "defineEmits : সন্তান কীভাবে বাবাকে খবর দেবে। emit('kinun', pondo.id) মানে \"বাবা, কেউ কিনুন চেপেছে,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "id এই।\" আর বাবা শোনে @kinun । অধ্যায় ২৬ এর event এর মতো, কিন্তু component এর নিজের ঘটনা।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "<style scoped> : এই CSS শুধু এই component এর উপর খাটে। অন্য কোথাও li এর চেহারা বদলাবে না। Vue"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ভেতরে ভেতরে প্রতিটা element এ একটা অনন্য attribute বসিয়ে এটা করে।"
     },
     {
       "type": "paragraph",
@@ -414,17 +371,7 @@
       "ordered": false,
       "items": [
         "Vue Router: URL অনুযায়ী আলাদা page ( /pondo/5 এ পণ্যের page, /cart এ cart)",
-        "Pinia: অনেক component এর মধ্যে ভাগের state। যেমন cart টা পণ্যের page, header এর icon, checkout, তিন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "জায়গায় লাগে। অধ্যায় ৪০ এর কঠিন ধাঁধার store এর উন্নত সংস্করণ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Pinia: অনেক component এর মধ্যে ভাগের state। যেমন cart টা পণ্যের page, header এর icon, checkout, তিন জায়গায় লাগে। অধ্যায় ৪০ এর কঠিন ধাঁধার store এর উন্নত সংস্করণ।",
         "Nuxt: Vue এর উপর একটা পুরো framework, server-side rendering সহ (অধ্যায় ৪০.৫ এর মিশ্র পরিবার)",
         "Vue DevTools: browser এর extension, প্রতিটা component আর তার state দেখা যায়"
       ]
@@ -438,16 +385,9 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Vue আর আগের অধ্যায়ের HTMX এর মধ্যে একটা অপ্রত্যাশিত বন্ধুত্ব আছে: দুজনেই HTML কে কেন্দ্রে রাখে। Vue এর template দেখতে সাধারণ HTML, শুধু কিছু বাড়তি attribute সহ, আর HTMX ও তাই। একজন HTML জানা designer দুটোই পড়তে পারে। এজন্যই Vue এর CDN সংস্করণ অনেক সময় server-rendered site এ (Django, Laravel) ঠিক সেই অংশে বসানো হয় যেখানে HTMX এর চেয়ে বেশি browser-side কাজ লাগে, যেমন একটা জটিল filter এর panel।",
+        "পরের অধ্যায়ের React এর পথ আলাদা। React এ HTML এর ভেতরে JavaScript না, বরং JavaScript এর ভেতরে HTML (JSX)। v-for নেই, আছে .map() । v-if নেই, আছে && আর ternary। Vue তে তুমি নতুন কিছু শব্দ শেখো, React এ পুরনো JavaScript ই ব্যবহার করো। কোনটা ভালো, সেটা নিয়ে developer দের মধ্যে অনন্ত বিতর্ক। সত্যি হলো, দুটোই চমৎকার, আর দুটোর পেছনে একই মূল ধারণা: state থেকে ছবি, keyed তালিকা, component, একদিকে data এর প্রবাহ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue আর আগের অধ্যায়ের HTMX এর মধ্যে একটা অপ্রত্যাশিত বন্ধুত্ব আছে: দুজনেই HTML কে কেন্দ্রে রাখে। Vue এর template দেখতে সাধারণ HTML, শুধু কিছু বাড়তি attribute সহ, আর HTMX ও তাই। একজন HTML জানা designer দুটোই পড়তে পারে। এজন্যই Vue এর CDN সংস্করণ অনেক সময় server-rendered site এ (Django, Laravel) ঠিক সেই অংশে বসানো হয় যেখানে HTMX এর চেয়ে বেশি browser-side কাজ লাগে, যেমন একটা জটিল filter এর panel।"
-    },
-    {
-      "type": "paragraph",
-      "text": "পরের অধ্যায়ের React এর পথ আলাদা। React এ HTML এর ভেতরে JavaScript না, বরং JavaScript এর ভেতরে HTML (JSX)। v-for নেই, আছে .map() । v-if নেই, আছে && আর ternary। Vue তে তুমি নতুন কিছু শব্দ শেখো, React এ পুরনো JavaScript ই ব্যবহার করো। কোনটা ভালো, সেটা নিয়ে developer দের মধ্যে অনন্ত বিতর্ক। সত্যি হলো, দুটোই চমৎকার, আর দুটোর পেছনে একই মূল ধারণা: state থেকে ছবি, keyed তালিকা, component, একদিকে data এর প্রবাহ।"
     },
     {
       "type": "heading",
@@ -456,50 +396,19 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.JavaScript এ .value ভুলে যাওয়া। khoj = \"x\" না, khoj.value = \"x\" ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Template এ .value লেখা। দরকার নেই (লিখলেও বেশিরভাগ সময় কাজ করে, কিন্তু অপ্রয়োজনীয়)।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "reactive object কে destructure করা। Reactivity হারায়।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "4.হিসাব করা মান আলাদা ref এ। computed ব্যবহার করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "v-for এ :key না দেওয়া, বা index কে key বানানো। তালিকা বদলালে গোলমাল (অধ্যায় ৪০ এর কঠিন ধাঁধা)।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Attribute এ : ভুলে যাওয়া। src=\"p.chobi\" হুবহু লেখা যায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.সন্তান component থেকে props বদলানো। Event দিয়ে বাবাকে জানাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "JavaScript এ .value ভুলে যাওয়া। khoj = \"x\" না, khoj.value = \"x\" ।",
+        "Template এ .value লেখা। দরকার নেই (লিখলেও বেশিরভাগ সময় কাজ করে, কিন্তু অপ্রয়োজনীয়)।",
+        "reactive object কে destructure করা। Reactivity হারায়।",
+        "হিসাব করা মান আলাদা ref এ। computed ব্যবহার করো।",
+        "v-for এ :key না দেওয়া, বা index কে key বানানো। তালিকা বদলালে গোলমাল (অধ্যায় ৪০ এর কঠিন ধাঁধা)।",
+        "Attribute এ : ভুলে যাওয়া। src=\"p.chobi\" হুবহু লেখা যায়।",
+        "সন্তান component থেকে props বদলানো। Event দিয়ে বাবাকে জানাও।",
         "v-html এ বাইরের লেখা। XSS (অধ্যায় ৩৭)।",
-        "v-if আর v-for একই element এ। Vue তে এর অগ্রাধিকার বিভ্রান্তিকর। computed দিয়ে আগে filter করো,"
+        "v-if আর v-for একই element এ। Vue তে এর অগ্রাধিকার বিভ্রান্তিকর। computed দিয়ে আগে filter করো, বা বাইরে একটা <template> দাও।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বা বাইরে একটা <template> দাও।"
     },
     {
       "type": "heading",
@@ -512,17 +421,7 @@
       "ordered": false,
       "items": [
         "Vue (২০১৪, Evan You) একটা progressive framework: একটা script tag থেকে পুরো app পর্যন্ত।",
-        "Template এ directive: {{ }} লেখা, v-for তালিকা, v-if শর্ত, @ ঘটনা, : attribute, v-model দুই"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিকের বাঁধন।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Template এ directive: {{ }} লেখা, v-for তালিকা, v-if শর্ত, @ ঘটনা, : attribute, v-model দুই দিকের বাঁধন।",
         "ref একটা reactive বাক্স, JavaScript এ .value দিয়ে, template এ সরাসরি।",
         "computed হিসাব করা মান, নিজে থেকে memoize হয়।",
         "Reactivity এর ভিত্তি Proxy: বদল নিজে থেকে ধরা পড়ে, তাই push সরাসরি কাজ করে।",
@@ -540,47 +439,20 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/vue/index.html চালাও। Browser এ Vue DevTools extension install করো,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আর component এর state দেখো। \"কিনুন\" চাপলে সেখানে cart বদলাতে দেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "App এ ৪০ এর অনুশীলন ২ এর feature যোগ করো (একই পণ্য কয়বার, \"−\" বোতাম)। একটা computed দিয়ে cart"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "থেকে [{ pondo, poriman }] এর তালিকা বানাও (অধ্যায় ১৯ এর Map দিয়ে গোনা)।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "projects/pasher-shohor/vue/index.html চালাও। Browser এ Vue DevTools extension install করো, আর component এর state দেখো। \"কিনুন\" চাপলে সেখানে cart বদলাতে দেখো।",
+        "App এ ৪০ এর অনুশীলন ২ এর feature যোগ করো (একই পণ্য কয়বার, \"−\" বোতাম)। একটা computed দিয়ে cart থেকে [{ pondo, poriman }] এর তালিকা বানাও (অধ্যায় ১৯ এর Map দিয়ে গোনা)।",
         "watch দিয়ে cart কে localStorage এ রাখো (অধ্যায় ২৭), আর শুরুতে সেখান থেকে পড়ো। Reload করে দেখো।",
-        "একটা \"দাম অনুযায়ী সাজাও\" dropdown যোগ করো ( v-model দিয়ে), আর dekhano computed এ toSorted"
+        "একটা \"দাম অনুযায়ী সাজাও\" dropdown যোগ করো ( v-model দিয়ে), আর dekhano computed এ toSorted দিয়ে সাজাও (অধ্যায় ১৭)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিয়ে সাজাও (অধ্যায় ১৭)।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "নিজের ছোট্ট reactivity"
+        "নিজের ছোট্ট reactivity",
+        "Vue এর reactivity এর মূল কৌশল মাত্র কয়েক লাইনের। নিজে একটা বানাও, অধ্যায় ৩৫.৫ এর Proxy আর অধ্যায় ১৪ এর closure দিয়ে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue এর reactivity এর মূল কৌশল মাত্র কয়েক লাইনের। নিজে একটা বানাও, অধ্যায় ৩৫.৫ এর Proxy আর অধ্যায় ১৪ এর closure দিয়ে:"
     },
     {
       "type": "code",
@@ -593,30 +465,13 @@
       "text": "বানানোর পদ্ধতি:"
     },
     {
-      "type": "paragraph",
-      "text": "1.একটা global বাক্স cholteThakaEffect , যেখানে এই মুহূর্তে যে effect চলছে সেটা থাকবে।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "amarEffect(fn) : cholteThakaEffect = fn , তারপর fn() চালাও, তারপর cholteThakaEffect ="
+        "একটা global বাক্স cholteThakaEffect , যেখানে এই মুহূর্তে যে effect চলছে সেটা থাকবে।",
+        "amarEffect(fn) : cholteThakaEffect = fn , তারপর fn() চালাও, তারপর cholteThakaEffect = null ।",
+        "amarReactive(obj) : একটা Proxy ফেরত দাও, যার - get ফাঁদে: cholteThakaEffect থাকলে, মনে রাখো \"এই key টা এই effect পড়েছে\"। (একটা Map, key থেকে effect এর Set, অধ্যায় ১৯।) - set ফাঁদে: মান বদলাও, তারপর এই key যারা পড়েছিল সেই সব effect আবার চালাও।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "null ।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "amarReactive(obj) : একটা Proxy ফেরত দাও, যার - get ফাঁদে: cholteThakaEffect থাকলে, মনে রাখো"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "\"এই key টা এই effect পড়েছে\"। (একটা Map, key থেকে effect এর Set, অধ্যায় ১৯।) - set ফাঁদে: মান বদলাও, তারপর এই key যারা পড়েছিল সেই সব effect আবার চালাও।"
     },
     {
       "type": "paragraph",

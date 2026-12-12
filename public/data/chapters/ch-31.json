@@ -119,34 +119,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "আগে তুমি callback দিতে অন্যের function কে, আর সে তোমার কোড নিয়ন্ত্রণ করত। এখন অন্যের function"
+        "আগে তুমি callback দিতে অন্যের function কে, আর সে তোমার কোড নিয়ন্ত্রণ করত। এখন অন্যের function তোমাকে একটা রসিদ দেয় , আর তুমি নিজে ঠিক করো কী করবে। নিয়ন্ত্রণ আবার তোমার হাতে।",
+        "Promise এর callback সবসময় async, microtask হিসেবে (অধ্যায় ২৯)। Promise আগে থেকেই fulfilled থাকলেও then এর কাজ সাথে সাথে চলে না, VIP সারিতে যায়। আগের অধ্যায়ের Zalgo এর সমস্যা শেষ, ক্রম সবসময় অনুমেয়।",
+        "then যতবার খুশি লাগানো যায়, আর promise settled হওয়ার পরে লাগালেও কাজ করে। রসিদ দেখতে দেরি হলেও পার্সেলের খবর হারায় না।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমাকে একটা রসিদ দেয় , আর তুমি নিজে ঠিক করো কী করবে। নিয়ন্ত্রণ আবার তোমার হাতে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Promise এর callback সবসময় async, microtask হিসেবে (অধ্যায় ২৯)। Promise আগে থেকেই fulfilled থাকলেও"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "then এর কাজ সাথে সাথে চলে না, VIP সারিতে যায়। আগের অধ্যায়ের Zalgo এর সমস্যা শেষ, ক্রম সবসময় অনুমেয়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "then যতবার খুশি লাগানো যায়, আর promise settled হওয়ার পরে লাগালেও কাজ করে। রসিদ দেখতে দেরি হলেও"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পার্সেলের খবর হারায় না।"
     },
     {
       "type": "heading",
@@ -201,9 +177,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "executor function টা সাথে সাথে চলে, new Promise লেখার মুহূর্তেই, কোনো সারিতে না। অধ্যায়",
-        "২৯ এর কঠিন ধাঁধার \"F\" এর রহস্য এটাই: new Promise এর ভেতরের console.log sync। শুধু then এর",
-        "callback গু লো পরে চলে।"
+        "executor function টা সাথে সাথে চলে, new Promise লেখার মুহূর্তেই, কোনো সারিতে না। অধ্যায় ২৯ এর কঠিন ধাঁধার \"F\" এর রহস্য এটাই: new Promise এর ভেতরের console.log sync। শুধু then এর callback গুলো পরে চলে।"
       ]
     },
     {
@@ -312,7 +286,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১২ এর arrow ফাঁদ এখানে আরো মারাত্মক। { } দিলে return লিখতেই হবে। নিয়ম: then এর ভেতরে যাশু রু করো, সেটা return করো।"
+      "text": "অধ্যায় ১২ এর arrow ফাঁদ এখানে আরো মারাত্মক। { } দিলে return লিখতেই হবে। নিয়ম: then এর ভেতরে যা শুরু করো, সেটা return করো।"
     },
     {
       "type": "heading",
@@ -481,16 +455,9 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "আধুনিক web এর প্রায় প্রতিটা async কাজ promise ফেরত দেয়: fetch , file.text() , navigator.clipboard.writeText() , dynamic import() , Node এর fs/promises । তাই promise না জানলে কোনো framework এ server থেকে data আনা যায় না।",
+        "React এ server এর data আনার সবচেয়ে জনপ্রিয় library TanStack Query (আগের নাম React Query)। তুমি তাকে শুধু একটা function দাও যা promise ফেরত দেয়, বাকি সব সে সামলায়: loading অবস্থা, error, cache, আবার চেষ্টা:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আধুনিক web এর প্রায় প্রতিটা async কাজ promise ফেরত দেয়: fetch , file.text() , navigator.clipboard.writeText() , dynamic import() , Node এর fs/promises । তাই promise না জানলে কোনো framework এ server থেকে data আনা যায় না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "React এ server এর data আনার সবচেয়ে জনপ্রিয় library TanStack Query (আগের নাম React Query)। তুমি তাকে শুধু একটা function দাও যা promise ফেরত দেয়, বাকি সব সে সামলায়: loading অবস্থা, error, cache, আবার চেষ্টা:"
     },
     {
       "type": "code",
@@ -512,41 +479,13 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "then এর ভেতরে return ভুলে যাওয়া। পরের ধাপ undefined পায়, আর ভেতরের promise শিকল থেকে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বিচ্ছিন্ন।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.শিকলের ভেতরে শিকল। সমতল রাখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.শেষে catch না রাখা। \"Uncaught (in promise)\" error।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Executor এর ভেতরের কোডকে async ভাবা। new Promise এর function সাথে সাথে চলে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "then এর ভেতরে return ভুলে যাওয়া। পরের ধাপ undefined পায়, আর ভেতরের promise শিকল থেকে বিচ্ছিন্ন।",
+        "শিকলের ভেতরে শিকল। সমতল রাখো।",
+        "শেষে catch না রাখা। \"Uncaught (in promise)\" error।",
+        "Executor এর ভেতরের কোডকে async ভাবা। new Promise এর function সাথে সাথে চলে।",
         "resolve / reject ডাকতে ভুলে যাওয়া। Promise চিরকাল pending।",
-        "reject এ সাধারণ লেখা দেওয়া। সবসময় new Error(...) দাও (অধ্যায় ১১)।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "7.একসাথে চালানো যায় এমন কাজ শিকলে একটার পর একটা। অকারণে ধীর। Promise.all ব্যবহার করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "reject এ সাধারণ লেখা দেওয়া। সবসময় new Error(...) দাও (অধ্যায় ১১)।",
+        "একসাথে চালানো যায় এমন কাজ শিকলে একটার পর একটা। অকারণে ধীর। Promise.all ব্যবহার করো।",
         "Promise.all এ একটা ব্যর্থ হলে বাকিগুলোর ফল চাওয়া। allSettled ব্যবহার করো।"
       ]
     },
@@ -560,31 +499,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Promise হলো ভবিষ্যৎ ফলাফলের রসিদ। তিন অবস্থা: pending, fulfilled, rejected। একবার settled হলে আর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বদলায় না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Promise হলো ভবিষ্যৎ ফলাফলের রসিদ। তিন অবস্থা: pending, fulfilled, rejected। একবার settled হলে আর বদলায় না।",
         ".then সফলের জন্য, .catch ব্যর্থের জন্য, .finally সবসময়।",
         "Promise callback সবসময় async (microtask), তাই ক্রম অনুমেয়।",
         "new Promise((resolve, reject) => ...) দিয়ে নিজের promise। Executor সাথে সাথে চলে।",
-        "then নতুন promise দেয়, তাই শিকল বানানো যায়। Callback এর ফেরত দেওয়া মান (বা promise এর ভেতরের"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "মান) পরের ধাপ পায়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "then নতুন promise দেয়, তাই শিকল বানানো যায়। Callback এর ফেরত দেওয়া মান (বা promise এর ভেতরের মান) পরের ধাপ পায়।",
         "Error শিকল বেয়ে প্রথম catch পর্যন্ত ভেসে যায়।",
         "Promise.all , allSettled , race , any দিয়ে একসাথে অনেকগুলো।"
       ]
@@ -599,28 +518,8 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "অধ্যায় ৩০ এর অনুশীলন ১ এর countdown (৩, ২, ১, 🚀) এবার opekkha আর then এর শিকল দিয়ে লেখো।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কোনটা পড়তে সহজ?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা chhokkaMaro() function বানাও, যা এক সেকেন্ড পরে ১ থেকে ৬ এর মধ্যে একটা এলোমেলো সংখ্যা দিয়ে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "resolve করে, কিন্তু ৬ এলে \"ছক্কা পড়ে গেল টেবিলের নিচে!\" বলে reject করে। তারপর পাঁচবার ডাকো Promise.allSettled দিয়ে, আর কয়টা সফল কয়টা ব্যর্থ দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "অধ্যায় ৩০ এর অনুশীলন ১ এর countdown (৩, ২, ১, 🚀) এবার opekkha আর then এর শিকল দিয়ে লেখো। কোনটা পড়তে সহজ?",
+        "একটা chhokkaMaro() function বানাও, যা এক সেকেন্ড পরে ১ থেকে ৬ এর মধ্যে একটা এলোমেলো সংখ্যা দিয়ে resolve করে, কিন্তু ৬ এলে \"ছক্কা পড়ে গেল টেবিলের নিচে!\" বলে reject করে। তারপর পাঁচবার ডাকো Promise.allSettled দিয়ে, আর কয়টা সফল কয়টা ব্যর্থ দেখাও।",
         "চালানোর আগে লেখো কী দেখাবে:"
       ]
     },
@@ -634,28 +533,17 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "অধ্যায় ৩০ এর getOrders আর getPondo দুটোকেও promise ফেরত দেওয়ার মতো করে লেখো, তারপর ৩১.৪ এর"
+        "অধ্যায় ৩০ এর getOrders আর getPondo দুটোকেও promise ফেরত দেওয়ার মতো করে লেখো, তারপর ৩১.৪ এর সমতল শিকলটা চালাও। ভুল phone number দিয়েও চালাও, error কোথায় ধরা পড়ল?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সমতল শিকলটা চালাও। ভুল phone number দিয়েও চালাও, error কোথায় ধরা পড়ল?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. নিজের promisify",
+        "promisify(fn) লেখো, যা যেকোনো error-first callback ওয়ালা function নেয় আর একটা নতুন function ফেরত দেয়, যা একই argument নেয় কিন্তু callback এর বদলে promise ফেরত দেয়:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. নিজের promisify"
-    },
-    {
-      "type": "paragraph",
-      "text": "promisify(fn) লেখো, যা যেকোনো error-first callback ওয়ালা function নেয় আর একটা নতুন function ফেরত দেয়, যা একই argument নেয় কিন্তু callback এর বদলে promise ফেরত দেয়:"
     },
     {
       "type": "code",
@@ -665,7 +553,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ইঙ্গিত: অধ্যায় ১৪ এর once এর মতো, rest আর spread দুটোই লাগবে। নতুন function এর ভেতরে একটা new Promise , আর তার ভেতরে মূল fn কে ডাকো, argument গু লোর শেষে নিজের একটা callback জুড়ে দিয়ে।"
+      "text": "ইঙ্গিত: অধ্যায় ১৪ এর once এর মতো, rest আর spread দুটোই লাগবে। নতুন function এর ভেতরে একটা new Promise , আর তার ভেতরে মূল fn কে ডাকো, argument গুলোর শেষে নিজের একটা callback জুড়ে দিয়ে।"
     },
     {
       "type": "paragraph",
@@ -680,20 +568,14 @@
       "text": "amarAll(promiseGulo) লেখো, যা আসল Promise.all এর মতো কাজ করে। অধ্যায় ৩০.৫ এর চারটা নিয়ম মনে রাখো:"
     },
     {
-      "type": "paragraph",
-      "text": "1.ফলাফল মূল ক্রমে"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.একটা ব্যর্থ হলে সাথে সাথে পুরোটা ব্যর্থ"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.খালি array দিলে সাথে সাথে []"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.আর নতুন একটা: array তে সাধারণ মানও থাকতে পারে, promise না (যেমন amarAll([getPondo(1), 7]) )। আসল Promise.all সেগুলোকে সাথে সাথে সফল promise হিসেবে ধরে। (ইঙ্গিত: Promise.resolve(x) যেকোনো কিছুকে promise বানায়, আর x আগে থেকেই promise হলে সেটাই ফেরত দেয়।)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ফলাফল মূল ক্রমে",
+        "একটা ব্যর্থ হলে সাথে সাথে পুরোটা ব্যর্থ",
+        "খালি array দিলে সাথে সাথে []",
+        "আর নতুন একটা: array তে সাধারণ মানও থাকতে পারে, promise না (যেমন amarAll([getPondo(1), 7]) )। আসল Promise.all সেগুলোকে সাথে সাথে সফল promise হিসেবে ধরে। (ইঙ্গিত: Promise.resolve(x) যেকোনো কিছুকে promise বানায়, আর x আগে থেকেই promise হলে সেটাই ফেরত দেয়।)"
+      ]
     },
     {
       "type": "paragraph",

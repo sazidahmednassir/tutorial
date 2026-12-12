@@ -34,16 +34,13 @@
       "text": "এই পর্বের প্রতিটা অধ্যায়ে একই ছোট app বানাব, প্রতিবার আলাদা একটা পথে। এতে পাশাপাশি রেখে তুলনা করা সহজ হবে। App টার নাম জাদুর তালিকা, আর তিনটা কাজ করে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.চারটা পণ্যের তালিকা দেখায়, নাম আর দাম সহ"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.একটা search box, লিখলে তালিকা ছোট হয়"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.প্রতিটা পণ্যের পাশে \"কিনুন\", আর নিচে cart এর সংখ্যা আর মোট দাম। Cart খালি হলে \"cart খালি\" লেখা, আর কিছু থাকলে একটা \"cart খালি করুন\" বোতাম।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চারটা পণ্যের তালিকা দেখায়, নাম আর দাম সহ",
+        "একটা search box, লিখলে তালিকা ছোট হয়",
+        "প্রতিটা পণ্যের পাশে \"কিনুন\", আর নিচে cart এর সংখ্যা আর মোট দাম। Cart খালি হলে \"cart খালি\" লেখা, আর কিছু থাকলে একটা \"cart খালি করুন\" বোতাম।"
+      ]
     },
     {
       "type": "paragraph",
@@ -117,7 +114,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সমাধান হলো: নতুন ছবি আর পুরনো ছবি তুলনা করে শুধু যা বদলেছে সেটুকু DOM এ বসানো। কিন্তু সেটা নিজে লেখা কঠিন। তালিকার মাঝখানে একটা পণ্য যোগ হলে, কোন <li> পুরনো কোনটা নতুন? অধ্যায় ১০ এর জানালায় দেখেছিলে framework গু লো কেন key চায়, এটাই কারণ।"
+      "text": "সমাধান হলো: নতুন ছবি আর পুরনো ছবি তুলনা করে শুধু যা বদলেছে সেটুকু DOM এ বসানো। কিন্তু সেটা নিজে লেখা কঠিন। তালিকার মাঝখানে একটা পণ্য যোগ হলে, কোন <li> পুরনো কোনটা নতুন? অধ্যায় ১০ এর জানালায় দেখেছিলে framework গুলো কেন key চায়, এটাই কারণ।"
     },
     {
       "type": "heading",
@@ -167,34 +164,10 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Declarative UI। তুমি লেখো \"state এমন হলে screen এমন দেখাবে\", আর framework নিজে বের করে DOM এর"
+        "Declarative UI। তুমি লেখো \"state এমন হলে screen এমন দেখাবে\", আর framework নিজে বের করে DOM এর কোন অংশ কীভাবে বদলাতে হবে। অধ্যায় ২৫.৭ এর render() এর ধারণা, কিন্তু focus আর scroll না হারিয়ে, শুধু দরকারি অংশ বদলে।",
+        "Component। UI কে ছোট ছোট, নিজের state আর নিজের নিয়ম সহ, পুনর্ব্যবহারযোগ্য টুকরোয় ভাগ করার একটা র্নিদিষ্ট ধারা। অধ্যায় ১২ এর \"এক মন্ত্র এক কাজ\", UI এর জন্য।",
+        "Reactivity। State বদলালে framework কীভাবে টের পায় , আর কোন অংশ আবার আঁকতে হবে বোঝে। এখানেই framework গুলোর মধ্যে সবচেয়ে বড় পার্থক্য:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কোন অংশ কীভাবে বদলাতে হবে। অধ্যায় ২৫.৭ এর render() এর ধারণা, কিন্তু focus আর scroll না হারিয়ে, শুধু দরকারি অংশ বদলে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Component। UI কে ছোট ছোট, নিজের state আর নিজের নিয়ম সহ, পুনর্ব্যবহারযোগ্য টুকরোয় ভাগ করার একটা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "র্নিদিষ্ট ধারা। অধ্যায় ১২ এর \"এক মন্ত্র এক কাজ\", UI এর জন্য।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Reactivity। State বদলালে framework কীভাবে টের পায় , আর কোন অংশ আবার আঁকতে হবে বোঝে। এখানেই"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "framework গু লোর মধ্যে সবচেয়ে বড় পার্থক্য:"
     },
     {
       "type": "paragraph",
@@ -220,23 +193,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা পুরো ইকোসিস্টেম। Router, state এর library, form এর library, testing এর tool, আর হাজারো তৈরি"
+        "একটা পুরো ইকোসিস্টেম। Router, state এর library, form এর library, testing এর tool, আর হাজারো তৈরি component (বোতাম, dialog, calendar), সবাই একই ধারা মেনে বানানো।",
+        "একটা ভাগের ভাষা। দশজন developer একটা framework জানলে, একে অপরের কোড পড়তে পারে। নতুন কেউ যোগ দিলে প্রথম দিন থেকেই বোঝে কোথায় কী আছে। চাকরির বাজারে \"React জানি\" একটা স্পষ্ট দক্ষতা, \"আমার নিজের একটা পদ্ধতি আছে\" না।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "component (বোতাম, dialog, calendar), সবাই একই ধারা মেনে বানানো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা ভাগের ভাষা। দশজন developer একটা framework জানলে, একে অপরের কোড পড়তে পারে। নতুন কেউ যোগ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিলে প্রথম দিন থেকেই বোঝে কোথায় কী আছে। চাকরির বাজারে \"React জানি\" একটা স্পষ্ট দক্ষতা, \"আমার নিজের একটা পদ্ধতি আছে\" না।"
     },
     {
       "type": "heading",
@@ -252,56 +211,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "শেখার খরচ। প্রতিটা framework এর নিজস্ব ধারণা, নিজস্ব নিয়ম, নিজস্ব ফাঁদ। React এর hooks এর নিয়ম, Vue এর"
+        "শেখার খরচ। প্রতিটা framework এর নিজস্ব ধারণা, নিজস্ব নিয়ম, নিজস্ব ফাঁদ। React এর hooks এর নিয়ম, Vue এর .value , Angular এর dependency injection।",
+        "JavaScript এর বোঝা। অধ্যায় ৩৬.৫: প্রতিটা KB JavaScript ধীর ফোনে দামি। Framework নিজেই কয়েক ডজন KB, তোমার কোড লেখার আগেই।",
+        "Build এর ধাপ। অধ্যায় ৩৮.৬ এর Vite, node_modules , package.json । একটা ছোট page এর জন্য বিশাল কারখানা।",
+        "পরিবর্তনের গতি। Framework গুলো দ্রুত বদলায়। পাঁচ বছর আগের \"সেরা পদ্ধতি\" আজ পুরনো। React এর class component থেকে hooks, Angular এর NgModule থেকে standalone, Vue এর Options API থেকে Composition API।",
+        "বিমূর্ততার ফুটো। Framework অনেক কিছু লুকায়, কিন্তু সব সময় পুরোপুরি না। কিছু ভাঙলে (অধ্যায় ১৪ এর stale closure, অধ্যায় ১৮ এর Vue destructuring এর ফাঁদ), নিচের JavaScript না জানলে বোঝাই যায় না কী হচ্ছে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": ".value , Angular এর dependency injection।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "JavaScript এর বোঝা। অধ্যায় ৩৬.৫: প্রতিটা KB JavaScript ধীর ফোনে দামি। Framework নিজেই কয়েক ডজন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "KB, তোমার কোড লেখার আগেই।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Build এর ধাপ। অধ্যায় ৩৮.৬ এর Vite, node_modules , package.json । একটা ছোট page এর জন্য বিশাল"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কারখানা।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "পরিবর্তনের গতি। Framework গু লো দ্রু ত বদলায়। পাঁচ বছর আগের \"সেরা পদ্ধতি\" আজ পুরনো। React এর class"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "component থেকে hooks, Angular এর NgModule থেকে standalone, Vue এর Options API থেকে Composition API।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "বিমূর্ততার ফুটো। Framework অনেক কিছু লুকায়, কিন্তু সব সময় পুরোপুরি না। কিছু ভাঙলে (অধ্যায় ১৪ এর stale"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "closure, অধ্যায় ১৮ এর Vue destructuring এর ফাঁদ), নিচের JavaScript না জানলে বোঝাই যায় না কী হচ্ছে।"
     },
     {
       "type": "paragraph",
@@ -340,20 +255,14 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.\"Framework ছাড়া বড় app বানানো যায় না\" ভাবা। যায়, আর অনেকে বানায়ও। প্রশ্নটা খরচ আর সুবিধার হিসাব।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.\"Framework মানেই ভালো\" ভাবা। ছোট একটা page এ React আনা অধ্যায় ৩৬ এর ভাষায় অকারণ বোঝা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.JavaScript না জেনে framework শেখা। প্রতিটা ফাঁদে আটকে যাবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Framework এর জনপ্রিয়তা দেখে বেছে নেওয়া, প্রজেক্টের প্রয়োজন দেখে না। অধ্যায় ৪৬ এ এই সিদ্ধান্তের পুরো আলোচনা।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "\"Framework ছাড়া বড় app বানানো যায় না\" ভাবা। যায়, আর অনেকে বানায়ও। প্রশ্নটা খরচ আর সুবিধার হিসাব।",
+        "\"Framework মানেই ভালো\" ভাবা। ছোট একটা page এ React আনা অধ্যায় ৩৬ এর ভাষায় অকারণ বোঝা।",
+        "JavaScript না জেনে framework শেখা। প্রতিটা ফাঁদে আটকে যাবে।",
+        "Framework এর জনপ্রিয়তা দেখে বেছে নেওয়া, প্রজেক্টের প্রয়োজন দেখে না। অধ্যায় ৪৬ এ এই সিদ্ধান্তের পুরো আলোচনা।"
+      ]
     },
     {
       "type": "heading",
@@ -365,30 +274,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Framework ছাড়াও ভালো app বানানো যায়। কিন্তু app বড় হলে পুরোটা নতুন করে আঁকা, হাতে হাতে DOM এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "হিসাব, ভাগ করার নিয়মের অভাব, আর বারবার চাকা আবিষ্কারের সমস্যা দেখা দেয়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Framework ছাড়াও ভালো app বানানো যায়। কিন্তু app বড় হলে পুরোটা নতুন করে আঁকা, হাতে হাতে DOM এর হিসাব, ভাগ করার নিয়মের অভাব, আর বারবার চাকা আবিষ্কারের সমস্যা দেখা দেয়।",
         "Framework দেয় declarative UI, component, reactivity, ইকোসিস্টেম, আর একটা ভাগের ভাষা।",
-        "দাম: শেখার খরচ, JavaScript এর বোঝা, build এর ধাপ, দ্রু ত পরিবর্তন, আর বিমূর্ততার ফুটো।",
-        "দুই পরিবার: server বানায় HTML (HTMX), browser বানায় HTML (React, Vue, Angular)। মাঝখানে মিশ্র"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "(Next.js, Nuxt)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "দাম: শেখার খরচ, JavaScript এর বোঝা, build এর ধাপ, দ্রুত পরিবর্তন, আর বিমূর্ততার ফুটো।",
+        "দুই পরিবার: server বানায় HTML (HTMX), browser বানায় HTML (React, Vue, Angular)। মাঝখানে মিশ্র (Next.js, Nuxt)।",
         "পরের ছয় অধ্যায়ে একই \"জাদুর তালিকা\" app দেখব jQuery, HTMX, Vue, React আর Angular এ।"
       ]
     },
@@ -402,91 +291,39 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/vanilla/ এর app টা চালাও। তারপর HTML বদলে search box টা <ul"
+        "projects/pasher-shohor/vanilla/ এর app টা চালাও। তারপর HTML বদলে search box টা <ul id=\"talika\"> এর ভেতরে প্রথম <li> হিসেবে সরিয়ে দাও, আর render() এ সেটাও প্রতিবার নতুন করে বানাও। এবার search box এ লেখার চেষ্টা করো। কী হয়? ৪০.২ এর সমস্যা ১ নিজের চোখে দেখো।",
+        "App এ একটা নতুন feature যোগ করো: cart এ একই পণ্য কয়বার আছে সেটা \"শার্ট × ২\" ভাবে দেখানো, আর প্রতিটার পাশে একটা \"−\" বোতাম। কোড কতটা বাড়ল? কয়টা জায়গায় হাত দিতে হলো?",
+        "তোমার পছন্দের তিনটা বড় website খোলো, আর browser এর Wappalyzer বা এমন কোনো extension দিয়ে দেখো তারা কোন framework ব্যবহার করে। না পেলে, DevTools এর Console এ window.React , window.Vue , window.ng , window.htmx , window.jQuery লিখে দেখো কোনটা আছে (সবসময় কাজ করে না, কারণ bundling এ অনেক কিছু লুকিয়ে যায়)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "id=\"talika\"> এর ভেতরে প্রথম <li> হিসেবে সরিয়ে দাও, আর render() এ সেটাও প্রতিবার নতুন করে বানাও। এবার search box এ লেখার চেষ্টা করো। কী হয়? ৪০.২ এর সমস্যা ১ নিজের চোখে দেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "App এ একটা নতুন feature যোগ করো: cart এ একই পণ্য কয়বার আছে সেটা \"শার্ট × ২\" ভাবে দেখানো, আর প্রতিটার"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পাশে একটা \"−\" বোতাম। কোড কতটা বাড়ল? কয়টা জায়গায় হাত দিতে হলো?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "তোমার পছন্দের তিনটা বড় website খোলো, আর browser এর Wappalyzer বা এমন কোনো extension দিয়ে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দেখো তারা কোন framework ব্যবহার করে। না পেলে, DevTools এর Console এ window.React , window.Vue , window.ng , window.htmx , window.jQuery লিখে দেখো কোনটা আছে (সবসময় কাজ করে না, কারণ bundling এ অনেক কিছু লুকিয়ে যায়)।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "নিজের ছোট্ট framework"
+        "নিজের ছোট্ট framework",
+        "Framework এর রহস্য ভাঙার সবচেয়ে ভালো উপায়, নিজে একটা ছোট বানানো। মাত্র ত্রিশ-চল্লিশ লাইনে।",
+        "ক. Store",
+        "storeBanao(shuruState) লেখো, যা একটা object ফেরত দেয়:",
+        "• get() : এখনকার state",
+        "• set(bodol) : state বদলাও (spread দিয়ে নতুন object, অধ্যায় ১৮), তারপর যারা শুনছে সবাইকে জানাও",
+        "• subscribe(fn) : state বদলালে fn ডাকা হবে। একটা function ফেরত দেবে, যা ডাকলে শোনা বন্ধ হয় (অধ্যায় ৩৬.৬ এর লিক এড়াতে)",
+        "State টা closure এর ভেতরে (অধ্যায় ১৪), বাইরে থেকে সরাসরি বদলানো যাবে না।",
+        "খ. শুধু যা বদলেছে"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Framework এর রহস্য ভাঙার সবচেয়ে ভালো উপায়, নিজে একটা ছোট বানানো। মাত্র ত্রিশ-চল্লিশ লাইনে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. Store"
-    },
-    {
-      "type": "paragraph",
-      "text": "storeBanao(shuruState) লেখো, যা একটা object ফেরত দেয়:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "get() : এখনকার state",
-        "set(bodol) : state বদলাও (spread দিয়ে নতুন object, অধ্যায় ১৮), তারপর যারা শুনছে সবাইকে জানাও",
-        "subscribe(fn) : state বদলালে fn ডাকা হবে। একটা function ফেরত দেবে, যা ডাকলে শোনা বন্ধ হয় (অধ্যায়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "৩৬.৬ এর লিক এড়াতে)"
-    },
-    {
-      "type": "paragraph",
-      "text": "State টা closure এর ভেতরে (অধ্যায় ১৪), বাইরে থেকে সরাসরি বদলানো যাবে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. শুধু যা বদলেছে"
     },
     {
       "type": "paragraph",
       "text": "এবার জাদুর তালিকার render টা এমনভাবে লেখো, যেন পণ্যের তালিকা প্রতিবার পুরো মুছে নতুন না বানায়:"
     },
     {
-      "type": "paragraph",
-      "text": "1.প্রতিটা পণ্যের <li> একবারই বানাও, আর একটা Map এ রাখো, key হলো পণ্যের id (অধ্যায় ১৯)"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Render এর সময়: যে পণ্য দেখানো দরকার কিন্তু DOM এ নেই, সেটা বসাও। যে DOM এ আছে কিন্তু আর দরকার নেই, সরাও। বাকিগুলো যেমন আছে থাকুক।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.ক্রম ঠিক রাখো (ইঙ্গিত: talika.append(li) একটা আগে থেকে DOM এ থাকা element এ ডাকলে সেটা সরে শেষে চলে যায়, কপি হয় না)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "প্রতিটা পণ্যের <li> একবারই বানাও, আর একটা Map এ রাখো, key হলো পণ্যের id (অধ্যায় ১৯)",
+        "Render এর সময়: যে পণ্য দেখানো দরকার কিন্তু DOM এ নেই, সেটা বসাও। যে DOM এ আছে কিন্তু আর দরকার নেই, সরাও। বাকিগুলো যেমন আছে থাকুক।",
+        "ক্রম ঠিক রাখো (ইঙ্গিত: talika.append(li) একটা আগে থেকে DOM এ থাকা element এ ডাকলে সেটা সরে শেষে চলে যায়, কপি হয় না)"
+      ]
     },
     {
       "type": "paragraph",

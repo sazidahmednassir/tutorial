@@ -37,28 +37,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "ক্রম: cart.js যদি format.js এর function ব্যবহার করে, তাহলে format.js কে আগে লোড হতেই হবে।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কোন file কার উপর নির্ভর করে, সেই হিসাব তোমার মাথায় রাখতে হবে। বিশটা file হলে?"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "সংঘর্ষ: সব file এর উপরের স্তরের বাক্স আসলে একই global ময়দানে পড়ে (অধ্যায় ১৩)। delivery.js আর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "cart.js দুটোতেই const mot থাকলে: SyntaxError: Identifier 'mot' has already been declared ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "ক্রম: cart.js যদি format.js এর function ব্যবহার করে, তাহলে format.js কে আগে লোড হতেই হবে। কোন file কার উপর নির্ভর করে, সেই হিসাব তোমার মাথায় রাখতে হবে। বিশটা file হলে?",
+        "সংঘর্ষ: সব file এর উপরের স্তরের বাক্স আসলে একই global ময়দানে পড়ে (অধ্যায় ১৩)। delivery.js আর cart.js দুটোতেই const mot থাকলে: SyntaxError: Identifier 'mot' has already been declared ।",
         "অস্পষ্টতা: main.js এ maskPhone() দেখলে বোঝার উপায় নেই এটা কোন file থেকে এসেছে।"
       ]
     },
@@ -125,17 +105,7 @@
       "ordered": false,
       "items": [
         "./ দিয়ে শুরু মানে \"এই file যে folder এ আছে, সেখান থেকে।\" ../ মানে এক folder উপরে।",
-        "Browser এ .js extension লিখতেই হবে। \"./utils/format\" লিখলে browser file টা খুঁজে পাবে না। Node"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ও module চালানোর সময় একই নিয়ম মানে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Browser এ .js extension লিখতেই হবে। \"./utils/format\" লিখলে browser file টা খুঁজে পাবে না। Node ও module চালানোর সময় একই নিয়ম মানে।",
         "./ ছাড়া শুধু নাম ( \"react\" , \"lodash\" ) লিখলে সেটা npm এর package বোঝায়, অধ্যায় ৩৮ এ।"
       ]
     },
@@ -229,23 +199,13 @@
     },
     {
       "type": "paragraph",
-      "text": "সাধারণ script আর module এর মধ্যে কয়েকটা গু রুত্বপূর্ণ পার্থক্য:"
+      "text": "সাধারণ script আর module এর মধ্যে কয়েকটা গুরুত্বপূর্ণ পার্থক্য:"
     },
     {
       "type": "list",
       "ordered": true,
       "items": [
-        "নিজস্ব scope। Module এর উপরের স্তরের বাক্স global না, শুধু সেই file এর। শুরুর mot সংঘর্ষের সমস্যা শেষ।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "(অধ্যায় ১৩ এর জানালায় এটাই বলেছিলাম।)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "নিজস্ব scope। Module এর উপরের স্তরের বাক্স global না, শুধু সেই file এর। শুরুর mot সংঘর্ষের সমস্যা শেষ। (অধ্যায় ১৩ এর জানালায় এটাই বলেছিলাম।)",
         "নিজে থেকে strict mode। \"use strict\" লিখতে হয় না।",
         "উপরের স্তরে this হলো undefined ।"
       ]
@@ -264,12 +224,8 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "মাত্র একবার চলে। একটা module দশটা file থেকে আমদানি হলেও তার কোড চলে শুধু প্রথমবার। বাকিরা একই"
+        "মাত্র একবার চলে। একটা module দশটা file থেকে আমদানি হলেও তার কোড চলে শুধু প্রথমবার। বাকিরা একই ফলাফল পায়:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ফলাফল পায়:"
     },
     {
       "type": "code",
@@ -316,7 +272,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শুধু main.js দিলেই হবে। main.js যা আমদানি করে, browser নিজে সেগুলো খুঁজে লোড করবে, আর তারা যা আমদানি করে সেগুলোও। শুরুর চারটা script tag এর বদলে একটা।"
+      "text": "শুধুmain.jsদিলেই হবে। main.js যা আমদানি করে, browser নিজে সেগুলো খুঁজে লোড করবে, আর তারা যা আমদানি করে সেগুলোও। শুরুর চারটা script tag এর বদলে একটা।"
     },
     {
       "type": "paragraph",
@@ -327,8 +283,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "HTML file টা সরাসরি double-click করে খুললে (address bar এ file:///... দেখাবে) module",
-        "কাজ করবে না। Console এ দেখবে:"
+        "HTML file টা সরাসরি double-click করে খুললে (address bar এ file:///... দেখাবে) module কাজ করবে না। Console এ দেখবে:"
       ]
     },
     {
@@ -436,11 +391,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "বৃত্তাকার নির্ভরতা। a.js যদি b.js থেকে আমদানি করে, আর b.js আবার a.js থেকে, তাহলে",
-        "কোনটা আগে পুরোপুরি লোড হবে? JavaScript এটা সামলানোর চেষ্টা করে, কিন্তু প্রায়ই কোনো একটা আমদানি",
-        "করা জিনিস তখনো তৈরি না হওয়ায় বিভ্রান্তিকর error আসে (অধ্যায় ১৩ এর TDZ এর মতো)। নকশা এমন রাখো",
-        "যেন নির্ভরতা একদিকে প্রবাহিত হয়: main → models → utils , কখনো উল্টো না। utils এর file যেন",
-        "কখনো models থেকে কিছু আমদানি না করে।"
+        "বৃত্তাকার নির্ভরতা। a.js যদি b.js থেকে আমদানি করে, আর b.js আবার a.js থেকে, তাহলে কোনটা আগে পুরোপুরি লোড হবে? JavaScript এটা সামলানোর চেষ্টা করে, কিন্তু প্রায়ই কোনো একটা আমদানি করা জিনিস তখনো তৈরি না হওয়ায় বিভ্রান্তিকর error আসে (অধ্যায় ১৩ এর TDZ এর মতো)। নকশা এমন রাখো যেন নির্ভরতা একদিকে প্রবাহিত হয়: main → models → utils , কখনো উল্টো না। utils এর file যেন কখনো models থেকে কিছু আমদানি না করে।"
       ]
     },
     {
@@ -448,24 +399,11 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "আধুনিক frontend এর প্রতিটা প্রজেক্ট module দিয়ে সাজানো। React এ প্রতিটা component সাধারণত নিজের file এ, export default function ProductCard() { ... } । Vue তে প্রতিটা .vue file (Single File Component) একটা module, যার ভেতরে HTML, JavaScript আর CSS একসাথে।",
+        "কিন্তু একটা React প্রজেক্টে শত শত module থাকে, আর npm থেকে আনা হাজারো। Browser কে এতগুলো আলাদা file আনতে বললে page খুলতে অনেক সময় লাগবে। তাই Vite এর মতো tool (অধ্যায় ২ এর জানালায় দেখেছিলে) কাজ শেষে সব module জোড়া লাগিয়ে কয়েকটা বড় file বানায়। এই কাজের নাম bundling। React এর JSX কে সাধারণ JavaScript এ রূপান্তরও (অধ্যায় ৩ এর জানালা) এই tool গুলোই করে। অধ্যায় ৩৮ এ বিস্তারিত।",
+        "Angular এর ইতিহাসে NgModule নামে আলাদা একটা ধারণা ছিল, যা এই অধ্যায়ের JavaScript module থেকে আলাদা জিনিস, component গুলো দল বাঁধার Angular এর নিজস্ব ব্যবস্থা। নতুন Angular এ \"standalone component\" এসে সেটার দরকার অনেক কমে গেছে। নাম এক হলেও দুটো গুলিয়ো না।",
+        "HTMX এ এসবের কিছুই লাগে না, একটা <script> tag যথেষ্ট। Build tool নেই, bundling নেই। ছোট থেকে মাঝারি প্রজেক্টে এটা বিশাল স্বস্তি।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আধুনিক frontend এর প্রতিটা প্রজেক্ট module দিয়ে সাজানো। React এ প্রতিটা component সাধারণত নিজের file এ, export default function ProductCard() { ... } । Vue তে প্রতিটা .vue file (Single File Component) একটা module, যার ভেতরে HTML, JavaScript আর CSS একসাথে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "কিন্তু একটা React প্রজেক্টে শত শত module থাকে, আর npm থেকে আনা হাজারো। Browser কে এতগুলো আলাদা file আনতে বললে page খুলতে অনেক সময় লাগবে। তাই Vite এর মতো tool (অধ্যায় ২ এর জানালায় দেখেছিলে) কাজ শেষে সব module জোড়া লাগিয়ে কয়েকটা বড় file বানায়। এই কাজের নাম bundling। React এর JSX কে সাধারণ JavaScript এ রূপান্তরও (অধ্যায় ৩ এর জানালা) এই tool গু লোই করে। অধ্যায় ৩৮ এ বিস্তারিত।"
-    },
-    {
-      "type": "paragraph",
-      "text": "Angular এর ইতিহাসে NgModule নামে আলাদা একটা ধারণা ছিল, যা এই অধ্যায়ের JavaScript module থেকে আলাদা জিনিস, component গু লো দল বাঁধার Angular এর নিজস্ব ব্যবস্থা। নতুন Angular এ \"standalone component\" এসে সেটার দরকার অনেক কমে গেছে। নাম এক হলেও দুটো গু লিয়ো না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX এ এসবের কিছুই লাগে না, একটা <script> tag যথেষ্ট। Build tool নেই, bundling নেই। ছোট থেকে মাঝারি প্রজেক্টে এটা বিশাল স্বস্তি।"
     },
     {
       "type": "heading",
@@ -474,40 +412,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Browser এ .js extension বাদ দেওয়া। \"./format\" না, \"./format.js\" ।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "Browser এ .js extension বাদ দেওয়া। \"./format\" না, \"./format.js\" ।",
         "./ ছাড়া নিজের file এর path। \"format.js\" দিলে engine ভাববে npm package।",
-        "type=\"module\" ছাড়া import লেখা। SyntaxError: Cannot use import statement outside a"
+        "type=\"module\" ছাড়া import লেখা। SyntaxError: Cannot use import statement outside a module ।",
+        "Module file double-click করে খোলা। CORS error। Live Server ব্যবহার করো।",
+        "Default export { } দিয়ে আমদানি। import { Cart } না, import Cart । আর named export { } ছাড়া আমদানি।",
+        "আমদানি করা জিনিসে নতুন মান রাখা। শুধু পড়া যায়।",
+        "একই প্রজেক্টে require আর import মেশানো। একটা ধারা বেছে নাও।",
+        "বৃত্তাকার নির্ভরতা।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "module ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Module file double-click করে খোলা। CORS error। Live Server ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Default export { } দিয়ে আমদানি। import { Cart } না, import Cart । আর named export { } ছাড়া আমদানি।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.আমদানি করা জিনিসে নতুন মান রাখা। শুধু পড়া যায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.একই প্রজেক্টে require আর import মেশানো। একটা ধারা বেছে নাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.বৃত্তাকার নির্ভরতা।"
     },
     {
       "type": "heading",
@@ -525,17 +441,7 @@
         "as দিয়ে নাম বদল, * as দিয়ে সব একসাথে।",
         "Module এর নিজস্ব scope, নিজে থেকে strict mode, উপরে this হলো undefined , মাত্র একবার চলে।",
         "Browser এ <script type=\"module\"> , আর file:// থেকে না, server থেকে খুলতে হবে।",
-        "Node এ ESM এর জন্য .mjs বা package.json এ \"type\": \"module\" । পুরনো ধারা CommonJS"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "( require )।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Node এ ESM এর জন্য .mjs বা package.json এ \"type\": \"module\" । পুরনো ধারা CommonJS ( require )।",
         "import() দিয়ে দরকারের সময় module লোড করা যায়।"
       ]
     },
@@ -549,77 +455,33 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা folder বানাও, তাতে package.json এ \"type\": \"module\" । তারপর math.js এ তিনটা function"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "named export করো: jog , gun , gor (গড়)। main.js থেকে আমদানি করে ব্যবহার করো, node main.js দিয়ে চালাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা folder বানাও, তাতে package.json এ \"type\": \"module\" । তারপর math.js এ তিনটা function named export করো: jog , gun , gor (গড়)। main.js থেকে আমদানি করে ব্যবহার করো, node main.js দিয়ে চালাও।",
         "একই math.js থেকে * as math দিয়ে আমদানি করো, আর console.log(math) দিয়ে দেখো কী আসে।",
-        "format.js এ একটা console.log(\"⢝লাড হেলা\") রাখো। তারপর তিনটা আলাদা file থেকে একে আমদানি করো,"
+        "format.js এ একটা console.log(\"লোড হলো\") রাখো। তারপর তিনটা আলাদা file থেকে একে আমদানি করো, আর main.js থেকে সেই তিনটা file আমদানি করো। বার্তাটা কতবার দেখায়?",
+        "অধ্যায় ২ এর মতো একটা index.html বানাও, যা <script type=\"module\" src=\"main.js\"> দিয়ে একটা module লোড করে। প্রথমে double-click করে খোলো, console এ error দেখো। তারপর Live Server দিয়ে খোলো।",
+        "একটা counter.js module বানাও, যার ভেতরে একটা (export না করা) let count = 0 আর দুটো export করা function: barao() আর dekhao() । দুটো আলাদা file থেকে barao() ডাকো, তারপর তৃতীয় file থেকে dekhao() । কী দেখায়? অধ্যায় ১৪ এর closure এর সাথে এর মিল কোথায়?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আর main.js থেকে সেই তিনটা file আমদানি করো। বার্তাটা কতবার দেখায়?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ২ এর মতো একটা index.html বানাও, যা <script type=\"module\" src=\"main.js\"> দিয়ে একটা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "module লোড করে। প্রথমে double-click করে খোলো, console এ error দেখো। তারপর Live Server দিয়ে খোলো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা counter.js module বানাও, যার ভেতরে একটা (export না করা) let count = 0 আর দুটো export"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "করা function: barao() আর dekhao() । দুটো আলাদা file থেকে barao() ডাকো, তারপর তৃতীয় file থেকে dekhao() । কী দেখায়? অধ্যায় ১৪ এর closure এর সাথে এর মিল কোথায়?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "এই বইয়ে এখন পর্যন্ত তুমি যত function আর class লিখেছ, সব জোড়া লাগিয়ে একটা আসল প্রজেক্ট বানাও।",
+        "ক. ভাগ করো",
+        "২৩.৭ এর নকশা ধরে একটা jadur-dokan folder বানাও। নিচের জিনিসগুলো তোমার আগের অধ্যায়ের সমাধান থেকে নিয়ে ঠিক জায়গায় রাখো:",
+        "• utils/bangla.js : অধ্যায় ১২ এর banglaToEnglish , englishToBangla",
+        "• utils/format.js : takaDekhao , maskPhone",
+        "• rules/delivery.js : অধ্যায় ১২ এর কঠিন ধাঁধার getDelivery",
+        "• rules/discount.js : getDiscountPercent , getCouponDiscount",
+        "• models/Pondo.js : অধ্যায় ২২ এর Pondo class",
+        "• models/Cart.js : অধ্যায় ২২ এর কঠিন ধাঁধার Cart class"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই বইয়ে এখন পর্যন্ত তুমি যত function আর class লিখেছ, সব জোড়া লাগিয়ে একটা আসল প্রজেক্ট বানাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. ভাগ করো"
-    },
-    {
-      "type": "paragraph",
-      "text": "২৩.৭ এর নকশা ধরে একটা jadur-dokan folder বানাও। নিচের জিনিসগুলো তোমার আগের অধ্যায়ের সমাধান থেকে নিয়ে ঠিক জায়গায় রাখো:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "utils/bangla.js : অধ্যায় ১২ এর banglaToEnglish , englishToBangla",
-        "utils/format.js : takaDekhao , maskPhone",
-        "rules/delivery.js : অধ্যায় ১২ এর কঠিন ধাঁধার getDelivery",
-        "rules/discount.js : getDiscountPercent , getCouponDiscount",
-        "models/Pondo.js : অধ্যায় ২২ এর Pondo class",
-        "models/Cart.js : অধ্যায় ২২ এর কঠিন ধাঁধার Cart class",
         "errors.js : তোমার সব নিজস্ব error class ( PaymentError , StockError ...)",
         "main.js : কয়েকটা পণ্য বানাও, cart এ যোগ করো, delivery আর ছাড় হিসাব করে একটা বাংলা invoice দেখাও"
       ]
@@ -629,23 +491,13 @@
       "text": "খ. নিয়ম মানো"
     },
     {
-      "type": "paragraph",
-      "text": "1.প্রতিটা file এ শুধু যা বাইরে লাগবে তাই export ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.নির্ভরতা একদিকে: utils কখনো অন্য কোনো folder থেকে আমদানি করবে না। rules শুধু utils থেকে। models শুধু utils আর errors থেকে।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "main.js ছাড়া আর কোথাও console.log থাকবে না (অধ্যায় ১২ এর pure function এর নিয়ম, এবার পুরো"
+        "প্রতিটা file এ শুধু যা বাইরে লাগবে তাই export ।",
+        "নির্ভরতা একদিকে: utils কখনো অন্য কোনো folder থেকে আমদানি করবে না। rules শুধুutils থেকে। models শুধুutilsআরerrors থেকে।",
+        "main.js ছাড়া আর কোথাও console.log থাকবে না (অধ্যায় ১২ এর pure function এর নিয়ম, এবার পুরো প্রজেক্টে)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "প্রজেক্টে)।"
     },
     {
       "type": "paragraph",

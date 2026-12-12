@@ -6,7 +6,7 @@
   "title": "মন্ত্র বানানো",
   "pageStart": 114,
   "pageEnd": 125,
-  "codeCount": 29,
+  "codeCount": 30,
   "partTitle": "মন্ত্রের বই",
   "prevSlug": "ch-11",
   "nextSlug": "ch-13",
@@ -39,7 +39,7 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এ এই মন্ত্রের নাম function। আর এই পর্বটা বইয়ের সবচেয়ে গু রুত্বপূর্ণ অংশ, কারণ বাকি সব কিছু, React থেকে শুরু করে async পর্যন্ত, function এর উপর দাঁড়িয়ে।"
+      "text": "JavaScript এ এই মন্ত্রের নাম function। আর এই পর্বটা বইয়ের সবচেয়ে গুরুত্বপূর্ণ অংশ, কারণ বাকি সব কিছু, React থেকে শুরু করে async পর্যন্ত, function এর উপর দাঁড়িয়ে।"
     },
     {
       "type": "heading",
@@ -104,12 +104,14 @@
       ]
     },
     {
-      "type": "paragraph",
-      "text": "js swagotom; //কিছুই হেলা না console.log(typeof swagotom); // → function"
+      "type": "code",
+      "code": " js swagotom; // কিছুই হলো না console.log(typeof swagotom); // → function",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। এই পার্থক্য অধ্যায় ১৫ তে খুব গু রুত্বপূর্ণ হবে।"
+      "text": "swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। এই পার্থক্য অধ্যায় ১৫ তে খুব গুরুত্বপূর্ণ হবে।"
     },
     {
       "type": "heading",
@@ -129,7 +131,7 @@
     },
     {
       "type": "paragraph",
-      "text": "বন্ধনীর ভেতরের naam হলো parameter, মন্ত্রের একটা ফাঁকা ঘর। ডাকার সময় যা দাও ( \"রিহম\" ), তাকে বলে argument। Function চলার সময় naam একটা সাধারণ বাক্সের মতো কাজ করে, যার ভেতরে argument টা রাখা আছে।"
+      "text": "বন্ধনীর ভেতরের naam হলো parameter, মন্ত্রের একটা ফাঁকা ঘর। ডাকার সময় যা দাও ( \"রহিম\" ), তাকে বলে argument। Function চলার সময় naam একটা সাধারণ বাক্সের মতো কাজ করে, যার ভেতরে argument টা রাখা আছে।"
     },
     {
       "type": "paragraph",
@@ -143,7 +145,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Argument গু লো ক্রম অনুযায়ী বসে। প্রথম argument প্রথম parameter এ, দ্বিতীয়টা দ্বিতীয়তে। ক্রম উল্টালে:"
+      "text": "Argument গুলো ক্রম অনুযায়ী বসে। প্রথম argument প্রথম parameter এ, দ্বিতীয়টা দ্বিতীয়তে। ক্রম উল্টালে:"
     },
     {
       "type": "code",
@@ -192,19 +194,13 @@
       "text": "return দুটো কাজ করে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.একটা মান function এর বাইরে পাঠায়। Function ডাকার জায়গাটা সেই মানে বদলে যায়। getDelivery(\"ঢাকা\","
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "লেখাটা যেন হয়ে গেল 60 ।"
+        "একটা মান function এর বাইরে পাঠায়। Function ডাকার জায়গাটা সেই মানে বদলে যায়। getDelivery(\"ঢাকা\",",
+        "লেখাটা যেন হয়ে গেল 60 ।",
+        "Function সাথে সাথে শেষ করে দেয়। return এর পরের কোনো লাইন আর চলে না।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Function সাথে সাথে শেষ করে দেয়। return এর পরের কোনো লাইন আর চলে না।"
     },
     {
       "type": "paragraph",
@@ -284,7 +280,7 @@
     },
     {
       "type": "paragraph",
-      "text": "খেয়াল করো, parameter এর ক্রম বদলেছি। ডিফল্ট থাকা parameter গু লো শেষে রাখো, যাতে ডাকার সময় বাদ দেওয়া যায়।"
+      "text": "খেয়াল করো, parameter এর ক্রম বদলেছি। ডিফল্ট থাকা parameter গুলো শেষে রাখো, যাতে ডাকার সময় বাদ দেওয়া যায়।"
     },
     {
       "type": "paragraph",
@@ -292,7 +288,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ডিফল্ট কাজ করে শুধু undefined হলে, অধ্যায় ৯ এর ?? এর মতো অনেকটা:"
+      "text": "ডিফল্ট কাজ করে শুধুundefinedহলে, অধ্যায় ৯ এর ?? এর মতো অনেকটা:"
     },
     {
       "type": "code",
@@ -452,17 +448,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "মূল, নাম দেওয়া function (যেমন getDelivery , calculateTotal ): function declaration। পড়তে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পরিষ্কার, আর stack trace এ নাম দেখায়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "মূল, নাম দেওয়া function (যেমন getDelivery , calculateTotal ): function declaration। পড়তে পরিষ্কার, আর stack trace এ নাম দেখায়।",
         "ছোট, এক কাজের function , বিশেষ করে অন্য function এর ভেতরে পাঠানোর জন্য (অধ্যায় ১৫): arrow।"
       ]
     },
@@ -619,16 +605,9 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এ পুরো screen টা function দিয়ে তৈরি। প্রতিটা component আসলে একটা সাধারণ JavaScript function, যা HTML এর মতো দেখতে কিছু (JSX) return করে:",
+        "```jsx function Swagotom({ naam = \"অতিথি\" }) { return"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "React এ পুরো screen টা function দিয়ে তৈরি। প্রতিটা component আসলে একটা সাধারণ JavaScript function, যা HTML এর মতো দেখতে কিছু (JSX) return করে:"
-    },
-    {
-      "type": "paragraph",
-      "text": "```jsx function Swagotom({ naam = \"অতিথি\" }) { return"
     },
     {
       "type": "heading",
@@ -646,7 +625,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Component এ যা পাঠানো হয় ( naam=\"রিহম\" ), তাকে বলে props, এই অধ্যায়ের parameter এর মতোই। ডিফল্ট মানও ১২.৪ এর মতো। ( { naam } এর বাড়তি বন্ধনী অধ্যায় ১৮ তে বুঝবে।) আর নামটা বড় হাতের অক্ষরে শুরু, অধ্যায় ৩ এর PascalCase।"
+      "text": "Component এ যা পাঠানো হয় ( naam=\"রহিম\" ), তাকে বলে props, এই অধ্যায়ের parameter এর মতোই। ডিফল্ট মানও ১২.৪ এর মতো। ( { naam } এর বাড়তি বন্ধনী অধ্যায় ১৮ তে বুঝবে।) আর নামটা বড় হাতের অক্ষরে শুরু, অধ্যায় ৩ এর PascalCase।"
     },
     {
       "type": "paragraph",
@@ -663,46 +642,19 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.বন্ধনী ছাড়া function ডাকা। swagotom না, swagotom() ।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "return এর বদলে console.log । দেখানো আর ফেরত দেওয়া আলাদা।"
+        "বন্ধনী ছাড়া function ডাকা। swagotom না, swagotom() ।",
+        "return এর বদলে console.log । দেখানো আর ফেরত দেওয়া আলাদা।",
+        "Argument এর ক্রম উল্টে দেওয়া।",
+        "Argument কম দেওয়া। Parameter undefined হয়, হিসাবে NaN।",
+        "return এর পরে কোড লেখা। সেটা কখনো চলবে না।",
+        "Arrow function এ { } দিয়ে return ভুলে যাওয়া।",
+        "Arrow থেকে object ফেরত দিতে ( ) না দেওয়া।",
+        "ডিফল্ট parameter শুরুতে রাখা। শেষে রাখো।",
+        "এক function এ অনেক কাজ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Argument এর ক্রম উল্টে দেওয়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Argument কম দেওয়া। Parameter undefined হয়, হিসাবে NaN।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "return এর পরে কোড লেখা। সেটা কখনো চলবে না।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Arrow function এ { } দিয়ে return ভুলে যাওয়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.Arrow থেকে object ফেরত দিতে ( ) না দেওয়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.ডিফল্ট parameter শুরুতে রাখা। শেষে রাখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.এক function এ অনেক কাজ।"
     },
     {
       "type": "heading",
@@ -734,92 +686,35 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা function celsiusToFahrenheit(c) লেখো যা তাপমাত্রা রূপান্তর করে ফেরত দেয় (সূত্র:"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "c * 9 / 5 + 32 )। তারপর একই function arrow দিয়ে এক লাইনে লেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ৯ এর গ্রেডের অনুশীলনটা getGrade(nombor) function এ রূপান্তর করো, guard clause দিয়ে। ভুল নম্বরে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "throw করবে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা function celsiusToFahrenheit(c) লেখো যা তাপমাত্রা রূপান্তর করে ফেরত দেয় (সূত্র: c * 9 / 5 + 32 )। তারপর একই function arrow দিয়ে এক লাইনে লেখো।",
+        "অধ্যায় ৯ এর গ্রেডের অনুশীলনটা getGrade(nombor) function এ রূপান্তর করো, guard clause দিয়ে। ভুল নম্বরে throw করবে।",
         "isEven(n) আর isLeapYear(bochor) লেখো, দুটোই true / false ফেরত দেবে।",
-        "একটা function লেখো maskPhone(phone) , যা \"01812345678\" কে \"018****5678\" বানায় (অধ্যায় ৭ এর"
+        "একটা function লেখো maskPhone(phone) , যা \"01812345678\" কে \"018****5678\" বানায় (অধ্যায় ৭ এর অনুশীলন)। তারপর কয়েকটা আলাদা নম্বর দিয়ে ডাকো।",
+        "sobcheyeBoro(...shongkhagulo) লেখো, যা যত সংখ্যা দেওয়া হবে তার মধ্যে সবচেয়ে বড়টা ফেরত দেয়। Math.max ব্যবহার করবে না, loop দিয়ে করো। কোনো সংখ্যা না দিলে কী ফেরত দেওয়া উচিত, ভেবে ঠিক করো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অনুশীলন)। তারপর কয়েকটা আলাদা নম্বর দিয়ে ডাকো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "sobcheyeBoro(...shongkhagulo) লেখো, যা যত সংখ্যা দেওয়া হবে তার মধ্যে সবচেয়ে বড়টা ফেরত দেয়।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Math.max ব্যবহার করবে না, loop দিয়ে করো। কোনো সংখ্যা না দিলে কী ফেরত দেওয়া উচিত, ভেবে ঠিক করো।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "আগের দুই পর্বের দুটো কঠিন ধাঁধা এবার function দিয়ে নতুন করে লেখার সময়।",
+        "ক. অধ্যায় ১০ এর বাংলা অঙ্ক রূপান্তরের কোডটা দিয়ে একটা function বানাও: banglaToEnglish(lekha) । তারপর আরেকটা: englishToBangla(lekha) , যা উল্টো কাজ করে ( toLocaleString ছাড়া, loop দিয়ে)। দুটো দিয়ে পরীক্ষা করো, englishToBangla(banglaToEnglish(\"০১৭১২\")) আবার \"০১৭১২\" দেয় কিনা।",
+        "খ. অধ্যায় ৯ এর কঠিন ধাঁধার (delivery আর ছাড়ের পুরো নিয়ম) কোডটা ছোট ছোট function এ ভাঙো:",
+        "• getDiscountPercent(mot)",
+        "• getCouponDiscount(code) (সেই trim আর বড়-ছোট হাতের নিয়ম সহ)",
+        "• getDelivery(mot, shohor, din, isMember)",
+        "• calculateInvoice(mot, shohor, din, isMember, couponCode) , যা বাকিগুলো ডেকে শেষ invoice এর লেখা ফেরত দেবে",
+        "শর্ত:",
+        "1.প্রথম তিনটা function হবে pure: কোনো console.log না, বাইরের কোনো বাক্স না, শুধু return ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আগের দুই পর্বের দুটো কঠিন ধাঁধা এবার function দিয়ে নতুন করে লেখার সময়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. অধ্যায় ১০ এর বাংলা অঙ্ক রূপান্তরের কোডটা দিয়ে একটা function বানাও: banglaToEnglish(lekha) । তারপর আরেকটা: englishToBangla(lekha) , যা উল্টো কাজ করে ( toLocaleString ছাড়া, loop দিয়ে)। দুটো দিয়ে পরীক্ষা করো, englishToBangla(banglaToEnglish(\"০১৭১২\")) আবার \"০১৭১২\" দেয় কিনা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. অধ্যায় ৯ এর কঠিন ধাঁধার (delivery আর ছাড়ের পুরো নিয়ম) কোডটা ছোট ছোট function এ ভাঙো:"
     },
     {
       "type": "list",
-      "ordered": false,
+      "ordered": true,
       "items": [
-        "getDiscountPercent(mot)",
-        "getCouponDiscount(code) (সেই trim আর বড়-ছোট হাতের নিয়ম সহ)",
-        "getDelivery(mot, shohor, din, isMember)",
-        "calculateInvoice(mot, shohor, din, isMember, couponCode) , যা বাকিগুলো ডেকে শেষ invoice এর"
+        "প্রতিটা function এর উপরে JSDoc comment।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "লেখা ফেরত দেবে"
-    },
-    {
-      "type": "paragraph",
-      "text": "শর্ত:"
-    },
-    {
-      "type": "paragraph",
-      "text": "1.প্রথম তিনটা function হবে pure: কোনো console.log না, বাইরের কোনো বাক্স না, শুধু return ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.প্রতিটা function এর উপরে JSDoc comment।"
     },
     {
       "type": "paragraph",

@@ -26,24 +26,24 @@
       "text": "দোকানের মালিক পাঁচটা জিনিস চাইলেন:"
     },
     {
-      "type": "paragraph",
-      "text": "1.সব পণ্যের VAT সহ দামের তালিকা"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সব পণ্যের VAT সহ দামের তালিকা"
+      ]
     },
     {
       "type": "paragraph",
       "text": "2.৫০০ টাকার কম দামের পণ্যগুলো"
     },
     {
-      "type": "paragraph",
-      "text": "3.সব পণ্যের মোট দাম"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.\"জিন্স\" নামের পণ্যটা"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.দাম অনুযায়ী সাজানো তালিকা"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সব পণ্যের মোট দাম",
+        "\"জিন্স\" নামের পণ্যটা",
+        "দাম অনুযায়ী সাজানো তালিকা"
+      ]
     },
     {
       "type": "paragraph",
@@ -133,15 +133,15 @@
     },
     {
       "type": "paragraph",
-      "text": "দুটো গু রুত্বপূর্ণ ব্যাপার:"
+      "text": "দুটো গুরুত্বপূর্ণ ব্যাপার:"
     },
     {
-      "type": "paragraph",
-      "text": "1.মূল array অক্ষত। products এর কিছুই বদলায়নি। map সবসময় নতুন array দেয়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Callback কে return করতেই হবে। অধ্যায় ১২ এর arrow ফাঁদ মনে আছে?"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "মূল array অক্ষত। products এর কিছুই বদলায়নি। map সবসময় নতুন array দেয়।",
+        "Callback কে return করতেই হবে। অধ্যায় ১২ এর arrow ফাঁদ মনে আছে?"
+      ]
     },
     {
       "type": "code",
@@ -218,12 +218,12 @@
       "text": "reduce একটা পুরো array কে একটা মাত্র মানে নামিয়ে আনে। দুটো জিনিস লাগে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.একটা callback, যা দুটো জিনিস পায়: এখন পর্যন্ত জমানো মান, আর বর্তমান element। ফেরত দেয় নতুন জমানো মান।শু"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.রুর জমানো মান (এখানে 0 )।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "একটা callback, যা দুটো জিনিস পায়: এখন পর্যন্ত জমানো মান, আর বর্তমান element। ফেরত দেয় নতুন জমানো মান।",
+        "শুরুর জমানো মান (এখানে 0 )।"
+      ]
     },
     {
       "type": "paragraph",
@@ -235,11 +235,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শুরু 0"
-    },
-    {
-      "type": "paragraph",
-      "text": "১ (শার্ট) 0 850 850"
+      "text": "শুরু0১ (শার্ট) 0 850 850"
     },
     {
       "type": "paragraph",
@@ -312,10 +308,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "reduce যেকোনো কিছু করতে পারে, তাই অনেকে সব কিছুতে reduce ব্যবহার করে কোড",
-        "দুর্বোধ্য বানিয়ে ফেলে। নিয়ম: যদি map বা filter দিয়ে কাজ হয়, সেগুলো ব্যবহার করো। reduce রাখো যখন",
-        "সত্যিই পুরো array কে একটা মানে নামাতে হবে। আর reduce এর callback খুব জটিল হয়ে গেলে, একটা সাধারণ",
-        "for...of loop প্রায়ই পড়তে সহজ।"
+        "reduce যেকোনো কিছু করতে পারে, তাই অনেকে সব কিছুতে reduce ব্যবহার করে কোড দুর্বোধ্য বানিয়ে ফেলে। নিয়ম: যদি map বা filter দিয়ে কাজ হয়, সেগুলো ব্যবহার করো। reduce রাখো যখন সত্যিই পুরো array কে একটা মানে নামাতে হবে। আর reduce এর callback খুব জটিল হয়ে গেলে, একটা সাধারণ for...of loop প্রায়ই পড়তে সহজ।"
       ]
     },
     {
@@ -338,7 +331,7 @@
     },
     {
       "type": "paragraph",
-      "text": "filter সব মিলে যাওয়া জিনিসের array দেয়। find শুধু প্রথম মিলে যাওয়াটা দেয়, সরাসরি (array এর ভেতরে না), আর পাওয়ামাত্র খোঁজা থামায়। কিছু না পেলে undefined ।"
+      "text": "filter সব মিলে যাওয়া জিনিসের array দেয়। find শুধুপ্রথমমিলে যাওয়াটা দেয়, সরাসরি (array এর ভেতরে না), আর পাওয়ামাত্র খোঁজা থামায়। কিছু না পেলে undefined ।"
     },
     {
       "type": "paragraph",
@@ -598,47 +591,15 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Framework এ কাজের সময় এই অধ্যায় সবচেয়ে বেশি লাগবে। React এর যেকোনো তালিকা:",
+        "```jsx function ProductList({ products, khoj }) { const dekhano = products .filter(p => p.naam.includes(khoj)) .toSorted((a, b) => a.dam - b.dam); const mot = dekhano.reduce((j, p) => j + p.dam, 0);",
+        "return (",
+        "{dekhano.map(p => ( •{p.naam}: {p.dam} টাকা",
+        "))}",
+        "মোট: {mot} টাকা ); } ```",
+        "খোঁজার জন্য filter , সাজাতে toSorted , মোটের জন্য reduce , আর তালিকা দেখাতে map । খেয়াল করো, sort না, toSorted , কারণ products হলো props, আর props কখনো বদলানো যায় না।",
+        "Vue তে এমন হিসাব সাধারণত computed এর ভেতরে থাকে, যা নিজে থেকে আবার হিসাব হয় যখন products বা khoj বদলায়। কিন্তু ভেতরের কোড হু বহু একই filter , map , reduce ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Framework এ কাজের সময় এই অধ্যায় সবচেয়ে বেশি লাগবে। React এর যেকোনো তালিকা:"
-    },
-    {
-      "type": "paragraph",
-      "text": "```jsx function ProductList({ products, khoj }) { const dekhano = products .filter(p => p.naam.includes(khoj)) .toSorted((a, b) => a.dam - b.dam); const mot = dekhano.reduce((j, p) => j + p.dam, 0);"
-    },
-    {
-      "type": "paragraph",
-      "text": "return ("
-    },
-    {
-      "type": "paragraph",
-      "text": "{dekhano.map(p => ("
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "{p.naam}: {p.dam} টাকা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "))}"
-    },
-    {
-      "type": "paragraph",
-      "text": "মোট: {mot} টাকা ); } ```"
-    },
-    {
-      "type": "paragraph",
-      "text": "খোঁজার জন্য filter , সাজাতে toSorted , মোটের জন্য reduce , আর তালিকা দেখাতে map । খেয়াল করো, sort না, toSorted , কারণ products হলো props, আর props কখনো বদলানো যায় না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue তে এমন হিসাব সাধারণত computed এর ভেতরে থাকে, যা নিজে থেকে আবার হিসাব হয় যখন products বা khoj বদলায়। কিন্তু ভেতরের কোড হু বহু একই filter , map , reduce ।"
     },
     {
       "type": "heading",
@@ -650,40 +611,16 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "map এর callback এ return না করা। সব undefined আসে।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "2.কিছু করার জন্য map , কিছু বানানোর জন্য না। শুধু দেখাতে চাইলে forEach । map এর ফলাফল ফেলে দিলে সেটা ভুল ব্যবহার।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "map এর callback এ return না করা। সব undefined আসে।",
+        "কিছু করার জন্য map , কিছু বানানোর জন্য না। শুধু দেখাতে চাইলে forEach । map এর ফলাফল ফেলে দিলে সেটা ভুল ব্যবহার।",
         "reduce এ শুরুর মান না দেওয়া। খালি array তে error।",
         "reduce এর callback এ return ভুলে যাওয়া। পরের চক্করে jomano হয় undefined ।",
-        "find এর ফলাফল না দেখে ব্যবহার। না পেলে undefined ।"
+        "find এর ফলাফল না দেখে ব্যবহার। না পেলে undefined ।",
+        "তুলনার function ছাড়া সংখ্যা sort । String হিসেবে সাজায়।",
+        "sort মূল array বদলায়, ভুলে যাওয়া। toSorted বা [...arr].sort() ।",
+        "তৈরি function সরাসরি callback হিসেবে পাঠানো। .map(parseInt) এর ফাঁদ।",
+        "সব কিছুতে reduce ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.তুলনার function ছাড়া সংখ্যা sort । String হিসেবে সাজায়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "sort মূল array বদলায়, ভুলে যাওয়া। toSorted বা [...arr].sort() ।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "8.তৈরি function সরাসরি callback হিসেবে পাঠানো। .map(parseInt) এর ফাঁদ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.সব কিছুতে reduce ।"
     },
     {
       "type": "heading",
@@ -695,12 +632,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Array এর higher-order method গু লো loop এর বেশিরভাগ কাজ এক লাইনে করে।",
+        "Array এর higher-order method গুলো loop এর বেশিরভাগ কাজ এক লাইনে করে।",
         "forEach প্রতিটায় কিছু করে। map প্রতিটা রূপান্তর করে নতুন array দেয়। filter শর্তে বেছে নতুন array দেয়।",
         "reduce পুরো array কে একটা মানে নামায়। সবসময় শুরুর মান দাও।",
         "find প্রথম মিলটা, findIndex তার index, some আর every হঁ্যা/না দেয়।",
         "sort কিছু না বললে string হিসেবে সাজায়। সংখ্যায় (a, b) => a - b । মূল বদলায়, toSorted বদলায় না।",
-        "Method গু লো শিকলের মতো জোড়া যায়: .filter().map() ।",
+        "Method গুলো শিকলের মতো জোড়া যায়: .filter().map() ।",
         "Callback তিনটা জিনিস পায়: element, index, array।"
       ]
     },
@@ -718,39 +655,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "প্রতিটা পণ্যের নাম আর দাম মিলিয়ে একটা লেখার array বানাও: [ \"শাট⢟ (৳850)\", \"টুপি (৳250)\", ... ] । তারপর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "join দিয়ে এক লাইনে দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "স্টক আছে এমন পণ্যগুলোর মোট মূল্য বের করো, মানে প্রতিটার dam * stock যোগ করে। (উত্তর: 850×12 + 1450×5"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "+ 120×40 = 22250)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "সবচেয়ে দামি পণ্যটা খুঁজে বের করো। দুইভাবে: একবার reduce দিয়ে, একবার toSorted দিয়ে। কোনটা পড়তে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সহজ?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "প্রতিটা পণ্যের নাম আর দাম মিলিয়ে একটা লেখার array বানাও: [ \"শার্ট (৳850)\", \"টুপি (৳250)\", ... ] । তারপর join দিয়ে এক লাইনে দেখাও।",
+        "স্টক আছে এমন পণ্যগুলোর মোট মূল্য বের করো, মানে প্রতিটার dam * stock যোগ করে। (উত্তর: 850×12 + 1450×5 + 120×40 = 22250)",
+        "সবচেয়ে দামি পণ্যটা খুঁজে বের করো। দুইভাবে: একবার reduce দিয়ে, একবার toSorted দিয়ে। কোনটা পড়তে সহজ?",
         "কোনো পণ্যের দাম ১০০০ এর বেশি কিনা, আর সব পণ্যের স্টক আছে কিনা, দুটো প্রশ্নের উত্তর দাও।",
         "এই কোডটা loop ছাড়া লেখো:"
       ]
@@ -770,16 +677,9 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. নিজের map , filter , reduce",
+        "এই অধ্যায়ের তিনটা মূল মন্ত্র নিজে বানাও, শুধু loop দিয়ে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. নিজের map , filter , reduce"
-    },
-    {
-      "type": "paragraph",
-      "text": "এই অধ্যায়ের তিনটা মূল মন্ত্র নিজে বানাও, শুধু loop দিয়ে:"
     },
     {
       "type": "code",
@@ -806,24 +706,15 @@
       "text": "শুধু array method দিয়ে (কোনো for বা while না) বের করো:"
     },
     {
-      "type": "paragraph",
-      "text": "1.মাসের মোট বিক্রি (টাকায়)"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে2.কান দিন সবচেয়ে বেশি টাকার বিক্রি হয়েছে, আর কত"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.\"শার্ট\" মোট কয়টা বিক্রি হয়েছে"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.প্রতিটা পণ্য মোট কয়টা বিক্রি হয়েছে, একটা object এ: { শাট⢟: 6, ⢝মাজা: 15, ... }"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.একটা একক লাইনের রিপোর্ট: \"সবেচেয় ⢝বিশিবি⣅: ⢝মাজা (15 টা)\""
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "মাসের মোট বিক্রি (টাকায়)",
+        "কোন দিন সবচেয়ে বেশি টাকার বিক্রি হয়েছে, আর কত",
+        "\"শার্ট\" মোট কয়টা বিক্রি হয়েছে",
+        "প্রতিটা পণ্য মোট কয়টা বিক্রি হয়েছে, একটা object এ: { শার্ট: 6, মোজা: 15, ... }",
+        "একটা একক লাইনের রিপোর্ট: \"সবচেয়ে বেশি বিক্রি: মোজা (15 টা)\""
+      ]
     },
     {
       "type": "paragraph",

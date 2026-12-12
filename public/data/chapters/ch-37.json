@@ -43,12 +43,12 @@
       "text": "তাই frontend এর নিরাপত্তা দুটো প্রশ্নের উত্তর:"
     },
     {
-      "type": "paragraph",
-      "text": "1.আমার ব্যবহারকারীকে অন্যদের হাত থেকে কীভাবে রক্ষা করব? (যেমন XSS, যেখানে দুষ্টু একজন অন্য ব্যবহারকারীর browser এ কোড চালায়)"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.কোন সিদ্ধান্ত কখনো browser এর হাতে দেব না? (দাম, অনুমতি, গোপন চাবি)"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "আমার ব্যবহারকারীকে অন্যদের হাত থেকে কীভাবে রক্ষা করব? (যেমন XSS, যেখানে দুষ্টু একজন অন্য ব্যবহারকারীর browser এ কোড চালায়)",
+        "কোন সিদ্ধান্ত কখনো browser এর হাতে দেব না? (দাম, অনুমতি, গোপন চাবি)"
+      ]
     },
     {
       "type": "paragraph",
@@ -90,7 +90,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Reflected XSS: দুষ্টু কোড থাকে URL এ। Page URL থেকে কিছু পড়ে দেখায়, যেমন \"‘শাট⢟’ খুঁজে পাওয়া ⢝গেছ\" :"
+      "text": "Reflected XSS: দুষ্টু কোড থাকে URL এ। Page URL থেকে কিছু পড়ে দেখায়, যেমন \"‘শার্ট’ খুঁজে পাওয়া গেছে\" :"
     },
     {
       "type": "code",
@@ -373,7 +373,7 @@
     {
       "type": "code",
       "code": "<!-- দুষ্টু-site.com এ -->\n<form action=\"https://jadurdokan.com/api/thikana-bodlao\" method=\"POST\">\n  <input name=\"thikana\" value=\"চোরের বাড়ি\" >\n</form>\n<script>document.forms[0].submit();</script>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -392,23 +392,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "SameSite cookie: server cookie রাখার সময় SameSite=Lax বা Strict দিলে, অন্য site থেকে আসা"
+        "SameSite cookie: server cookie রাখার সময় SameSite=Lax বা Strict দিলে, অন্য site থেকে আসা এমন request এর সাথে browser cookie পাঠায় না। আধুনিক browser এ অনেক ক্ষেত্রে এটা ডিফল্ট।",
+        "CSRF token: server প্রতিটা page এর সাথে একটা গোপন এলোমেলো token দেয়। প্রতিটা বদলানোর request এর সাথে সেটা ফেরত পাঠাতে হয়। দুষ্টু site token টা জানে না (পড়তে পারে না), তাই জাল request ধরা পড়ে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এমন request এর সাথে browser cookie পাঠায় না। আধুনিক browser এ অনেক ক্ষেত্রে এটা ডিফল্ট।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "CSRF token: server প্রতিটা page এর সাথে একটা গোপন এলোমেলো token দেয়। প্রতিটা বদলানোর request এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সাথে সেটা ফেরত পাঠাতে হয়। দুষ্টু site token টা জানে না (পড়তে পারে না), তাই জাল request ধরা পড়ে।"
     },
     {
       "type": "paragraph",
@@ -468,7 +454,7 @@
     },
     {
       "type": "paragraph",
-      "text": "তিনটা পরিবর্তন: বিষাক্ত key গু লো সরাসরি বাদ, for...in এর বদলে Object.keys (শুধু নিজের খোপ, অধ্যায় ২১.২), আর Object.hasOwn দিয়ে দেখা (পূর্বপুরুষের খোপকে নিজের ভাবা না)।"
+      "text": "তিনটা পরিবর্তন: বিষাক্ত key গুলো সরাসরি বাদ, for...in এর বদলে Object.keys (শুধু নিজের খোপ, অধ্যায় ২১.২), আর Object.hasOwn দিয়ে দেখা (পূর্বপুরুষের খোপকে নিজের ভাবা না)।"
     },
     {
       "type": "paragraph",
@@ -499,7 +485,7 @@
         "কম package। যা নিজে দশ লাইনে লেখা যায় (অধ্যায় ২৬ এর debounce!), তার জন্য package না।",
         "পরিচিত, সক্রিয় package। সাপ্তাহিক download সংখ্যা, শেষ আপডেট কবে, কতজন রক্ষণাবেক্ষণ করে, দেখে নাও।",
         "নাম দুবার দেখো install এর আগে।",
-        "npm audit (পরের অধ্যায়): তোমার package গু লোতে জানা নিরাপত্তা ত্রুটি খোঁজে।",
+        "npm audit (পরের অধ্যায়): তোমার package গুলোতে জানা নিরাপত্তা ত্রুটি খোঁজে।",
         "CDN থেকে script আনলে integrity:"
       ]
     },
@@ -524,28 +510,16 @@
       "text": "প্রতিটা feature বানানোর পরে নিজেকে জিজ্ঞেস করো:"
     },
     {
-      "type": "paragraph",
-      "text": "1.বাইরের কোনো লেখা (form, URL, API, localStorage ) কি HTML, href , বা কোডের কোনো sink এ পৌঁছাচ্ছে?"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.কোনো সিদ্ধান্ত (দাম, অনুমতি, যোগ্যতা) কি শুধু browser এ হচ্ছে, server এ আবার যাচাই ছাড়া?"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.কোনো গোপন কিছু (চাবি, password, token) কি browser এর কোডে বা localStorage এ?"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.বাইরের object কি কোনো গভীর মেলানো বা copy তে যাচ্ছে, __proto__ যাচাই ছাড়া?"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.নতুন কোনো package এলো? সেটা কে বানিয়েছে, কতটা পরিচিত?"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.নিরাপত্তার কাজে কি কোথাও Math.random() ?"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "বাইরের কোনো লেখা (form, URL, API, localStorage ) কি HTML, href , বা কোডের কোনো sink এ পৌঁছাচ্ছে?",
+        "কোনো সিদ্ধান্ত (দাম, অনুমতি, যোগ্যতা) কি শুধু browser এ হচ্ছে, server এ আবার যাচাই ছাড়া?",
+        "কোনো গোপন কিছু (চাবি, password, token) কি browser এর কোডে বা localStorage এ?",
+        "বাইরের object কি কোনো গভীর মেলানো বা copy তে যাচ্ছে, __proto__ যাচাই ছাড়া?",
+        "নতুন কোনো package এলো? সেটা কে বানিয়েছে, কতটা পরিচিত?",
+        "নিরাপত্তার কাজে কি কোথাও Math.random() ?"
+      ]
     },
     {
       "type": "paragraph",
@@ -556,29 +530,13 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "তিনটা বড় framework ই XSS এর বিরুদ্ধে ডিফল্ট সুরক্ষা দেয়: {naam} (React), {{ naam }} (Vue, Angular), সব সময় textContent এর মতো নিরাপদে বসে। বিপদের দরজা খুলতে হয় ইচ্ছা করে, আর নামগুলোই সতর্ক করে:",
+        "•React: dangerouslySetInnerHTML={{ __html: lekha }} , নামেই \"বিপজ্জনকভাবে\"",
+        "•Vue: v-html=\"lekha\" , আর Vue এর documentation এ এর পাশে বড় লাল সতর্কবাণী",
+        "•Angular: [innerHTML] দিলে Angular নিজে থেকে একটা sanitizer চালায়, বিপজ্জনক অংশ সরিয়ে দেয়",
+        "কিন্তু একটা ফাঁক তিনটাতেই থাকে: link। <a href={customer.website}> React এ দিলে javascript: link চলে যেতে পারে (নতুন React সংস্করণ এটা আটকানোর দিকে এগোচ্ছে আর সতর্কবার্তা দেয়)। ৩৭.১ এর nirapodLink framework এও লাগবে।",
+        "HTMX এ নিরাপত্তার দায়িত্ব বেশিরভাগ server এর, কারণ server এর পাঠানো HTML সরাসরি বসে। Django এর template নিজে থেকেই সব লেখা escape করে ( {{ naam }} ), তাই সেটা ঠিক থাকলে HTMX নিরাপদ। শুধু Django তে |safe filter দেখলে সতর্ক হও, সেটা React এর dangerouslySetInnerHTML এর সমতুল্য। আর CSRF: HTMX এর POST এর সাথে Django এর token পাঠাতে সবচেয়ে প্রচলিত উপায়, <body> এ একবার লিখে দেওয়া: hx-headers='{\"X-CSRFToken\": \"{{ csrf_token }}\"}' ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তিনটা বড় framework ই XSS এর বিরুদ্ধে ডিফল্ট সুরক্ষা দেয়: {naam} (React), {{ naam }} (Vue, Angular), সব সময় textContent এর মতো নিরাপদে বসে। বিপদের দরজা খুলতে হয় ইচ্ছা করে, আর নামগুলোই সতর্ক করে:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "React: dangerouslySetInnerHTML={{ __html: lekha }} , নামেই \"বিপজ্জনকভাবে\"",
-        "Vue: v-html=\"lekha\" , আর Vue এর documentation এ এর পাশে বড় লাল সতর্কবাণী",
-        "Angular: [innerHTML] দিলে Angular নিজে থেকে একটা sanitizer চালায়, বিপজ্জনক অংশ সরিয়ে দেয়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কিন্তু একটা ফাঁক তিনটাতেই থাকে: link। <a href={customer.website}> React এ দিলে javascript: link চলে যেতে পারে (নতুন React সংস্করণ এটা আটকানোর দিকে এগোচ্ছে আর সতর্কবার্তা দেয়)। ৩৭.১ এর nirapodLink framework এও লাগবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX এ নিরাপত্তার দায়িত্ব বেশিরভাগ server এর, কারণ server এর পাঠানো HTML সরাসরি বসে। Django এর template নিজে থেকেই সব লেখা escape করে ( {{ naam }} ), তাই সেটা ঠিক থাকলে HTMX নিরাপদ। শুধু Django তে |safe filter দেখলে সতর্ক হও, সেটা React এর dangerouslySetInnerHTML এর সমতুল্য। আর CSRF: HTMX এর POST এর সাথে Django এর token পাঠাতে সবচেয়ে প্রচলিত উপায়, <body> এ একবার লিখে দেওয়া: hx-headers='{\"X-CSRFToken\": \"{{ csrf_token }}\"}' ।"
     },
     {
       "type": "heading",
@@ -587,51 +545,21 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.বাইরের লেখা innerHTML , insertAdjacentHTML বা document.write এ।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "eval , new Function , বা string দিয়ে setTimeout ।"
+        "বাইরের লেখা innerHTML , insertAdjacentHTML বা document.write এ।",
+        "eval , new Function , বা string দিয়ে setTimeout ।",
+        "বাইরের link যাচাই ছাড়া href বা src এ। Protocol এর অনুমতি তালিকা দিয়ে যাচাই।",
+        "নিজে HTML পরিষ্কারের কোড লেখা। DOMPurify ব্যবহার করো।",
+        "নিষেধের তালিকা দিয়ে যাচাই। অনুমতির তালিকা ব্যবহার করো।",
+        "দাম, অনুমতি, যোগ্যতার সিদ্ধান্ত শুধু browser এ।",
+        "গোপন চাবি browser এর কোডে।",
+        "নিরাপত্তার কাজে Math.random() , বা browser এ OTP তৈরি।",
+        "বাইরের object for...in দিয়ে গভীরভাবে মেলানো, __proto__ যাচাই ছাড়া।",
+        "অচেনা বা অকারণ package।",
+        "HTTP (HTTPS ছাড়া) এ আসল site।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.বাইরের link যাচাই ছাড়া href বা src এ। Protocol এর অনুমতি তালিকা দিয়ে যাচাই।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.নিজে HTML পরিষ্কারের কোড লেখা। DOMPurify ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.নিষেধের তালিকা দিয়ে যাচাই। অনুমতির তালিকা ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.দাম, অনুমতি, যোগ্যতার সিদ্ধান্ত শুধু browser এ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে7.গাপন চাবি browser এর কোডে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.নিরাপত্তার কাজে Math.random() , বা browser এ OTP তৈরি।"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.বাইরের object for...in দিয়ে গভীরভাবে মেলানো, __proto__ যাচাই ছাড়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "10.অচেনা বা অকারণ package।"
-    },
-    {
-      "type": "paragraph",
-      "text": "11.HTTP (HTTPS ছাড়া) এ আসল site।"
     },
     {
       "type": "heading",
@@ -651,17 +579,7 @@
         "দাম, অনুমতি, যোগ্যতা সবসময় server হিসাব আর যাচাই করবে। গোপন চাবি সবসময় server এ।",
         "নিরাপদ এলোমেলো মানের জন্য crypto.randomUUID() আর crypto.getRandomValues() ।",
         "CSRF: অন্য site থেকে তোমার cookie সহ জাল request। প্রতিরক্ষা SameSite cookie আর CSRF token।",
-        "Prototype pollution: __proto__ key দিয়ে সব object এর পূর্বপুরুষে বিষ। বিষাক্ত key বাদ দাও,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Object.keys আর Object.hasOwn ব্যবহার করো, বা Map।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Prototype pollution: __proto__ key দিয়ে সব object এর পূর্বপুরুষে বিষ। বিষাক্ত key বাদ দাও, Object.keys আর Object.hasOwn ব্যবহার করো, বা Map।",
         "অন্যের package ঝুঁকি আনে: কম রাখো, যাচাই করো, npm audit , CDN এ SRI।"
       ]
     },
@@ -675,57 +593,19 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা escapeHtml(lekha) function লেখো, যা & , < , > , \" , ' কে তাদের নিরাপদ HTML রূপে ( &amp; ,"
+        "একটা escapeHtml(lekha) function লেখো, যা & , < , > , \" , ' কে তাদের নিরাপদ HTML রূপে ( &amp; , &lt; ...) বদলায়। & কেন সবার আগে বদলাতে হবে? উল্টো ক্রমে করে দেখো কী হয়।",
+        "একটা search page বানাও, যা URL এর ?q=... থেকে লেখা পড়ে \"‘...’ এর জন্য খোঁজা হচ্ছে\" দেখায়। প্রথমে ইচ্ছা করে innerHTML দিয়ে লেখো, আর URL এ ?q=<img src=x onerror=alert('XSS')> দিয়ে আক্রমণটা নিজের চোখে দেখো। তারপর ঠিক করো।",
+        "৩৭.৪ এর gobhirMelao আর nirapodMelao দুটোই নিজে চালিয়ে দেখো। আক্রমণের পরে ({}).isAdmin কী দেখায়? পরীক্ষা শেষে delete Object.prototype.isAdmin দিয়ে পরিষ্কার করতে ভুলো না, নইলে পরের সব পরীক্ষা বিষাক্ত থাকবে!",
+        "crypto.getRandomValues দিয়ে একটা function লেখো যা ৮ অক্ষরের একটা এলোমেলো coupon code বানায়, শুধু বড় হাতের ইংরেজি অক্ষর আর সংখ্যা দিয়ে, কিন্তু সহজে গুলিয়ে ফেলা যায় এমন অক্ষর বাদে ( 0 , O , 1 , I , L )।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "&lt; ...) বদলায়। & কেন সবার আগে বদলাতে হবে? উল্টো ক্রমে করে দেখো কী হয়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা search page বানাও, যা URL এর ?q=... থেকে লেখা পড়ে \"‘...’ এর জন্য খোঁজা হচ্ছে\" দেখায়। প্রথমে ইচ্ছা করে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "innerHTML দিয়ে লেখো, আর URL এ ?q=<img src=x onerror=alert('XSS')> দিয়ে আক্রমণটা নিজের চোখে দেখো। তারপর ঠিক করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "৩৭.৪ এর gobhirMelao আর nirapodMelao দুটোই নিজে চালিয়ে দেখো। আক্রমণের পরে ({}).isAdmin কী"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দেখায়? পরীক্ষা শেষে delete Object.prototype.isAdmin দিয়ে পরিষ্কার করতে ভুলো না, নইলে পরের সব পরীক্ষা বিষাক্ত থাকবে!"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "crypto.getRandomValues দিয়ে একটা function লেখো যা ৮ অক্ষরের একটা এলোমেলো coupon code বানায়,শু"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ধু বড় হাতের ইংরেজি অক্ষর আর সংখ্যা দিয়ে, কিন্তু সহজে গু লিয়ে ফেলা যায় এমন অক্ষর বাদে ( 0 , O , 1 , I , L )।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "তোমার বন্ধু একটা \"পণ্যের review\" feature বানিয়েছে, আর তোমাকে নিরাপত্তা পরীক্ষা করতে বলেছে। কোডটা এই:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার বন্ধু একটা \"পণ্যের review\" feature বানিয়েছে, আর তোমাকে নিরাপত্তা পরীক্ষা করতে বলেছে। কোডটা এই:"
     },
     {
       "type": "code",
@@ -738,16 +618,13 @@
       "text": "ক. এই কোডে অন্তত সাতটা আলাদা নিরাপত্তা বা নির্ভরযোগ্যতার সমস্যা আছে। প্রতিটার জন্য লেখো:"
     },
     {
-      "type": "paragraph",
-      "text": "ে1.কান লাইনে"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.একজন আক্রমণকারী ঠিক কী পাঠিয়ে বা কী করে এটা কাজে লাগাবে (একটা র্নিদিষ্ট উদাহরণ)"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.এর ফলে কী ক্ষতি হতে পারে, আর কার"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কোন লাইনে",
+        "একজন আক্রমণকারী ঠিক কী পাঠিয়ে বা কী করে এটা কাজে লাগাবে (একটা র্নিদিষ্ট উদাহরণ)",
+        "এর ফলে কী ক্ষতি হতে পারে, আর কার"
+      ]
     },
     {
       "type": "paragraph",

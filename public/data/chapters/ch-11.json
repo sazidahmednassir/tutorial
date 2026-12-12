@@ -6,7 +6,7 @@
   "title": "ভুলের ফাঁদ",
   "pageStart": 102,
   "pageEnd": 112,
-  "codeCount": 17,
+  "codeCount": 18,
   "partTitle": "শহরের রাস্তা",
   "prevSlug": "ch-10",
   "nextSlug": "ch-12",
@@ -193,7 +193,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ৩ এ দেখেছিলে, SyntaxError থাকলে engine file এর কোনো লাইনই চালায় না, চালানোর আগেই আটকে যায়। try নিজেও তো একটা লাইন, সেটাও চলেনি। try...catch শুধু চলার সময়ের error ধরে। (উপরের JSON.parse এর SyntaxError ধরা পড়েছিল, কারণ সেটা তোমার কোডের ভুল না, চলার সময় JSON পড়তে গিয়ে হয়েছে।)"
+      "text": "অধ্যায় ৩ এ দেখেছিলে, SyntaxError থাকলে engine file এর কোনো লাইনই চালায় না, চালানোর আগেই আটকে যায়। try নিজেও তো একটা লাইন, সেটাও চলেনি। try...catch শুধুচলার সময়ের error ধরে। (উপরের JSON.parse এর SyntaxError ধরা পড়েছিল, কারণ সেটা তোমার কোডের ভুল না, চলার সময় JSON পড়তে গিয়ে হয়েছে।)"
     },
     {
       "type": "heading",
@@ -252,8 +252,10 @@
       ]
     },
     {
-      "type": "paragraph",
-      "text": "js throw \"⥳ধু ⢝লখা\";"
+      "type": "code",
+      "code": " js throw \"শুধু লেখা\";",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -372,7 +374,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শুনতে হাস্যকর, কিন্তু সারা বিশ্বের programmer রা এটা করে। টেবিলে একটা খেলনা হাঁস (বা যেকোনো কিছু) রাখো, আর তাকে লাইন ধরে ধরে বোঝাও তোমার কোড কী করছে: \"এই লাইনে dam এ ৪৫০ রাখছি, এই লাইনে poriman দিয়ে গু ণ করছি, poriman এ আছে... আরে, poriman এ তো কিছুই রাখিনি!\" মুখে জোরে বলতে গেলে মাথা এমন সব জিনিস খেয়াল করে, যা চোখ দিয়ে পড়ার সময় এড়িয়ে যায়। এর নাম rubber duck debugging।"
+      "text": "শুনতে হাস্যকর, কিন্তু সারা বিশ্বের programmer রা এটা করে। টেবিলে একটা খেলনা হাঁস (বা যেকোনো কিছু) রাখো, আর তাকে লাইন ধরে ধরে বোঝাও তোমার কোড কী করছে: \"এই লাইনে dam এ ৪৫০ রাখছি, এই লাইনে poriman দিয়ে গুণ করছি, poriman এ আছে... আরে, poriman এ তো কিছুই রাখিনি!\" মুখে জোরে বলতে গেলে মাথা এমন সব জিনিস খেয়াল করে, যা চোখ দিয়ে পড়ার সময় এড়িয়ে যায়। এর নাম rubber duck debugging।"
     },
     {
       "type": "heading",
@@ -391,24 +393,15 @@
       "text": "Breakpoint বসানো"
     },
     {
-      "type": "paragraph",
-      "text": "1.তোমার page টা Live Server দিয়ে খোলো, F12 চাপো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.উপরে Sources tab এ যাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.বাম পাশ থেকে তোমার script.js খোলো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে4.য লাইনে থামাতে চাও, তার লাইন নম্বরের উপর ক্লিক করো। একটা নীল চিহ্ন আসবে। এটাই breakpoint।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Page reload করো।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তোমার page টা Live Server দিয়ে খোলো, F12 চাপো।",
+        "উপরে Sources tab এ যাও।",
+        "বাম পাশ থেকে তোমার script.js খোলো।",
+        "যে লাইনে থামাতে চাও, তার লাইন নম্বরের উপর ক্লিক করো। একটা নীল চিহ্ন আসবে। এটাই breakpoint।",
+        "Page reload করো।"
+      ]
     },
     {
       "type": "paragraph",
@@ -418,17 +411,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "ডান পাশের Scope অংশে সেই মুহূর্তের সব বাক্স আর তাদের মান দেখা যাবে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•কাডের যেকোনো বাক্সের নামের উপর mouse রাখলে মান দেখাবে"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "ডান পাশের Scope অংশে সেই মুহূর্তের সব বাক্স আর তাদের মান দেখা যাবে",
+        "কোডের যেকোনো বাক্সের নামের উপর mouse রাখলে মান দেখাবে",
         "নিচের Console এ সেই মুহূর্তের যেকোনো হিসাব চালিয়ে দেখা যাবে"
       ]
     },
@@ -487,9 +471,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "Node এর কোডও একইভাবে debug করা যায়। VS Code এ file খুলে লাইন নম্বরের বাম",
-        "পাশে ক্লিক করে লাল বিন্দু বসাও, তারপর F5 চেপে Node.js বেছে নাও। Browser এর মতোই থামবে, আর বাম",
-        "পাশে সব বাক্সের মান দেখাবে।"
+        "Node এর কোডও একইভাবে debug করা যায়। VS Code এ file খুলে লাইন নম্বরের বাম পাশে ক্লিক করে লাল বিন্দু বসাও, তারপর F5 চেপে Node.js বেছে নাও। Browser এর মতোই থামবে, আর বাম পাশে সব বাক্সের মান দেখাবে।"
       ]
     },
     {
@@ -534,28 +516,12 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "সাধারণ JavaScript এ একটা error পুরো script থামিয়ে দেয়। Framework এ একটা ছোট component এর error কি পুরো app ভেঙে ফেলবে? এর জন্য প্রত্যেকের নিজস্ব জাল আছে।",
+        "React এ আছে Error Boundary: app এর কোনো অংশকে এর ভেতরে রাখলে, সেই অংশে error হলে শুধু ওই অংশের জায়গায় একটা বিকল্প বার্তা দেখায়, বাকি app চলতে থাকে। অনেকটা একটা বড় try...catch যা component কে ঘিরে রাখে।",
+        "Vue তে app.config.errorHandler দিয়ে পুরো app এর সব error এক জায়গায় ধরা যায়। Angular এ একই কাজ করে ErrorHandler ।",
+        "HTMX এ server থেকে error এলে (যেমন ৫০০ Internal Server Error) htmx:responseError নামে একটা ঘটনা ঘটে, যা শুনে ব্যবহারকারীকে বার্তা দেখানো যায়।",
+        "আর React ও Vue দুটোরই browser এর জন্য DevTools extension আছে। এগুলো এই অধ্যায়ের DevTools এর সাথে নতুন একটা tab যোগ করে, যেখানে প্রতিটা component আর তার data দেখা যায়। Framework শেখা শুরু করলে প্রথম দিনেই install করে নিও।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সাধারণ JavaScript এ একটা error পুরো script থামিয়ে দেয়। Framework এ একটা ছোট component এর error কি পুরো app ভেঙে ফেলবে? এর জন্য প্রত্যেকের নিজস্ব জাল আছে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "React এ আছে Error Boundary: app এর কোনো অংশকে এর ভেতরে রাখলে, সেই অংশে error হলে শুধু ওই অংশের জায়গায় একটা বিকল্প বার্তা দেখায়, বাকি app চলতে থাকে। অনেকটা একটা বড় try...catch যা component কে ঘিরে রাখে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "Vue তে app.config.errorHandler দিয়ে পুরো app এর সব error এক জায়গায় ধরা যায়। Angular এ একই কাজ করে ErrorHandler ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX এ server থেকে error এলে (যেমন ৫০০ Internal Server Error) htmx:responseError নামে একটা ঘটনা ঘটে, যা শুনে ব্যবহারকারীকে বার্তা দেখানো যায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর React ও Vue দুটোরই browser এর জন্য DevTools extension আছে। এগুলো এই অধ্যায়ের DevTools এর সাথে নতুন একটা tab যোগ করে, যেখানে প্রতিটা component আর তার data দেখা যায়। Framework শেখাশু রু করলে প্রথম দিনেই install করে নিও।"
     },
     {
       "type": "heading",
@@ -564,47 +530,16 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Error বার্তা না পড়ে কোড বদলানো। আগে পুরোটা পড়ো: ধরন, বার্তা, ঠিকানা।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "Cannot read properties of undefined (reading 'x') এ x কে দোষী ভাবা। দোষী বিন্দুর বাম পাশের"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "জিনিস।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.খালি catch । Error লুকিয়ে bug বানায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.নিজের কোডের ভুল try...catch দিয়ে ঢাকা। ভুলটা ঠিক করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "SyntaxError try...catch দিয়ে ধরার আশা।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Error object ছাড়া throw । throw \"⢝লখা\" না, throw new Error(\"⢝লখা\") ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.সমস্যা নিশ্চিতভাবে না ঘটিয়েই সমাধান খোঁজা।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "Error বার্তা না পড়ে কোড বদলানো। আগে পুরোটা পড়ো: ধরন, বার্তা, ঠিকানা।",
+        "Cannot read properties of undefined (reading 'x') এ x কে দোষী ভাবা। দোষী বিন্দুর বাম পাশের জিনিস।",
+        "খালি catch । Error লুকিয়ে bug বানায়।",
+        "নিজের কোডের ভুল try...catch দিয়ে ঢাকা। ভুলটা ঠিক করো।",
+        "SyntaxError try...catch দিয়ে ধরার আশা।",
+        "Error object ছাড়া throw । throw \"লেখা\" না, throw new Error(\"লেখা\") ।",
+        "সমস্যা নিশ্চিতভাবে না ঘটিয়েই সমাধান খোঁজা।",
         "console.log আর debugger কোডে রেখে দেওয়া। কাজ শেষে পরিষ্কার করো।"
       ]
     },
@@ -651,12 +586,8 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "try...catch দিয়ে এই তিনটা JSON লেখা পড়ার চেষ্টা করো। যেটা ঠিকঠাক পড়া যায় সেটার naam দেখাও, আর"
+        "try...catch দিয়ে এই তিনটা JSON লেখা পড়ার চেষ্টা করো। যেটা ঠিকঠাক পড়া যায় সেটার naam দেখাও, আর যেটা যায় না সেটার জন্য বার্তা দেখাও:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যেটা যায় না সেটার জন্য বার্তা দেখাও:"
     },
     {
       "type": "code",
@@ -672,35 +603,17 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা পরিমাণ যাচাই করো throw দিয়ে। poriman সংখ্যা না হলে একটা error, ১ এর কম হলে আরেকটা error, ১০"
+        "একটা পরিমাণ যাচাই করো throw দিয়ে। poriman সংখ্যা না হলে একটা error, ১ এর কম হলে আরেকটা error, ১০ এর বেশি হলে তৃতীয় আরেকটা error, সবগুলোর আলাদা বার্তা। finally তে লেখো \"যাচাই শেষ\"।",
+        "অধ্যায় ১০ এর নামতার কোডটা browser এ চালাও। Loop এর ভেতরের লাইনে breakpoint বসাও, আর F8 চেপে চেপে প্রতিটা চক্করে Scope অংশে i এর মান বদলাতে দেখো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এর বেশি হলে তৃতীয় আরেকটা error, সবগুলোর আলাদা বার্তা। finally তে লেখো \"যাচাই শেষ\"।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ১০ এর নামতার কোডটা browser এ চালাও। Loop এর ভেতরের লাইনে breakpoint বসাও, আর F8 চেপে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "চেপে প্রতিটা চক্করে Scope অংশে i এর মান বদলাতে দেখো।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "এই কোডটা তিনটা পণ্যের দাম যোগ করে মোট দেখানোর কথা। পণ্য ১ এর দাম ৪৫০, পণ্য ২ এর ১২০, পণ্য ৩ এর ৮০। কোনো ছাড় নেই। সঠিক উত্তর: মোট: 650 টাকা ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই কোডটা তিনটা পণ্যের দাম যোগ করে মোট দেখানোর কথা। পণ্য ১ এর দাম ৪৫০, পণ্য ২ এর ১২০, পণ্য ৩ এর ৮০। কোনো ছাড় নেই। সঠিক উত্তর: ⢝মাট: 650 টাকা ।"
     },
     {
       "type": "code",
@@ -710,7 +623,7 @@
     },
     {
       "type": "paragraph",
-      "text": "চালালে আসে: ⢝মাট: NaN টাকা । কোনো error নেই।"
+      "text": "চালালে আসে: মোট: NaN টাকা । কোনো error নেই।"
     },
     {
       "type": "paragraph",
@@ -721,16 +634,13 @@
       "text": "নিয়ম:"
     },
     {
-      "type": "paragraph",
-      "text": "1.কোনো bug খোঁজার আগে এই অধ্যায়ের পদ্ধতি মানবে। প্রথমে console.log({ ... }) দিয়ে loop এর প্রতিটা চক্করে i , dam আর mot দেখো। তারপর browser এ চালিয়ে একটা breakpoint দিয়ে একই জিনিস দেখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.একবারে একটাই bug ঠিক করবে, তারপর আবার চালাবে। প্রতিবার output কী আসছে লিখে রাখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.প্রতিটা bug এর জন্য লেখো: কোন লাইনে, কোন অধ্যায়ের কোন ফাঁদ, আর ঠিক করার পর output কী হলো।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কোনো bug খোঁজার আগে এই অধ্যায়ের পদ্ধতি মানবে। প্রথমে console.log({ ... }) দিয়ে loop এর প্রতিটা চক্করে i , dam আর mot দেখো। তারপর browser এ চালিয়ে একটা breakpoint দিয়ে একই জিনিস দেখো।",
+        "একবারে একটাই bug ঠিক করবে, তারপর আবার চালাবে। প্রতিবার output কী আসছে লিখে রাখো।",
+        "প্রতিটা bug এর জন্য লেখো: কোন লাইনে, কোন অধ্যায়ের কোন ফাঁদ, আর ঠিক করার পর output কী হলো।"
+      ]
     },
     {
       "type": "paragraph",

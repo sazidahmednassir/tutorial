@@ -31,6 +31,41 @@ describe('extracted book JSON integrity', () => {
     }
   });
 
+  it('has zero title-only callouts, zero pre-base-before-bullet artifacts, and zero undecoded FreeSerif glyphs', () => {
+    const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
+    const all = toc.parts.flatMap((p) => p.chapters);
+    let titleOnlyCallouts = 0;
+    let preBulletArtifacts = 0;
+    let undecodedFreeSerif = 0;
+    let uKarSplits = 0;
+    let htmlCommentMisclassified = 0;
+
+    for (const ch of all) {
+      const raw = fs.readFileSync(path.join(DATA_DIR, 'chapters', `${ch.slug}.json`), 'utf8');
+      const parsed: ChapterData = JSON.parse(raw);
+
+      if (/[েিৈ][•▪▸]/.test(raw)) preBulletArtifacts++;
+      // FreeSerif unmapped GIDs fall in U+2800..U+29FF and U+2C00..U+2DFF (U+2B00..U+2BFF holds valid emojis ⭐⬆⬇)
+      if (/[\u2800-\u29FF\u2C00-\u2DFF]/.test(raw)) undecodedFreeSerif++;
+      if (/(?:গু\s+লো|গু\s+রুত্ব|দ্রু\s+ত|শু\s+ধু)/.test(raw)) uKarSplits++;
+
+      for (const b of parsed.blocks) {
+        if (b.type === 'callout' && b.content.length === 1 && b.content[0].trim() === b.title.trim()) {
+          titleOnlyCallouts++;
+        }
+        if (b.type === 'code' && b.code.trim().startsWith('<!--') && b.language !== 'html') {
+          htmlCommentMisclassified++;
+        }
+      }
+    }
+
+    expect(titleOnlyCallouts).toBe(0);
+    expect(preBulletArtifacts).toBe(0);
+    expect(undecodedFreeSerif).toBe(0);
+    expect(uKarSplits).toBe(0);
+    expect(htmlCommentMisclassified).toBe(0);
+  });
+
   it('generates search-index.json matching toc chapters', () => {
     const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
     const index: SearchEntry[] = JSON.parse(

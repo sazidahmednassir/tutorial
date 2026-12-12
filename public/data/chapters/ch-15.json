@@ -157,7 +157,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ৭ এ method chaining দেখেছিলে: input.trim().toLowerCase() । একটার ফল পরেরটায় যায়। নিজের function গু লো দিয়েও এমন শিকল বানানো যায়:"
+      "text": "অধ্যায় ৭ এ method chaining দেখেছিলে: input.trim().toLowerCase() । একটার ফল পরেরটায় যায়। নিজের function গুলো দিয়েও এমন শিকল বানানো যায়:"
     },
     {
       "type": "code",
@@ -177,7 +177,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ক্রম গু রুত্বপূর্ণ। আগে delivery, পরে VAT দিলে:"
+      "text": "ক্রম গুরুত্বপূর্ণ। আগে delivery, পরে VAT দিলে:"
     },
     {
       "type": "code",
@@ -221,7 +221,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখন যা পাঠানো হচ্ছে তা একটা নতুন function, যা পরে চলার সময় swagotom(\"রিহম\") ডাকবে।"
+      "text": "এখন যা পাঠানো হচ্ছে তা একটা নতুন function, যা পরে চলার সময় swagotom(\"রহিম\") ডাকবে।"
     },
     {
       "type": "heading",
@@ -256,12 +256,12 @@
       "text": "এভাবে নিজেকে ডাকাকে বলে recursion। দুটো অংশ থাকতেই হয়:"
     },
     {
-      "type": "paragraph",
-      "text": "1.Base case (থামার শর্ত): সবচেয়ে ছোট, সরাসরি উত্তর জানা অবস্থা। এখানে n === 0 ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Recursive case: সমস্যাটাকে একটু ছোট করে নিজেকে ডাকা। এখানে countdown(n - 1) ।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Base case (থামার শর্ত): সবচেয়ে ছোট, সরাসরি উত্তর জানা অবস্থা। এখানে n === 0 ।",
+        "Recursive case: সমস্যাটাকে একটু ছোট করে নিজেকে ডাকা। এখানে countdown(n - 1) ।"
+      ]
     },
     {
       "type": "paragraph",
@@ -281,7 +281,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অসীম loop browser আটকে দেয়। অসীম recursion তার চেয়ে দ্রু ত ভাঙে। প্রতিবার function ডাকার সময় engine একটা খাতায় লিখে রাখে \"কে কাকে ডেকেছে, কাজ শেষে কোথায় ফিরতে হবে।\" এই খাতার নাম call stack, আর তার একটা সীমা আছে। সীমা ছাড়ালেই এই error। (অধ্যায় ১১ এর stack trace আসলে এই খাতারই ছবি।)"
+      "text": "অসীম loop browser আটকে দেয়। অসীম recursion তার চেয়ে দ্রুত ভাঙে। প্রতিবার function ডাকার সময় engine একটা খাতায় লিখে রাখে \"কে কাকে ডেকেছে, কাজ শেষে কোথায় ফিরতে হবে।\" এই খাতার নাম call stack, আর তার একটা সীমা আছে। সীমা ছাড়ালেই এই error। (অধ্যায় ১১ এর stack trace আসলে এই খাতারই ছবি।)"
     },
     {
       "type": "heading",
@@ -311,7 +311,7 @@
     },
     {
       "type": "paragraph",
-      "text": "নিচে নামার সময় প্রতিটা ডাক অপেক্ষা করে থাকে, \"আমার ছোট ভাইয়ের উত্তর এলে গু ণ করব।\" Base case এ পৌঁছে উত্তর আসতে শুরু করে, আর সবাই একে একে নিজের গু ণটা করে উপরে পাঠায়।"
+      "text": "নিচে নামার সময় প্রতিটা ডাক অপেক্ষা করে থাকে, \"আমার ছোট ভাইয়ের উত্তর এলে গুণ করব।\" Base case এ পৌঁছে উত্তর আসতে শুরু করে, আর সবাই একে একে নিজের গুণটা করে উপরে পাঠায়।"
     },
     {
       "type": "heading",
@@ -355,7 +355,7 @@
     },
     {
       "type": "paragraph",
-      "text": "উপরের সবগুলো loop দিয়েও করা যায়, আর loop সাধারণত একটু দ্রু ত, stack এর সীমার ভয়ও নেই:"
+      "text": "উপরের সবগুলো loop দিয়েও করা যায়, আর loop সাধারণত একটু দ্রুত, stack এর সীমার ভয়ও নেই:"
     },
     {
       "type": "code",
@@ -411,7 +411,7 @@
     },
     {
       "type": "paragraph",
-      "text": "mone একটা object (অধ্যায় ১৮), যেখানে mone[25] তে fib(25) এর উত্তর রাখা হচ্ছে। প্রতিটা সংখ্যা এখন শুধু একবার হিসাব হয়। আড়াই লাখ থেকে ৪৯। এই কৌশলের নাম memoization, আর এটা পুরো অধ্যায় ১৪ আর ১৫ এর একটা সুন্দর মিলন: closure এর স্মৃতি দিয়ে recursion কে দ্রু ত করা।"
+      "text": "mone একটা object (অধ্যায় ১৮), যেখানে mone[25] তে fib(25) এর উত্তর রাখা হচ্ছে। প্রতিটা সংখ্যা এখন শুধু একবার হিসাব হয়। আড়াই লাখ থেকে ৪৯। এই কৌশলের নাম memoization, আর এটা পুরো অধ্যায় ১৪ আর ১৫ এর একটা সুন্দর মিলন: closure এর স্মৃতি দিয়ে recursion কে দ্রুত করা।"
     },
     {
       "type": "paragraph",
@@ -422,30 +422,18 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এ callback সবখানে। Button চাপলে কী হবে, সেটা একটা function পাঠিয়ে বলা হয়:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "React এ callback সবখানে। Button চাপলে কী হবে, সেটা একটা function পাঠিয়ে বলা হয়:"
-    },
-    {
-      "type": "paragraph",
-      "text": "jsx <button onClick={orderKoro}>অড⢟ার কর⦂ন</button> // ✅ <button onClick={orderKoro()}"
-    },
-    {
-      "type": "paragraph",
-      "text": ">অড⢟ার কর⦂ন</button> // ❌ <button onClick={() => orderKoro(pondo.id)}>অড⢟ার কর⦂ন</"
-    },
-    {
       "type": "code",
-      "code": " button> // ✅",
+      "code": " jsx <button onClick={orderKoro}>অর্ডার করুন</button> // ✅ <button onClick={orderKoro()}\n >অর্ডার করুন</button> // ❌ <button onClick={() => orderKoro(pondo.id)}>অর্ডার করুন</\n button> // ✅",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "দ্বিতীয়টা ১৫.৪ এর ফাঁদ: page load হওয়ার সাথে সাথেই orderKoro() চলে যাবে, button চাপার আগেই! React এ নতুনদের সবচেয়ে সাধারণ bug গু লোর একটা।"
+      "text": "দ্বিতীয়টা ১৫.৪ এর ফাঁদ: page load হওয়ার সাথে সাথেই orderKoro() চলে যাবে, button চাপার আগেই! React এ নতুনদের সবচেয়ে সাধারণ bug গুলোর একটা।"
     },
     {
       "type": "paragraph",
@@ -466,32 +454,17 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.callback পাঠানোর সময় ডেকে ফেলা। setTimeout(hello(), 1000) না, setTimeout(hello, 1000) ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Argument সহ callback সরাসরি পাঠানো। Arrow দিয়ে মুড়ে দাও: () => swagotom(\"রিহম\") ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Recursion এ base case না রাখা। Maximum call stack size exceeded ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Base case এ কখনো না পৌঁছানো। প্রতিবার ডাকে সমস্যা ছোট হচ্ছে কিনা দেখো। countdown(n + 1) কখনো ০ তে পৌঁছাবে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Recursive ডাকের ফলাফল return না করা। factorial(n - 1) একা লিখলে উত্তর হারিয়ে যায়, লিখতে হবে return n * factorial(n - 1) ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.সব জায়গায় recursion। সরল গণনার জন্য loop ভালো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.একই হিসাব বারবার করা recursion। Memoization দিয়ে দ্রু ত করো।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "callback পাঠানোর সময় ডেকে ফেলা। setTimeout(hello(), 1000) না, setTimeout(hello, 1000) ।",
+        "Argument সহ callback সরাসরি পাঠানো। Arrow দিয়ে মুড়ে দাও: () => swagotom(\"রহিম\") ।",
+        "Recursion এ base case না রাখা। Maximum call stack size exceeded ।",
+        "Base case এ কখনো না পৌঁছানো। প্রতিবার ডাকে সমস্যা ছোট হচ্ছে কিনা দেখো। countdown(n + 1) কখনো ০ তে পৌঁছাবে না।",
+        "Recursive ডাকের ফলাফল return না করা। factorial(n - 1) একা লিখলে উত্তর হারিয়ে যায়, লিখতে হবে return n * factorial(n - 1) ।",
+        "সব জায়গায় recursion। সরল গণনার জন্য loop ভালো।",
+        "একই হিসাব বারবার করা recursion। Memoization দিয়ে দ্রুত করো।"
+      ]
     },
     {
       "type": "heading",
@@ -504,23 +477,13 @@
       "ordered": false,
       "items": [
         "Function একটা পূর্ণ মান (first-class): বাক্সে রাখা, পাঠানো, ফেরত দেওয়া সব যায়।",
-        "অন্য function এ পাঠানো function হলো callback। Function নেয় বা দেয় এমন function হলো higher-order"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "function।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "অন্য function এ পাঠানো function হলো callback। Function নেয় বা দেয় এমন function হলো higher-order function।",
         "Higher-order function দিয়ে \"কী কাজ\" আর \"কীভাবে ঘোরানো\" আলাদা করা যায়।",
         "pipe দিয়ে কয়েকটা function শিকলের মতো জোড়া যায়।",
         "callback পাঠাও, ডেকো না।",
         "Recursion মানে function নিজেকে ডাকে। Base case আর ছোট হয়ে আসা recursive case দুটোই লাগে।",
         "ভাঁজের ভেতরে ভাঁজ ধরনের সমস্যায় recursion, সরল গণনায় loop।",
-        "Memoization (closure এর স্মৃতি) দিয়ে ধীর recursion দ্রু ত করা যায়।"
+        "Memoization (closure এর স্মৃতি) দিয়ে ধীর recursion দ্রুত করা যায়।"
       ]
     },
     {
@@ -533,23 +496,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা prottekSongkhay(shuru, shesh, kaj) লেখো, যা shuru থেকে shesh পর্যন্ত প্রতিটা সংখ্যার জন্য"
+        "একটা prottekSongkhay(shuru, shesh, kaj) লেখো, যা shuru থেকে shesh পর্যন্ত প্রতিটা সংখ্যার জন্য kaj ডাকে। তারপর এটা দিয়ে ৭ এর নামতা দেখাও, আর ১ থেকে ২০ এর জোড় সংখ্যাগুলো দেখাও।",
+        "একটা shortoSoho(kaj, shorto) লেখো, যা একটা নতুন function ফেরত দেয়। নতুন function টা শুধু তখনই kaj চালাবে, যখন shorto function true দেবে। যেমন:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "kaj ডাকে। তারপর এটা দিয়ে ৭ এর নামতা দেখাও, আর ১ থেকে ২০ এর জোড় সংখ্যাগুলো দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা shortoSoho(kaj, shorto) লেখো, যা একটা নতুন function ফেরত দেয়। নতুন function টা শুধু তখনই"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "kaj চালাবে, যখন shorto function true দেবে। যেমন:"
     },
     {
       "type": "code",
@@ -561,57 +510,24 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Recursion দিয়ে ghat(bhitti, soochok) লেখো, যা bhitti কে soochok বার গু ণ করে (যেমন ghat(2,",
+        "Recursion দিয়ে ghat(bhitti, soochok) লেখো, যা bhitti কে soochok বার গুণ করে (যেমন ghat(2,",
         "দেবে 1024)। ** ব্যবহার করবে না।",
-        "Recursion দিয়ে একটা function লেখো, যা বলবে একটা লেখা palindrome কিনা, মানে সামনে-পেছনে একই কিনা"
+        "Recursion দিয়ে একটা function লেখো, যা বলবে একটা লেখা palindrome কিনা, মানে সামনে-পেছনে একই কিনা ( \"level\" , \"madam\" )। ইঙ্গিত: প্রথম আর শেষ অক্ষর মিললে, মাঝের অংশ নিয়ে আবার দেখো।",
+        "অধ্যায় ১০ এর অনুশীলন ১ (১ থেকে ১০০ এর যোগফল) recursion দিয়ে করো। তারপর ১ থেকে ২০০০০ দিয়ে চেষ্টা করো, কী হয় দেখো, আর কেন হয় ব্যাখ্যা করো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "( \"level\" , \"madam\" )। ইঙ্গিত: প্রথম আর শেষ অক্ষর মিললে, মাঝের অংশ নিয়ে আবার দেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ১০ এর অনুশীলন ১ (১ থেকে ১০০ এর যোগফল) recursion দিয়ে করো। তারপর ১ থেকে ২০০০০ দিয়ে চেষ্টা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "করো, কী হয় দেখো, আর কেন হয় ব্যাখ্যা করো।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. হানয়ের মিনার",
+        "একটা পুরনো ধাঁধা। তিনটা খুঁটি আছে: A, B, C। খুঁটি A তে কয়েকটা চাকতি বসানো, বড়টা নিচে, ছোটটা উপরে, পিরামিডের মতো। সব চাকতি A থেকে C তে নিতে হবে। নিয়ম:",
+        "1.একবারে একটাই চাকতি সরানো যাবে, শুধু কোনো খুঁটির সবচেয়ে উপরের চাকতি।",
+        "2.বড় চাকতি কখনো ছোট চাকতির উপরে রাখা যাবে না।",
+        "3.B খুঁটি সাহায্যকারী হিসেবে ব্যবহার করা যাবে।",
+        "একটা function লেখো hanoi(n, theke, porjonto, sahajjo) , যা প্রতিটা চাল এভাবে দেখাবে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. হানয়ের মিনার"
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা পুরনো ধাঁধা। তিনটা খুঁটি আছে: A, B, C। খুঁটি A তে কয়েকটা চাকতি বসানো, বড়টা নিচে, ছোটটা উপরে, পিরামিডের মতো। সব চাকতি A থেকে C তে নিতে হবে। নিয়ম:"
-    },
-    {
-      "type": "paragraph",
-      "text": "1.একবারে একটাই চাকতি সরানো যাবে, শুধু কোনো খুঁটির সবচেয়ে উপরের চাকতি।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.বড় চাকতি কখনো ছোট চাকতির উপরে রাখা যাবে না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.B খুঁটি সাহায্যকারী হিসেবে ব্যবহার করা যাবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "একটা function লেখো hanoi(n, theke, porjonto, sahajjo) , যা প্রতিটা চাল এভাবে দেখাবে:"
     },
     {
       "type": "code",
@@ -648,12 +564,8 @@
       "ordered": false,
       "items": [
         "খালি লেখা হলে খালি লেখা ফেরত দাও (base case)",
-        "নইলে প্রথম অক্ষরটা রূপান্তর করো, আর বাকি অংশের জন্য নিজেকে ডাকো"
+        "নইলে প্রথম অক্ষরটা রূপান্তর করো, আর বাকি অংশের জন্য নিজেকে ডাকো তারপর তিনটা সমাধান পাশাপাশি রাখো: অধ্যায় ৭ এর দশবার replaceAll , অধ্যায় ১২ এর loop ওয়ালা function, আর এই recursion। কোনটা পড়তে সবচেয়ে সহজ? কোনটা বড় লেখায় (ধরো ১ লাখ অক্ষর) ভেঙে পড়বে, আর কেন?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর তিনটা সমাধান পাশাপাশি রাখো: অধ্যায় ৭ এর দশবার replaceAll , অধ্যায় ১২ এর loop ওয়ালা function, আর এই recursion। কোনটা পড়তে সবচেয়ে সহজ? কোনটা বড় লেখায় (ধরো ১ লাখ অক্ষর) ভেঙে পড়বে, আর কেন?"
     }
   ]
 }

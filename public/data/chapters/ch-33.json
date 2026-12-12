@@ -6,7 +6,7 @@
   "title": "দূর শহরে চিঠি",
   "pageStart": 336,
   "pageEnd": 347,
-  "codeCount": 14,
+  "codeCount": 15,
   "partTitle": "ঘড়িঘর ও ডাকঘর",
   "prevSlug": "ch-32",
   "nextSlug": "ch-34",
@@ -19,28 +19,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "পণ্যের তালিকা থাকে server এর database এ। নতুন পণ্য এলে দোকানের মালিক admin panel থেকে যোগ করেন,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার কোডে হাত না দিয়ে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Stock বদলায় প্রতি মুহূর্তে, সব কাস্টমারের কেনাকাটায়। রহিমের browser এর array জানবে কীভাবে করিম এইমাত্র"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "শেষ শার্টটা কিনে ফেলেছে?"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "পণ্যের তালিকা থাকে server এর database এ। নতুন পণ্য এলে দোকানের মালিক admin panel থেকে যোগ করেন, তোমার কোডে হাত না দিয়ে।",
+        "Stock বদলায় প্রতি মুহূর্তে, সব কাস্টমারের কেনাকাটায়। রহিমের browser এর array জানবে কীভাবে করিম এইমাত্র শেষ শার্টটা কিনে ফেলেছে?",
         "অর্ডার দিলে সেটা server এ পৌঁছাতে হবে, নইলে দোকানের মালিক জানবেনই না।"
       ]
     },
@@ -92,7 +72,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ঠিকানা (URL): https://jadurdokan.com/api/products?q=শাট⢟"
+      "text": "ঠিকানা (URL): https://jadurdokan.com/api/products?q=শার্ট"
     },
     {
       "type": "paragraph",
@@ -194,7 +174,7 @@
     },
     {
       "type": "paragraph",
-      "text": "DevTools এর Network tab খোলো, তারপর যেকোনো website এ কিছু একটা করো। প্রতিটা request এর তালিকা দেখবে: ঠিকানা, method, status, কত সময় লাগল। যেকোনোটায় ক্লিক করলে header আর body সব দেখা যায়। Async কোডের debugging এর জন্য এটা অধ্যায় ১১ এর Sources tab এর মতোই গু রুত্বপূর্ণ।"
+      "text": "DevTools এর Network tab খোলো, তারপর যেকোনো website এ কিছু একটা করো। প্রতিটা request এর তালিকা দেখবে: ঠিকানা, method, status, কত সময় লাগল। যেকোনোটায় ক্লিক করলে header আর body সব দেখা যায়। Async কোডের debugging এর জন্য এটা অধ্যায় ১১ এর Sources tab এর মতোই গুরুত্বপূর্ণ।"
     },
     {
       "type": "heading",
@@ -218,7 +198,7 @@
     },
     {
       "type": "paragraph",
-      "text": "প্রথম await : fetch এর promise fulfilled হয় যখন server এর উত্তরের শুরুটা আসে: status code আর header। Body তখনো আসছে (বড় data হলে অনেকক্ষণ লাগতে পারে)। এই মুহূর্তে যা পাও, সেটা একটা Response object।"
+      "text": "প্রথম await : fetch এর promise fulfilled হয় যখন server এর উত্তরের শুরুটাআসে: status code আর header। Body তখনো আসছে (বড় data হলে অনেকক্ষণ লাগতে পারে)। এই মুহূর্তে যা পাও, সেটা একটা Response object।"
     },
     {
       "type": "paragraph",
@@ -243,9 +223,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "body একবারই পড়া যায়। response.json() দুবার ডাকলে: TypeError: Body is unusable:",
-        "Body has already been read (browser ভেদে বার্তা একটু আলাদা)। পড়া data টা বাক্সে রেখে ব্যবহার",
-        "করো।"
+        "body একবারই পড়া যায়। response.json() দুবার ডাকলে: TypeError: Body is unusable: Body has already been read (browser ভেদে বার্তা একটু আলাদা)। পড়া data টা বাক্সে রেখে ব্যবহার করো।"
       ]
     },
     {
@@ -328,12 +306,8 @@
       "items": [
         "method : ডিফল্ট \"GET\" , তাই GET এর জন্য লিখতে হয় না",
         "headers : Content-Type বলে দিচ্ছে body তে কী ধরনের data। না দিলে server হয়তো বুঝবেই না এটা JSON",
-        "body : একটা string। অধ্যায় ১৯ এর নিয়ম, শহরের বাইরে যা যায় তা প্যাক করে। Object সরাসরি দিলে \"[object"
+        "body : একটা string। অধ্যায় ১৯ এর নিয়ম, শহরের বাইরে যা যায় তা প্যাক করে। Object সরাসরি দিলে \"[object Object]\" চলে যাবে (অধ্যায় ২৭ এর পুরনো ফাঁদ)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Object]\" চলে যাবে (অধ্যায় ২৭ এর পুরনো ফাঁদ)"
     },
     {
       "type": "paragraph",
@@ -384,9 +358,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "কাস্টমারের লেখা সরাসরি template literal দিয়ে URL এ বসিও না: fetch(`/api/search?q=$",
-        "{lekha}`) । কেউ \"শাট⢟&admin=true\" লিখলে তোমার URL এ একটা বাড়তি প্রশ্ন ঢুকে যাবে। সবসময়",
-        "URLSearchParams ।"
+        "কাস্টমারের লেখা সরাসরি template literal দিয়ে URL এ বসিও না: fetch(`/api/search?q=$ {lekha}`) । কেউ \"শার্ট&admin=true\" লিখলে তোমার URL এ একটা বাড়তি প্রশ্ন ঢুকে যাবে। সবসময় URLSearchParams ।"
       ]
     },
     {
@@ -403,23 +375,9 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "চিরকালের অপেক্ষা। Server কোনো উত্তরই দিচ্ছে না, কানেকশন খোলা। fetch নিজে থেকে বহুক্ষণ অপেক্ষা করতে"
+        "চিরকালের অপেক্ষা। Server কোনো উত্তরই দিচ্ছে না, কানেকশন খোলা। fetch নিজে থেকে বহুক্ষণ অপেক্ষা করতে পারে। কাস্টমার spinner এর দিকে তাকিয়ে আছে।",
+        "পুরনো প্রশ্নের দেরিতে উত্তর। অধ্যায় ৩২ এর race condition: কাস্টমার \"শা\" লিখল, তারপর \"শার্ট\"। \"শা\" এর request টা ধীর, \"শার্ট\" এর টা দ্রুত। \"শার্ট\" এর ফল আগে এসে দেখাল, তারপর \"শা\" এর পুরনো ফল এসে সেটা মুছে দিল।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পারে। কাস্টমার spinner এর দিকে তাকিয়ে আছে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "পুরনো প্রশ্নের দেরিতে উত্তর। অধ্যায় ৩২ এর race condition: কাস্টমার \"শা\" লিখল, তারপর \"শার্ট\"। \"শা\" এর request"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "টা ধীর, \"শার্ট\" এর টা দ্রু ত। \"শার্ট\" এর ফল আগে এসে দেখাল, তারপর \"শা\" এর পুরনো ফল এসে সেটা মুছে দিল।"
     },
     {
       "type": "paragraph",
@@ -515,45 +473,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "CORS এর সমস্যা browser থেকে সমাধান করা যায় না। অনুমতি দেওয়ার ক্ষমতা শুধু server এর। \"CORS error"
+        "CORS এর সমস্যা browser থেকে সমাধান করা যায় না। অনুমতি দেওয়ার ক্ষমতা শুধু server এর। \"CORS error কীভাবে ঠিক করব\" খুঁজলে অনেক ভুল পরামর্শ পাবে (যেমন browser এর নিরাপত্তা বন্ধ করা)। সেগুলো শুধু তোমার নিজের কম্পিউটারে কাজ করে, কাস্টমারের না।",
+        "নিজের server হলে, server এ অনুমতির header যোগ করো (Django তে django-cors-headers এর মতো package দিয়ে)।",
+        "অন্যের server হলে আর অনুমতি না দিলে, নিজের server থেকে সেই data আনো (server এ same-origin policy নেই, এটা শুধু browser এর নিয়ম), তারপর নিজের server থেকে নিজের page এ পাঠাও। একে বলে proxy।",
+        "JSON পাঠানো POST এর মতো কিছু request এর আগে browser নিজে থেকে একটা ছোট \"জিজ্ঞাসার\" request পাঠায় (method OPTIONS ), যাকে বলে preflight: \"আমি এমন একটা request পাঠাতে চাই, অনুমতি আছে?\" Network tab এ এগুলো দেখলে অবাক হয়ো না।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কীভাবে ঠিক করব\" খুঁজলে অনেক ভুল পরামর্শ পাবে (যেমন browser এর নিরাপত্তা বন্ধ করা)। সেগুলো শুধু তোমার নিজের কম্পিউটারে কাজ করে, কাস্টমারের না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "নিজের server হলে, server এ অনুমতির header যোগ করো (Django তে django-cors-headers এর মতো"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "package দিয়ে)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "অন্যের server হলে আর অনুমতি না দিলে, নিজের server থেকে সেই data আনো (server এ same-origin policy"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নেই, এটা শুধু browser এর নিয়ম), তারপর নিজের server থেকে নিজের page এ পাঠাও। একে বলে proxy।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "JSON পাঠানো POST এর মতো কিছু request এর আগে browser নিজে থেকে একটা ছোট \"জিজ্ঞাসার\" request"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পাঠায় (method OPTIONS ), যাকে বলে preflight: \"আমি এমন একটা request পাঠাতে চাই, অনুমতি আছে?\" Network tab এ এগুলো দেখলে অবাক হয়ো না।"
     },
     {
       "type": "paragraph",
@@ -614,16 +538,13 @@
       "text": "Server থেকে data আনে এমন যেকোনো page এর তিনটা অবস্থা থাকে, আর তিনটারই নকশা করতে হয়:"
     },
     {
-      "type": "paragraph",
-      "text": "1.অপেক্ষা (loading): data আসছে। Spinner, বা ধূসর বাক্স দিয়ে কাঠামোর একটা আভাস (একে বলে skeleton)।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.ব্যর্থ (error): কী হয়েছে সহজ ভাষায়, আর একটা \"আবার চেষ্টা করুন\" বোতাম। \"Error 500\" লেখা কাস্টমারের কাছে অর্থহীন, \"সার্ভারে সমস্যা হচ্ছে, একটু পরে চেষ্টা করুন\" অর্থপূর্ণ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.সফল: data। কিন্তু এর ভেতরে আরেকটা অবস্থা লুকিয়ে আছে: খালি। খোঁজায় কিছু পাওয়া না গেলে একটা ফাঁকা page না, \"‘ঘড়ি’ খুঁজে কিছু পাওয়া যায়নি\" লেখা।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অপেক্ষা (loading): data আসছে। Spinner, বা ধূসর বাক্স দিয়ে কাঠামোর একটা আভাস (একে বলে skeleton)।",
+        "ব্যর্থ (error): কী হয়েছে সহজ ভাষায়, আর একটা \"আবার চেষ্টা করুন\" বোতাম। \"Error 500\" লেখা কাস্টমারের কাছে অর্থহীন, \"সার্ভারে সমস্যা হচ্ছে, একটু পরে চেষ্টা করুন\" অর্থপূর্ণ।",
+        "সফল: data। কিন্তু এর ভেতরে আরেকটা অবস্থা লুকিয়ে আছে: খালি। খোঁজায় কিছু পাওয়া না গেলে একটা ফাঁকা page না, \"‘ঘড়ি’ খুঁজে কিছু পাওয়া যায়নি\" লেখা।"
+      ]
     },
     {
       "type": "paragraph",
@@ -634,57 +555,18 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Framework এর দুনিয়ায় fetch এর উপরে কয়েকটা জনপ্রিয় স্তর আছে:",
+        "•axios: একটা পুরনো জনপ্রিয় library। ৪০৪, ৫০০ এ নিজে থেকেই error দেয় (৩৩.৪ এর ফাঁদ নেই), JSON নিজে থেকে পড়ে, upload এর progress দেখায়। অনেক React আর Vue প্রজেক্টে দেখবে।",
+        "•TanStack Query (অধ্যায় ৩১ এর জানালা): loading, error, cache, আবার চেষ্টা, পুরনো request বাতিল, সব নিজে করে।",
+        "•Angular এর HttpClient : Angular এর নিজস্ব, ৪০৪/৫০০ এ error দেয়, আর promise এর বদলে Observable।",
+        "আর HTMX এ তুমি fetch একবারও লেখো না। প্রতিটা hx-get , hx-post ভেতরে ভেতরে ঠিক এই অধ্যায়ের কাজ করে: request পাঠায়, উত্তর নেয়, আর উত্তরের HTML page এ বসায়। অপেক্ষার অবস্থার জন্য:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "Framework এর দুনিয়ায় fetch এর উপরে কয়েকটা জনপ্রিয় স্তর আছে:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "axios: একটা পুরনো জনপ্রিয় library। ৪০৪, ৫০০ এ নিজে থেকেই error দেয় (৩৩.৪ এর ফাঁদ নেই), JSON"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নিজে থেকে পড়ে, upload এর progress দেখায়। অনেক React আর Vue প্রজেক্টে দেখবে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "TanStack Query (অধ্যায় ৩১ এর জানালা): loading, error, cache, আবার চেষ্টা, পুরনো request"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বাতিল, সব নিজে করে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Angular এর HttpClient : Angular এর নিজস্ব, ৪০৪/৫০০ এ error দেয়, আর promise এর বদলে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Observable।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর HTMX এ তুমি fetch একবারও লেখো না। প্রতিটা hx-get , hx-post ভেতরে ভেতরে ঠিক এই অধ্যায়ের কাজ করে: request পাঠায়, উত্তর নেয়, আর উত্তরের HTML page এ বসায়। অপেক্ষার অবস্থার জন্য:"
-    },
-    {
-      "type": "paragraph",
-      "text": "html <button hx-get=\"/products\" hx-target=\"#talika\" hx-indicator=\"#spinner\"> পণ⣄ ⢝দখুন"
-    },
-    {
-      "type": "paragraph",
-      "text": "</button> <span id=\"spinner\" class=\"htmx-indicator\">⏳ আনা হে⣫...</span>"
+      "type": "code",
+      "code": " html <button hx-get=\"/products\" hx-target=\"#talika\" hx-indicator=\"#spinner\"> পণ্য দেখুন\n </button> <span id=\"spinner\" class=\"htmx-indicator\">⏳ আনা হচ্ছে...</span>",
+      "language": "html",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -700,51 +582,18 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "response.ok না দেখা। ৪০৪ আর ৫০০ তে fetch rejected হয় না।"
+        "response.ok না দেখা। ৪০৪ আর ৫০০ তে fetch rejected হয় না।",
+        "একটা await ভুলে যাওয়া। fetch আর .json() দুটোই promise।",
+        "Body দুবার পড়া।",
+        "POST এর body তে object সরাসরি দেওয়া। JSON.stringify করো, আর Content-Type header দাও।",
+        "কাস্টমারের লেখা হাতে URL এ বসানো। URLSearchParams ব্যবহার করো।",
+        "কোনো সময়সীমা না রাখা। AbortSignal.timeout ।",
+        "পুরনো request বাতিল না করা। দ্রুত খোঁজায় পুরনো ফল নতুনটাকে মুছে দেয়।",
+        "AbortError কে সমস্যা হিসেবে দেখানো। নিজের বাতিল করা, চুপচাপ উপেক্ষা করো।",
+        "CORS browser থেকে ঠিক করার চেষ্টা। এটা server এর দায়িত্ব।",
+        "গোপন API key browser এর কোডে।",
+        "শুধু সফল অবস্থার নকশা। অপেক্ষা, ব্যর্থ, খালি, তিনটাই লাগবে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "2.একটা await ভুলে যাওয়া। fetch আর .json() দুটোই promise।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Body দুবার পড়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.POST এর body তে object সরাসরি দেওয়া। JSON.stringify করো, আর Content-Type header দাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.কাস্টমারের লেখা হাতে URL এ বসানো। URLSearchParams ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.কোনো সময়সীমা না রাখা। AbortSignal.timeout ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.পুরনো request বাতিল না করা। দ্রুত খোঁজায় পুরনো ফল নতুনটাকে মুছে দেয়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "AbortError কে সমস্যা হিসেবে দেখানো। নিজের বাতিল করা, চুপচাপ উপেক্ষা করো।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "9.CORS browser থেকে ঠিক করার চেষ্টা। এটা server এর দায়িত্ব।"
-    },
-    {
-      "type": "paragraph",
-      "text": "10.গোপন API key browser এর কোডে।শু"
-    },
-    {
-      "type": "paragraph",
-      "text": "11.ধু সফল অবস্থার নকশা। অপেক্ষা, ব্যর্থ, খালি, তিনটাই লাগবে।"
     },
     {
       "type": "heading",
@@ -757,44 +606,15 @@
       "ordered": false,
       "items": [
         "AJAX মানে page reload না করে পেছনে server এর সাথে কথা বলা।",
-        "HTTP request এ থাকে URL, method (GET, POST...), header, body। Response এ status code, header,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "body।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "HTTP request এ থাকে URL, method (GET, POST...), header, body। Response এ status code, header, body।",
         "Status: ২xx সফল, ৩xx অন্য জায়গায়, ৪xx তোমার ভুল, ৫xx server এর ভুল।",
-        "fetch দুই ধাপে: await fetch() দেয় Response (status আর header), await response.json() দেয়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "data।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "fetch দুই ধাপে: await fetch() দেয় Response (status আর header), await response.json() দেয় data।",
         "fetch শুধু network ব্যর্থতায় rejected হয়। HTTP error এর জন্য response.ok দেখো।",
         "POST এ method , headers আর JSON.stringify করা body ।",
         "URLSearchParams দিয়ে নিরাপদে query বানাও।",
         "AbortSignal.timeout দিয়ে সময়সীমা, AbortController দিয়ে বাতিল।",
-        "CORS: অন্য origin এর data পড়তে সেই server এর অনুমতি লাগে। Browser থেকে সমাধান হয় না।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•গাপন চাবি কখনো browser এ না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "CORS: অন্য origin এর data পড়তে সেই server এর অনুমতি লাগে। Browser থেকে সমাধান হয় না।",
+        "গোপন চাবি কখনো browser এ না।",
         "প্রতিটা data page এর তিন অবস্থা: অপেক্ষা, ব্যর্থ, সফল (আর তার ভেতরে খালি)।"
       ]
     },
@@ -813,88 +633,36 @@
       "ordered": true,
       "items": [
         "/users থেকে সব ব্যবহারকারী আনো, আর শুধু তাদের নাম আর শহর ( address.city ) দেখাও।",
-        "/users/1 , /users/2 , /users/3 তিনটা একসাথে আনো ( Promise.all ), আর মোট কত সময় লাগল মাপো।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর একটার পর একটা আনো, সময় তুলনা করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "/users/1 , /users/2 , /users/3 তিনটা একসাথে আনো ( Promise.all ), আর মোট কত সময় লাগল মাপো। তারপর একটার পর একটা আনো, সময় তুলনা করো।",
         "/users/99999 আনো। প্রথমে response.ok না দেখে, কী পাও দেখো। তারপর ঠিক করে যথাযথ error দাও।",
         "/posts?userId=1 থেকে প্রথম ব্যবহারকারীর সব post আনো। URL টা URLSearchParams দিয়ে বানাও।",
-        "/posts এ একটা নতুন post POST করো ( title , body , userId )। Status কত পেলে? Response এ কী"
+        "/posts এ একটা নতুন post POST করো ( title , body , userId )। Status কত পেলে? Response এ কী এলো?",
+        "একটা <input> দিয়ে user id নাও, আর সেই user এর তথ্য একটা card এ দেখাও। তিনটা অবস্থা: অপেক্ষার সময় \"⏳\", না পেলে \"এই id এর কেউ নেই\", পেলে card।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এলো?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা <input> দিয়ে user id নাও, আর সেই user এর তথ্য একটা card এ দেখাও। তিনটা অবস্থা: অপেক্ষার সময়"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "\"⏳\", না পেলে \"এই id এর কেউ নেই\", পেলে card।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "তোমার jadur-dokan প্রজেক্টের জন্য একটা পেশাদার মানের src/utils/api.js module বানাও, যা প্রজেক্টের সব server যোগাযোগ সামলাবে।",
+        "ক. নিজের error এর জাত",
+        "অধ্যায় ২২ এর মতো তিনটা error class:",
+        "• NetworkError : চিঠি পৌঁছায়নি",
+        "• HttpError : server খারাপ উত্তর দিয়েছে। সাথে status রাখো",
+        "• TimeoutError এর জন্য browser এর নিজেরটাই ব্যবহার করতে পারো, অথবা নিজের বানাও",
+        "খ. getJSON(url, options) আর postJSON(url, data, options) দুটোরই কাজ:",
+        "1.সময়সীমা: options.timeout , ডিফল্ট ১০ সেকেন্ড",
+        "2. response.ok না হলে HttpError"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার jadur-dokan প্রজেক্টের জন্য একটা পেশাদার মানের src/utils/api.js module বানাও, যা প্রজেক্টের সব server যোগাযোগ সামলাবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. নিজের error এর জাত"
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ২২ এর মতো তিনটা error class:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "NetworkError : চিঠি পৌঁছায়নি",
-        "HttpError : server খারাপ উত্তর দিয়েছে। সাথে status রাখো",
-        "TimeoutError এর জন্য browser এর নিজেরটাই ব্যবহার করতে পারো, অথবা নিজের বানাও"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. getJSON(url, options) আর postJSON(url, data, options) দুটোরই কাজ:"
-    },
-    {
-      "type": "paragraph",
-      "text": "1.সময়সীমা: options.timeout , ডিফল্ট ১০ সেকেন্ড"
     },
     {
       "type": "list",
       "ordered": true,
       "items": [
-        "response.ok না হলে HttpError"
+        "Response এর Content-Type যদি JSON না হয় (server হয়তো একটা HTML error page পাঠিয়েছে), তাহলে একটা পরিষ্কার error, \"Server JSON পাঠায়নি\", SyntaxError এর অস্পষ্ট বার্তার বদলে",
+        "বাইরে থেকে বাতিলের সুযোগ: options.signal"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Response এর Content-Type যদি JSON না হয় (server হয়তো একটা HTML error page পাঠিয়েছে), তাহলে একটা পরিষ্কার error, \"Server JSON পাঠায়নি\", SyntaxError এর অস্পষ্ট বার্তার বদলে"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.বাইরে থেকে বাতিলের সুযোগ: options.signal"
     },
     {
       "type": "paragraph",

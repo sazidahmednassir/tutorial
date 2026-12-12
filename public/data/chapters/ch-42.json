@@ -29,7 +29,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কিন্তু যদি link আর form শুধু page এর একটা অংশ বদলাতে পারত? আর যদি শুধু click না, যেকোনো ঘটনা (লেখা, scroll, সময়) দিয়ে request পাঠানো যেত? আর যদি GET আর POST ছাড়াও বাকি method গু লো ব্যবহার করা যেত?"
+      "text": "কিন্তু যদি link আর form শুধু page এর একটা অংশ বদলাতে পারত? আর যদি শুধু click না, যেকোনো ঘটনা (লেখা, scroll, সময়) দিয়ে request পাঠানো যেত? আর যদি GET আর POST ছাড়াও বাকি method গুলো ব্যবহার করা যেত?"
     },
     {
       "type": "paragraph",
@@ -52,16 +52,13 @@
       "text": "এই button এ click করলে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.HTMX /cart ঠিকানায় একটা GET request পাঠায় (ভেতরে ভেতরে অধ্যায় ৩৩ এর AJAX)"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Server একটা HTML এর টুকরো ফেরত দেয়, যেমন <p>cart এ ২ টা, ⢝মাট ১,১০০ টাকা</p>"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.HTMX সেই HTML টা #cart-box এর ভেতরে বসিয়ে দেয় (অধ্যায় ২৫ এর innerHTML )"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "HTMX /cart ঠিকানায় একটা GET request পাঠায় (ভেতরে ভেতরে অধ্যায় ৩৩ এর AJAX)",
+        "Server একটা HTML এর টুকরো ফেরত দেয়, যেমন <p>cart এ ২ টা, মোট ১,১০০ টাকা</p>",
+        "HTMX সেই HTML টা #cart-box এর ভেতরে বসিয়ে দেয় (অধ্যায় ২৫ এর innerHTML )"
+      ]
     },
     {
       "type": "paragraph",
@@ -122,7 +119,7 @@
     {
       "type": "code",
       "code": "<form hx-post=\"/review\" hx-target=\"#reviews\" hx-swap=\"beforeend\">",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -178,7 +175,7 @@
     {
       "type": "code",
       "code": "<!--  লেখা থামার ৩০০ms পরে, আর লেখা সত্যিই বদলালে তবেই -->\n<input name=\"q\" hx-get=\"/search\" hx-trigger=\"input changed delay:300ms\" hx-\ntarget=\"#fol\">\n\n<!-- page  লোড হলেই -->\n<div hx-get=\"/notun-offer\" hx-trigger=\"load\"></div>\n\n<!-- screen এ দেখা দিলে (নিচে scroll করলে আরো লোড) -->\n<div hx-get=\"/aro-pondo?page=2\" hx-trigger=\"revealed\" hx-swap=\"outerHTML\"></div>\n\n<!-- প্রতি ১০ সেকেন্ডে -->\n<span hx-get=\"/stock/1\" hx-trigger=\"every 10s\"></span>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -233,7 +230,7 @@
     },
     {
       "type": "paragraph",
-      "text": "e() function টা খেয়াল করো , এটা এই অধ্যায়ের সবচেয়ে গু রুত্বপূর্ণ লাইন:"
+      "text": "e() function টা খেয়াল করো , এটা এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ লাইন:"
     },
     {
       "type": "code",
@@ -371,7 +368,7 @@
     },
     {
       "type": "paragraph",
-      "text": "পুরো site কে দ্রু ত বানানো:"
+      "text": "পুরো site কে দ্রুত বানানো:"
     },
     {
       "type": "code",
@@ -381,7 +378,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এক attribute এ, page এর সব সাধারণ link আর form কে HTMX দিয়ে চালাও। Click করলে পুরো page reload না হয়েশু ধু <body> এর ভেতর বদলায়। পুরনো server-rendered site এ একটা লাইন যোগ করেই অনেক দ্রু ত অনুভূতি।"
+      "text": "এক attribute এ, page এর সব সাধারণ link আর form কে HTMX দিয়ে চালাও। Click করলে পুরো page reload না হয়ে শুধু <body> এর ভেতর বদলায়। পুরনো server-rendered site এ একটা লাইন যোগ করেই অনেক দ্রুত অনুভূতি।"
     },
     {
       "type": "paragraph",
@@ -390,7 +387,7 @@
     {
       "type": "code",
       "code": "<!-- server এর উত্তর -->\n<p>cart এ ৩ টা,  মোট ১,২২০ টাকা </p>\n<span id=\"cart-icon\" hx-swap-oob=\"true\">🛒 ৩</span>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -450,12 +447,9 @@
         "Admin panel, dashboard, অনেক form আর table ওয়ালা business app",
         "Content site, blog, e-commerce এর তালিকা আর বিস্তারিত page",
         "Backend টিম যেখানে শক্তিশালী (Django, Laravel, Rails, Go), আর আলাদা frontend টিম নেই",
-        "পুরনো server-rendered site কে ধীরে ধীরে আধুনিক বানানো"
+        "পুরনো server-rendered site কে ধীরে ধীরে আধুনিক বানানো",
+        "যেখানে প্রথমবার page খোলার গতি গুরুত্বপূর্ণ (ধীর ফোন, অধ্যায় ৩৬.৫)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•যখানে প্রথমবার page খোলার গতি গু রুত্বপূর্ণ (ধীর ফোন, অধ্যায় ৩৬.৫)"
     },
     {
       "type": "paragraph",
@@ -465,28 +459,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "খুব বেশি browser-side interactivity: একটা ছবি সম্পাদনার app, Google Docs এর মতো লেখার editor, drag-"
+        "খুব বেশি browser-side interactivity: একটা ছবি সম্পাদনার app, Google Docs এর মতো লেখার editor, drag- and-drop এর board, খেলা",
+        "Offline এ চলতে হবে এমন app (অধ্যায় ৩৪ আর ৩৯ এর app গুলো)",
+        "প্রতিটা ছোট interaction এ server এ যাওয়া যেখানে ধীর বা ব্যয়বহুল (খুব ধীর internet, বা বিশাল সংখ্যক ব্যবহারকারী)",
+        "যেখানে একই API থেকে mobile app ও data নেবে (তখন JSON API তো লাগবেই)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "and-drop এর board, খেলা"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Offline এ চলতে হবে এমন app (অধ্যায় ৩৪ আর ৩৯ এর app গু লো)",
-        "প্রতিটা ছোট interaction এ server এ যাওয়া যেখানে ধীর বা ব্যয়বহুল (খুব ধীর internet, বা বিশাল সংখ্যক"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ব্যবহারকারী)"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•যখানে একই API থেকে mobile app ও data নেবে (তখন JSON API তো লাগবেই)"
     },
     {
       "type": "paragraph",
@@ -507,16 +484,9 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "HTMX নিজে backend নিরপেক্ষ, যেকোনো ভাষার server এর সাথে চলে। কিন্তু প্রতিটা জনপ্রিয় backend এর জন্য সাহায্যকারী package আছে। Django তে django-htmx , যা request টা HTMX থেকে এসেছে কিনা ( request.htmx ) জানায়, যাতে একই view কখনো পুরো page আর কখনো শুধু একটা টুকরো পাঠাতে পারে। Django এর template এর {% include %} দিয়ে একটা টুকরো (যেমন cart.html ) আলাদা রাখলে, পুরো page আর HTMX এর উত্তর দুটোতেই একই টুকরো ব্যবহার হয়। এই অধ্যায়ের cartHtml function টা ঠিক সেই কাজই করছে, প্রথম page এ আর প্রতিটা \"কিনুন\" এর উত্তরে।",
+        "আর React এর দুনিয়াও এখন অনেকটা এই দিকেই হাঁটছে। React এর নতুন Server Components আর Next.js এর Server Actions এর মূল কথা: কিছু component server এ চলবে আর তৈরি হওয়া ফলাফল পাঠাবে, browser এ অকারণ JavaScript না পাঠিয়ে। পদ্ধতি আলাদা, কিন্তু প্রশ্নটা একই যা HTMX তুলেছিল: কতটা browser এ থাকা সত্যিই দরকার?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX নিজে backend নিরপেক্ষ, যেকোনো ভাষার server এর সাথে চলে। কিন্তু প্রতিটা জনপ্রিয় backend এর জন্য সাহায্যকারী package আছে। Django তে django-htmx , যা request টা HTMX থেকে এসেছে কিনা ( request.htmx ) জানায়, যাতে একই view কখনো পুরো page আর কখনো শুধু একটা টুকরো পাঠাতে পারে। Django এর template এর {% include %} দিয়ে একটা টুকরো (যেমন cart.html ) আলাদা রাখলে, পুরো page আর HTMX এর উত্তর দুটোতেই একই টুকরো ব্যবহার হয়। এই অধ্যায়ের cartHtml function টা ঠিক সেই কাজই করছে, প্রথম page এ আর প্রতিটা \"কিনুন\" এর উত্তরে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর React এর দুনিয়াও এখন অনেকটা এই দিকেই হাঁটছে। React এর নতুন Server Components আর Next.js এর Server Actions এর মূল কথা: কিছু component server এ চলবে আর তৈরি হওয়া ফলাফল পাঠাবে, browser এ অকারণ JavaScript না পাঠিয়ে। পদ্ধতি আলাদা, কিন্তু প্রশ্নটা একই যা HTMX তুলেছিল: কতটা browser এ থাকা সত্যিই দরকার?"
     },
     {
       "type": "heading",
@@ -525,35 +495,17 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Server এ ব্যবহারকারীর লেখা escape না করে HTML এ বসানো। HTMX সেটা innerHTML দিয়ে বসায়, XSS।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Server থেকে JSON পাঠানো। HTMX HTML চায়।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "hx-target ভুলে যাওয়া। উত্তর বোতামের নিজের ভেতরে বসে, বোতামটাই হারিয়ে যায়।"
+        "Server এ ব্যবহারকারীর লেখা escape না করে HTML এ বসানো। HTMX সেটা innerHTML দিয়ে বসায়, XSS।",
+        "Server থেকে JSON পাঠানো। HTMX HTML চায়।",
+        "hx-target ভুলে যাওয়া। উত্তর বোতামের নিজের ভেতরে বসে, বোতামটাই হারিয়ে যায়।",
+        "Search এ delay ছাড়া hx-trigger । প্রতিটা অক্ষরে request।",
+        "Error এর জন্য কোনো ব্যবস্থা না রাখা। Server ব্যর্থ হলে কিছুই ঘটে না, ব্যবহারকারী বোঝে না কী হলো।",
+        "Django এ CSRF token না পাঠানো। প্রতিটা POST 403 Forbidden ।",
+        "খুব বেশি browser-side interactivity এর app এ শুধু HTMX। প্রতিটা ছোট কাজে server এ যাওয়া ধীর আর জটিল।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Search এ delay ছাড়া hx-trigger । প্রতিটা অক্ষরে request।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Error এর জন্য কোনো ব্যবস্থা না রাখা। Server ব্যর্থ হলে কিছুই ঘটে না, ব্যবহারকারী বোঝে না কী হলো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Django এ CSRF token না পাঠানো। প্রতিটা POST 403 Forbidden ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.খুব বেশি browser-side interactivity এর app এ শুধু HTMX। প্রতিটা ছোট কাজে server এ যাওয়া ধীর আর জটিল।"
     },
     {
       "type": "heading",
@@ -565,37 +517,14 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "HTMX HTML কে নতুন ক্ষমতা দেয়: যেকোনো element, যেকোনো ঘটনায়, যেকোনো method এ request পাঠাতে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পারে, আর উত্তরের HTML page এর যেকোনো জায়গায় বসাতে পারে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "চার প্রশ্ন: কোথায় আর কোন method ( hx-get , hx-post ...), কোথায় বসাবে ( hx-target ), কীভাবে বসাবে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "( hx-swap ), কখন পাঠাবে ( hx-trigger )।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "HTMX HTML কে নতুন ক্ষমতা দেয়: যেকোনো element, যেকোনো ঘটনায়, যেকোনো method এ request পাঠাতে পারে, আর উত্তরের HTML page এর যেকোনো জায়গায় বসাতে পারে।",
+        "চার প্রশ্ন: কোথায় আর কোন method ( hx-get , hx-post ...), কোথায় বসাবে ( hx-target ), কীভাবে বসাবে ( hx-swap ), কখন পাঠাবে ( hx-trigger )।",
         "Server JSON না, HTML এর টুকরো পাঠায়। State আর নিয়ম server এ।",
         "ব্যবহারকারীর লেখা HTML এ বসানোর আগে server কে escape করতেই হবে।",
         "Hypermedia দর্শন: server data এর সাথে কী কী করা যায় তাও পাঠায়।",
-        "Business app, admin panel, content site এর জন্য দারুণ। খুব interactive বা offline app এর জন্য কষ্টকর।"
+        "Business app, admin panel, content site এর জন্য দারুণ। খুব interactive বা offline app এর জন্য কষ্টকর।",
+        "ছোট browser-side কাজে Alpine.js এর সাথে জুটি।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•ছাট browser-side কাজে Alpine.js এর সাথে জুটি।"
     },
     {
       "type": "heading",
@@ -607,56 +536,25 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/htmx/ চালাও। DevTools এর Network tab খুলে প্রতিটা \"কিনুন\" click এ কী"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "request যায় আর কী উত্তর আসে দেখো। Response এর body তে কী? JSON না HTML?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "projects/pasher-shohor/htmx/ চালাও। DevTools এর Network tab খুলে প্রতিটা \"কিনুন\" click এ কী request যায় আর কী উত্তর আসে দেখো। Response এর body তে কী? JSON না HTML?",
         "Cart এ প্রতিটা পণ্যের পাশে \"সরান\" বোতাম যোগ করো ( hx-delete )। Server এ একটা নতুন ঠিকানা লাগবে।",
-        "\"কিনুন\" এ click করলে cart এর পাশাপাশি পাতার উপরে একটা <span id=\"cart-icon\">🛒 ০</span> এর"
+        "\"কিনুন\" এ click করলে cart এর পাশাপাশি পাতার উপরে একটা <span id=\"cart-icon\">🛒 ০</span> এর সংখ্যাও বদলাক, hx-swap-oob দিয়ে।",
+        "Search এ ইচ্ছা করে <b>মোটা</b> লেখো। তালিকায় কি মোটা হয়ে দেখাচ্ছে, নাকি লেখা হিসেবে? এবার server.js এ e() সরিয়ে দাও আর আবার চেষ্টা করো (শুধু নিজের কম্পিউটারে)। তারপর আবার ফিরিয়ে দিতে ভুলো না।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "সংখ্যাও বদলাক, hx-swap-oob দিয়ে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Search এ ইচ্ছা করে <b>⢝মাটা</b> লেখো। তালিকায় কি মোটা হয়ে দেখাচ্ছে, নাকি লেখা হিসেবে? এবার server.js এ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "e() সরিয়ে দাও আর আবার চেষ্টা করো (শুধু নিজের কম্পিউটারে)। তারপর আবার ফিরিয়ে দিতে ভুলো না।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. অসীম scroll",
+        "PRODUCTS কে ৫০টা পণ্যে বাড়াও (loop দিয়ে বানাতে পারো)। তারপর তালিকা প্রথমে ১০টা দেখাবে, আর শেষে একটা অদৃশ্য \"পাহারাদার\" element:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. অসীম scroll"
-    },
-    {
-      "type": "paragraph",
-      "text": "PRODUCTS কে ৫০টা পণ্যে বাড়াও (loop দিয়ে বানাতে পারো)। তারপর তালিকা প্রথমে ১০টা দেখাবে, আর শেষে একটা অদৃশ্য \"পাহারাদার\" element:"
     },
     {
       "type": "code",
       "code": "<li hx-get=\"/talika?page=2\" hx-trigger=\"revealed\" hx-swap=\"outerHTML\">⏳</li>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {

@@ -17,7 +17,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখন পর্যন্ত আমাদের সব কোড চলেছে উপর থেকে নিচে, একবার, তারপর শেষ। কিন্তু একটা website এর আসল জীবনশু রু হয় page লোড হওয়ার পরে। কাস্টমার কখন button চাপবে, কখন কিছু লিখবে, কখন scroll করবে, কেউ জানে না। হয়তো এক সেকেন্ড পরে, হয়তো দশ মিনিট পরে, হয়তো কখনোই না।"
+      "text": "এখন পর্যন্ত আমাদের সব কোড চলেছে উপর থেকে নিচে, একবার, তারপর শেষ। কিন্তু একটা website এর আসল জীবন শুরু হয় page লোড হওয়ার পরে। কাস্টমার কখন button চাপবে, কখন কিছু লিখবে, কখন scroll করবে, কেউ জানে না। হয়তো এক সেকেন্ড পরে, হয়তো দশ মিনিট পরে, হয়তো কখনোই না।"
     },
     {
       "type": "paragraph",
@@ -44,12 +44,12 @@
       "text": "addEventListener দুটো জিনিস নেয়:"
     },
     {
-      "type": "paragraph",
-      "text": "ে1.কান ঘটনার জন্য অপেক্ষা ( \"click\" )"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.ঘটনা ঘটলে কী করবে, একটা function, অধ্যায় ১৫ এর callback"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "কোন ঘটনার জন্য অপেক্ষা ( \"click\" )",
+        "ঘটনা ঘটলে কী করবে, একটা function, অধ্যায় ১৫ এর callback"
+      ]
     },
     {
       "type": "paragraph",
@@ -142,7 +142,7 @@
     {
       "type": "code",
       "code": "<input id=\"khoj\" placeholder=\"পণ্য খুঁজুন...\">\n<p id=\"fol\"></p>\n// 🌐 browser\nconst khoj = document.querySelector(\"#khoj\");\nconst fol = document.querySelector(\"#fol\");\n\nkhoj.addEventListener(\"input\", (e) => {\n  fol.textContent = `খুঁজছেন: ${e.target.value}`;\n});",
-      "language": "javascript",
+      "language": "html",
       "runtime": "browser"
     },
     {
@@ -193,7 +193,7 @@
     {
       "type": "code",
       "code": "<form id=\"order-form\">\n  <input name=\"naam\" placeholder=\"আপনার নাম\" required>\n  <input name=\"phone\" placeholder=\"01XXXXXXXXX\" required>\n  <input name=\"poriman\" type=\"number\" min=\"1\" max=\"10\" value=\"1\">\n  <button>অর্ডার করুন </button>\n</form>\n<p id=\"barta\"></p>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -208,40 +208,16 @@
     },
     {
       "type": "paragraph",
-      "text": "তিনটা গু রুত্বপূর্ণ জিনিস:"
+      "text": "তিনটা গুরুত্বপূর্ণ জিনিস:"
     },
     {
       "type": "list",
       "ordered": true,
       "items": [
-        "e.preventDefault() : Form submit হলে browser এর নিজস্ব আচরণ হলো page টা reload করে server এ"
+        "e.preventDefault() : Form submit হলে browser এর নিজস্ব আচরণ হলো page টা reload করে server এ data পাঠানো। সেটা ঘটলে তোমার সব JavaScript এর কাজ মুছে যাবে। preventDefault বলে, \"browser, তোমার নিজের কাজ করো না, আমি সামলাচ্ছি।\" Link এ click করলে অন্য page এ চলে যাওয়াও এভাবে থামানো যায়।",
+        "FormData : form এর সব ঘর একবারে পড়ার উপায়। data.get(\"naam\") দেয় name=\"naam\" ওয়ালা ঘরের মান। প্রতিটা ঘরের জন্য আলাদা querySelector লাগে না। পুরোটা object বানাতে: Object.fromEntries(data) ।",
+        "সব মান string: অধ্যায় ৬ থেকে বারবার বলে আসছি, এখানে আবার। data.get(\"poriman\") দেয় \"1\" , 1 না। হিসাবের আগে Number() ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "data পাঠানো। সেটা ঘটলে তোমার সব JavaScript এর কাজ মুছে যাবে। preventDefault বলে, \"browser, তোমার নিজের কাজ করো না, আমি সামলাচ্ছি।\" Link এ click করলে অন্য page এ চলে যাওয়াও এভাবে থামানো যায়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "FormData : form এর সব ঘর একবারে পড়ার উপায়। data.get(\"naam\") দেয় name=\"naam\" ওয়ালা ঘরের মান।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "প্রতিটা ঘরের জন্য আলাদা querySelector লাগে না। পুরোটা object বানাতে: Object.fromEntries(data) ।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "সব মান string: অধ্যায় ৬ থেকে বারবার বলে আসছি, এখানে আবার। data.get(\"poriman\") দেয় \"1\" , 1 না।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "হিসাবের আগে Number() ।"
     },
     {
       "type": "heading",
@@ -268,10 +244,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "Browser এর যাচাই শুধু ব্যবহারকারীর সুবিধার জন্য, নিরাপত্তার জন্য না। যে কেউ DevTools খুলে",
-        "required মুছে দিতে পারে, বা সরাসরি server এ ভুল data পাঠাতে পারে। অধ্যায় ১৪ এর শেষ প্রশ্নটা মনে আছে?",
-        "Browser এ চলা কোনো যাচাইয়ের উপর নিরাপত্তা নির্ভর করতে পারে না। Server কে সব কিছু আবার যাচাই",
-        "করতেই হবে। অধ্যায় ৩৭ এ এই নিয়মের পুরো গল্প।"
+        "Browser এর যাচাই শুধু ব্যবহারকারীর সুবিধার জন্য, নিরাপত্তার জন্য না। যে কেউ DevTools খুলে required মুছে দিতে পারে, বা সরাসরি server এ ভুল data পাঠাতে পারে। অধ্যায় ১৪ এর শেষ প্রশ্নটা মনে আছে? Browser এ চলা কোনো যাচাইয়ের উপর নিরাপত্তা নির্ভর করতে পারে না। Server কে সব কিছু আবার যাচাই করতেই হবে। অধ্যায় ৩৭ এ এই নিয়মের পুরো গল্প।"
       ]
     },
     {
@@ -282,7 +255,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার event এর সবচেয়ে গু রুত্বপূর্ণ আর সবচেয়ে কম বোঝা রহস্য।"
+      "text": "এবার event এর সবচেয়ে গুরুত্বপূর্ণ আর সবচেয়ে কম বোঝা রহস্য।"
     },
     {
       "type": "code",
@@ -306,7 +279,7 @@
     },
     {
       "type": "code",
-      "code": "bhitor  শুনল\nmajh  শুনল\nbahir  শুনল",
+      "code": "bhitor\nশুনলmajh\nশুনলbahir  শুনল",
       "language": "javascript",
       "runtime": "both"
     },
@@ -391,12 +364,12 @@
       "text": "1.১০০টা আলাদা listener, memory তে ১০০টা function।"
     },
     {
-      "type": "paragraph",
-      "text": "2.অধ্যায় ২৫ এর render() প্রতিবার সব card নতুন করে বানায়। পুরনো button এর listener গু লো পুরনো button এর সাথেই হারিয়ে যায়, নতুনগুলোতে কোনো listener নেই! প্রতিবার render এর পরে আবার সব listener লাগাতে হবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.পরে নতুন পণ্য যোগ হলে তার button এও আলাদা করে লাগাতে হবে।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ২৫ এর render() প্রতিবার সব card নতুন করে বানায়। পুরনো button এর listener গুলো পুরনো button এর সাথেই হারিয়ে যায়, নতুনগুলোতে কোনো listener নেই! প্রতিবার render এর পরে আবার সব listener লাগাতে হবে।",
+        "পরে নতুন পণ্য যোগ হলে তার button এও আলাদা করে লাগাতে হবে।"
+      ]
     },
     {
       "type": "paragraph",
@@ -416,17 +389,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "closest (অধ্যায় ২৪): e.target হতে পারে button নিজে, বা button এর ভেতরের কোনো icon বা লেখা।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "closest(\".kinun\") নিজে থেকে শুরু করে উপরে উঠে button টা খুঁজে বের করে। Button এর বাইরে (যেমন শিরোনামে) click হলে null , তাই guard clause দিয়ে বিদায় (অধ্যায় ১২)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "closest (অধ্যায় ২৪): e.target হতে পারে button নিজে, বা button এর ভেতরের কোনো icon বা লেখা। closest(\".kinun\") নিজে থেকে শুরু করে উপরে উঠে button টা খুঁজে বের করে। Button এর বাইরে (যেমন শিরোনামে) click হলে null , তাই guard clause দিয়ে বিদায় (অধ্যায় ১২)।",
         "dataset (অধ্যায় ২৪): card এ data-id লিখে রেখেছিলাম, এখন জানা গেল কোন পণ্যের button।"
       ]
     },
@@ -443,27 +406,13 @@
       "ordered": false,
       "items": [
         "একটাই listener, যত পণ্যই থাকুক।",
-        "render() যতবার খুশি card নতুন করে বানাক, listener grid এ বসে আছে, grid তো বদলায় না। কখনো আবার"
+        "render() যতবার খুশি card নতুন করে বানাক, listener grid এ বসে আছে, grid তো বদলায় না। কখনো আবার লাগাতে হবে না।",
+        "একই listener এ আলাদা আলাদা button সামলানো যায়: .kinun , .muchhe-felo , .poriman-barao , সব এক জায়গায়।"
       ]
     },
     {
       "type": "paragraph",
-      "text": "লাগাতে হবে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "একই listener এ আলাদা আলাদা button সামলানো যায়: .kinun , .muchhe-felo , .poriman-barao , সব"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এক জায়গায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "এটা frontend এর সবচেয়ে গু রুত্বপূর্ণ কৌশলগুলোর একটা। পরের দুই অধ্যায়ে প্রতিদিন লাগবে।"
+      "text": "এটা frontend এর সবচেয়ে গুরুত্বপূর্ণ কৌশলগুলোর একটা। পরের দুই অধ্যায়ে প্রতিদিন লাগবে।"
     },
     {
       "type": "heading",
@@ -489,11 +438,11 @@
     },
     {
       "type": "paragraph",
-      "text": "দেখতে একই হলেও দুটো আলাদা function, আলাদা ঠিকানা (অধ্যায় ৫)। সরাতে চাইলে function টা একটা বাক্সে রাখো।শু"
+      "text": "দেখতে একই হলেও দুটো আলাদা function, আলাদা ঠিকানা (অধ্যায় ৫)। সরাতে চাইলে function টা একটা বাক্সে রাখো।"
     },
     {
       "type": "paragraph",
-      "text": "ধু একবার চলার listener, অধ্যায় ১৪ এর once এর তৈরি সংস্করণ:"
+      "text": "শুধু একবার চলার listener, অধ্যায় ১৪ এর once এর তৈরি সংস্করণ:"
     },
     {
       "type": "code",
@@ -527,7 +476,7 @@
     },
     {
       "type": "paragraph",
-      "text": "প্রতিবার অক্ষর লেখার সাথে সাথে আগের অপেক্ষা বাতিল ( clearTimeout ), নতুন করে ৩০০ millisecond এর অপেক্ষা শুরু। কাস্টমার ৩০০ ms থেমে থাকলে তবেই অপেক্ষাটা শেষ হয় আর খোঁজা চলে। দ্রু ত \"শার্ট\" লিখলে শুধু একবার: খুঁজিছ: শাট⢟ ।"
+      "text": "প্রতিবার অক্ষর লেখার সাথে সাথে আগের অপেক্ষা বাতিল ( clearTimeout ), নতুন করে ৩০০ millisecond এর অপেক্ষা শুরু। কাস্টমার ৩০০ ms থেমে থাকলে তবেই অপেক্ষাটা শেষ হয় আর খোঁজা চলে। দ্রুত \"শার্ট\" লিখলে শুধু একবার: খুঁজছি: শার্ট ।"
     },
     {
       "type": "paragraph",
@@ -542,20 +491,12 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React এ event লেখা হয় JSX এর ভেতরে, camelCase নামে:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "React এ event লেখা হয় JSX এর ভেতরে, camelCase নামে:"
-    },
-    {
-      "type": "paragraph",
-      "text": "jsx <button onClick={() => cartEJog(p.id)}>কিনুন</button> <form onSubmit={(e) =>"
-    },
-    {
       "type": "code",
-      "code": " { e.preventDefault(); ... }}>",
+      "code": " jsx <button onClick={() => cartEJog(p.id)}>কিনুন</button> <form onSubmit={(e) =>\n { e.preventDefault(); ... }}>",
       "language": "javascript",
       "runtime": "both"
     },
@@ -570,7 +511,7 @@
     {
       "type": "code",
       "code": " html <form @submit.prevent=\"orderKoro\"> <input @keyup.enter=\"khojo\">",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -588,7 +529,7 @@
     {
       "type": "code",
       "code": " html <input name=\"q\" hx-get=\"/search\" hx-trigger=\"keyup changed delay:300ms\" hx-\n target=\"#fol\">",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -602,43 +543,19 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Listener দেওয়ার সময় function ডেকে ফেলা। addEventListener(\"click\", f()) না, f ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Form এ preventDefault ভুলে যাওয়া। Page reload হয়ে সব হারায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Form এর মান সংখ্যা ভাবা। সব string।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Browser এর যাচাইকে নিরাপত্তা ভাবা। Server এ আবার যাচাই বাধ্যতামূলক।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "e.target আর e.currentTarget গুলিয়ে ফেলা।"
+        "Listener দেওয়ার সময় function ডেকে ফেলা। addEventListener(\"click\", f()) না, f ।",
+        "Form এ preventDefault ভুলে যাওয়া। Page reload হয়ে সব হারায়।",
+        "Form এর মান সংখ্যা ভাবা। সব string।",
+        "Browser এর যাচাইকে নিরাপত্তা ভাবা। Server এ আবার যাচাই বাধ্যতামূলক।",
+        "e.target আর e.currentTarget গুলিয়ে ফেলা।",
+        "Delegation এ e.target সরাসরি ব্যবহার। Button এর ভেতরে icon থাকলে target হবে icon। সবসময় closest ।",
+        "Render এর পরে হারিয়ে যাওয়া listener। প্রতিটা element এ আলাদা listener না, পাত্রে একটা (delegation)।",
+        "Arrow দিয়ে লাগানো listener সরানোর চেষ্টা।",
+        "অকারণে stopPropagation ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Delegation এ e.target সরাসরি ব্যবহার। Button এর ভেতরে icon থাকলে target হবে icon। সবসময় closest ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.Render এর পরে হারিয়ে যাওয়া listener। প্রতিটা element এ আলাদা listener না, পাত্রে একটা (delegation)।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Arrow দিয়ে লাগানো listener সরানোর চেষ্টা।"
-    },
-    {
-      "type": "paragraph",
-      "text": "9.অকারণে stopPropagation ।"
     },
     {
       "type": "heading",
@@ -670,98 +587,28 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা counter বানাও: একটা সংখ্যা, আর + , - , \"রিসেট\" তিনটা button। সংখ্যা কখনো শূন্যের নিচে যাবে না, শূন্যে"
+        "একটা counter বানাও: একটা সংখ্যা, আর + , - , \"রিসেট\" তিনটা button। সংখ্যা কখনো শূন্যের নিচে যাবে না, শূন্যে থাকলে - button disabled ।",
+        "একটা <input> আর একটা <p> বানাও। লেখার সাথে সাথে <p> তে দেখাও কয়টা অক্ষর লেখা হয়েছে আর কয়টা বাকি (সীমা ১৬০, SMS এর মতো)। ১৪০ এর বেশি হলে লেখাটা কমলা, ১৬০ হলে লাল।",
+        "অধ্যায় ২৬.৫ এর তিন স্তরের div বানাও, আর প্রতিটায় CSS দিয়ে আলাদা রং আর padding দাও যেন তিনটাই দেখা যায়। প্রতিটায় click listener লাগাও, যা console এ target আর currentTarget দুটোর id দেখায়। মাঝের div এ click করলে কয়টা listener চলে? সবচেয়ে ভেতরে click করলে?",
+        "Keyboard shortcut বানাও: / চাপলে search box এ focus, Escape চাপলে search box খালি হয়ে focus চলে যায় ( blur() ), আর Ctrl + K চাপলে একটা alert। মনে রেখো, search box এ লেখার সময় / লিখলে সেটা যেন shortcut হিসেবে কাজ না করে! (ইঙ্গিত: e.target কোন element?)",
+        "একটা order form বানাও: নাম, phone, ঠিকানা, পরিমাণ। Submit এ অধ্যায় ১২ এর banglaToEnglish দিয়ে phone রূপান্তর করে যাচাই করো, ভুল থাকলে প্রতিটা ঘরের নিচে আলাদা করে লাল বার্তা দেখাও, সব ঠিক থাকলে form খালি করে একটা সবুজ ধন্যবাদ বার্তা।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "থাকলে - button disabled ।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা <input> আর একটা <p> বানাও। লেখার সাথে সাথে <p> তে দেখাও কয়টা অক্ষর লেখা হয়েছে আর কয়টা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বাকি (সীমা ১৬০, SMS এর মতো)। ১৪০ এর বেশি হলে লেখাটা কমলা, ১৬০ হলে লাল।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অধ্যায় ২৬.৫ এর তিন স্তরের div বানাও, আর প্রতিটায় CSS দিয়ে আলাদা রং আর padding দাও যেন তিনটাই দেখা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যায়। প্রতিটায় click listener লাগাও, যা console এ target আর currentTarget দুটোর id দেখায়। মাঝের div এ click করলে কয়টা listener চলে? সবচেয়ে ভেতরে click করলে?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Keyboard shortcut বানাও: / চাপলে search box এ focus, Escape চাপলে search box খালি হয়ে focus চলে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যায় ( blur() ), আর Ctrl + K চাপলে একটা alert। মনে রেখো, search box এ লেখার সময় / লিখলে সেটা যেন shortcut হিসেবে কাজ না করে! (ইঙ্গিত: e.target কোন element?)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা order form বানাও: নাম, phone, ঠিকানা, পরিমাণ। Submit এ অধ্যায় ১২ এর banglaToEnglish দিয়ে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "phone রূপান্তর করে যাচাই করো, ভুল থাকলে প্রতিটা ঘরের নিচে আলাদা করে লাল বার্তা দেখাও, সব ঠিক থাকলে form খালি করে একটা সবুজ ধন্যবাদ বার্তা।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "অধ্যায় ২৫ এর কঠিন ধাঁধার দোকানঘরকে এবার জীবন্ত করো।",
+        "ক. Cart চালু করো",
+        "Page এর পাশে একটা cart এর অংশ রাখো। অধ্যায় ২২ এর Cart class (তোমার models/Cart.js ) ব্যবহার করো:",
+        "•পণ্যের \"cart এ যোগ করুন\" button চাপলে cart এ যোগ হবে। পুরো grid এ একটাই listener, delegation দিয়ে।",
+        "•Cart এর প্রতিটা পণ্যের পাশে − , পরিমাণ, + আর 🗑 button। এগুলোর জন্যও cart এর পাত্রে একটাই listener।",
+        "•Cart এর মোট দাম সবসময় আপডেট থাকবে।",
+        "•Cart এ যোগ করলে পণ্যের stock কমবে, আর stock শেষ হলে grid এ \"কিনুন\" button disabled আর \"স্টক শেষ\" badge। Cart থেকে সরালে stock আবার ফিরবে।",
+        "নিয়ম: DOM কে কখনো সরাসরি বদলাবে না। প্রতিটা button এর কাজ হলো state ( products আর cart ) বদলানো, তারপর render() ডাকা। Grid আর cart দুটোর জন্যই আলাদা render function রাখতে পারো, অথবা একটা render যা দুটোই আঁকে।",
+        "খ. খোঁজা আর সাজানো"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ২৫ এর কঠিন ধাঁধার দোকানঘরকে এবার জীবন্ত করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. Cart চালু করো"
-    },
-    {
-      "type": "paragraph",
-      "text": "Page এর পাশে একটা cart এর অংশ রাখো। অধ্যায় ২২ এর Cart class (তোমার models/Cart.js ) ব্যবহার করো:"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "পণ্যের \"cart এ যোগ করুন\" button চাপলে cart এ যোগ হবে। পুরো grid এ একটাই listener, delegation দিয়ে।",
-        "Cart এর প্রতিটা পণ্যের পাশে − , পরিমাণ, + আর 🗑 button। এগুলোর জন্যও cart এর পাত্রে একটাই listener।",
-        "Cart এর মোট দাম সবসময় আপডেট থাকবে।",
-        "Cart এ যোগ করলে পণ্যের stock কমবে, আর stock শেষ হলে grid এ \"কিনুন\" button disabled আর \"স্টক শেষ\""
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "badge। Cart থেকে সরালে stock আবার ফিরবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "নিয়ম: DOM কে কখনো সরাসরি বদলাবে না। প্রতিটা button এর কাজ হলো state ( products আর cart ) বদলানো, তারপর render() ডাকা। Grid আর cart দুটোর জন্যই আলাদা render function রাখতে পারো, অথবা একটা render যা দুটোই আঁকে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "খ. খোঁজা আর সাজানো"
     },
     {
       "type": "list",

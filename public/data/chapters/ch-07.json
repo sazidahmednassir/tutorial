@@ -6,7 +6,7 @@
   "title": "কথার জাদু",
   "pageStart": 60,
   "pageEnd": 68,
-  "codeCount": 32,
+  "codeCount": 33,
   "partTitle": "জাদুর বাক্স",
   "prevSlug": "ch-06",
   "nextSlug": "ch-08",
@@ -83,7 +83,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Engine প্রথম \" থেকে দ্বিতীয় \" পর্যন্ত একটা string ধরে, তারপরিলনু দেখে বিভ্রান্ত। সমাধান দুটো:"
+      "text": "Engine প্রথম \" থেকে দ্বিতীয় \" পর্যন্ত একটা string ধরে, তারপর লিনু দেখে বিভ্রান্ত। সমাধান দুটো:"
     },
     {
       "type": "code",
@@ -182,8 +182,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "লেখার ভেতরে কোনো বাক্সের মান বসাতে হলে সবসময় template literal ব্যবহার করো। +",
-        "দিয়ে জোড়া লাগানো শুধু খুব ছোট কাজের জন্য রেখে দাও।"
+        "লেখার ভেতরে কোনো বাক্সের মান বসাতে হলে সবসময় template literal ব্যবহার করো। + দিয়ে জোড়া লাগানো শুধু খুব ছোট কাজের জন্য রেখে দাও।"
       ]
     },
     {
@@ -281,22 +280,14 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "মানুষের চোখে যা একটা অক্ষর, সেটা গু নতে JavaScript এ একটা বিশেষ যন্ত্র আছে:"
+        "মানুষের চোখে যা একটা অক্ষর, সেটা গুনতে JavaScript এ একটা বিশেষ যন্ত্র আছে:"
       ]
     },
     {
       "type": "code",
-      "code": " js const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });",
+      "code": " js const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });\n console.log([...segmenter.segment(\"জাদু\")].length); // → 2\n console.log([...segmenter.segment(\"ক্ষমা\")].length); // → 2",
       "language": "javascript",
       "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "console.log([...segmenter.segment(\"জাদু\")].length); // → 2"
-    },
-    {
-      "type": "paragraph",
-      "text": "console.log([...segmenter.segment(\"⣗মা\")].length); // → 2"
     },
     {
       "type": "paragraph",
@@ -414,11 +405,11 @@
     },
     {
       "type": "paragraph",
-      "text": "slice(⥳র⦂, ⢝শষ) শুরুর অবস্থান থেকে কাটে, শেষের অবস্থানের ঠিক আগ পর্যন্ত । শেষ না দিলে একদম শেষ পর্যন্ত। ঋণাত্মক দিলে পেছন থেকে গোনে।শু"
+      "text": "slice(শুরু, শেষ) শুরুর অবস্থান থেকে কাটে, শেষের অবস্থানের ঠিক আগ পর্যন্ত । শেষ না দিলে একদম শেষ পর্যন্ত। ঋণাত্মক দিলে পেছন থেকে গোনে।"
     },
     {
       "type": "paragraph",
-      "text": "রু থেকে শেষ বাদ দিয়ে দেখায় কেন? একটা কেক কাটার কথা ভাবো, ছুরি বসাও ৩ নম্বর দাগে আর ৭ নম্বর দাগে। মাঝের টুকরোটা পাবে: দাগ ৩ থেকে ৭ পর্যন্ত, মোট ৪ টুকরো।"
+      "text": "শুরু থেকে শেষ বাদ দিয়ে দেখায় কেন? একটা কেক কাটার কথা ভাবো, ছুরি বসাও ৩ নম্বর দাগে আর ৭ নম্বর দাগে। মাঝের টুকরোটা পাবে: দাগ ৩ থেকে ৭ পর্যন্ত, মোট ৪ টুকরো।"
     },
     {
       "type": "paragraph",
@@ -537,24 +528,18 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Template literal এর ${ } ধারণাটা প্রায় সব framework এ আছে, একটু ভিন্ন চেহারায়:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "Template literal এর ${ } ধারণাটা প্রায় সব framework এ আছে, একটু ভিন্ন চেহারায়:"
+      "type": "code",
+      "code": " jsx // React (JSX) <p>প্রিয় {naam}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>\n\n html <!-- Vue আর Angular --> <p>প্রিয় {{ naam }}, আপনার অর্ডার নিশ্চিত হয়েছে।</p>",
+      "language": "javascript",
+      "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "jsx // React (JSX) <p>পি⥾য় {naam}, আপনার অড⢟ারিনি⥇ত হেয়েছⷥ</p>"
-    },
-    {
-      "type": "paragraph",
-      "text": "html <!-- Vue আর Angular --> <p>পি⥾য় {{ naam }}, আপনার অড⢟ারিনি⥇ত হেয়েছⷥ</p>"
-    },
-    {
-      "type": "paragraph",
-      "text": "গর্ত রেখে মান বসানো, একই জাদু। আর তিনটা framework ই একটা গু রুত্বপূর্ণ কাজ নিজে করে দেয়: কাস্টমারের দেওয়া নামে যদি কোনো ক্ষতিকর HTML কোড থাকে, সেটা কোড হিসেবে না চালিয়ে সাধারণ লেখা হিসেবে দেখায়।"
+      "text": "গর্ত রেখে মান বসানো, একই জাদু। আর তিনটা framework ই একটা গুরুত্বপূর্ণ কাজ নিজে করে দেয়: কাস্টমারের দেওয়া নামে যদি কোনো ক্ষতিকর HTML কোড থাকে, সেটা কোড হিসেবে না চালিয়ে সাধারণ লেখা হিসেবে দেখায়।"
     },
     {
       "type": "paragraph",
@@ -567,32 +552,17 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.উদ্ধৃতির ভেতরে একই উদ্ধৃতি। Escape করো ( \\\" ) অথবা বাইরে অন্য ধরনের উদ্ধৃতি দাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Template literal এ backtick এর বদলে সাধারণ উদ্ধৃতি। \"⢝মাট: ${mot}\" লিখলে ${mot} হুবহু লেখা হিসেবেই দেখাবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.বাংলা লেখায় length কে অক্ষর সংখ্যা ভাবা। \"জাদু\" এর length ৪।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Method কে মূল string বদলাবে ভাবা। naam.trim(); একা লিখলে কিছুই হয় না। ফলাফল একটা বাক্সে রাখতে হয়: naam = naam.trim();"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "উদ্ধৃতির ভেতরে একই উদ্ধৃতি। Escape করো ( \\\" ) অথবা বাইরে অন্য ধরনের উদ্ধৃতি দাও।",
+        "Template literal এ backtick এর বদলে সাধারণ উদ্ধৃতি। \"মোট: ${mot}\" লিখলে ${mot} হুবহু লেখা হিসেবেই দেখাবে।",
+        "বাংলা লেখায় length কে অক্ষর সংখ্যা ভাবা। \"জাদু\" এর length ৪।",
+        "Method কে মূল string বদলাবে ভাবা। naam.trim(); একা লিখলে কিছুই হয় না। ফলাফল একটা বাক্সে রাখতে হয়: naam = naam.trim();",
         "replace দিয়ে সব বদলানোর আশা। শুধু প্রথমটা বদলায়। সবগুলোর জন্য replaceAll ।",
-        "slice এর শেষ অবস্থান অন্তর্ভুক্ত ভাবা। slice(0, 3) অবস্থান ০, ১, ২ নেয়, ৩ না।"
+        "slice এর শেষ অবস্থান অন্তর্ভুক্ত ভাবা। slice(0, 3) অবস্থান ০, ১, ২ নেয়, ৩ না।",
+        "Form এর লেখা trim না করে তুলনা।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "7.Form এর লেখা trim না করে তুলনা।"
     },
     {
       "type": "heading",
@@ -605,26 +575,12 @@
       "ordered": false,
       "items": [
         "String বানানো যায় \" , ' বা ` দিয়ে। \\ দিয়ে বিশেষ চিহ্ন লেখা হয়।",
-        "Template literal ( ` আর ${ } ) দিয়ে লেখার ভেতরে যেকোনো expression বসানো যায়, কয়েক লাইনও লেখা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যায়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Template literal ( ` আর ${ } ) দিয়ে লেখার ভেতরে যেকোনো expression বসানো যায়, কয়েক লাইনও লেখা যায়।",
         "length দৈর্ঘ্য দেয়, [ ] বা at() দিয়ে অক্ষর নেওয়া যায়। গণনা শুরু ০ থেকে।",
         "বাংলা আর emoji তে length মানুষের গোনা অক্ষরের সাথে মেলে না।",
         "String immutable। সব method নতুন string দেয়।",
-        "দরকারি method: trim , toLowerCase , includes , startsWith , indexOf , slice , replace ,"
+        "দরকারি method: trim , toLowerCase , includes , startsWith , indexOf , slice , replace , replaceAll , split , padStart , repeat ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "replaceAll , split , padStart , repeat ।"
     },
     {
       "type": "heading",
@@ -636,62 +592,21 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "শুরুর SMS টা template literal দিয়ে বানাও, সাথে delivery এর ঠিকানা যোগ করো। Receipt টা কয়েক লাইনে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "লেখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা phone number \"01812345678\" থেকে এভাবে দেখাও: 018****5678 (মাঝের চার অঙ্ক লুকানো)।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "slice আর repeat ব্যবহার করো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "শুরুর SMS টা template literal দিয়ে বানাও, সাথে delivery এর ঠিকানা যোগ করো। Receipt টা কয়েক লাইনে লেখো।",
+        "একটা phone number \"01812345678\" থেকে এভাবে দেখাও: 018****5678 (মাঝের চার অঙ্ক লুকানো)। slice আর repeat ব্যবহার করো।",
         "কাস্টমার নামের ঘরে লিখেছে \" md. rahim uddin \" । এটাকে পরিষ্কার করে \"MD. RAHIM UDDIN\" বানাও।",
-        "একটা file এর নাম \"invoice-2026.pdf\" । এটা PDF কিনা, আর নামে \"invoice\" আছে কিনা, দুটো আলাদা লাইনে"
+        "একটা file এর নাম \"invoice-2026.pdf\" । এটা PDF কিনা, আর নামে \"invoice\" আছে কিনা, দুটো আলাদা লাইনে দেখাও।",
+        "\"জাদুর শহর\" এর length কত হবে, আগে অনুমান করো। তারপর চালিয়ে দেখো, আর split(\"\") দিয়ে টুকরোগুলোও দেখো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "\"জাদুর শহর\" এর length কত হবে, আগে অনুমান করো। তারপর চালিয়ে দেখো, আর split(\"\") দিয়ে টুকরোগুলোও"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দেখো।"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "অধ্যায় ৬ এ দেখেছিলে, বাংলা অঙ্ক Number() চেনে না। এবার সমস্যাটার সমাধান করবে, শুধু এই অধ্যায়ের জ্ঞান দিয়ে।",
+        "একজন কাস্টমার form এ phone number লিখেছে বাংলায়, মাঝখানে একটা dash আর দুই পাশে ফাঁকা সহ:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ৬ এ দেখেছিলে, বাংলা অঙ্ক Number() চেনে না। এবার সমস্যাটার সমাধান করবে, শুধু এই অধ্যায়ের জ্ঞান দিয়ে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "একজন কাস্টমার form এ phone number লিখেছে বাংলায়, মাঝখানে একটা dash আর দুই পাশে ফাঁকা সহ:"
     },
     {
       "type": "code",
@@ -713,7 +628,7 @@
     },
     {
       "type": "paragraph",
-      "text": "গ. শেষে কাস্টমারকে দেখাও: \"আপনার ন⥪র: 017-1234-5678\" । slice আর template literal দিয়ে।"
+      "text": "গ. শেষে কাস্টমারকে দেখাও: \"আপনার নম্বর: 017-1234-5678\" । slice আর template literal দিয়ে।"
     },
     {
       "type": "paragraph",

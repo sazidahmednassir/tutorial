@@ -76,7 +76,7 @@
     {
       "type": "code",
       "code": "<!-- 🌐 browser -->\n<button id=\"batti\">বাতি জ্বালাও</button>\n<p id=\"lekha\">ঘর অন্ধকার</p>\n<script>\n  const button = document.getElementById(\"batti\");\n  const lekha = document.getElementById(\"lekha\");\n\n  button.addEventListener(\"click\", function () {\n    lekha.textContent = \"ঘর আলোকিত! 💡\";\n  });\n</script>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "browser"
     },
     {
@@ -180,9 +180,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        "Java আর JavaScript একই জিনিস না, এমনকি আত্মীয়ও না। নামের মিল শুধু ব্যবসায়িক কারণে।",
-        "Developer দের মধ্যে একটা পুরনো কৌতুক আছে: Java আর JavaScript এর সম্পর্ক হলো car আর carpet এর",
-        "মতো, নামে মিল আছে, কাজে নেই।"
+        "Java আর JavaScript একই জিনিস না, এমনকি আত্মীয়ও না। নামের মিল শুধু ব্যবসায়িক কারণে। Developer দের মধ্যে একটা পুরনো কৌতুক আছে: Java আর JavaScript এর সম্পর্ক হলো car আর carpet এর মতো, নামে মিল আছে, কাজে নেই।"
       ]
     },
     {
@@ -201,11 +199,11 @@
     },
     {
       "type": "paragraph",
-      "text": "কয়েকটা গু রুত্বপূর্ণ সংস্করণ মনে রাখো:"
+      "text": "কয়েকটা গুরুত্বপূর্ণ সংস্করণ মনে রাখো:"
     },
     {
       "type": "paragraph",
-      "text": "সংস্করণ সালকেন গু রুত্বপূর্ণ"
+      "text": "সংস্করণ সালকেন গুরুত্বপূর্ণ"
     },
     {
       "type": "paragraph",
@@ -224,8 +222,7 @@
       "variant": "tip",
       "title": "🪄 জাদুর কৌশল",
       "content": [
-        "ইন্টারনেটে কোনো JS টিউটোরিয়াল পড়ার সময় যদি দেখো সব জায়গায় var লেখা, বুঝে",
-        "নেবে লেখাটা সম্ভবত ২০১৫ এর আগের ধারায় লেখা। তথ্য ভুল না হলেও পদ্ধতিটা পুরনো হতে পারে।"
+        "ইন্টারনেটে কোনো JS টিউটোরিয়াল পড়ার সময় যদি দেখো সব জায়গায় var লেখা, বুঝে নেবে লেখাটা সম্ভবত ২০১৫ এর আগের ধারায় লেখা। তথ্য ভুল না হলেও পদ্ধতিটা পুরনো হতে পারে।"
       ]
     },
     {
@@ -238,56 +235,12 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Browser যে ভাষা নিজে চালায়। যেকোনো website এর interactive অংশের জন্য JavaScript লাগবেই। অন্য"
+        "Browser যে ভাষা নিজে চালায়। যেকোনো website এর interactive অংশের জন্য JavaScript লাগবেই। অন্য ভাষায় লিখলেও শেষ পর্যন্ত browser এ JavaScript ই চলে (অথবা JavaScript এর সাহায্য লাগে)।",
+        "এক ভাষায় পুরো app। Frontend এ JavaScript, backend এ Node.js, mobile এ React Native। একটা ভাষা শিখে পুরো একটা product বানানো সম্ভব।",
+        "চাকরির বাজার। দেশে হোক বা remote, web developer এর চাকরির বড় অংশ JavaScript কেন্দ্রিক। React, Vue, Next.js, Node, সবার ভিত্তি JavaScript।",
+        "বিশাল community। npm নামের package ভাণ্ডারে লাখ লাখ package আছে। তুমি যে সমস্যায় পড়বে, খুব সম্ভবত কেউ আগেই সেটার সমাধান লিখে রেখেছে।",
+        "সাথে সাথে ফলাফল দেখা যায়। কোনো কিছু install না করেই এখনই browser খুলে JavaScript চালাতে পারো। নতুন শিক্ষার্থীর জন্য এর চেয়ে সহজ শুরু খুব কমই আছে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ভাষায় লিখলেও শেষ পর্যন্ত browser এ JavaScript ই চলে (অথবা JavaScript এর সাহায্য লাগে)।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "এক ভাষায় পুরো app। Frontend এ JavaScript, backend এ Node.js, mobile এ React Native। একটা ভাষা শিখে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "পুরো একটা product বানানো সম্ভব।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "চাকরির বাজার। দেশে হোক বা remote, web developer এর চাকরির বড় অংশ JavaScript কেন্দ্রিক। React, Vue,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Next.js, Node, সবার ভিত্তি JavaScript।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "বিশাল community। npm নামের package ভাণ্ডারে লাখ লাখ package আছে। তুমি যে সমস্যায় পড়বে, খুব সম্ভবত"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কেউ আগেই সেটার সমাধান লিখে রেখেছে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "সাথে সাথে ফলাফল দেখা যায়। কোনো কিছু install না করেই এখনই browser খুলে JavaScript চালাতে পারো। নতুন"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "শিক্ষার্থীর জন্য এর চেয়ে সহজ শুরু খুব কমই আছে।"
     },
     {
       "type": "heading",
@@ -305,7 +258,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Just-in-time compiled: Engine কোড চালানোর মুহূর্তেই সেটাকে machine code এ রূপান্তর করে, আর যে অংশ বারবার চলে সেটাকে আরো দ্রু ত করে তোলে। তাই JavaScript এখন আগের চেয়ে অনেক দ্রু ত।"
+      "text": "Just-in-time compiled: Engine কোড চালানোর মুহূর্তেই সেটাকে machine code এ রূপান্তর করে, আর যে অংশ বারবার চলে সেটাকে আরো দ্রুত করে তোলে। তাই JavaScript এখন আগের চেয়ে অনেক দ্রুত।"
     },
     {
       "type": "paragraph",
@@ -320,24 +273,11 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "React, Vue, Angular, HTMX, এগুলো আলাদা কোনো ভাষা না। এরা সবাই JavaScript দিয়ে লেখা, JavaScript এর উপর দাঁড়িয়ে থাকা শহর।",
+        "React শিখতে গেলে তুমি আসলে সারাক্ষণ JavaScript ই লিখবে: array এর map , object destructuring, arrow function, Promise। যে JavaScript জানে না, সে React এ গিয়ে প্রতিটা লাইনে আটকে যায়, আর ভাবে React কঠিন। আসলে কঠিন লাগে JavaScript না জানার কারণে।",
+        "HTMX একটু আলাদা। এটা তোমাকে খুব কম JavaScript লিখে interactive page বানাতে দেয়। কিন্তু HTMX নিজেও একটা JavaScript library, আর কোনো কিছু ভাঙলে সেটা বুঝতে JavaScript জানাই লাগবে।",
+        "তাই এই শহরের মূল নিয়ম: আগে JavaScript, তারপর framework।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "React, Vue, Angular, HTMX, এগুলো আলাদা কোনো ভাষা না। এরা সবাই JavaScript দিয়ে লেখা, JavaScript এর উপর দাঁড়িয়ে থাকা শহর।"
-    },
-    {
-      "type": "paragraph",
-      "text": "React শিখতে গেলে তুমি আসলে সারাক্ষণ JavaScript ই লিখবে: array এর map , object destructuring, arrow function, Promise। যে JavaScript জানে না, সে React এ গিয়ে প্রতিটা লাইনে আটকে যায়, আর ভাবে React কঠিন। আসলে কঠিন লাগে JavaScript না জানার কারণে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX একটু আলাদা। এটা তোমাকে খুব কম JavaScript লিখে interactive page বানাতে দেয়। কিন্তু HTMX নিজেও একটা JavaScript library, আর কোনো কিছু ভাঙলে সেটা বুঝতে JavaScript জানাই লাগবে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "তাই এই শহরের মূল নিয়ম: আগে JavaScript, তারপর framework।"
     },
     {
       "type": "heading",
@@ -350,20 +290,14 @@
       "text": "শুরুতে যে ভুল ধারণাগুলো সবচেয়ে বেশি দেখা যায়:"
     },
     {
-      "type": "paragraph",
-      "text": "1.\"Java আর JavaScript একই।\" না। একদম আলাদা দুটো ভাষা, আলাদা কোম্পানি, আলাদা উদ্দেশ্য।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.\"JavaScript শুধু ছোটখাটো animation এর জন্য।\" এটা ১৯৯৮ সালের ধারণা। আজ পুরো Gmail, Google Docs, Trello এর মতো বিশাল app browser এ JavaScript এর উপর চলে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.\"সরাসরি React শিখে ফেলি, JavaScript পরে দেখা যাবে।\" এভাবে শুরু করা মানুষরাই সবচেয়ে বেশি হতাশ হয়ে ছেড়ে দেয়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.\"JavaScript খেলনা ভাষা, আসল programming না।\" Netflix, PayPal, LinkedIn এর মতো কোম্পানি তাদের server এর অংশে Node.js ব্যবহার করে। খেলনা দিয়ে এত বড় কাজ হয় না।"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "\"Java আর JavaScript একই।\" না। একদম আলাদা দুটো ভাষা, আলাদা কোম্পানি, আলাদা উদ্দেশ্য।",
+        "\"JavaScript শুধু ছোটখাটো animation এর জন্য।\" এটা ১৯৯৮ সালের ধারণা। আজ পুরো Gmail, Google Docs, Trello এর মতো বিশাল app browser এ JavaScript এর উপর চলে।",
+        "\"সরাসরি React শিখে ফেলি, JavaScript পরে দেখা যাবে।\" এভাবে শুরু করা মানুষরাই সবচেয়ে বেশি হতাশ হয়ে ছেড়ে দেয়।",
+        "\"JavaScript খেলনা ভাষা, আসল programming না।\" Netflix, PayPal, LinkedIn এর মতো কোম্পানি তাদের server এর অংশে Node.js ব্যবহার করে। খেলনা দিয়ে এত বড় কাজ হয় না।"
+      ]
     },
     {
       "type": "heading",
@@ -393,44 +327,20 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "তোমার প্রিয় তিনটা website খোলো। প্রতিটায় অন্তত দুটো কাজ খুঁজে বের করো যেটা JavaScript করছে বলে তোমার"
+        "তোমার প্রিয় তিনটা website খোলো। প্রতিটায় অন্তত দুটো কাজ খুঁজে বের করো যেটা JavaScript করছে বলে তোমার মনে হয় (page reload না হয়ে কিছু বদলানো, popup আসা, ইত্যাদি)। একটা খাতায় লিখে রাখো।",
+        "নিচের browser গুলোর engine এর নাম লেখো, বই না দেখে: Chrome, Firefox, Safari, Edge।",
+        "Chrome এ JavaScript বন্ধ করে দেখো কী হয়। Settings → Privacy and security → Site settings → JavaScript থেকে বন্ধ করা যায়। তারপর YouTube, Facebook আর একটা সাধারণ খবরের site খোলো। কোনটা কতটুকু কাজ করে লিখে রাখো। কাজ শেষে আবার চালু করতে ভুলবে না!"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "মনে হয় (page reload না হয়ে কিছু বদলানো, popup আসা, ইত্যাদি)। একটা খাতায় লিখে রাখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "নিচের browser গু লোর engine এর নাম লেখো, বই না দেখে: Chrome, Firefox, Safari, Edge।",
-        "Chrome এ JavaScript বন্ধ করে দেখো কী হয়। Settings → Privacy and security → Site settings →"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "JavaScript থেকে বন্ধ করা যায়। তারপর YouTube, Facebook আর একটা সাধারণ খবরের site খোলো। কোনটা কতটুকু কাজ করে লিখে রাখো। কাজ শেষে আবার চালু করতে ভুলবে না!"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "অনুশীলন ৩ এ তুমি হয়তো দেখেছ, JavaScript বন্ধ থাকলেও অনেক খবরের site এর লেখা ঠিকঠাক পড়া যায়। কিন্তু Google Maps বা Facebook প্রায় কিছুই দেখায় না, শুধু একটা ফাঁকা page বা সতর্কবার্তা আসে।",
+        "দুই ধরনের site এর মধ্যে পার্থক্যটা কোথায়? Page এর লেখা আর ছবি কে তৈরি করছে আর কোথায় তৈরি হচ্ছে, সেটা নিয়ে ভেবে তিন-চার লাইনে ব্যাখ্যা লেখো।",
+        "ইঙ্গিত: একটা site এ server পুরো page বানিয়ে পাঠায়। আরেকটায় server শুধু একটা ফাঁকা কাঠামো আর অনেকগুলো JavaScript পাঠায়, বাকিটা browser এ তৈরি হয়। পর্ব ১০ এ এই দুই পদ্ধতির নাম জানবে: server-side rendering আর client-side rendering।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অনুশীলন ৩ এ তুমি হয়তো দেখেছ, JavaScript বন্ধ থাকলেও অনেক খবরের site এর লেখা ঠিকঠাক পড়া যায়। কিন্তু Google Maps বা Facebook প্রায় কিছুই দেখায় না, শুধু একটা ফাঁকা page বা সতর্কবার্তা আসে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "দুই ধরনের site এর মধ্যে পার্থক্যটা কোথায়? Page এর লেখা আর ছবি কে তৈরি করছে আর কোথায় তৈরি হচ্ছে, সেটা নিয়ে ভেবে তিন-চার লাইনে ব্যাখ্যা লেখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ইঙ্গিত: একটা site এ server পুরো page বানিয়ে পাঠায়। আরেকটায় server শুধু একটা ফাঁকা কাঠামো আর অনেকগুলো JavaScript পাঠায়, বাকিটা browser এ তৈরি হয়। পর্ব ১০ এ এই দুই পদ্ধতির নাম জানবে: server-side rendering আর client-side rendering।"
     }
   ]
 }

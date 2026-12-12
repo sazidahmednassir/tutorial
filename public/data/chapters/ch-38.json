@@ -126,9 +126,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        ".env file কখনো Git এ দেবে না, GitHub এ upload করবে না। প্রতি বছর হাজারো গোপন চাবি এভাবে",
-        "ফাঁস হয়, আর দুষ্টু bot রা GitHub এ ঠিক এগুলোই খুঁজে বেড়ায়। প্রজেক্টের .gitignore file এ .env লিখে",
-        "রাখো (৩৮.৫ এ বিস্তারিত)।"
+        ".env file কখনো Git এ দেবে না, GitHub এ upload করবে না। প্রতি বছর হাজারো গোপন চাবি এভাবে ফাঁস হয়, আর দুষ্টু bot রা GitHub এ ঠিক এগুলোই খুঁজে বেড়ায়। প্রজেক্টের .gitignore file এ .env লিখে রাখো (৩৮.৫ এ বিস্তারিত)।"
       ]
     },
     {
@@ -155,17 +153,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "node:fs/promises : node: দিয়ে শুরু মানে Node এর নিজের তৈরি module, npm থেকে না। /promises"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "মানে promise দেওয়া সংস্করণ (অধ্যায় ৩০ এর callback ওয়ালা fs.readFile এর আধুনিক রূপ), তাই await চলে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "node:fs/promises : node: দিয়ে শুরু মানে Node এর নিজের তৈরি module, npm থেকে না। /promises মানে promise দেওয়া সংস্করণ (অধ্যায় ৩০ এর callback ওয়ালা fs.readFile এর আধুনিক রূপ), তাই await চলে।",
         "\"utf8\" : এটা না দিলে readFile লেখা না দিয়ে কাঁচা byte দেয়। বাংলা লেখা পড়তে এটা জরুরি।",
         "Top-level await (অধ্যায় ৩২.৪): module এর উপরের স্তরে সরাসরি await ।"
       ]
@@ -196,7 +184,7 @@
     },
     {
       "type": "paragraph",
-      "text": "recursive: true মানে ভেতরের folder গু লোও বানাও, আর আগে থেকে থাকলে error দিও না।"
+      "text": "recursive: true মানে ভেতরের folder গুলোও বানাও, আর আগে থেকে থাকলে error দিও না।"
     },
     {
       "type": "heading",
@@ -246,46 +234,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "http.createServer(fn) : প্রতিটা নতুন request এ fn ডাকো। req হলো আসা চিঠি (method, url,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "header), res হলো উত্তর লেখার কাগজ।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "res.writeHead(status, header) : status code আর header লেখো। charset=utf-8 বাংলা ঠিকমতো"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যাওয়ার জন্য।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "\"Access-Control-Allow-Origin\": \"*\" : অধ্যায় ৩৩.৮ এর CORS এর অনুমতি! এবার তুমিই server, তুমিই"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "অনুমতি দিচ্ছ। এটা না দিলে অন্য origin এর page (যেমন Live Server এ 127.0.0.1:5500 ) তোমার localhost:3000 থেকে data পড়তে পারবে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "http.createServer(fn) : প্রতিটা নতুন request এ fn ডাকো। req হলো আসা চিঠি (method, url, header), res হলো উত্তর লেখার কাগজ।",
+        "res.writeHead(status, header) : status code আর header লেখো। charset=utf-8 বাংলা ঠিকমতো যাওয়ার জন্য।",
+        "\"Access-Control-Allow-Origin\": \"*\" : অধ্যায় ৩৩.৮ এর CORS এর অনুমতি! এবার তুমিই server, তুমিই অনুমতি দিচ্ছ। এটা না দিলে অন্য origin এর page (যেমন Live Server এ 127.0.0.1:5500 ) তোমার localhost:3000 থেকে data পড়তে পারবে না।",
         "res.end(body) : body পাঠাও, চিঠি শেষ।",
-        "/^\\/api\\/products\\/(\\d+)$/ : এটা একটা regular expression (regex), লেখার ধারা মেলানোর একটা ছোট"
+        "/^\\/api\\/products\\/(\\d+)$/ : এটা একটা regular expression (regex), লেখার ধারা মেলানোর একটা ছোট ভাষা। এখানে বলছে \" /api/products/ তারপর এক বা একাধিক অঙ্ক\", আর বন্ধনীর ভেতরের অঙ্কগুলো mil[1] এ আলাদা করে পাওয়া যায়। Regex নিজেই একটা বড় বিষয়, এই বইয়ে বিস্তারিত যাব না, কিন্তু \"JavaScript regex\" লিখে খুঁজলে প্রচুর শেখার জিনিস পাবে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ভাষা। এখানে বলছে \" /api/products/ তারপর এক বা একাধিক অঙ্ক\", আর বন্ধনীর ভেতরের অঙ্কগুলো mil[1] এ আলাদা করে পাওয়া যায়। Regex নিজেই একটা বড় বিষয়, এই বইয়ে বিস্তারিত যাব না, কিন্তু \"JavaScript regex\" লিখে খুঁজলে প্রচুর শেখার জিনিস পাবে।"
     },
     {
       "type": "paragraph",
@@ -356,17 +310,7 @@
       "ordered": false,
       "items": [
         "\"type\": \"module\" : অধ্যায় ২৩.৫, সব .js file ESM হিসেবে চলবে",
-        "scripts : ছোট নামে লম্বা command। npm run dev লিখলেই node --watch server.js চলে। ( start"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এর জন্য run ছাড়াও চলে: npm start ।)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "scripts : ছোট নামে লম্বা command। npm run dev লিখলেই node --watch server.js চলে। ( start এর জন্য run ছাড়াও চলে: npm start ।)",
         "dependencies : app চালাতে যে package লাগে",
         "devDependencies : শুধু কোড লেখার সময় লাগে (যেমন Prettier, অধ্যায় ২), আসল app এ যায় না"
       ]
@@ -391,17 +335,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "node_modules নামে একটা folder তৈরি হয়, আর package টা সেখানে download হয় (সাথে সেই package এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নিজের যা যা লাগে সেগুলোও)"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "node_modules নামে একটা folder তৈরি হয়, আর package টা সেখানে download হয় (সাথে সেই package এর নিজের যা যা লাগে সেগুলোও)",
         "package.json এর dependencies এ নাম আর সংস্করণ যোগ হয়",
         "package-lock.json নামে একটা file তৈরি বা আপডেট হয়"
       ]
@@ -434,7 +368,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"nanoid\": \"^5.0.9\" এর ^ কী? Package গু লোর সংস্করণ তিন অংশের: বড়.মাঝারি.⢝ছাট ( 5.0.9 )। নিয়ম হলো, একে বলে semantic versioning:"
+      "text": "\"nanoid\": \"^5.0.9\" এর ^ কী? Package গুলোর সংস্করণ তিন অংশের: বড়.মাঝারি.ছোট ( 5.0.9 )। নিয়ম হলো, একে বলে semantic versioning:"
     },
     {
       "type": "list",
@@ -511,7 +445,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার সবচেয়ে গু রুত্বপূর্ণ কথা। React, Vue, Svelte, বা যেকোনো বড় frontend প্রজেক্ট আজকাল এভাবে শুরু হয়:"
+      "text": "এবার সবচেয়ে গুরুত্বপূর্ণ কথা। React, Vue, Svelte, বা যেকোনো বড় frontend প্রজেক্ট আজকাল এভাবে শুরু হয়:"
     },
     {
       "type": "code",
@@ -561,17 +495,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Bundling: তোমার শত শত module আর npm এর package জোড়া লাগিয়ে অল্প কয়েকটা file (অধ্যায় ২৩ এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "জানালা)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Bundling: তোমার শত শত module আর npm এর package জোড়া লাগিয়ে অল্প কয়েকটা file (অধ্যায় ২৩ এর জানালা)",
         "Minify: সব space, comment, লম্বা বাক্সের নাম সরিয়ে ছোট করা। const pondogulo = ... হয়ে যায় const"
       ]
     },
@@ -585,34 +509,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "রূপান্তর: JSX (অধ্যায় ৩) বা TypeScript কে সাধারণ JavaScript এ, আর দরকার হলে নতুন feature কে পুরনো"
+        "রূপান্তর: JSX (অধ্যায় ৩) বা TypeScript কে সাধারণ JavaScript এ, আর দরকার হলে নতুন feature কে পুরনো browser এর উপযোগী করে (অধ্যায় ৩৫ এর caniuse এর সমস্যা)",
+        "Tree shaking: একটা বিশাল library থেকে তুমি শুধু একটা function ব্যবহার করলে, বাকিটা ফেলে দেওয়া (গাছ ঝাঁকিয়ে শুকনো পাতা ফেলার মতো)",
+        "নামে hash: app.js হয়ে যায় app-3f8a2c.js । কোড বদলালে নাম বদলায়, তাই browser পুরনো cache করা file ব্যবহার করে না"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "browser এর উপযোগী করে (অধ্যায় ৩৫ এর caniuse এর সমস্যা)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Tree shaking: একটা বিশাল library থেকে তুমি শুধু একটা function ব্যবহার করলে, বাকিটা ফেলে দেওয়া (গাছ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ঝাঁকিয়ে শুকনো পাতা ফেলার মতো)"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "নামে hash: app.js হয়ে যায় app-3f8a2c.js । কোড বদলালে নাম বদলায়, তাই browser পুরনো cache করা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "file ব্যবহার করে না"
     },
     {
       "type": "paragraph",
@@ -626,7 +526,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Vite এও .env file কাজ করে, কিন্তু একটা গু রুত্বপূর্ণ নিয়ম সহ: শুধু VITE_ দিয়ে শুরু এমন variable browser এর কোডে পৌঁছায়:"
+      "text": "Vite এও .env file কাজ করে, কিন্তু একটা গুরুত্বপূর্ণ নিয়ম সহ: শুধুVITE_দিয়ে শুরু এমন variable browser এর কোডে পৌঁছায়:"
     },
     {
       "type": "code",
@@ -652,23 +552,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Deno: Node এর মূল স্রষ্টা Ryan Dahl এরই বানানো, Node এর কিছু পুরনো ভুল শুধরে। নিজে থেকেই TypeScript"
+        "Deno: Node এর মূল স্রষ্টা Ryan Dahl এরই বানানো, Node এর কিছু পুরনো ভুল শুধরে। নিজে থেকেই TypeScript বোঝে, আর নিরাপত্তার দিকে কড়া: অনুমতি না দিলে file বা network ছুঁতে পারে না।",
+        "Bun: খুব দ্রুত, আর একসাথে runtime, package manager, bundler, test tool, সব। Node এর বেশিরভাগ কোডহু বহু চালাতে পারে।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বোঝে, আর নিরাপত্তার দিকে কড়া: অনুমতি না দিলে file বা network ছুঁতে পারে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "Bun: খুব দ্রু ত, আর একসাথে runtime, package manager, bundler, test tool, সব। Node এর বেশিরভাগ কোডহু"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বহু চালাতে পারে।"
     },
     {
       "type": "paragraph",
@@ -679,22 +565,14 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "প্রতিটা framework এর প্রজেক্ট শুরুর নিজস্ব command আছে, সবার নিচে npm:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "প্রতিটা framework এর প্রজেক্ট শুরুর নিজস্ব command আছে, সবার নিচে npm:"
-    },
-    {
       "type": "code",
-      "code": " bash npm create vite@latest my-app -- --template react # React npm create",
+      "code": " bash npm create vite@latest my-app -- --template react # React npm create\n vue@latest # Vue (নিজেও Vite ব্যবহার করে) npx @angular/cli new my-app # Angular",
       "language": "javascript",
       "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "vue@latest # Vue (নিজেও Vite ব⣄বহার কের) npx @angular/cli new my-app # Angular"
     },
     {
       "type": "paragraph",
@@ -705,12 +583,9 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "র \"server-side rendering\"), কখনো browser এ। Vue এর জন্য এর সমতুল্য Nuxt।"
+        "র \"server-side rendering\"), কখনো browser এ। Vue এর জন্য এর সমতুল্য Nuxt।",
+        "HTMX এর পথ সবচেয়ে ছোট। হয় একটা <script> tag দিয়ে CDN থেকে (অধ্যায় ৩৭.৫ এর integrity সহ), নয়তো npm install htmx.org । কোনো build step নেই, dist নেই, Vite নেই। আর backend টা? Node হতে পারে, কিন্তু প্রায়ই Django, Laravel, Rails, Go, যেকোনো ভাষা, কারণ HTMX এর কাছে server শুধু HTML পাঠাবে, কোন ভাষায় লেখা তাতে কিছু যায় আসে না। এই স্বাধীনতাই HTMX এর বড় আকর্ষণ।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "HTMX এর পথ সবচেয়ে ছোট। হয় একটা <script> tag দিয়ে CDN থেকে (অধ্যায় ৩৭.৫ এর integrity সহ), নয়তো npm install htmx.org । কোনো build step নেই, dist নেই, Vite নেই। আর backend টা? Node হতে পারে, কিন্তু প্রায়ই Django, Laravel, Rails, Go, যেকোনো ভাষা, কারণ HTMX এর কাছে server শুধু HTML পাঠাবে, কোন ভাষায় লেখা তাতে কিছু যায় আসে না। এই স্বাধীনতাই HTMX এর বড় আকর্ষণ।"
     },
     {
       "type": "heading",
@@ -719,43 +594,19 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.Node এ window , document , localStorage । নেই।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
-        "readFile এ \"utf8\" ভুলে যাওয়া। লেখার বদলে কাঁচা byte।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "3.হাতে file এর ঠিকানা জোড়া। path.join ব্যবহার করো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.File এর ঠিকানা চালানোর জায়গা থেকে ধরা। import.meta.dirname দিয়ে জোড়ো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Server এ CORS header ভুলে যাওয়া, তারপর browser থেকে পড়তে না পেরে অবাক হওয়া।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.গোপন চাবি কোডে, .env এ না। বা .env কে Git এ দেওয়া।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "Node এ window , document , localStorage । নেই।",
+        "readFile এ \"utf8\" ভুলে যাওয়া। লেখার বদলে কাঁচা byte।",
+        "হাতে file এর ঠিকানা জোড়া। path.join ব্যবহার করো।",
+        "File এর ঠিকানা চালানোর জায়গা থেকে ধরা। import.meta.dirname দিয়ে জোড়ো।",
+        "Server এ CORS header ভুলে যাওয়া, তারপর browser থেকে পড়তে না পেরে অবাক হওয়া।",
+        "গোপন চাবি কোডে, .env এ না। বা .env কে Git এ দেওয়া।",
         "node_modules Git এ দেওয়া। বা package-lock.json Git এ না দেওয়া।",
-        "VITE_ দিয়ে গোপন কিছু রাখা।"
+        "VITE_ দিয়ে গোপন কিছু রাখা।",
+        "ছোট কাজের জন্য বিশাল package। অধ্যায় ৩৬.৫ আর ৩৭.৫।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে9.ছাট কাজের জন্য বিশাল package। অধ্যায় ৩৬.৫ আর ৩৭.৫।"
     },
     {
       "type": "heading",
@@ -767,52 +618,12 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Node একটা আলাদা শহর: DOM নেই, কিন্তু file, network আর operating system আছে। কোড চলে তোমার"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নিয়ন্ত্রণে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "process.argv দেয় command line এর argument, process.env দেয় environment variable। গোপন চাবি"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": ".env এ, --env-file দিয়ে পড়ো।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "node:fs/promises দিয়ে file পড়া-লেখা, node:path দিয়ে ঠিকানা, import.meta.dirname দিয়ে file এর"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নিজের folder।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Node একটা আলাদা শহর: DOM নেই, কিন্তু file, network আর operating system আছে। কোড চলে তোমার নিয়ন্ত্রণে।",
+        "process.argv দেয় command line এর argument, process.env দেয় environment variable। গোপন চাবি .env এ, --env-file দিয়ে পড়ো।",
+        "node:fs/promises দিয়ে file পড়া-লেখা, node:path দিয়ে ঠিকানা, import.meta.dirname দিয়ে file এর নিজের folder।",
         "node:http দিয়ে নিজের server। CORS এর অনুমতি দেওয়াও তোমার দায়িত্ব।",
         "node --watch দিয়ে file বদলালে নিজে থেকে আবার চালু।",
-        "npm: package.json প্রজেক্টের পরিচয়, npm install দিয়ে package, node_modules এ রাখা, package-"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "lock.json হুবহু সংস্করণ লিখে রাখে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "npm: package.json প্রজেক্টের পরিচয়, npm install দিয়ে package, node_modules এ রাখা, package- lock.json হুবহু সংস্করণ লিখে রাখে।",
         "Semantic versioning: বড়.মাঝারি.ছোট, ^ মানে একই বড় সংস্করণের মধ্যে।",
         ".gitignore এ node_modules , .env , dist ।",
         "Vite: development server আর build। Build এ bundling, minify, রূপান্তর, tree shaking।",
@@ -829,72 +640,21 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা jog.js লেখো যা command line এ দেওয়া সব সংখ্যা যোগ করে: node jog.js 5 10 20 দেখাবে 35 ।"
+        "একটা jog.js লেখো যা command line এ দেওয়া সব সংখ্যা যোগ করে: node jog.js 5 10 20 দেখাবে 35 । কোনো argument সংখ্যা না হলে বোধগম্য error দেখাবে, আর process.exit(1) দিয়ে বন্ধ হবে (১ মানে \"ব্যর্থ হয়ে বন্ধ\", ০ মানে \"সফল\")।",
+        "একটা script লেখো যা একটা folder এর সব .md file খুঁজে, প্রতিটার নাম আর কয়টা লাইন আছে দেখায়। (ইঙ্গিত: readdir from node:fs/promises , path.extname , আর split(\"\\n\") ।) এই বইয়ের folder এ চালাও, কোন অধ্যায় সবচেয়ে লম্বা?",
+        "৩৮.৩ এর server এ একটা নতুন ঠিকানা যোগ করো: /api/products?q=শার্ট , যা নাম দিয়ে খোঁজে। ( url.searchParams.get(\"q\") , অধ্যায় ৩৩.৬।) তারপর অধ্যায় ৩৩ এর মতো একটা HTML page বানাও (Live Server এ), যা এই server থেকে fetch করে পণ্য দেখায়। CORS header টা সরিয়ে দিয়ে দেখো কী error আসে।",
+        "একটা নতুন folder এ npm init -y চালাও, \"type\": \"module\" যোগ করো, আর nanoid install করো। তারপর package.json , package-lock.json আর node_modules এর ভেতরে কী আছে দেখো। node_modules এ কয়টা folder? তুমি তো শুধু একটা package চেয়েছিলে!",
+        "npm create vite@latest দিয়ে একটা \"Vanilla\" প্রজেক্ট বানাও। npm run dev চালাও, কিছু একটা বদলাও, browser এ কী হয় দেখো। তারপর npm run build , আর dist folder এর JavaScript file টা খুলে দেখো। নিজের লেখা কোড চিনতে পারছ?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "কোনো argument সংখ্যা না হলে বোধগম্য error দেখাবে, আর process.exit(1) দিয়ে বন্ধ হবে (১ মানে \"ব্যর্থ হয়ে বন্ধ\", ০ মানে \"সফল\")।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা script লেখো যা একটা folder এর সব .md file খুঁজে, প্রতিটার নাম আর কয়টা লাইন আছে দেখায়। (ইঙ্গিত:"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "readdir from node:fs/promises , path.extname , আর split(\"\\n\") ।) এই বইয়ের folder এ চালাও, কোন অধ্যায় সবচেয়ে লম্বা?"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "৩৮.৩ এর server এ একটা নতুন ঠিকানা যোগ করো: /api/products?q=শাট⢟ , যা নাম দিয়ে খোঁজে।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "( url.searchParams.get(\"q\") , অধ্যায় ৩৩.৬।) তারপর অধ্যায় ৩৩ এর মতো একটা HTML page বানাও (Live Server এ), যা এই server থেকে fetch করে পণ্য দেখায়। CORS header টা সরিয়ে দিয়ে দেখো কী error আসে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা নতুন folder এ npm init -y চালাও, \"type\": \"module\" যোগ করো, আর nanoid install করো।"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর package.json , package-lock.json আর node_modules এর ভেতরে কী আছে দেখো। node_modules এ কয়টা folder? তুমি তো শুধু একটা package চেয়েছিলে!"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "npm create vite@latest দিয়ে একটা \"Vanilla\" প্রজেক্ট বানাও। npm run dev চালাও, কিছু একটা বদলাও,"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "browser এ কী হয় দেখো। তারপর npm run build , আর dist folder এর JavaScript file টা খুলে দেখো। নিজের লেখা কোড চিনতে পারছ?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "ক. হিসাবের command line tool",
+        "অধ্যায় ১৯ এর কঠিন ধাঁধার অর্ডারের JSON টা একটা orders.json file এ রাখো। তারপর একটা hisab.js বানাও যা command line থেকে চলে:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. হিসাবের command line tool"
-    },
-    {
-      "type": "paragraph",
-      "text": "অধ্যায় ১৯ এর কঠিন ধাঁধার অর্ডারের JSON টা একটা orders.json file এ রাখো। তারপর একটা hisab.js বানাও যা command line থেকে চলে:"
     },
     {
       "type": "code",
@@ -918,7 +678,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সবচেয়ে গু রুত্বপূর্ণ: হিসাবের আসল কাজটা (মোট, শহর অনুযায়ী ভাগ) একটা আলাদা module এ pure function হিসেবে রাখো (অধ্যায় ১২, ২৩)। hisab.js শুধু file পড়বে, argument বুঝবে, আর সেই module কে ডাকবে। কেন? পরের অধ্যায়ে দেখবে।"
+      "text": "সবচেয়ে গুরুত্বপূর্ণ: হিসাবের আসল কাজটা (মোট, শহর অনুযায়ী ভাগ) একটা আলাদা module এ pure function হিসেবে রাখো (অধ্যায় ১২, ২৩)। hisab.js শুধু file পড়বে, argument বুঝবে, আর সেই module কে ডাকবে। কেন? পরের অধ্যায়ে দেখবে।"
     },
     {
       "type": "paragraph",
@@ -929,29 +689,16 @@
       "text": "৩৮.৩ এর server টা বড় করো, যেন তোমার দোকানের page সত্যিকারের একটা backend পায়:"
     },
     {
-      "type": "paragraph",
-      "text": "1.পণ্যগুলো কোডে না, data/products.json file থেকে পড়বে"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "পণ্যগুলো কোডে না, data/products.json file থেকে পড়বে",
         "GET /api/products (খোঁজা আর দাম অনুযায়ী সাজানো সহ, query দিয়ে)",
         "GET /api/products/:id",
-        "POST /api/orders : body তে { pondoId, poriman } । দাম server হিসাব করবে (অধ্যায় ৩৭.২), stock"
+        "POST /api/orders : body তে { pondoId, poriman } । দাম server হিসাব করবে (অধ্যায় ৩৭.২), stock যথেষ্ট কিনা দেখবে, তারপর data/orders.json এ অর্ডার যোগ করবে আর stock কমাবে। কোনো শর্ত না মিললে 400 আর কারণ।",
+        "POST এর body পড়া http module এ একটু ঝামেলার: body টুকরো টুকরো আসে। (ইঙ্গিত: for await (const tukro of req) { ... } , অধ্যায় ৩৫.৪ এর async iteration! req নিজেই একটা async iterable।)",
+        "বাজে JSON এলে crash না করে 400"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "যথেষ্ট কিনা দেখবে, তারপর data/orders.json এ অর্ডার যোগ করবে আর stock কমাবে। কোনো শর্ত না মিললে 400 আর কারণ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.POST এর body পড়া http module এ একটু ঝামেলার: body টুকরো টুকরো আসে। (ইঙ্গিত: for await (const tukro of req) { ... } , অধ্যায় ৩৫.৪ এর async iteration! req নিজেই একটা async iterable।)"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.বাজে JSON এলে crash না করে 400"
     },
     {
       "type": "paragraph",

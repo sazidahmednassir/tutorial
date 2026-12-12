@@ -6,7 +6,7 @@
   "title": "দালান বদলানো",
   "pageStart": 255,
   "pageEnd": 263,
-  "codeCount": 24,
+  "codeCount": 23,
   "partTitle": "শহরের দালানকোঠা",
   "prevSlug": "ch-24",
   "nextSlug": "ch-26",
@@ -18,7 +18,7 @@
     {
       "type": "code",
       "code": "<ul id=\"talika\">\n  <li>শার্ট: 850 টাকা</li>\n  <li>টুপি: 250 টাকা</li>\n  <li>জিন্স: 1450 টাকা</li>\n</ul>",
-      "language": "javascript",
+      "language": "html",
       "runtime": "both"
     },
     {
@@ -106,9 +106,7 @@
       "variant": "trap",
       "title": "⚠ ফাঁদ",
       "content": [
-        ", এই পর্বের সবচেয়ে গু রুত্বপূর্ণ নিয়ম: ব্যবহারকারী, URL বা server থেকে আসা কোনো লেখা কখনো",
-        "innerHTML দিয়ে বসাবে না। সবসময় textContent । innerHTML শুধু সেই HTML এর জন্য, যা তুমি নিজে",
-        "কোডে লিখেছ, আর যার ভেতরে বাইরের কোনো মান নেই।"
+        ", এই পর্বের সবচেয়ে গুরুত্বপূর্ণ নিয়ম: ব্যবহারকারী, URL বা server থেকে আসা কোনো লেখা কখনো innerHTML দিয়ে বসাবে না। সবসময় textContent । innerHTML শুধু সেই HTML এর জন্য, যা তুমি নিজে কোডে লিখেছ, আর যার ভেতরে বাইরের কোনো মান নেই।"
       ]
     },
     {
@@ -277,7 +275,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার এই অধ্যায়ের সবচেয়ে গু রুত্বপূর্ণ ধারণা। শুরুর সমস্যার সমাধান:"
+      "text": "এবার এই অধ্যায়ের সবচেয়ে গুরুত্বপূর্ণ ধারণা। শুরুর সমস্যার সমাধান:"
     },
     {
       "type": "code",
@@ -377,33 +375,19 @@
     },
     {
       "type": "paragraph",
-      "text": "আধুনিক browser অনেক কিছু নিজেই গু ছিয়ে নেয়, তাই ছোট তালিকায় পার্থক্য টের পাবে না। কিন্তু অভ্যাসটা রাখো: DOM এর বাইরে তৈরি করো, একবারে বসাও। পুরনো কোডে একই কাজের জন্য DocumentFragment দেখবে, একটা অদৃশ্য পাত্র যেখানে element জড়ো করে শেষে একবারে বসানো হয়। অধ্যায় ৩৬ এ performance নিয়ে আরো।"
+      "text": "আধুনিক browser অনেক কিছু নিজেই গুছিয়ে নেয়, তাই ছোট তালিকায় পার্থক্য টের পাবে না। কিন্তু অভ্যাসটা রাখো: DOM এর বাইরে তৈরি করো, একবারে বসাও। পুরনো কোডে একই কাজের জন্য DocumentFragment দেখবে, একটা অদৃশ্য পাত্র যেখানে element জড়ো করে শেষে একবারে বসানো হয়। অধ্যায় ৩৬ এ performance নিয়ে আরো।"
     },
     {
       "type": "callout",
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "২৫.৫ এর render function এর ধারণাটাই React:"
       ]
     },
     {
-      "type": "paragraph",
-      "text": "২৫.৫ এর render function এর ধারণাটাই React:"
-    },
-    {
       "type": "code",
-      "code": " jsx function ProductList({ products }) { return ( <ul> {products.map(p => ( <li",
-      "language": "javascript",
-      "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "key={p.naam} className={p.stock === 0 ? \"sesh\" : \"\"}> {p.naam}: {p.dam} টাকা </"
-    },
-    {
-      "type": "code",
-      "code": " li> ))} </ul> ); }",
+      "code": " jsx function ProductList({ products }) { return ( <ul> {products.map(p => ( <li\n key={p.naam} className={p.stock === 0 ? \"sesh\" : \"\"}> {p.naam}: {p.dam} টাকা </\n li> ))} </ul> ); }",
       "language": "javascript",
       "runtime": "both"
     },
@@ -426,36 +410,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.বাইরের লেখা innerHTML দিয়ে বসানো। XSS এর দরজা খোলা। textContent ব্যবহার করো।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "বাইরের লেখা innerHTML দিয়ে বসানো। XSS এর দরজা খোলা। textContent ব্যবহার করো।",
         "createElement এর পরে গাছে বসাতে ভুলে যাওয়া। Element তৈরি হয়, কিন্তু কোথাও দেখা যায় না।",
-        "className = দিয়ে class যোগ করা। আগের সব class মুছে যায়। classList.add ।"
+        "className = দিয়ে class যোগ করা। আগের সব class মুছে যায়। classList.add ।",
+        "Style এ dash ওয়ালা নাম। style.background-color না, style.backgroundColor ।",
+        "Style এ একক ভুলে যাওয়া। style.width = 50 না, \"50px\" বা \"50%\" ।",
+        "চেহারার সব কিছু JavaScript এ। CSS এ class লেখো, JavaScript এ শুধু class যোগ-বিয়োগ।",
+        "DOM সরাসরি অনেক জায়গায় বদলানো। Data বদলাও, render ডাকো।",
+        "Loop এর ভেতরে প্রতিবার গাছে বসানো। সব বানিয়ে একবারে বসাও।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Style এ dash ওয়ালা নাম। style.background-color না, style.backgroundColor ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Style এ একক ভুলে যাওয়া। style.width = 50 না, \"50px\" বা \"50%\" ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.চেহারার সব কিছু JavaScript এ। CSS এ class লেখো, JavaScript এ শুধু class যোগ-বিয়োগ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.DOM সরাসরি অনেক জায়গায় বদলানো। Data বদলাও, render ডাকো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.Loop এর ভেতরে প্রতিবার গাছে বসানো। সব বানিয়ে একবারে বসাও।"
     },
     {
       "type": "heading",
@@ -487,68 +453,20 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা খালি <ul id=\"shohor\"> রাখো। JavaScript এ [\"ঢাকা\", \"চ⣵গ⥾াম\", \"খুলনা\", \"রাজশাহী\"] array থেকে"
+        "একটা খালি <ul id=\"shohor\"> রাখো। JavaScript এ [\"ঢাকা\", \"চট্টগ্রাম\", \"খুলনা\", \"রাজশাহী\"] array থেকে প্রতিটার জন্য একটা <li> বানিয়ে তালিকায় বসাও।",
+        "অনুশীলন ১ এর তালিকায়: \"ঢাকা\" কে সবার শেষে সরাও (নতুন element না বানিয়ে), \"খুলনা\" এর ঠিক পরে \"বরিশাল\" বসাও, আর \"রাজশাহী\" মুছে ফেলো।",
+        "একটা <div id=\"barta\"> এ তিনটা অবস্থা দেখাও, class দিয়ে: \"safol\" (সবুজ), \"sotorkota\" (হলুদ), \"bipod\" (লাল)। একটা function লেখো bartaDekhao(lekha, dhoron) , যা লেখা বসায় আর শুধু সঠিক class টা রাখে (বাকি দুটো সরিয়ে)।",
+        "একটা progress bar বানাও: একটা বাইরের <div> আর ভেতরের <div> । JavaScript এ bikri আর lokkho দিয়ে ভেতরের div এর প্রস্থ শতাংশে বসাও, আর ভেতরে লেখা দেখাও \"৬৫%\" । শতাংশ ১০০ ছাড়ালে যেন ১০০ তেই থাকে।",
+        "একটা input রাখো। Console এ এই XSS পরীক্ষাটা চালাও: document.body.innerHTML += '<img src=x onerror=\"document.body.style.background=\\'red\\'\">' । কী হলো? এবার একই লেখা textContent দিয়ে একটা <p> তে বসাও। পার্থক্যটা নিজের চোখে দেখো। (নিজের page এ করো, অন্যের site এ না!)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "প্রতিটার জন্য একটা <li> বানিয়ে তালিকায় বসাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "অনুশীলন ১ এর তালিকায়: \"ঢাকা\" কে সবার শেষে সরাও (নতুন element না বানিয়ে), \"খুলনা\" এর ঠিক পরে \"বরিশাল\""
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বসাও, আর \"রাজশাহী\" মুছে ফেলো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা <div id=\"barta\"> এ তিনটা অবস্থা দেখাও, class দিয়ে: \"safol\" (সবুজ), \"sotorkota\" (হলুদ),"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "\"bipod\" (লাল)। একটা function লেখো bartaDekhao(lekha, dhoron) , যা লেখা বসায় আর শুধু সঠিক class টা রাখে (বাকি দুটো সরিয়ে)।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা progress bar বানাও: একটা বাইরের <div> আর ভেতরের <div> । JavaScript এ bikri আর lokkho"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দিয়ে ভেতরের div এর প্রস্থ শতাংশে বসাও, আর ভেতরে লেখা দেখাও \"৬৫%\" । শতাংশ ১০০ ছাড়ালে যেন ১০০ তেই থাকে।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা input রাখো। Console এ এই XSS পরীক্ষাটা চালাও: document.body.innerHTML += '<img src=x"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "onerror=\"document.body.style.background=\\'red\\'\">' । কী হলো? এবার একই লেখা textContent দিয়ে একটা <p> তে বসাও। পার্থক্যটা নিজের চোখে দেখো। (নিজের page এ করো, অন্যের site এ না!)"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
+        "তোমার দোকানের পণ্যের grid বানাও, শুধু এই অধ্যায়ের কৌশল দিয়ে (event এখনো না, button চাপলে কিছু হবে না, সেটা পরের অধ্যায়ে)।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তোমার দোকানের পণ্যের grid বানাও, শুধু এই অধ্যায়ের কৌশল দিয়ে (event এখনো না, button চাপলে কিছু হবে না, সেটা পরের অধ্যায়ে)।"
     },
     {
       "type": "code",
@@ -577,16 +495,13 @@
       "text": "খ. একটা render(pondogulo) function লেখো, যা পুরো grid একবারে আবার আঁকে। তারপর এটা দিয়ে তিনটা আলাদা ছবি দেখাও, কয়েক সেকেন্ড পরপর setTimeout দিয়ে:"
     },
     {
-      "type": "paragraph",
-      "text": "1.সব পণ্য, যেভাবে আছেশু"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.ধু stock আছে এমন, দাম অনুযায়ী ছোট থেকে বড় (অধ্যায় ১৭ এর filter আর toSorted )"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.টুপির stock ২০ করে দাও (data বদলাও!), তারপর সব পণ্য আবার"
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "সব পণ্য, যেভাবে আছে",
+        "শুধু stock আছে এমন, দাম অনুযায়ী ছোট থেকে বড় (অধ্যায় ১৭ এর filter আর toSorted )",
+        "টুপির stock ২০ করে দাও (data বদলাও!), তারপর সব পণ্য আবার"
+      ]
     },
     {
       "type": "paragraph",

@@ -6,7 +6,7 @@
   "title": "কারখানার নকশা",
   "pageStart": 223,
   "pageEnd": 234,
-  "codeCount": 23,
+  "codeCount": 22,
   "partTitle": "শহরের নাগরিক",
   "prevSlug": "ch-21",
   "nextSlug": "ch-23",
@@ -29,25 +29,11 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "কারখানার নকশা তিন টুকরো হয়ে ছড়িয়ে আছে। Constructor এক জায়গায়, প্রতিটা method আলাদা আলাদা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Pondo.prototype. দিয়ে।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "কারখানার নকশা তিন টুকরো হয়ে ছড়িয়ে আছে। Constructor এক জায়গায়, প্রতিটা method আলাদা আলাদা Pondo.prototype. দিয়ে।",
         "new ভুলে গেলে চুপচাপ ভুল কাজ (বা strict mode এ বিভ্রান্তিকর error)।",
         "dam যে কেউ বদলে দিতে পারে: shirt.dam = -500 । ঋণাত্মক দাম!",
-        "ডিজিটাল পণ্যের (ebook) আলাদা কারখানা বানাতে চাইলে, যা সাধারণ পণ্যের সব কিছু নেবে আর কিছু যোগ করবে?"
+        "ডিজিটাল পণ্যের (ebook) আলাদা কারখানা বানাতে চাইলে, যা সাধারণ পণ্যের সব কিছু নেবে আর কিছু যোগ করবে? আগের পদ্ধতিতে সেটা বেশ জটিল।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আগের পদ্ধতিতে সেটা বেশ জটিল।"
     },
     {
       "type": "paragraph",
@@ -77,18 +63,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "constructor : new দিয়ে বানানোর সময় একবার চলে। নতুন object এর খোপ ভরার জায়গা। আগের"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "constructor function এর শরীর এটাই।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "বাকি method গু লো: এগুলো নিজে থেকে Pondo.prototype এ বসে যায়। আলাদা করে লিখতে হয় না।"
+        "constructor : new দিয়ে বানানোর সময় একবার চলে। নতুন object এর খোপ ভরার জায়গা। আগের constructor function এর শরীর এটাই।",
+        "বাকি method গুলো: এগুলো নিজে থেকে Pondo.prototype এ বসে যায়। আলাদা করে লিখতে হয় না।"
       ]
     },
     {
@@ -279,39 +255,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "extends Pondo : DigitalPondo.prototype এর পূর্বপুরুষ হলো Pondo.prototype । আগের অধ্যায়ের"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বংশতালিকা, এক লাইনে। তাই vatSoho এর মতো বাবার সব কিছু পাওয়া যায়।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "super(naam, dam) : constructor এর ভেতরে বাবার constructor ডাকা। বাবা নিজের কাজ করবে (নাম আর দাম"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "বসাবে, দাম যাচাই করবে, গণনা বাড়াবে), ছেলেকে সেটা আবার লিখতে হবে না।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "dekhao() আবার লেখা: ছেলের নিজের dekhao বাবারটাকে ঢেকে দিল (override), অধ্যায় ২১ এর shadowing"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এর মতো।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "extends Pondo : DigitalPondo.prototype এর পূর্বপুরুষ হলো Pondo.prototype । আগের অধ্যায়ের বংশতালিকা, এক লাইনে। তাই vatSoho এর মতো বাবার সব কিছু পাওয়া যায়।",
+        "super(naam, dam) : constructor এর ভেতরে বাবার constructor ডাকা। বাবা নিজের কাজ করবে (নাম আর দাম বসাবে, দাম যাচাই করবে, গণনা বাড়াবে), ছেলেকে সেটা আবার লিখতে হবে না।",
+        "dekhao() আবার লেখা: ছেলের নিজের dekhao বাবারটাকে ঢেকে দিল (override), অধ্যায় ২১ এর shadowing এর মতো।",
         "super.dekhao() : ঢেকে দিলেও বাবার সংস্করণ ডাকা যায়। তারপর তার সাথে বাড়তি কথা যোগ।"
       ]
     },
@@ -335,17 +281,7 @@
     },
     {
       "type": "code",
-      "code": " js class Vul extends Pondo { constructor(naam, dam) { this.x = 1; // ❌ super(naam,",
-      "language": "javascript",
-      "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "dam); } } new Vul(\"ক\", 1); // → ReferenceError: Must call super constructor in"
-    },
-    {
-      "type": "code",
-      "code": " derived class // before accessing 'this' or returning from derived constructor",
+      "code": " js class Vul extends Pondo { constructor(naam, dam) { this.x = 1; // ❌ super(naam,\n dam); } } new Vul(\"ক\", 1); // → ReferenceError: Must call super constructor in\n derived class // before accessing 'this' or returning from derived constructor",
       "language": "javascript",
       "runtime": "both"
     },
@@ -452,12 +388,8 @@
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "Angular এ প্রতিটা component, প্রতিটা service একটা TypeScript class:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "Angular এ প্রতিটা component, প্রতিটা service একটা TypeScript class:"
     },
     {
       "type": "code",
@@ -499,36 +431,15 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "new ছাড়া class ডাকা। এবার অন্তত পরিষ্কার error দেয়।"
+        "new ছাড়া class ডাকা। এবার অন্তত পরিষ্কার error দেয়।",
+        "Method এর মাঝে কমা দেওয়া। Object literal এ কমা লাগে, class এ লাগে না। dekhao() {}, vatSoho() {} দিলে SyntaxError।",
+        "Constructor এ super() এর আগে this ।",
+        "Getter কে বন্ধনী দিয়ে ডাকা। shirt.vatSoho লেখো, shirt.vatSoho() না।",
+        "Getter আর একই নামের সাধারণ খোপ। get dam() এর ভেতরে return this.dam লিখলে getter নিজেকেই বারবার ডাকে, Maximum call stack size exceeded । ভেতরের মান অন্য নামে রাখো ( #dam )।",
+        "Method কে callback হিসেবে পাঠানো। Arrow field বা bind ।",
+        "Private field সহ object এর JSON এ সব আসবে ভাবা। toJSON লেখো।",
+        "অনেক স্তরের উত্তরাধিকার। এক-দুই স্তর যথেষ্ট।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Method এর মাঝে কমা দেওয়া। Object literal এ কমা লাগে, class এ লাগে না। dekhao() {}, vatSoho() {} দিলে SyntaxError।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Constructor এ super() এর আগে this ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Getter কে বন্ধনী দিয়ে ডাকা। shirt.vatSoho লেখো, shirt.vatSoho() না।"
-    },
-    {
-      "type": "paragraph",
-      "text": "5.Getter আর একই নামের সাধারণ খোপ। get dam() এর ভেতরে return this.dam লিখলে getter নিজেকেই বারবার ডাকে, Maximum call stack size exceeded । ভেতরের মান অন্য নামে রাখো ( #dam )।"
-    },
-    {
-      "type": "paragraph",
-      "text": "6.Method কে callback হিসেবে পাঠানো। Arrow field বা bind ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "7.Private field সহ object এর JSON এ সব আসবে ভাবা। toJSON লেখো।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.অনেক স্তরের উত্তরাধিকার। এক-দুই স্তর যথেষ্ট।"
     },
     {
       "type": "heading",
@@ -541,7 +452,7 @@
       "ordered": false,
       "items": [
         "Class হলো object বানানোর নকশা। ভেতরে সেই পুরনো prototype, কিন্তু সব এক জায়গায়, পরিষ্কার।",
-        "constructor new এর সময় চলে। Method গু লো নিজে থেকে prototype এ বসে।",
+        "constructor new এর সময় চলে। Method গুলো নিজে থেকে prototype এ বসে।",
         "Class new ছাড়া ডাকা যায় না, নিজে থেকে strict mode, আর TDZ মানে।",
         "Class field দিয়ে শুরুর মান। # দিয়ে private field আর method, শুধু ভেতর থেকে ছোঁয়া যায়।",
         "Getter আর setter দেখতে সাধারণ খোপ, কিন্তু আসলে function। Setter এ যাচাই বসানো যায়।",
@@ -561,50 +472,10 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা Customer class বানাও: নাম আর phone। একটা method porichoy() , আর একটা getter"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "maskPhone , যা 017****1111 আকারে দেখায় (অধ্যায় ৭ এর কৌশল)। Phone number টা private রাখো।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Pondo class এ একটা setter যোগ করো stock এর জন্য, যা ঋণাত্মক stock আটকায়। আর দুটো method:"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "bikri(poriman) , যা stock কমায় (যথেষ্ট stock না থাকলে error), আর stockBarao(poriman) ।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "একটা static method Pondo.sobcheyeDami(...pondogulo) লেখো, যা যত পণ্য দেওয়া হবে তার মধ্যে সবচেয়ে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "দামিটা ফেরত দেয়।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "StockError নামে একটা নিজস্ব error বানাও, যার ভেতরে থাকবে পণ্যের নাম আর কতটা stock বাকি। অনুশীলন ২"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এর bikri তে সাধারণ Error এর বদলে এটা ছুঁড়ে দাও, আর catch এ instanceof দিয়ে ধরে আলাদা বার্তা দেখাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
+        "একটা Customer class বানাও: নাম আর phone। একটা method porichoy() , আর একটা getter maskPhone , যা 017****1111 আকারে দেখায় (অধ্যায় ৭ এর কৌশল)। Phone number টা private রাখো।",
+        "Pondo class এ একটা setter যোগ করো stock এর জন্য, যা ঋণাত্মক stock আটকায়। আর দুটো method: bikri(poriman) , যা stock কমায় (যথেষ্ট stock না থাকলে error), আর stockBarao(poriman) ।",
+        "একটা static method Pondo.sobcheyeDami(...pondogulo) লেখো, যা যত পণ্য দেওয়া হবে তার মধ্যে সবচেয়ে দামিটা ফেরত দেয়।",
+        "StockError নামে একটা নিজস্ব error বানাও, যার ভেতরে থাকবে পণ্যের নাম আর কতটা stock বাকি। অনুশীলন ২ এর bikri তে সাধারণ Error এর বদলে এটা ছুঁড়ে দাও, আর catch এ instanceof দিয়ে ধরে আলাদা বার্তা দেখাও।",
         "এই কোডে তিনটা ভুল আছে, খুঁজে বের করো:"
       ]
     },
@@ -619,22 +490,9 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "🔥 কঠিন ধাঁধা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই পর্বের সব কিছু মিলিয়ে তোমার দোকানের cart টা পুরোপুরি class দিয়ে বানাও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ক. Cart class"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "পণ্যগুলো থাকবে একটা private Map এ (অধ্যায় ১৯), যেখানে key হলো পণ্যের নাম আর value হলো { pondo,"
+        "এই পর্বের সব কিছু মিলিয়ে তোমার দোকানের cart টা পুরোপুরি class দিয়ে বানাও।",
+        "ক. Cart class",
+        "•পণ্যগুলো থাকবে একটা private Map এ (অধ্যায় ১৯), যেখানে key হলো পণ্যের নাম আর value হলো { pondo,"
       ]
     },
     {
@@ -671,12 +529,9 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "১০টার বেশি একই পণ্য নিলে সেই পণ্যের দামে ১৫% ছাড়"
+        "১০টার বেশি একই পণ্য নিলে সেই পণ্যের দামে ১৫% ছাড়",
+        "মোট ৫০০০ টাকার কম হলে অর্ডার দেওয়া যাবে না: একটা orderKoro() method, যা এই শর্তে error দেয়"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•মাট ৫০০০ টাকার কম হলে অর্ডার দেওয়া যাবে না: একটা orderKoro() method, যা এই শর্তে error দেয়"
     },
     {
       "type": "paragraph",

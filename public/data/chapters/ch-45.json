@@ -85,40 +85,16 @@
     },
     {
       "type": "paragraph",
-      "text": "কয়েকটা গু রুত্বপূর্ণ কথা:"
+      "text": "কয়েকটা গুরুত্বপূর্ণ কথা:"
     },
     {
       "type": "list",
       "ordered": false,
       "items": [
-        "Browser TypeScript বোঝে না। Build tool চালানোর আগে সব type এর লেখা মুছে সাধারণ JavaScript বানায়"
+        "Browser TypeScript বোঝে না। Build tool চালানোর আগে সব type এর লেখা মুছে সাধারণ JavaScript বানায় (অধ্যায় ৩৮.৬)। তাই type এর নিয়ম শুধু লেখার সময়ের পাহারা, চলার সময়ের না। Server থেকে আসা JSON এর আকার TypeScript যাচাই করতে পারে না (অধ্যায় ৩৭ এর নিয়ম, বাইরের data সবসময় নিজে যাচাই করো)।",
+        "ধীরে ধীরে শেখা যায়। শুরুতে শুধু function এর parameter এ type দাও, বাকিটা TypeScript নিজে অনুমান করে নেয় ( let x = 5 দেখে সে বোঝে x একটা number)।",
+        "শুধু Angular এর না। React আর Vue এর প্রজেক্টেও আজকাল TypeScript খুব প্রচলিত, Vite এর প্রতিটা template এর একটা TypeScript সংস্করণ আছে। বড় প্রজেক্টে এটা প্রায় মানদণ্ড হয়ে গেছে। কিন্তু Angular এ এটা বাধ্যতামূলক।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "(অধ্যায় ৩৮.৬)। তাই type এর নিয়ম শুধু লেখার সময়ের পাহারা, চলার সময়ের না। Server থেকে আসা JSON এর আকার TypeScript যাচাই করতে পারে না (অধ্যায় ৩৭ এর নিয়ম, বাইরের data সবসময় নিজে যাচাই করো)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "ধীরে ধীরে শেখা যায়। শুরুতে শুধু function এর parameter এ type দাও, বাকিটা TypeScript নিজে অনুমান করে"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "নেয় ( let x = 5 দেখে সে বোঝে x একটা number)।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "শুধু Angular এর না। React আর Vue এর প্রজেক্টেও আজকাল TypeScript খুব প্রচলিত, Vite এর প্রতিটা"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "template এর একটা TypeScript সংস্করণ আছে। বড় প্রজেক্টে এটা প্রায় মানদণ্ড হয়ে গেছে। কিন্তু Angular এ এটা বাধ্যতামূলক।"
     },
     {
       "type": "paragraph",
@@ -148,7 +124,7 @@
     },
     {
       "type": "paragraph",
-      "text": "(বইয়ের সাথের projects/pasher-shohor/angular/ এ শুধু এই মূল file গু লো আছে, আর বাকি Angular প্রজেক্টের কাঠামো Angular CLI দিয়ে বানাতে হবে, ৪৫.৭ এ।)"
+      "text": "(বইয়ের সাথের projects/pasher-shohor/angular/ এ শুধু এই মূল file গুলো আছে, আর বাকি Angular প্রজেক্টের কাঠামো Angular CLI দিয়ে বানাতে হবে, ৪৫.৭ এ।)"
     },
     {
       "type": "paragraph",
@@ -180,7 +156,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Class এর খোপগুলো ( khoj , cart , dekhano ) আর method গু লো ( kinun ) template সরাসরি দেখতে পায়। taka = taka খেয়াল করো: বাইরে import করা function template এ ব্যবহার করতে হলে class এর খোপে রাখতে হয়, কারণ template শুধু class এর জিনিস দেখে।"
+      "text": "Class এর খোপগুলো ( khoj , cart , dekhano ) আর method গুলো ( kinun ) template সরাসরি দেখতে পায়। taka = taka খেয়াল করো: বাইরে import করা function template এ ব্যবহার করতে হলে class এর খোপে রাখতে হয়, কারণ template শুধু class এর জিনিস দেখে।"
     },
     {
       "type": "heading",
@@ -304,7 +280,7 @@
     },
     {
       "type": "paragraph",
-      "text": "computed হুবহু Vue এর মতো: যে signal গু লো পড়ে, শুধু সেগুলো বদলালে আবার হিসাব, নইলে আগের ফলাফল।"
+      "text": "computed হুবহু Vue এর মতো: যে signal গুলো পড়ে, শুধু সেগুলো বদলালে আবার হিসাব, নইলে আগের ফলাফল।"
     },
     {
       "type": "paragraph",
@@ -378,7 +354,7 @@
     },
     {
       "type": "paragraph",
-      "text": "inject(CartService) বলে \"আমার একটা CartService লাগবে।\" Angular নিজে একটা বানিয়ে দেয়, আর providedIn: \"root\" এর কারণে পুরো app এ একটাই (অধ্যায় ২৩.৩ এর \"module মাত্র একবার চলে\" এর মতো)। Header এর icon, পণ্যের page, checkout, সবাই একই cart পায়। Component জানে না service কীভাবে বানানো হয়,শু ধু চায়। পরীক্ষার সময় আসল service এর বদলে একটা নকল service দিয়ে দেওয়া যায়, component এর কোডে হাত না দিয়ে। বড় টিম আর বড় app এ এটাই Angular এর অন্যতম শক্তি।"
+      "text": "inject(CartService) বলে \"আমার একটা CartService লাগবে।\" Angular নিজে একটা বানিয়ে দেয়, আর providedIn: \"root\" এর কারণে পুরো app এ একটাই (অধ্যায় ২৩.৩ এর \"module মাত্র একবার চলে\" এর মতো)। Header এর icon, পণ্যের page, checkout, সবাই একই cart পায়। Component জানে না service কীভাবে বানানো হয়, শুধু চায়। পরীক্ষার সময় আসল service এর বদলে একটা নকল service দিয়ে দেওয়া যায়, component এর কোডে হাত না দিয়ে। বড় টিম আর বড় app এ এটাই Angular এর অন্যতম শক্তি।"
     },
     {
       "type": "heading",
@@ -394,20 +370,10 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "বড় কোম্পানির বড় app, যেখানে বহু বছর ধরে অনেক developer কাজ করবে (ব্যাংক, বীমা, সরকারি সেবা,"
+        "বড় কোম্পানির বড় app, যেখানে বহু বছর ধরে অনেক developer কাজ করবে (ব্যাংক, বীমা, সরকারি সেবা, enterprise software)",
+        "যেখানে সবাই একই নিয়মে লিখবে, এটা জরুরি। Angular এর কড়া কাঠামো নতুন developer কে প্রথম দিন থেকেই সঠিক পথে রাখে।",
+        "যেখানে TypeScript আর কাঠামোবদ্ধ, class ভিত্তিক কোড টিমের পছন্দ (Java বা C# থেকে আসা developer রা Angular এ প্রায়ই স্বাচ্ছন্দ্য বোধ করে)"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "enterprise software)"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•যখানে সবাই একই নিয়মে লিখবে, এটা জরুরি। Angular এর কড়া কাঠামো নতুন developer কে প্রথম দিন থেকেই সঠিক পথে রাখে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•যখানে TypeScript আর কাঠামোবদ্ধ, class ভিত্তিক কোড টিমের পছন্দ (Java বা C# থেকে আসা developer রা Angular এ প্রায়ই স্বাচ্ছন্দ্য বোধ করে)"
     },
     {
       "type": "paragraph",
@@ -417,36 +383,20 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "ছোট প্রজেক্ট, দ্রু ত একটা prototype, বা একটা site এর ছোট অংশ"
+        "ছোট প্রজেক্ট, দ্রুত একটা prototype, বা একটা site এর ছোট অংশ",
+        "শেখার শুরুতে: TypeScript, decorator, DI, RxJS, signal, একসাথে অনেক নতুন ধারণা",
+        "যেখানে প্রতিটা KB JavaScript গুরুত্বপূর্ণ"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•শখার শুরুতে: TypeScript, decorator, DI, RxJS, signal, একসাথে অনেক নতুন ধারণা"
-    },
-    {
-      "type": "paragraph",
-      "text": "ে•যখানে প্রতিটা KB JavaScript গু রুত্বপূর্ণ"
     },
     {
       "type": "callout",
       "variant": "framework",
       "title": "🪟 পাশের শহরের জানালা",
       "content": [
-        "🪟 পাশের শহরের জানালা"
+        "তিনটা বড় framework এর reactivity এর যাত্রাপথ এখন একই বিন্দুর দিকে যাচ্ছে, আর সেটা দেখতে বেশ মজার। Vue শুরু থেকেই reactive বাক্স ( ref ) আর নির্ভরতা খুঁজে বের করার পথে ছিল। Angular বহু বছর zone.js এর পথে হেঁটে শেষে signal এ এসেছে, যা ধারণায় Vue এর ref এর খুব কাছাকাছি। Solid.js আর Svelte এর মতো নতুন framework ও signal এর ধারণার উপর দাঁড়ানো। এমনকি JavaScript এর নিজের জন্যও signal যোগ করার একটা প্রস্তাব TC39 (অধ্যায় ১) এ আলোচনায় আছে।",
+        "React এখনো নিজের পথে আছে, \"সব আবার চালাও, তারপর পার্থক্য মেলাও\", আর তার Compiler দিয়ে সেই পথকেই দ্রুত বানানোর চেষ্টা করছে।",
+        "আর HTMX? সে এই পুরো বিতর্কের বাইরে দাঁড়িয়ে হাসছে। তার কাছে browser এ reactive state ই নেই, তাই কোনো reactivity এর ব্যবস্থাও লাগে না। State server এ, আর server যখন নতুন HTML পাঠায়, সেটাই নতুন ছবি।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "তিনটা বড় framework এর reactivity এর যাত্রাপথ এখন একই বিন্দুর দিকে যাচ্ছে, আর সেটা দেখতে বেশ মজার। Vue শুরু থেকেই reactive বাক্স ( ref ) আর নির্ভরতা খুঁজে বের করার পথে ছিল। Angular বহু বছর zone.js এর পথে হেঁটে শেষে signal এ এসেছে, যা ধারণায় Vue এর ref এর খুব কাছাকাছি। Solid.js আর Svelte এর মতো নতুন framework ও signal এর ধারণার উপর দাঁড়ানো। এমনকি JavaScript এর নিজের জন্যও signal যোগ করার একটা প্রস্তাব TC39 (অধ্যায় ১) এ আলোচনায় আছে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "React এখনো নিজের পথে আছে, \"সব আবার চালাও, তারপর পার্থক্য মেলাও\", আর তার Compiler দিয়ে সেই পথকেই দ্রু ত বানানোর চেষ্টা করছে।"
-    },
-    {
-      "type": "paragraph",
-      "text": "আর HTMX? সে এই পুরো বিতর্কের বাইরে দাঁড়িয়ে হাসছে। তার কাছে browser এ reactive state ই নেই, তাই কোনো reactivity এর ব্যবস্থাও লাগে না। State server এ, আর server যখন নতুন HTML পাঠায়, সেটাই নতুন ছবি।"
     },
     {
       "type": "heading",
@@ -455,36 +405,18 @@
       "text": "ভুলের তালিকা"
     },
     {
-      "type": "paragraph",
-      "text": "1.AngularJS আর Angular গু লিয়ে ফেলা। দুটো আলাদা framework।"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.Signal পড়তে বন্ধনী ভুলে যাওয়া। khoj না, khoj() । Template এও।"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.Signal এর array সরাসরি push । update দিয়ে নতুন array।"
-    },
-    {
-      "type": "paragraph",
-      "text": "4.Import করা function সরাসরি template এ ব্যবহার। Class এর খোপে রাখতে হয়।"
-    },
-    {
       "type": "list",
       "ordered": true,
       "items": [
+        "AngularJS আর Angular গুলিয়ে ফেলা। দুটো আলাদা framework।",
+        "Signal পড়তে বন্ধনী ভুলে যাওয়া। khoj না, khoj() । Template এও।",
+        "Signal এর array সরাসরি push । update দিয়ে নতুন array।",
+        "Import করা function সরাসরি template এ ব্যবহার। Class এর খোপে রাখতে হয়।",
         "@for এ track ভুলে যাওয়া। Error।",
-        "[(ngModel)] ব্যবহার করে FormsModule আনতে ভুলে যাওয়া।"
+        "[(ngModel)] ব্যবহার করে FormsModule আনতে ভুলে যাওয়া।",
+        "TypeScript এর ! আর $any দিয়ে সব লাল দাগ চাপা দেওয়া। প্রতিটা একটা সম্ভাব্য bug লুকায়।",
+        "TypeScript এর type কে চলার সময়ের যাচাই ভাবা। Server এর data সবসময় নিজে যাচাই করো।"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "7.TypeScript এর ! আর $any দিয়ে সব লাল দাগ চাপা দেওয়া। প্রতিটা একটা সম্ভাব্য bug লুকায়।"
-    },
-    {
-      "type": "paragraph",
-      "text": "8.TypeScript এর type কে চলার সময়ের যাচাই ভাবা। Server এর data সবসময় নিজে যাচাই করো।"
     },
     {
       "type": "heading",
@@ -496,28 +428,8 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Angular (২০১৬, Google) একটা পুরো, batteries included framework। পুরনো AngularJS (২০১০) থেকে সম্পূর্ণ"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "আলাদা।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        "TypeScript: JavaScript, সাথে type এর নিয়ম, যা লেখার সময়ই ভুল ধরে। Angular এ বাধ্যতামূলক, অন্য"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "framework এও প্রচলিত।"
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
+        "Angular (২০১৬, Google) একটা পুরো, batteries included framework। পুরনো AngularJS (২০১০) থেকে সম্পূর্ণ আলাদা।",
+        "TypeScript: JavaScript, সাথে type এর নিয়ম, যা লেখার সময়ই ভুল ধরে। Angular এ বাধ্যতামূলক, অন্য framework এও প্রচলিত।",
         "Component হলো @Component decorator সহ একটা class। নিজের HTML tag ( selector ) পায়।",
         "Template: {{ }} লেখা, [ ] property, ( ) event, [( )] দুই দিকের বাঁধন।",
         "@if , @for (সাথে বাধ্যতামূলক track ), @empty দিয়ে নিয়ন্ত্রণের প্রবাহ।",
@@ -537,12 +449,8 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "নিচের JavaScript function টা TypeScript এ লেখো, প্রতিটা parameter আর ফেরত মানের type সহ, আর একটা"
+        "নিচের JavaScript function টা TypeScript এ লেখো, প্রতিটা parameter আর ফেরত মানের type সহ, আর একটা interface Order বানাও:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "interface Order বানাও:"
     },
     {
       "type": "code",
@@ -558,55 +466,23 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Angular CLI দিয়ে একটা নতুন প্রজেক্ট বানাও, আর projects/pasher-shohor/angular/ এর file গু লো বসিয়ে"
+        "Angular CLI দিয়ে একটা নতুন প্রজেক্ট বানাও, আর projects/pasher-shohor/angular/ এর file গুলো বসিয়ে চালাও। তোমার Angular সংস্করণে মূল component এর file এর নাম আর class এর নাম কী? দরকার হলে import এর নাম মিলিয়ে নাও।",
+        "৪৫.৭ এর CartService টা বানাও, আর app এর cart signal এর জায়গায় সেটা ব্যবহার করো। তারপর ng generate component cart-icon দিয়ে একটা ছোট component বানাও, যা একই service থেকে শুধু সংখ্যাটা দেখায়। দুটো component কি একই cart দেখছে?"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "চালাও। তোমার Angular সংস্করণে মূল component এর file এর নাম আর class এর নাম কী? দরকার হলে import এর নাম মিলিয়ে নাও।"
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "৪৫.৭ এর CartService টা বানাও, আর app এর cart signal এর জায়গায় সেটা ব্যবহার করো। তারপর ng"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "text": "generate component cart-icon দিয়ে একটা ছোট component বানাও, যা একই service থেকে শুধু সংখ্যাটা দেখায়। দুটো component কি একই cart দেখছে?"
     },
     {
       "type": "callout",
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "তিন শহরের একই মন্ত্র"
+        "তিন শহরের একই মন্ত্র",
+        "এই শেষ তিন অধ্যায়ে তিনটা framework দেখলে, আর প্রত্যেকে একটা করে \"reactive বাক্স\" দেয়: Vue এর ref , React এর useState , Angular এর signal ।",
+        "নিচের তিনটা প্রশ্নের উত্তর প্রতিটা framework এর জন্য লেখো, একটা টেবিলে:",
+        "1.কীভাবে পড়ো? ( x.value , x , x() )",
+        "2.কীভাবে বদলাও, আর array এ সরাসরি push করলে কি কাজ করে? কেন করে বা করে না? (অধ্যায় ৩৫.৫ এর Proxy আর অধ্যায় ৫.৬ এর === দিয়ে ব্যাখ্যা করো।)",
+        "3.বদলালে কে আবার চলে? শুধু যে এটা পড়েছে, নাকি পুরো component আর তার সন্তানরা?",
+        "তারপর একটা নিজের ছোট্ট amarSignal বানাও, Angular এর ধারায়:"
       ]
-    },
-    {
-      "type": "paragraph",
-      "text": "এই শেষ তিন অধ্যায়ে তিনটা framework দেখলে, আর প্রত্যেকে একটা করে \"reactive বাক্স\" দেয়: Vue এর ref , React এর useState , Angular এর signal ।"
-    },
-    {
-      "type": "paragraph",
-      "text": "নিচের তিনটা প্রশ্নের উত্তর প্রতিটা framework এর জন্য লেখো, একটা টেবিলে:"
-    },
-    {
-      "type": "paragraph",
-      "text": "1.কীভাবে পড়ো? ( x.value , x , x() )"
-    },
-    {
-      "type": "paragraph",
-      "text": "2.কীভাবে বদলাও, আর array এ সরাসরি push করলে কি কাজ করে? কেন করে বা করে না? (অধ্যায় ৩৫.৫ এর Proxy আর অধ্যায় ৫.৬ এর === দিয়ে ব্যাখ্যা করো।)"
-    },
-    {
-      "type": "paragraph",
-      "text": "3.বদলালে কে আবার চলে? শুধু যে এটা পড়েছে, নাকি পুরো component আর তার সন্তানরা?"
-    },
-    {
-      "type": "paragraph",
-      "text": "তারপর একটা নিজের ছোট্ট amarSignal বানাও, Angular এর ধারায়:"
     },
     {
       "type": "code",
