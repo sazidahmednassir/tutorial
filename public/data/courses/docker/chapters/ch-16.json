@@ -1,0 +1,91 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৬",
+  "title": "Full-Stack JavaScript অ্যাপ কন্টেইনারাইজেশন",
+  "pageStart": 76,
+  "pageEnd": 80,
+  "codeCount": 4,
+  "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "চলো এবার বাস্তব একটা **Full-Stack JavaScript** প্রজেক্টকে Docker Compose দিয়ে সাজাই! আমাদের স্ট্যাকে থাকবে তিনটি সার্ভিস: **React/Vite Frontend** (`client/`), **Express/Node Backend API** (`server/`), এবং **PostgreSQL Database**—সাথে থাকবে `.env` দিয়ে সিক্রেট ম্যানেজমেন্ট ও `healthcheck`!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬১-প্রজেক্ট-ফোল্ডার-স্ট্রাকচার",
+      "level": 2,
+      "text": "১৬.১ প্রজেক্ট ফোল্ডার স্ট্রাকচার"
+    },
+    {
+      "type": "code",
+      "code": "fullstack-app/\n├── .env                  # লোকাল ভেরিয়েবল (গিট-এ কমিট কোরো না!)\n├── .env.example          # টিমমেটদের জন্য টেমপ্লেট (গিট-এ কমিট করো)\n├── compose.yaml          # পুরো স্ট্যাকের অর্কেস্ট্রেশন ফাইল\n├── client/\n│   ├── Dockerfile\n│   └── package.json\n└── server/\n    ├── Dockerfile\n    └── package.json",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬২-env-ফাইল-কনফিগারেশন-আলাদা-রাখা",
+      "level": 2,
+      "text": "১৬.২ `.env` ফাইল (কনফিগারেশন আলাদা রাখা)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`compose.yaml`-এর ভেতর সরাসরি পাসওয়ার্ড হার্ডকোড না করে `.env` ফাইলে রাখো। Docker Compose নিজে থেকেই একই ফোল্ডারের `.env` ফাইল পড়ে ভেরিয়েবলগুলো বসিয়ে নেয়:"
+    },
+    {
+      "type": "code",
+      "code": "# .env (এই ফাইলটি .gitignore-এ রাখো)\nPOSTGRES_USER=devuser\nPOSTGRES_PASSWORD=super_secret_local_pw\nPOSTGRES_DB=taskmanager\nAPI_PORT=4000\nWEB_PORT=5173",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৬৩-পূর্ণাঙ্গ-full-stack-composeyaml-healthcheck",
+      "level": 2,
+      "text": "১৬.৩ পূর্ণাঙ্গ Full-Stack `compose.yaml` (Healthcheck সহ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "খেয়াল করো কীভাবে `db` সার্ভিসে `healthcheck` দেওয়া হয়েছে এবং `server` সার্ভিস `condition: service_healthy` দিয়ে ডাটাবেস পুরোপুরি প্রস্তুত না হওয়া পর্যন্ত অপেক্ষা করছে:"
+    },
+    {
+      "type": "code",
+      "code": "services:\n  db:\n    image: postgres:16-alpine\n    restart: unless-stopped\n    environment:\n      POSTGRES_USER: ${POSTGRES_USER}\n      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}\n      POSTGRES_DB: ${POSTGRES_DB}\n    volumes:\n      - db_data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}\"]\n      interval: 5s\n      timeout: 5s\n      retries: 5\n\n  server:\n    build:\n      context: ./server\n      dockerfile: Dockerfile\n    restart: unless-stopped\n    ports:\n      - \"${API_PORT:-4000}:4000\"\n    environment:\n      NODE_ENV: development\n      PORT: 4000\n      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}\n    volumes:\n      - ./server:/app\n      - /app/node_modules\n    depends_on:\n      db:\n        condition: service_healthy\n\n  client:\n    build:\n      context: ./client\n      dockerfile: Dockerfile\n    ports:\n      - \"${WEB_PORT:-5173}:5173\"\n    environment:\n      VITE_API_URL: http://localhost:${API_PORT:-4000}\n    volumes:\n      - ./client:/app\n      - /app/node_modules\n    depends_on:\n      - server\n\nvolumes:\n  db_data:",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৬৪-পুরো-স্ট্যাক-চালানো-ও-কনফিগ-যাচাই",
+      "level": 2,
+      "text": "১৬.৪ পুরো স্ট্যাক চালানো ও কনফিগ যাচাই"
+    },
+    {
+      "type": "code",
+      "code": "# .env ভেরিয়েবলগুলো ঠিকমতো বসছে কিনা আগে প্রিভিউ দেখো\ndocker compose config\n\n# পুরো Full-Stack অ্যাপ এক কমান্ডে চালু করো!\ndocker compose up -d --build\n\n# শুধু backend-এর লগ ফলো করো\ndocker compose logs -f server\n\n# ডাটাবেস মাইগ্রেশন বা সিড স্ক্রিপ্ট চালাও\ndocker compose exec server npm run db:migrate",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এক কমান্ডেই নতুন টিমমেটের সেটআপ!",
+      "content": [
+        "নতুন কোনো ডেভেলপার প্রজেক্ট ক্লোন করলে তাকে শুধু দুটো কমান্ড চালাতে হবে: `cp .env.example .env` আর `docker compose up -d`। ব্যস—পাঁচ মিনিটেই ফ্রন্টএন্ড, ব্যাকএন্ড আর ডাটাবেস সব প্রস্তুত!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Vite ডেভ সার্ভার কন্টেইনারের বাইরে থেকে দেখা যাচ্ছে না?",
+      "content": [
+        "Vite ডিফল্টভাবে শুধু `localhost` (`127.0.0.1`)-এ শোনে, ফলে কন্টেইনারের বাইরে থেকে অ্যাক্সেস করা যায় না। `package.json`-এ `\"dev\": \"vite --host 0.0.0.0\"` ব্যবহার করো যাতে কন্টেইনারের পোর্ট ফরওয়ার্ডিং কাজ করে!"
+      ]
+    }
+  ]
+}

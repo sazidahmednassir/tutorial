@@ -1,0 +1,98 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৩",
+  "title": "Named Volumes ও ডেটাবেস পার্সিস্টেন্স",
+  "pageStart": 61,
+  "pageEnd": 65,
+  "codeCount": 2,
+  "partTitle": "ডেটা পার্সিস্টেন্স ও নেটওয়ার্কিং",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ডেভেলপমেন্ট কোডের জন্য Bind Mount দারুণ, কিন্তু **ডাটাবেস (PostgreSQL, MySQL, MongoDB)**-এর ডেটা রাখার জন্য কি Bind Mount ভালো? একদমই না! ডাটাবেসের ডেটা স্থায়ীভাবে, নিরাপদে ও সর্বোচ্চ পারফরম্যান্সে সংরক্ষণের জন্য Docker-এর নিজস্ব ব্যবস্থা হলো **Named Volumes**।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৩১-docker-স্টোরেজ-অপশনগুলোর-তুলনা",
+      "level": 2,
+      "text": "১৩.১ Docker স্টোরেজ অপশনগুলোর তুলনা"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ধরন",
+        "কোথায় থাকে?",
+        "কে ম্যানেজ করে?",
+        "সেরা ব্যবহার"
+      ],
+      "rows": [
+        [
+          "**Named Volume**",
+          "Docker-এর নিজস্ব স্টোরেজ ডিরেক্টরি (`/var/lib/docker/volumes/`)",
+          "Docker নিজেই",
+          "ডাটাবেস (Postgres, MySQL, MongoDB), ইউজার আপলোড ও প্রোডাকশন ডেটা"
+        ],
+        [
+          "**Bind Mount**",
+          "হোস্ট মেশিনের যেকোনো নির্দিষ্ট পাথ",
+          "তুমি (হোস্ট OS)",
+          "লোকাল ডেভেলপমেন্টে সোর্স কোড লাইভ-রিলোড ও কনফিগ ফাইল মাউন্ট"
+        ],
+        [
+          "**tmpfs Mount**",
+          "শুধুমাত্র হোস্টের RAM (মেমোরি)-এ",
+          "হোস্ট OS (কন্টেইনার বন্ধ হলেই মুছে যায়)",
+          "অস্থায়ী গোপন টোকেন, সেশন বা সুপার-ফাস্ট ক্যাশ (ডিস্কে লেখা হয় না)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৩২-volume-ম্যানেজমেন্ট-কমান্ডসমূহ",
+      "level": 2,
+      "text": "১৩.২ Volume ম্যানেজমেন্ট কমান্ডসমূহ"
+    },
+    {
+      "type": "code",
+      "code": "# নতুন একটি Named Volume তৈরি করো\ndocker volume create pg_data\n\n# সব ভলিউমের তালিকা দেখো\ndocker volume ls\n\n# ভলিউমের বিস্তারিত তথ্য (হোস্টে কোথায় সেভ আছে) দেখো\ndocker volume inspect pg_data\n\n# অব্যবহৃত ভলিউম ডিলিট করো (সতর্কতা: ডেটা মুছে যাবে!)\ndocker volume rm pg_data\n\n# কোনো কন্টেইনারে যুক্ত নয় এমন সব ভলিউম পরিষ্কার করো\ndocker volume prune",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৩৩-বাস্তব-উদাহরণ-postgresql-ডেটা-পার্সিস্টেন্স",
+      "level": 2,
+      "text": "১৩.৩ বাস্তব উদাহরণ: PostgreSQL ডেটা পার্সিস্টেন্স"
+    },
+    {
+      "type": "paragraph",
+      "text": "চলো একটি PostgreSQL কন্টেইনারে `pg_data` নামে Named Volume যুক্ত করি, তারপর কন্টেইনারটি ডিলিট করে নতুন কন্টেইনারে আবার ওই একই ভলিউম জুড়ে দিই—দেখবে তোমার সব টেবিল আর ডেটা অক্ষত রয়ে গেছে!"
+    },
+    {
+      "type": "code",
+      "code": "# ১. Named Volume (pg_data) সহ PostgreSQL 16 চালাও\ndocker run -d \\\n  --name my-postgres \\\n  -e POSTGRES_USER=admin \\\n  -e POSTGRES_PASSWORD=secretpass \\\n  -e POSTGRES_DB=shopdb \\\n  -v pg_data:/var/lib/postgresql/data \\\n  -p 5432:5432 \\\n  postgres:16-alpine\n\n# ২. কন্টেইনারের ভেতরে psql দিয়ে একটি টেবিল ও ডেটা ইনসার্ট করো\ndocker exec my-postgres psql -U admin -d shopdb -c \"CREATE TABLE users (id SERIAL PRIMARY KEY, name TEXT); INSERT INTO users (name) VALUES ('Rafi'), ('Mina');\"\n\n# ৩. কন্টেইনারটি সম্পূর্ণ থামিয়ে ডিলিট করে দাও!\ndocker rm -f my-postgres\n\n# ৪. নতুন আরেকটি কন্টেইনার চালু করো একই pg_data ভলিউম দিয়ে\ndocker run -d \\\n  --name my-postgres-v2 \\\n  -e POSTGRES_USER=admin \\\n  -e POSTGRES_PASSWORD=secretpass \\\n  -e POSTGRES_DB=shopdb \\\n  -v pg_data:/var/lib/postgresql/data \\\n  postgres:16-alpine\n\n# ৫. যাচাই করো—আগের ডেটা এখনো অক্ষত আছে!\ndocker exec my-postgres-v2 psql -U admin -d shopdb -c \"SELECT * FROM users;\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই Named Volume একাধিক কন্টেইনারে শেয়ার করা যায়",
+      "content": [
+        "তুমি চাইলে একটি ভলিউম একটি কন্টেইনারে রাইট-মোডে এবং আরেকটি ব্যাকআপ বা অ্যানালিটিক্স কন্টেইনারে `:ro` (read-only) মোডে একসাথে মাউন্ট করতে পারো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `docker rm -v` বা `docker compose down -v` চালানোর আগে দুবার ভাবো!",
+      "content": [
+        "সাধারণ `docker rm` কন্টেইনার মুছে দেয় কিন্তু Named Volume অক্ষত রাখে। তবে শেষে `-v` ফ্ল্যাগ যোগ করলে ভলিউমসহ তোমার সব ডাটাবেস ডেটাও উড়ে যাবে! প্রোডাকশনে `-v` ব্যবহারে সর্বোচ্চ সতর্ক থাকো।"
+      ]
+    }
+  ]
+}

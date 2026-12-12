@@ -1,0 +1,136 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "Hello World ও Docker আর্কিটেকচার",
+  "pageStart": 11,
+  "pageEnd": 15,
+  "codeCount": 3,
+  "partTitle": "কন্টেইনার ও Docker-এর হাতেখড়ি",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন যেকোনো প্রযুক্তি শেখার প্রথম আনন্দ হলো স্ক্রিনে প্রথম `Hello World` দেখা! চলো আমাদের প্রথম Docker কন্টেইনার চালাই এবং সেই সাথে পর্দার আড়ালে আসলে কী ঘটে তা বুঝে নিই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৩১-প্রথম-কন্টেইনার-চালানো-docker-run-hello-world",
+      "level": 2,
+      "text": "৩.১ প্রথম কন্টেইনার চালানো (`docker run hello-world`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "টার্মিনালে নিচের কমান্ডটি চালাও:"
+    },
+    {
+      "type": "code",
+      "code": "# প্রথম টেস্ট কন্টেইনার চালাও\ndocker run hello-world",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি স্ক্রিনে দেখবে `Unable to find image 'hello-world:latest' locally`, তারপর ইমেজটি ডাউনলোড হবে এবং শেষে সুন্দর একটি বার্তা দেখাবে: `Hello from Docker! This message shows that your installation appears to be working correctly.`"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৩২-docker-আর্কিটেকচার-client-daemon-ও-registry",
+      "level": 2,
+      "text": "৩.২ Docker আর্কিটেকচার (Client, Daemon ও Registry)"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি যখন `docker run hello-world` লিখলে, তখন একা একটা প্রোগ্রাম সব কাজ করেনি। Docker আসলে একটি **Client-Server** আর্কিটেকচারে কাজ করে, যার তিনটি প্রধান অংশ আছে:"
+    },
+    {
+      "type": "code",
+      "code": "+------------------+      REST API       +---------------------------+\n|  Docker Client   | ------------------> |   Docker Daemon (dockerd) |\n| (docker CLI)     |  (Unix Socket/TCP)  |  - Images ম্যানেজ করে      |\n+------------------+                     |  - Containers চালায়       |\n                                         |  - Networks & Volumes     |\n                                         +-------------+-------------+\n                                                       | pull / push\n                                                       v\n                                         +---------------------------+\n                                         |      Docker Registry      |\n                                         | (Docker Hub / GHCR / ECR) |\n                                         +---------------------------+",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Docker Client (`docker`):** তুমি টার্মিনালে যে কমান্ড টাইপ করো (`docker run`, `docker build`, `docker pull`)। এটি REST API-এর মাধ্যমে Docker Daemon-কে নির্দেশ পাঠায়।",
+        "**Docker Daemon (`dockerd`):** ব্যাকগ্রাউন্ডে চলা আসল ইঞ্জিন বা সার্ভার। এটি ইমেজ তৈরি করা, ডাউনলোড করা, কন্টেইনার চালু-বন্ধ করা, নেটওয়ার্ক ও ভলিউম ম্যানেজ করার সব ভারী কাজ করে।",
+        "**Docker Registry:** ইমেজ জমা রাখার ক্লাউড ভান্ডার (যেমন **Docker Hub**, GitHub Container Registry বা AWS ECR)। ডিফল্টভাবে Docker Hub থেকেই ইমেজ ডাউনলোড হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৩৩-docker-run-hello-world-চালালে-ভেতরে-কী-ঘটে",
+      "level": 2,
+      "text": "৩.৩ `docker run hello-world` চালালে ভেতরে কী ঘটে?"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Docker Client (`docker`) কমান্ডটি পড়ে `dockerd` (Daemon)-এর কাছে পাঠায়।",
+        "Daemon প্রথমে নিজের লোকাল কম্পিউটারে `hello-world:latest` ইমেজটি আছে কিনা খোঁজে।",
+        "লোকালি না পেয়ে সে **Docker Hub** (Registry) থেকে ইমেজটি ডাউনলোড (`pull`) করে।",
+        "ওই ইমেজ থেকে Daemon একটি নতুন **Container** তৈরি করে এবং এর ভেতরের প্রোগ্রামটি চালায়।",
+        "প্রোগ্রামটি `\"Hello from Docker!\"` টেক্সট আউটপুট হিসেবে পাঠিয়ে নিজেই বন্ধ (exit) হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৩৪-image-বনাম-container-বনাম-registry",
+      "level": 2,
+      "text": "৩.৪ Image বনাম Container বনাম Registry"
+    },
+    {
+      "type": "paragraph",
+      "text": "Docker শিখতে গেলে এই তিনটি শব্দ তুমি প্রতিদিন শতবার শুনবে। প্রোগ্রামিংয়ের সাথে তুলনা করলে এক সেকেন্ডে পরিষ্কার হয়ে যাবে:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ধারণা",
+        "কী এটি?",
+        "প্রোগ্রামিং / বাস্তব উপমা"
+      ],
+      "rows": [
+        [
+          "**Image**",
+          "Read-only ব্লুপ্রিন্ট বা টেমপ্লেট, যাতে অ্যাপের কোড ও ডিপেন্ডেন্সি প্যাক করা থাকে",
+          "অবজেক্ট-ওরিয়েন্টেড প্রোগ্রামিংয়ের `Class` বা রান্নার রেসিপি"
+        ],
+        [
+          "**Container**",
+          "ইমেজের একটি জীবন্ত, চলমান (বা থামানো) ইনস্ট্যান্স, যার নিজস্ব রাইটেবল লেয়ার আছে",
+          "ওই ক্লাসের `Object` (ইনস্ট্যান্স) বা রেসিপি থেকে রান্না করা খাবার"
+        ],
+        [
+          "**Registry**",
+          "ইমেজ সংরক্ষণ ও শেয়ার করার রিপোজিটরি সার্ভার (যেমন Docker Hub)",
+          "কোডের জন্য যেমন GitHub বা npmjs.com"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৩৫-লোকালি-ডাউনলোড-হওয়া-ইমেজ-ও-কন্টেইনার-দেখো",
+      "level": 2,
+      "text": "৩.৫ লোকালি ডাউনলোড হওয়া ইমেজ ও কন্টেইনার দেখো"
+    },
+    {
+      "type": "code",
+      "code": "# লোকাল মেশিনে কোন কোন ইমেজ আছে দেখো\ndocker images\n\n# সব কন্টেইনার (চালু ও বন্ধ উভয়ই) দেখো\ndocker ps -a",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই ইমেজ থেকে অসংখ্য কন্টেইনার!",
+      "content": [
+        "যেমন একটা `Class` থেকে তুমি ১০০টা `Object` বানাতে পারো, তেমনি একটি `nginx` বা `node` ইমেজ থেকে তুমি যত খুশি আলাদা আলাদা কন্টেইনার চালাতে পারো—একটার পরিবর্তন আরেকটাকে প্রভাবিত করবে না।"
+      ]
+    }
+  ]
+}

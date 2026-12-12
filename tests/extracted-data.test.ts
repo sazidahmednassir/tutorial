@@ -17,13 +17,14 @@ const EXPECTED_COURSES: CourseId[] = [
   'typescript',
   'linux',
   'networking',
+  'docker',
   'algorithm',
   'git-github',
   'git-cheat-sheet',
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 7 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 8 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -162,7 +163,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 7 courses (157 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 8 courses (175 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -171,7 +172,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(157);
+    expect(expectedTotal).toBe(175);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -338,6 +339,56 @@ describe('extracted multi-course JSON integrity', () => {
     expect(jsBlockCount).toBeGreaterThanOrEqual(8);
     expect(bashBlockCount).toBeGreaterThanOrEqual(3);
     expect(jsErrors).toEqual([]);
+    expect(bashSyntaxErrors).toEqual([]);
+  });
+
+  it('validates docker course structure (5 parts, 18 chapters, hasRunnableJs: false) and checks all bash blocks with bash -n', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const dockerCourse = manifest.courses.find((c) => c.id === 'docker');
+    expect(dockerCourse).toBeDefined();
+    expect(dockerCourse?.hasRunnableJs).toBe(false);
+    expect(dockerCourse?.totalParts).toBe(5);
+    expect(dockerCourse?.totalChapters).toBe(18);
+
+    const dockerToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'docker', 'toc.json'), 'utf8')
+    );
+    expect(dockerToc.parts.length).toBe(5);
+    expect(dockerToc.totalChapters).toBe(18);
+
+    const allChapters = dockerToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(18);
+
+    let bashBlockCount = 0;
+    const bashSyntaxErrors: string[] = [];
+
+    for (const ch of allChapters) {
+      const parsed: ChapterData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', 'docker', 'chapters', `${ch.slug}.json`), 'utf8')
+      );
+      const headingIds = new Set<string>();
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          expect(block.id.endsWith('-'), `Trailing hyphen in heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'code' && block.language === 'bash') {
+          bashBlockCount++;
+          const res = spawnSync('bash', ['-n'], {
+            input: block.code,
+            encoding: 'utf8',
+          });
+          if (res.status !== 0) {
+            bashSyntaxErrors.push(`${ch.slug}: ${res.stderr || res.stdout || 'unknown error'}`);
+          }
+        }
+      }
+    }
+
+    expect(bashBlockCount).toBeGreaterThanOrEqual(25);
     expect(bashSyntaxErrors).toEqual([]);
   });
 });

@@ -45,6 +45,17 @@
       "totalParts": 6
     },
     {
+      "id": "docker",
+      "shortLabel": "Docker",
+      "title": "জাদুর শহর Docker",
+      "subtitle": "কন্টেইনার, Dockerfile, Volumes ও Docker Compose — The Docker Handbook বাংলায়",
+      "author": "freeCodeCamp (Farhan Hasin Chowdhury) ভিত্তিক বাংলা টিউটোরিয়াল",
+      "icon": "🐳",
+      "hasRunnableJs": false,
+      "totalChapters": 18,
+      "totalParts": 5
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

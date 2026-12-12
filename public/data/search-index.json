@@ -2127,6 +2127,271 @@
     "excerpt": "অভিনন্দন! তুমি জাদুর শহর Networking-এর ১৯টি অধ্যায় সফলভাবে শেষ করে ফেলেছ! এবার freeCodeCamp কোর্সের Daily Practice Problems (DPP) থেকে অনুপ্রাণিত ৫টি ক্লাসিক প্রবলেম নিজে সমাধান করার পালা। আগে নিজে কাগজে-কলমে চেষ্টা করো"
   },
   {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-01",
+    "partTitle": "কন্টেইনার ও Docker-এর হাতেখড়ি",
+    "label": "অধ্যায় ১",
+    "title": "কন্টেইনারাইজেশন ও Docker কী?",
+    "headings": [
+      "১.১ কন্টেইনারাইজেশন কী? (বাস্তব জীবনের উপমা)",
+      "১.২ Docker বনাম Virtual Machine (VM)",
+      "১.৩ কন্টেইনার বনাম ভার্চুয়াল মেশিন: তুলনামূলক ছক"
+    ],
+    "excerpt": "সফটওয়্যার ডেভেলপমেন্ট জগতের সবচেয়ে পরিচিত অজুহাত কী জানো? **\"ভাই, আমার মেশিনে তো ঠিকই চলছিল!\"** (It works on my machine!)। তুমি রাত জেগে চমৎকার একটা Node.js বা Python অ্যাপ বানালে, তোমার ল্যাপটপে দারুণ চলছে, অথচ টিমমেট"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-02",
+    "partTitle": "কন্টেইনার ও Docker-এর হাতেখড়ি",
+    "label": "অধ্যায় ২",
+    "title": "Docker ইনস্টলেশন (Linux, Windows, macOS)",
+    "headings": [
+      "২.১ Ubuntu / Debian Linux-এ Docker Engine ইনস্টল",
+      "২.২ প্রতিবার `sudo` ছাড়া Docker চালানোর সেটআপ (Linux)",
+      "২.৩ Windows ও macOS-এ Docker Desktop",
+      "২.৪ ইনস্টলেশন যাচাই করো"
+    ],
+    "excerpt": "তত্ত্ব অনেক হলো—এবার চলো নিজের কম্পিউটারে Docker ইনস্টল করে প্রস্তুত হয়ে নিই! তুমি Linux, Windows বা macOS যেটাই ব্যবহার করো না কেন, প্রতিটি অপারেটিং সিস্টেমের জন্য সঠিক ও অফিসিয়াল পদ্ধতি নিচে ধাপে ধাপে দেওয়া হলো। Lin"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-03",
+    "partTitle": "কন্টেইনার ও Docker-এর হাতেখড়ি",
+    "label": "অধ্যায় ৩",
+    "title": "Hello World ও Docker আর্কিটেকচার",
+    "headings": [
+      "৩.১ প্রথম কন্টেইনার চালানো (`docker run hello-world`)",
+      "৩.২ Docker আর্কিটেকচার (Client, Daemon ও Registry)",
+      "৩.৩ `docker run hello-world` চালালে ভেতরে কী ঘটে?",
+      "৩.৪ Image বনাম Container বনাম Registry",
+      "৩.৫ লোকালি ডাউনলোড হওয়া ইমেজ ও কন্টেইনার দেখো"
+    ],
+    "excerpt": "নতুন যেকোনো প্রযুক্তি শেখার প্রথম আনন্দ হলো স্ক্রিনে প্রথম `Hello World` দেখা! চলো আমাদের প্রথম Docker কন্টেইনার চালাই এবং সেই সাথে পর্দার আড়ালে আসলে কী ঘটে তা বুঝে নিই। টার্মিনালে নিচের কমান্ডটি চালাও: তুমি স্ক্রিনে দে"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-04",
+    "partTitle": "কন্টেইনার ম্যানেজমেন্ট",
+    "label": "অধ্যায় ৪",
+    "title": "কন্টেইনার চালানো, পোর্ট ও Detached Mode",
+    "headings": [
+      "৪.১ ফোরগ্রাউন্ড বনাম Detached Mode (`-d`)",
+      "৪.২ পোর্ট পাবলিশিং (`-p HOST_PORT:CONTAINER_PORT`)",
+      "৪.৩ অর্থবহ নাম দেওয়া (`--name`) ও একাধিক কন্টেইনার",
+      "৪.৪ `docker run`-এর সবচেয়ে দরকারি ফ্ল্যাগগুলোর তালিকা"
+    ],
+    "excerpt": "আগের অধ্যায়ে `hello-world` কন্টেইনারটি শুধু একটা মেসেজ দেখিয়েই বন্ধ হয়ে গিয়েছিল। কিন্তু বাস্তব জীবনে আমরা কন্টেইনারের ভেতর ওয়েব সার্ভার (যেমন NGINX, Express, Django) বা ডাটাবেস চালাই, যেগুলো চলতেই থাকে এবং ব্রাউজার "
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-05",
+    "partTitle": "কন্টেইনার ম্যানেজমেন্ট",
+    "label": "অধ্যায় ৫",
+    "title": "কন্টেইনার তালিকা, স্টপ, রিস্টার্ট ও রিমুভ",
+    "headings": [
+      "৫.১ কন্টেইনারের তালিকা দেখা (`docker ps`)",
+      "৫.২ কন্টেইনার থামানো: `stop` বনাম `kill`",
+      "৫.৩ কন্টেইনার রিমুভ ও ক্লিনআপ (`rm`, `--rm`, `prune`)",
+      "৫.৪ কন্টেইনার লাইফসাইকেল ডায়াগ্রাম"
+    ],
+    "excerpt": "কন্টেইনার চালু করতে তো শিখলে, কিন্তু সেগুলো থামানো, আবার চালু করা আর অপ্রয়োজনীয় কন্টেইনার পরিষ্কার না করলে কিছুদিন পর তোমার ডিস্ক ভরে যাবে! এই অধ্যায়ে আমরা কন্টেইনারের সম্পূর্ণ **লাইফসাইকেল (Lifecycle)** নিয়ন্ত্রণ কর"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-06",
+    "partTitle": "কন্টেইনার ম্যানেজমেন্ট",
+    "label": "অধ্যায় ৬",
+    "title": "ইন্টারঅ্যাক্টিভ মোড, exec ও লগস",
+    "headings": [
+      "৬.১ ইন্টারঅ্যাক্টিভ মোডে কন্টেইনার চালানো (`-it`)",
+      "৬.২ চলমান কন্টেইনারের ভেতর ঢোকা (`docker exec -it`)",
+      "৬.৩ কন্টেইনারের লগস দেখা (`docker logs`)",
+      "৬.৪ গভীর তদন্ত ও রিসোর্স মনিটরিং (`inspect`, `stats`, `top`)"
+    ],
+    "excerpt": "কন্টেইনার চলছে, কিন্তু কোনো কারণে অ্যাপটা ঠিকমতো কাজ করছে না! তখন তোমার দরকার হবে কন্টেইনারের **ভেতরে ঢুকে দেখা**, তার **লগস পড়া**, আর সে কতটুকু **CPU/RAM** খাচ্ছে তা চেক করা। এই অধ্যায়ে আমরা Docker ডিবাগিংয়ের সবচেয়ে"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-07",
+    "partTitle": "Docker Image ও Dockerfile",
+    "label": "অধ্যায় ৭",
+    "title": "প্রথম Dockerfile ও ইমেজ বিল্ড",
+    "headings": [
+      "৭.১ Dockerfile-এর ৬টি মৌলিক নির্দেশনা (Instructions)",
+      "৭.২ একটি Node.js অ্যাপের পূর্ণাঙ্গ `Dockerfile`",
+      "৭.৩ ইমেজ বিল্ড ও রান করা (`docker build`)",
+      "৭.৪ `RUN` বনাম `CMD` পার্থক্য কী?"
+    ],
+    "excerpt": "এতক্ষণ আমরা অন্যদের বানানো রেডিমেড ইমেজ (`nginx`, `redis`, `ubuntu`) চালিয়েছি। কিন্তু আসল মজা তখনই শুরু হয়, যখন তুমি **নিজের লেখা অ্যাপকে** একটা Docker Image-এ পরিণত করবে! আর এর জন্যই আমাদের লিখতে হয় একটি **Dockerfile"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-08",
+    "partTitle": "Docker Image ও Dockerfile",
+    "label": "অধ্যায় ৮",
+    "title": "ইমেজ লেয়ার, ক্যাশিং ও .dockerignore",
+    "headings": [
+      "৮.১ Docker Image কীভাবে লেয়ার (Union FS) দিয়ে তৈরি হয়?",
+      "৮.২ Layer Caching-এর সোনালি নিয়ম",
+      "৮.৩ ইমেজের লেয়ার ইতিহাস দেখা (`docker history`)",
+      "৮.৪ `.dockerignore` ফাইল কেন অপরিহার্য?"
+    ],
+    "excerpt": "তুমি হয়তো খেয়াল করেছো—আগের অধ্যায়ে আমরা একসাথে `COPY . .` না লিখে, আগে `COPY package*.json ./` আর `RUN npm ci` লিখেছি, তারপর `COPY . .` লিখেছি! কেন এই বাড়তি কষ্ট? এর পেছনে লুকিয়ে আছে Docker-এর **Layer Caching** জাদু"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-09",
+    "partTitle": "Docker Image ও Dockerfile",
+    "label": "অধ্যায় ৯",
+    "title": "Alpine Linux, CMD vs ENTRYPOINT ও অপটিমাইজেশন",
+    "headings": [
+      "৯.১ বেস ইমেজ নির্বাচন: Default বনাম Slim বনাম Alpine",
+      "৯.২ `CMD` বনাম `ENTRYPOINT`",
+      "৯.৩ `ENTRYPOINT` + `CMD` একসাথে (Executable Image প্যাটার্ন)"
+    ],
+    "excerpt": "তুমি যদি `FROM node:20` দিয়ে একটা ছোট্ট Hello World API বানাও, তবে দেখবে ইমেজটার সাইজ হয়ে গেছে প্রায় **১.১ গিগাবাইট**! একটা ৫০ লাইনের কোডের জন্য ১ GB ইমেজ কি মানায়? এই অধ্যায়ে আমরা সঠিক বেস ইমেজ বাছাই করা এবং `CMD` "
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-10",
+    "partTitle": "Docker Image ও Dockerfile",
+    "label": "অধ্যায় ১০",
+    "title": "Multi-Stage Builds (প্রোডাকশন ইমেজ অপটিমাইজেশন)",
+    "headings": [
+      "১০.১ Multi-Stage Build কীভাবে কাজ করে?",
+      "১০.২ উদাহরণ ১: React / Vite + NGINX Multi-Stage Dockerfile",
+      "১০.৩ উদাহরণ ২: TypeScript + Node.js API Multi-Stage Dockerfile",
+      "১০.৪ সাইজ তুলনা: Single-Stage বনাম Multi-Stage"
+    ],
+    "excerpt": "ধরো তুমি একটা React (Vite) বা TypeScript অ্যাপ বানাচ্ছো। অ্যাপটা বিল্ড (`npm run build`) করার জন্য তোমার দরকার Node.js, TypeScript কম্পাইলার, Vite, ESLint আর শত শত `devDependencies`। কিন্তু বিল্ড হয়ে যাওয়ার পর প্রোডাকশ"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-11",
+    "partTitle": "Docker Image ও Dockerfile",
+    "label": "অধ্যায় ১১",
+    "title": "ইমেজ ট্যাগিং ও Docker Hub-এ শেয়ার",
+    "headings": [
+      "১১.১ ইমেজের নামের গঠন ও Semantic Versioning",
+      "১১.২ ইমেজ ট্যাগ, লগইন, পুশ ও পুল",
+      "১১.৩ পুরনো ও অপ্রয়োজনীয় ইমেজ পরিষ্কার করা (`rmi`, `prune`)"
+    ],
+    "excerpt": "তুমি দারুণ অপটিমাইজড একটা ইমেজ তৈরি করে ফেলেছো। এখন সেটা টিমমেটদের সাথে শেয়ার করবে বা ক্লাউড সার্ভারে ডিপ্লয় করবে কীভাবে? ঠিক যেমন আমরা কোড GitHub-এ পুশ করি, তেমনি Docker ইমেজ আমরা পুশ করি **Docker Hub** (বা অন্য কোনো "
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-12",
+    "partTitle": "ডেটা পার্সিস্টেন্স ও নেটওয়ার্কিং",
+    "label": "অধ্যায় ১২",
+    "title": "Bind Mounts ও লাইভ-রিলোড ডেভেলপমেন্ট",
+    "headings": [
+      "১২.১ Bind Mount কী এবং কীভাবে কাজ করে?",
+      "১২.২ `-v` ফ্ল্যাগ দিয়ে Bind Mount ও `node_modules` ট্রিক",
+      "১২.৩ আধুনিক ও স্পষ্ট `--mount` সিনট্যাক্স"
+    ],
+    "excerpt": "কন্টেইনার নিয়ে কাজ করতে গিয়ে তুমি খুব দ্রুতই একটা বাস্তব সমস্যার মুখোমুখি হবে: কোডে একটা ছোট্ট পরিবর্তন করলে কি প্রতিবার `docker build` আর `docker run` আবার চালাতে হবে? আর তার চেয়েও বড় কথা—একটা কন্টেইনার `docker rm` "
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-13",
+    "partTitle": "ডেটা পার্সিস্টেন্স ও নেটওয়ার্কিং",
+    "label": "অধ্যায় ১৩",
+    "title": "Named Volumes ও ডেটাবেস পার্সিস্টেন্স",
+    "headings": [
+      "১৩.১ Docker স্টোরেজ অপশনগুলোর তুলনা",
+      "১৩.২ Volume ম্যানেজমেন্ট কমান্ডসমূহ",
+      "১৩.৩ বাস্তব উদাহরণ: PostgreSQL ডেটা পার্সিস্টেন্স"
+    ],
+    "excerpt": "ডেভেলপমেন্ট কোডের জন্য Bind Mount দারুণ, কিন্তু **ডাটাবেস (PostgreSQL, MySQL, MongoDB)**-এর ডেটা রাখার জন্য কি Bind Mount ভালো? একদমই না! ডাটাবেসের ডেটা স্থায়ীভাবে, নিরাপদে ও সর্বোচ্চ পারফরম্যান্সে সংরক্ষণের জন্য Docker"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-14",
+    "partTitle": "ডেটা পার্সিস্টেন্স ও নেটওয়ার্কিং",
+    "label": "অধ্যায় ১৪",
+    "title": "Docker নেটওয়ার্কিং (Bridge, Host ও কন্টেইনার DNS)",
+    "headings": [
+      "১৪.১ Docker নেটওয়ার্ক ড্রাইভারসমূহ",
+      "১৪.২ Default Bridge বনাম User-Defined Bridge (স্বয়ংক্রিয় DNS!)",
+      "১৪.৩ কাস্টম নেটওয়ার্ক তৈরি ও দুটি কন্টেইনার যুক্ত করা",
+      "১৪.৪ কন্টেইনার থেকে হোস্ট মেশিনের সার্ভিসে যোগাযোগ"
+    ],
+    "excerpt": "আগের অধ্যায়ে আমরা আলাদা করে API কন্টেইনার আর PostgreSQL কন্টেইনার চালানো শিখেছি। এখন প্রশ্ন হলো: **API কন্টেইনারটি কীভাবে PostgreSQL কন্টেইনারের সাথে কথা বলবে?** তুমি যদি API-এর ভেতরে `localhost:5432` লেখো, তবে কানেকশন "
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-15",
+    "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+    "label": "অধ্যায় ১৫",
+    "title": "Docker Compose পরিচিতি (Multi-Container অ্যাপ)",
+    "headings": [
+      "১৫.১ `compose.yaml`-এর মূল কাঠামো",
+      "১৫.২ প্রতিদিনের জরুরি Docker Compose কমান্ডসমূহ",
+      "১৫.৩ `docker-compose` (V1) বনাম `docker compose` (V2)"
+    ],
+    "excerpt": "আগের অধ্যায়গুলোতে আমরা দেখেছি—একটা অ্যাপের জন্য নেটওয়ার্ক বানাও, ভলিউম বানাও, লম্বা `docker run` কমান্ড দিয়ে ডাটাবেস চালাও, তারপর আবার আরেকটা লম্বা কমান্ড দিয়ে API চালাও! অ্যাপে যদি ৪-৫টা সার্ভিস থাকে (Frontend, Back"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-16",
+    "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+    "label": "অধ্যায় ১৬",
+    "title": "Full-Stack JavaScript অ্যাপ কন্টেইনারাইজেশন",
+    "headings": [
+      "১৬.১ প্রজেক্ট ফোল্ডার স্ট্রাকচার",
+      "১৬.২ `.env` ফাইল (কনফিগারেশন আলাদা রাখা)",
+      "১৬.৩ পূর্ণাঙ্গ Full-Stack `compose.yaml` (Healthcheck সহ)",
+      "১৬.৪ পুরো স্ট্যাক চালানো ও কনফিগ যাচাই"
+    ],
+    "excerpt": "চলো এবার বাস্তব একটা **Full-Stack JavaScript** প্রজেক্টকে Docker Compose দিয়ে সাজাই! আমাদের স্ট্যাকে থাকবে তিনটি সার্ভিস: **React/Vite Frontend** (`client/`), **Express/Node Backend API** (`server/`), এবং **PostgreSQL D"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-17",
+    "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+    "label": "অধ্যায় ১৭",
+    "title": "প্রোডাকশন সিকিউরিটি ও Best Practices",
+    "headings": [
+      "১৭.১ কখনোই `root` ইউজার হিসেবে অ্যাপ চালিও না (`USER`)",
+      "১৭.২ প্রোডাকশন সিকিউরিটি ও অপটিমাইজেশন চেকলিস্ট",
+      "১৭.৩ ভালনারেবিলিটি স্ক্যানিং ও রিসোর্স লিমিট"
+    ],
+    "excerpt": "তোমার অ্যাপ এখন কন্টেইনারে দারুণ চলছে! কিন্তু লোকাল মেশিনে চলা আর **প্রোডাকশন সার্ভারে নিরাপদে চলা** এক কথা নয়। ছোট একটি অসাবধানতা—যেমন `root` ইউজার দিয়ে কন্টেইনার চালানো বা ইমেজের ভেতর `.env` ঢুকিয়ে ফেলা—বড় ধরনের সি"
+  },
+  {
+    "courseId": "docker",
+    "courseShortLabel": "Docker",
+    "slug": "ch-18",
+    "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+    "label": "অধ্যায় ১৮",
+    "title": "অনুশীলন ও ৫টি বাস্তব Docker চ্যালেঞ্জ",
+    "headings": [
+      "চ্যালেঞ্জ ১: ক্যাশ-অপটিমাইজড ও নন-রুট Node.js API Dockerfile",
+      "চ্যালেঞ্জ ২: Multi-Stage React (Vite) + NGINX প্রোডাকশন বিল্ড",
+      "চ্যালেঞ্জ ৩: API + Redis Docker Compose স্ট্যাক",
+      "চ্যালেঞ্জ ৪: Named Volume-এর ডেটা `.tar.gz` ফাইলে ব্যাকআপ নেওয়া",
+      "চ্যালেঞ্জ ৫: ক্র্যাশ করা কন্টেইনার ডিবাগিং চেকলিস্ট"
+    ],
+    "excerpt": "অভিনন্দন! তুমি কন্টেইনারের একদম শূন্য থেকে শুরু করে Dockerfile, Multi-Stage Builds, Volumes, Networking, Docker Compose এবং প্রোডাকশন সিকিউরিটি—সবকিছুই শিখে ফেলেছো! এখন শুধু পড়লেই হবে না; চলো **৫টি বাস্তব চ্যালেঞ্জ** সম"
+  },
+  {
     "courseId": "algorithm",
     "courseShortLabel": "Algorithm",
     "slug": "intro",

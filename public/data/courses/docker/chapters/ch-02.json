@@ -1,0 +1,118 @@
+{
+  "id": "ch-02",
+  "slug": "ch-02",
+  "partId": "part-1",
+  "label": "অধ্যায় ২",
+  "title": "Docker ইনস্টলেশন (Linux, Windows, macOS)",
+  "pageStart": 6,
+  "pageEnd": 10,
+  "codeCount": 3,
+  "partTitle": "কন্টেইনার ও Docker-এর হাতেখড়ি",
+  "prevSlug": "ch-01",
+  "nextSlug": "ch-03",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তত্ত্ব অনেক হলো—এবার চলো নিজের কম্পিউটারে Docker ইনস্টল করে প্রস্তুত হয়ে নিই! তুমি Linux, Windows বা macOS যেটাই ব্যবহার করো না কেন, প্রতিটি অপারেটিং সিস্টেমের জন্য সঠিক ও অফিসিয়াল পদ্ধতি নিচে ধাপে ধাপে দেওয়া হলো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২১-ubuntu-debian-linux-এ-docker-engine-ইনস্টল",
+      "level": 2,
+      "text": "২.১ Ubuntu / Debian Linux-এ Docker Engine ইনস্টল"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux-এ Docker সবচেয়ে দ্রুত ও সরাসরি চলে, কারণ এখানে আলাদা কোনো ভার্চুয়াল মেশিনের প্রয়োজন হয় না। Ubuntu বা Debian-এ অফিসিয়াল Docker রিপোজিটরি থেকে ইনস্টল করার কমান্ডগুলো হলো:"
+    },
+    {
+      "type": "code",
+      "code": "# ১. পুরনো আনঅফিশিয়াল প্যাকেজ থাকলে সরিয়ে নাও\nsudo apt-get update\nsudo apt-get install -y ca-certificates curl\n\n# ২. Docker-এর অফিসিয়াল GPG Key যুক্ত করো\nsudo install -m 0755 -d /etc/apt/keyrings\nsudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc\nsudo chmod a+r /etc/apt/keyrings/docker.asc\n\n# ৩. Docker apt রিপোজিটরি যোগ করো\necho \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null\n\n# ৪. Docker Engine, CLI এবং Compose প্লাগইন ইনস্টল করো\nsudo apt-get update\nsudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২২-প্রতিবার-sudo-ছাড়া-docker-চালানোর-সেটআপ-linu",
+      "level": 2,
+      "text": "২.২ প্রতিবার `sudo` ছাড়া Docker চালানোর সেটআপ (Linux)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Linux-এ ইনস্টলেশনের পর ডিফল্টভাবে শুধু `root` ইউজারই Docker Daemon-এর সাথে কথা বলতে পারে। তাই সাধারণ ইউজার দিয়ে `docker ps` চালালে `permission denied` এরর আসে। নিজের ইউজারকে `docker` গ্রুপে যোগ করে নিলে আর বারবার `sudo` লিখতে হবে না:"
+    },
+    {
+      "type": "code",
+      "code": "# docker গ্রুপ না থাকলে তৈরি করো এবং বর্তমান ইউজারকে যোগ করো\nsudo groupadd docker 2>/dev/null || true\nsudo usermod -aG docker \"$USER\"\n\n# লগআউট না করেই নতুন গ্রুপ অ্যাক্টিভ করতে\nnewgrp docker\n\n# Docker সার্ভিস চালু ও বুট-টাইমে এনাবল আছে কিনা দেখো\nsudo systemctl enable --now docker",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৩-windows-ও-macos-এ-docker-desktop",
+      "level": 2,
+      "text": "২.৩ Windows ও macOS-এ Docker Desktop"
+    },
+    {
+      "type": "paragraph",
+      "text": "Windows এবং macOS-এ সবচেয়ে সহজ উপায় হলো **Docker Desktop** ব্যবহার করা। এর ভেতরে Docker Engine, Docker CLI, Docker Compose এবং একটি সুন্দর গ্রাফিক্যাল ড্যাশবোর্ড একসাথে থাকে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অপারেটিং সিস্টেম",
+        "পূর্বশর্ত",
+        "ইনস্টলেশন পদ্ধতি"
+      ],
+      "rows": [
+        [
+          "Windows 10/11",
+          "WSL2 (Windows Subsystem for Linux 2) এনাবল থাকতে হবে",
+          "PowerShell-এ `wsl --install` চালিয়ে রিস্টার্ট করো, এরপর docker.com থেকে Docker Desktop for Windows ইনস্টল করো"
+        ],
+        [
+          "macOS (Apple Silicon / Intel)",
+          "macOS 12+ (M1/M2/M3/M4 বা Intel চিপ অনুযায়ী সঠিক বিল্ড)",
+          "docker.com থেকে `.dmg` ডাউনলোড করে Applications ফোল্ডারে ড্র্যাগ করো, অথবা `brew install --cask docker`"
+        ],
+        [
+          "Linux (Ubuntu/Fedora/Arch)",
+          "64-bit Linux কার্নেল",
+          "অফিসিয়াল `docker-ce` প্যাকেজ (সার্ভারে GUI ছাড়া Docker Engine-ই সেরা)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৪-ইনস্টলেশন-যাচাই-করো",
+      "level": 2,
+      "text": "২.৪ ইনস্টলেশন যাচাই করো"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইনস্টলেশন শেষ হলে টার্মিনাল খুলে নিচের কমান্ডগুলো চালিয়ে নিশ্চিত হয়ে নাও সবকিছু ঠিকঠাক কাজ করছে:"
+    },
+    {
+      "type": "code",
+      "code": "# Docker CLI-এর ভার্সন দেখো\ndocker --version\n\n# Docker Compose V2 প্লাগইন আছে কিনা দেখো\ndocker compose version\n\n# Client ও Server (Daemon)-এর বিস্তারিত তথ্য দেখো\ndocker info",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: Windows-এ প্রজেক্ট রাখো WSL2 ফাইল সিস্টেমে",
+      "content": [
+        "Windows-এ Docker ব্যবহার করলে প্রজেক্ট ফাইলগুলো `C:\\Users\\...`-এর বদলে WSL2 Ubuntu-এর ভেতর (`/home/user/projects`) রাখো। এতে ফাইল সিঙ্ক ও বিল্ড স্পিড ১০ গুণ পর্যন্ত দ্রুত হবে!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `Cannot connect to the Docker daemon` এরর কেন আসে?",
+      "content": [
+        "Windows বা macOS-এ Docker Desktop অ্যাপটা খোলা না থাকলে, অথবা Linux-এ `docker` সার্ভিস বন্ধ থাকলে এই এরর দেখা দেয়। প্রথমে Docker Desktop চালু করো অথবা Linux-এ `sudo systemctl start docker` চালাও।"
+      ]
+    }
+  ]
+}

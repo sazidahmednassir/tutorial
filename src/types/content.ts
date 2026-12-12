@@ -1,4 +1,4 @@
-export type CourseId = 'js' | 'typescript' | 'linux' | 'networking' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
+export type CourseId = 'js' | 'typescript' | 'linux' | 'networking' | 'docker' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
 export type RuntimeKind = 'browser' | 'node' | 'both' | 'terminal';
 export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
 export type CodeLanguage = 'javascript' | 'typescript' | 'html' | 'css' | 'bash' | 'text';
@@ -8,6 +8,7 @@ export const VALID_COURSE_IDS: readonly CourseId[] = [
   'typescript',
   'linux',
   'networking',
+  'docker',
   'algorithm',
   'git-github',
   'git-cheat-sheet',

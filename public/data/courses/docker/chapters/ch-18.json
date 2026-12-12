@@ -1,0 +1,119 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৮",
+  "title": "অনুশীলন ও ৫টি বাস্তব Docker চ্যালেঞ্জ",
+  "pageStart": 86,
+  "pageEnd": 90,
+  "codeCount": 5,
+  "partTitle": "Docker Compose, ফুল-স্ট্যাক অ্যাপ ও প্র্যাকটিস",
+  "prevSlug": "ch-17",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অভিনন্দন! তুমি কন্টেইনারের একদম শূন্য থেকে শুরু করে Dockerfile, Multi-Stage Builds, Volumes, Networking, Docker Compose এবং প্রোডাকশন সিকিউরিটি—সবকিছুই শিখে ফেলেছো! এখন শুধু পড়লেই হবে না; চলো **৫টি বাস্তব চ্যালেঞ্জ** সমাধান করে নিজের দক্ষতা যাচাই করে নিই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটি চ্যালেঞ্জের উত্তর দেখার আগে নিজে কয়েক মিনিট ভেবে সমাধান লেখার চেষ্টা করো, তারপর নিচের সমাধানের সাথে মিলিয়ে নাও!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-চ্যালেঞ্জ-১-ক্যাশ-অপটিমাইজড-ও-নন-রুট-nodejs-api",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ১: ক্যাশ-অপটিমাইজড ও নন-রুট Node.js API Dockerfile"
+    },
+    {
+      "type": "paragraph",
+      "text": "**সমস্যা:** একটি Express API (পোর্ট `5000`, এন্ট্রি ফাইল `src/server.js`) এর জন্য এমন একটি `Dockerfile` লেখো যাতে: (১) Alpine ইমেজ ব্যবহার হয়, (২) সোর্স কোড বদলালে `npm ci` রিবিল্ড না হয়, এবং (৩) কন্টেইনারটি নন-রুট ইউজারে চলে।"
+    },
+    {
+      "type": "code",
+      "code": "# সমাধান ১: Optimized & Secure Node.js Dockerfile\nFROM node:20-alpine\nWORKDIR /app\nENV NODE_ENV=production\n\nCOPY --chown=node:node package*.json ./\nRUN npm ci --omit=dev\n\nCOPY --chown=node:node src ./src\n\nUSER node\nEXPOSE 5000\nCMD [\"node\", \"src/server.js\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-চ্যালেঞ্জ-২-multi-stage-react-vite-nginx-প্রোডাক",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ২: Multi-Stage React (Vite) + NGINX প্রোডাকশন বিল্ড"
+    },
+    {
+      "type": "paragraph",
+      "text": "**সমস্যা:** একটি Vite React অ্যাপের জন্য Multi-Stage `Dockerfile` লেখো যেখানে Node 20-এ `npm run build` হবে এবং চূড়ান্ত ইমেজে শুধু `nginx:1.27-alpine` আর `dist/` ফোল্ডার থাকবে।"
+    },
+    {
+      "type": "code",
+      "code": "# সমাধান ২: Multi-Stage Frontend Dockerfile\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.27-alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-চ্যালেঞ্জ-৩-api-redis-docker-compose-স্ট্যাক",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৩: API + Redis Docker Compose স্ট্যাক"
+    },
+    {
+      "type": "paragraph",
+      "text": "**সমস্যা:** এমন একটি `compose.yaml` লেখো যাতে `api` (বর্তমান ফোল্ডার থেকে বিল্ড, পোর্ট `3000:3000`) এবং `redis` (`redis:7-alpine`, ডেটা পার্সিস্টেন্সের জন্য Named Volume `redis_data`) একসাথে চলে এবং `api`-এর ভেতরে `REDIS_HOST=redis` পাস হয়।"
+    },
+    {
+      "type": "code",
+      "code": "# সমাধান ৩: API + Redis compose.yaml\nservices:\n  api:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      REDIS_HOST: redis\n      REDIS_PORT: 6379\n    depends_on:\n      - redis\n    restart: unless-stopped\n\n  redis:\n    image: redis:7-alpine\n    command: [\"redis-server\", \"--appendonly\", \"yes\"]\n    volumes:\n      - redis_data:/data\n\nvolumes:\n  redis_data:",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-চ্যালেঞ্জ-৪-named-volume-এর-ডেটা-targz-ফাইলে-ব্য",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৪: Named Volume-এর ডেটা `.tar.gz` ফাইলে ব্যাকআপ নেওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "**সমস্যা:** তোমার `pg_data` নামের একটি Named Volume আছে। হোস্টের বর্তমান ফোল্ডারে `pg_data_backup.tar.gz` নামে সেটির একটি ব্যাকআপ তৈরি করার এক লাইনের Docker কমান্ড লেখো (একটি অস্থায়ী `alpine` কন্টেইনার ব্যবহার করে)।"
+    },
+    {
+      "type": "code",
+      "code": "# সমাধান ৪: অস্থায়ী Alpine কন্টেইনার দিয়ে Named Volume ব্যাকআপ\ndocker run --rm \\\n  -v pg_data:/source:ro \\\n  -v \"$(pwd):/backup\" \\\n  alpine tar -czf /backup/pg_data_backup.tar.gz -C /source .",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-চ্যালেঞ্জ-৫-ক্র্যাশ-করা-কন্টেইনার-ডিবাগিং-চেকলিস",
+      "level": 2,
+      "text": "চ্যালেঞ্জ ৫: ক্র্যাশ করা কন্টেইনার ডিবাগিং চেকলিস্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "**সমস্যা:** তুমি `docker run -d --name broken-app -p 8080:8080 myapp:1.0` চালালে, কিন্তু `docker ps`-এ কন্টেইনারটা দেখা যাচ্ছে না এবং ব্রাউজারেও খুলছে না! ধাপে ধাপে কোন ৪টি কমান্ড চালিয়ে তুমি সমস্যা খুঁজে বের করবে?"
+    },
+    {
+      "type": "code",
+      "code": "# সমাধান ৫: ৪ ধাপের ডিবাগিং ফ্লো\n# ১. বন্ধ হয়ে যাওয়া কন্টেইনারের এক্সিট কোড দেখো (যেমন Exited (1) বা Exited (137) OOM)\ndocker ps -a --filter \"name=broken-app\"\n\n# ২. ক্র্যাশের আসল এরর মেসেজ পড়তে লগ চেক করো\ndocker logs --tail 50 broken-app\n\n# ৩. এনভায়রনমেন্ট ভেরিয়েবল, পোর্ট ও এক্সিট স্ট্যাটাস গভীরভাবে দেখো\ndocker inspect broken-app --format '{{json .State}}'\n\n# ৪. মূল CMD ওভাররাইড করে শেল চালু করে ভেতরে ফাইল ও কনফিগ পরীক্ষা করো\ndocker run -it --rm --entrypoint sh myapp:1.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: বোনাস চ্যালেঞ্জ: `Exited (137)` মানে কী?",
+      "content": [
+        "যদি `docker ps -a`-এ দেখো কোনো কন্টেইনার `Exited (137)` স্ট্যাটাস নিয়ে বন্ধ হয়েছে, তবে `137 = 128 + 9 (SIGKILL)`! বাস্তব প্রোডাকশনে এর ৯০% ক্ষেত্রে কারণ হলো **OOM Killed (Out of Memory)**—অর্থাৎ কন্টেইনারটি তার নির্ধারিত RAM লিমিট ছাড়িয়ে যাওয়ায় Linux কার্নেল তাকে মেরে ফেলেছে। `docker inspect` এর `OOMKilled: true` দেখেই তা নিশ্চিত হওয়া যায়!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এরপর তোমার পরবর্তী পদক্ষেপ কী?",
+      "content": [
+        "নিজের যেকোনো একটি পুরনো Node.js, Python বা React প্রজেক্ট নাও—তাতে একটি `.dockerignore`, Multi-Stage `Dockerfile` এবং `compose.yaml` যোগ করে Docker Hub-এ পুশ করে ফেলো। এরপর যদি বড় স্কেলে কন্টেইনার অর্কেস্ট্রেশন শিখতে চাও, তবে তোমার পরবর্তী গন্তব্য হবে **Kubernetes (K8s)** এবং **GitHub Actions CI/CD**!"
+      ]
+    }
+  ]
+}
