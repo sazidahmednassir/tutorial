@@ -1,3 +1,4 @@
+import { transform } from 'sucrase';
 import type { CodeLanguage } from '../types/content';
 
 export type SandboxLogLevel = 'log' | 'info' | 'warn' | 'error';
@@ -198,7 +199,17 @@ ${safeCss}
 </html>`;
   }
 
-  const safeJs = escapeClosingScriptTag(code);
+  let executableCode = code;
+  if (language === 'typescript') {
+    try {
+      executableCode = transform(code, { transforms: ['typescript'] }).code;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      executableCode = `console.error("TypeScript Error: " + ${JSON.stringify(msg)});`;
+    }
+  }
+
+  const safeJs = escapeClosingScriptTag(executableCode);
   return `<!DOCTYPE html>
 <html lang="bn">
 <head>

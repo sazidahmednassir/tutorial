@@ -1,0 +1,75 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৬",
+  "title": "Keyof অপারেটর (keyof)",
+  "pageStart": 76,
+  "pageEnd": 80,
+  "codeCount": 3,
+  "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`keyof` হলো TypeScript-এর একটি দারুণ অপারেটর, যা কোনো অবজেক্ট টাইপের সব প্রপার্টি নাম (keys) বের করে একটি ইউনিয়ন টাইপ বানিয়ে দেয়। এতে ডায়নামিকভাবে অবজেক্টের প্রপার্টি অ্যাক্সেস করা হয় শতভাগ টাইপ-সেফ!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৬১-নির্দিষ্ট-কী-সহ-keyof-keyof-person",
+      "level": 2,
+      "text": "১৬.১ নির্দিষ্ট কী-সহ `keyof` (`keyof Person`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো `Person` ইন্টারফেসে `name`, `age` ও `city` আছে। তাহলে `keyof Person` মানে হলো `\"name\" | \"age\" | \"city\"`। ভুল কোনো প্রপার্টির নাম পাস করলেই কম্পাইলার আটকে দেবে!"
+    },
+    {
+      "type": "code",
+      "code": "interface Person {\n  name: string;\n  age: number;\n  city: string;\n}\n\nfunction printPersonProperty(person: Person, property: keyof Person): void {\n  console.log(`প্রপার্টি \"${property}\"-এর মান:`, person[property]);\n}\n\nconst student: Person = { name: \"নাফিস\", age: 23, city: \"রাজশাহী\" };\nprintPersonProperty(student, \"name\");\nprintPersonProperty(student, \"city\");\n// printPersonProperty(student, \"salary\"); // এরর! \"salary\" Person-এর কী নয়",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৬২-index-signature-এর-সাথে-keyof",
+      "level": 2,
+      "text": "১৬.২ Index Signature-এর সাথে `keyof`"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো অবজেক্টে যদি Index Signature থাকে (যেমন `{ [key: string]: string }`), তবে `keyof` তার কী-এর টাইপ (`string` বা `string | number`) রিটার্ন করে।"
+    },
+    {
+      "type": "code",
+      "code": "type StringMap = { [key: string]: string };\n\nfunction createStringPair(property: keyof StringMap, value: string): StringMap {\n  return { [property]: value };\n}\n\nconsole.log(createStringPair(\"greeting\", \"শুভ রাত্রি\"));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৬৩-জেনেরিক-নিরাপদ-প্রপার্টি-গেটার-k-extends-key",
+      "level": 2,
+      "text": "১৬.৩ জেনেরিক নিরাপদ প্রপার্টি গেটার (`K extends keyof T`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "জেনারিক্স আর `keyof` একসাথে মিলে তৈরি হয় সবচেয়ে কাজের প্যাটার্ন: `getProp<T, K extends keyof T>`। এটি যেকোনো অবজেক্ট থেকে কেবল বৈধ কী-ই নিতে দেয় এবং ঠিক সেই প্রপার্টির সঠিক টাইপ (`T[K]`) রিটার্ন করে!"
+    },
+    {
+      "type": "code",
+      "code": "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst laptop = {\n  brand: \"ThinkPad\",\n  ramGB: 16,\n  inStock: true,\n};\n\nconst brand = getProp(laptop, \"brand\");   // inferred type: string\nconst ram = getProp(laptop, \"ramGB\");     // inferred type: number\nconst stock = getProp(laptop, \"inStock\"); // inferred type: boolean\n\nconsole.log(`${brand} | RAM: ${ram}GB | স্টকে আছে: ${stock}`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: রিফ্যাক্টরিংয়ের সেরা বন্ধু `keyof`",
+      "content": [
+        "ভবিষ্যতে `laptop.ramGB`-এর নাম বদলে `memoryGB` করলে `getProp(laptop, \"ramGB\")` লাইনটি সাথে সাথে লাল দাগ দেখাবে—একটা বানান ভুলও চোখ এড়াবে না।"
+      ]
+    }
+  ]
+}

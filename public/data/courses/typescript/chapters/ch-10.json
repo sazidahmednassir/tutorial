@@ -1,0 +1,83 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-2",
+  "label": "অধ্যায় ১০",
+  "title": "ইউনিয়ন টাইপ (Union Types)",
+  "pageStart": 46,
+  "pageEnd": 50,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কখনো কখনো একটি ভ্যারিয়েবল বা ফাংশন প্যারামিটার একাধিক টাইপের মান গ্রহণ করতে পারে—যেমন কোনো ইউজারের ID সংখ্যা (`101`) হতে পারে, আবার স্ট্রিং (`\"USR-101\"`) হতে পারে। এই পরিস্থিতিতে পাইপ চিহ্ন (`|`) দিয়ে ইউনিয়ন টাইপ তৈরি করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১০১-বেসিক-ইউনিয়ন-টাইপ",
+      "level": 2,
+      "text": "১০.১ বেসিক ইউনিয়ন টাইপ (`|`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`string | number` মানে হলো ভ্যারিয়েবলটি `string` অথবা `number`—এই দুটির যেকোনো একটি হতে পারবে, কিন্তু `boolean` হতে পারবে না।"
+    },
+    {
+      "type": "code",
+      "code": "function printStatusCode(code: string | number): void {\n  console.log(`আমার স্ট্যাটাস কোড হলো: ${code}`);\n}\n\nprintStatusCode(404);\nprintStatusCode(\"404\");\n// printStatusCode(true); // এরর! boolean অনুমোদিত নয়",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১০২-type-narrowing-typeof-দিয়ে-টাইপ-সরু-করা",
+      "level": 2,
+      "text": "১০.২ Type Narrowing (`typeof` দিয়ে টাইপ সরু করা)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইউনিয়ন টাইপের ওপর এমন কোনো মেথড সরাসরি কল করা যায় না যা শুধু একটি টাইপেই আছে (যেমন `.toUpperCase()` শুধু `string`-এ আছে, `number`-এ নেই)। তাই আগে `typeof` দিয়ে চেক করে টাইপটা নিশ্চিত (narrow) করে নিতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "function formatId(id: string | number): string {\n  if (typeof id === \"string\") {\n    // এখানে TypeScript জানে id অবশ্যই string!\n    return id.trim().toUpperCase();\n  }\n  // আর এখানে id অবশ্যই number!\n  return `ID-${id.toFixed(0)}`;\n}\n\nconsole.log(formatId(\"  abc-99 \"));\nconsole.log(formatId(42));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১০৩-ডিসক্রিমিনেটেড-ইউনিয়ন-discriminated-unions",
+      "level": 2,
+      "text": "১০.৩ ডিসক্রিমিনেটেড ইউনিয়ন (Discriminated Unions)"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় TypeScript অ্যাপে সবচেয়ে শক্তিশালী প্যাটার্ন হলো Discriminated Union। এখানে প্রতিটি অবজেক্ট টাইপে একটি কমন লিটারাল প্রপার্টি (যেমন `kind` বা `status`) থাকে, যা দেখে `switch` স্টেটমেন্টে প্রতিটি কেস একদম নিখুঁতভাবে হ্যান্ডেল করা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "type Circle = { kind: \"circle\"; radius: number };\ntype Square = { kind: \"square\"; side: number };\ntype Shape = Circle | Square;\n\nfunction getArea(shape: Shape): number {\n  switch (shape.kind) {\n    case \"circle\":\n      return Number((Math.PI * shape.radius * shape.radius).toFixed(2));\n    case \"square\":\n      return shape.side * shape.side;\n  }\n}\n\nconsole.log(\"বৃত্তের ক্ষেত্রফল:\", getArea({ kind: \"circle\", radius: 5 }));\nconsole.log(\"বর্গের ক্ষেত্রফল:\", getArea({ kind: \"square\", side: 6 }));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: লিটারাল ইউনিয়ন দিয়ে ভ্যালিডেশন",
+      "content": [
+        "`type Theme = \"light\" | \"dark\" | \"system\";`—এভাবে নির্দিষ্ট কয়েকটি স্ট্রিংয়ের ইউনিয়ন বানালে বানান ভুল হওয়ার কোনো সুযোগ থাকে না!"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Narrowing ছাড়া টাইপ-নির্দিষ্ট মেথড কল কোরো না",
+      "content": [
+        "`code: string | number`-এর ওপর সরাসরি `code.toUpperCase()` লিখলে কম্পাইলার এরর দেবে, কারণ `code` যদি `number` হয় তবে রানটাইমে ক্র্যাশ করবে। আগে `typeof` চেক করো।"
+      ]
+    }
+  ]
+}

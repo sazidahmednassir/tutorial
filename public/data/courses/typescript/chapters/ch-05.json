@@ -1,0 +1,83 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-2",
+  "label": "অধ্যায় ৫",
+  "title": "অ্যারে (Arrays ও readonly)",
+  "pageStart": 21,
+  "pageEnd": 25,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "JavaScript-এ একটা অ্যারের ভেতর সংখ্যা, স্ট্রিং, অবজেক্ট—সব মিলিয়ে জগাখিচুড়ি রাখা যেত। TypeScript-এ আমরা অ্যারের প্রতিটি উপাদানের নির্দিষ্ট টাইপ বেঁধে দিতে পারি, যাতে ভুল ডেটা ঢুকতে না পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৫১-টাইপড-অ্যারে-লেখার-দুটি-উপায়",
+      "level": 2,
+      "text": "৫.১ টাইপড অ্যারে লেখার দুটি উপায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript-এ অ্যারে টাইপ লেখার দুটি জনপ্রিয় সিনট্যাক্স আছে: `type[]` (সবচেয়ে বেশি ব্যবহৃত) এবং জেনেরিক `Array<type>`। দুটোর কাজ হুবহু এক।"
+    },
+    {
+      "type": "code",
+      "code": "const fruits: string[] = [\"আম\", \"জাম\", \"কাঁঠাল\"];\nfruits.push(\"লিচু\");\n// fruits.push(100); // এরর! string অ্যারেতে number ঢোকানো যাবে না\n\nconst marks: Array<number> = [85, 92, 78, 96];\nconst total = marks.reduce((sum, m) => sum + m, 0);\n\nconsole.log(\"ফলসমূহ:\", fruits);\nconsole.log(\"মোট নম্বর:\", total, \"| গড়:\", total / marks.length);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৫২-readonly-অ্যারে-—-পরিবর্তন-নিষিদ্ধ",
+      "level": 2,
+      "text": "৫.২ `readonly` অ্যারে — পরিবর্তন নিষিদ্ধ!"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো কখনো তুমি চাও কোনো অ্যারে তৈরি হওয়ার পর কেউ যেন তাতে `.push()`, `.pop()` বা ইনডেক্স ধরে মান বদলাতে না পারে। তখন `readonly` কীওয়ার্ড ব্যবহার করতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "const days: readonly string[] = [\"শনি\", \"রবি\", \"সোম\", \"মঙ্গল\"];\n\n// নিচের দুটি লাইনই কম্পাইল এরর দেবে:\n// days.push(\"বুধ\");\n// days[0] = \"শুক্র\";\n\n// তবে পড়া বা নতুন অ্যারে বানানো (map/filter) সম্পূর্ণ বৈধ!\nconst numberedDays = days.map((day, idx) => `${idx + 1}. ${day}বার`);\nconsole.log(numberedDays.join(\" | \"));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৫৩-অ্যারেতে-type-inference",
+      "level": 2,
+      "text": "৫.৩ অ্যারেতে Type Inference"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুমি যদি প্রাথমিক মান দিয়ে অ্যারে তৈরি করো, TypeScript নিজেই অ্যারের টাইপ অনুমান করে নেয়। যেমন `[10, 20, 30]` দেখলেই সে এটিকে `number[]` ধরে নেবে।"
+    },
+    {
+      "type": "code",
+      "code": "const numbers = [10, 20, 30]; // TypeScript ধরে নেয়: number[]\nnumbers.push(40);\n// numbers.push(\"৫০\"); // এরর!\n\nconst firstNum = numbers[0]; // inferred type: number\nconsole.log(\"প্রথম সংখ্যা:\", firstNum, \"| সব সংখ্যা:\", numbers);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: খালি অ্যারেতে সবসময় টাইপ দাও",
+      "content": [
+        "`const items = [];` লিখলে TypeScript বুঝতে পারে না এতে কী থাকবে, তাই `any[]` ধরে নেয়। খালি অ্যারে বানালে সবসময় `const items: string[] = [];` এভাবে টাইপ বলে দাও।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🔥 কঠিন ধাঁধা: একটি `readonly` অ্যারে থেকে নতুন উপাদানসহ অ্যারে বানাবে কীভাবে?",
+      "content": [
+        "সরাসরি `push` করা না গেলেও স্প্রেড অপারেটর ব্যবহার করে নতুন অ্যারে বানানো যায়: `const updated = [...days, \"বুধ\"];`—এতে মূল `days` অ্যারে অক্ষত থাকে!"
+      ]
+    }
+  ]
+}

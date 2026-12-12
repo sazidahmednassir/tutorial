@@ -1,0 +1,96 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৩",
+  "title": "ক্লাস (Classes ও OOP)",
+  "pageStart": 61,
+  "pageEnd": 65,
+  "codeCount": 3,
+  "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "TypeScript ক্লাসের ভেতর প্রপার্টির টাইপ, ভিজিবিলিটি মডিফায়ার (`public`, `private`, `protected`), `readonly`, ইন্টারফেস ইমপ্লিমেন্টেশন এবং `abstract` ক্লাস যোগ করে JavaScript-এর OOP-কে আরও শক্তিশালী করেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৩১-টাইপড-মেম্বার-ও-ভিজিবিলিটি-মডিফায়ার",
+      "level": 2,
+      "text": "১৩.১ টাইপড মেম্বার ও ভিজিবিলিটি মডিফায়ার"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "মডিফায়ার",
+        "কোথা থেকে অ্যাক্সেস করা যায়"
+      ],
+      "rows": [
+        [
+          "`public` (ডিফল্ট)",
+          "ক্লাসের ভেতরে, সাবক্লাসে এবং বাইরে—সব জায়গা থেকে"
+        ],
+        [
+          "`private`",
+          "শুধুমাত্র ওই ক্লাসের ভেতর থেকেই"
+        ],
+        [
+          "`protected`",
+          "ওই ক্লাস এবং তার চাইল্ড (সাবক্লাস) ক্লাসের ভেতর থেকে"
+        ],
+        [
+          "`readonly`",
+          "কনস্ট্রাক্টরে একবার সেট করার পর আর বদলানো যায় না"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "class BankAccount {\n  public readonly owner: string;\n  private balance: number;\n\n  public constructor(owner: string, initialBalance: number) {\n    this.owner = owner;\n    this.balance = initialBalance;\n  }\n\n  public deposit(amount: number): void {\n    if (amount > 0) {\n      this.balance += amount;\n    }\n  }\n\n  public getBalance(): number {\n    return this.balance;\n  }\n}\n\nconst acc = new BankAccount(\"জাহিদ\", 5000);\nacc.deposit(1500);\n// acc.balance = 999999; // এরর! private প্রপার্টি বাইরে থেকে বদলানো যাবে না\nconsole.log(`${acc.owner}-এর ব্যালেন্স: ${acc.getBalance()} টাকা`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৩২-কনস্ট্রাক্টর-প্যারামিটার-প্রপার্টি-shorthand",
+      "level": 2,
+      "text": "১৩.২ কনস্ট্রাক্টর প্যারামিটার প্রপার্টি (Shorthand)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কনস্ট্রাক্টরের প্যারামিটারের সামনেই `public`, `private` বা `readonly` লিখলে TypeScript স্বয়ংক্রিয়ভাবে প্রপার্টি ডিক্লেয়ার ও অ্যাসাইন করে দেয়—অনেক কম কোড লিখতে হয়!"
+    },
+    {
+      "type": "code",
+      "code": "class Book {\n  constructor(\n    public readonly title: string,\n    private price: number\n  ) {}\n\n  public summary(): string {\n    return `বই: ${this.title} | মূল্য: ${this.price} টাকা`;\n  }\n}\n\nconst tsBook = new Book(\"জাদুর শহর TypeScript\", 350);\nconsole.log(tsBook.summary());",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৩৩-implements-extends-override-ও-abstract-ক্লাস",
+      "level": 2,
+      "text": "১৩.৩ `implements`, `extends`, `override` ও `abstract` ক্লাস"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটি ক্লাস `implements` দিয়ে কোনো `interface`-এর নিয়ম মানতে বাধ্য হয়, `extends` দিয়ে প্যারেন্ট ক্লাস থেকে ইনহেরিট করে, `override` দিয়ে প্যারেন্ট মেথড নিরাপদে ওভাররাইড করে এবং `abstract` ক্লাস দিয়ে বেস ব্লুপ্রিন্ট বানানো যায় (যার সরাসরি অবজেক্ট বানানো যায় না)।"
+    },
+    {
+      "type": "code",
+      "code": "interface Printable {\n  describe(): string;\n}\n\nabstract class Shape implements Printable {\n  public abstract getArea(): number;\n\n  public describe(): string {\n    return `ক্ষেত্রফল = ${this.getArea()}`;\n  }\n}\n\nclass Rectangle extends Shape {\n  constructor(protected readonly width: number, protected readonly height: number) {\n    super();\n  }\n\n  public getArea(): number {\n    return this.width * this.height;\n  }\n}\n\nclass Square extends Rectangle {\n  constructor(side: number) {\n    super(side, side);\n  }\n\n  public override describe(): string {\n    return `বর্গক্ষেত্র (বাহু ${this.width}): ${super.describe()}`;\n  }\n}\n\nconst sq = new Square(6);\nconsole.log(sq.describe());",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কেন `override` কীওয়ার্ড ব্যবহার করবে?",
+      "content": [
+        "প্যারেন্ট ক্লাসে মেথডের নাম বদলে গেলে `override` লেখা চাইল্ড মেথডে TypeScript সাথে সাথে এরর দেখাবে—ফলে নীরব বাগ তৈরি হবে না।"
+      ]
+    }
+  ]
+}

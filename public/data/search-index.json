@@ -1269,6 +1269,291 @@
     "excerpt": "Software engineer, শিক্ষক, আর digital product নির্মাতা। বাংলা ভাষায় programming শেখানোর বই আর course বানান, যেখানে প্রতিটা বিষয় একটা গল্প বা উপমার মধ্য দিয়ে বোঝানো হয়: Python কে ট্রেন যাত্রা, Linux কে একটা বিড়াল পোষ"
   },
   {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-01",
+    "partTitle": "শুরু করা",
+    "label": "অধ্যায় ১",
+    "title": "TypeScript পরিচিতি (Introduction)",
+    "headings": [
+      "১.১ TypeScript আসলে কী?",
+      "১.২ JavaScript থাকতে TypeScript কেন শিখবে?",
+      "১.৩ প্রথম TypeScript কোড",
+      "১.৪ TypeScript কীভাবে JavaScript-এ কম্পাইল হয়?"
+    ],
+    "excerpt": "তুমি যদি আগে JavaScript শিখে থাকো, তবে জানো JavaScript কতটা স্বাধীন আর মজার ভাষা। কিন্তু প্রজেক্ট যখন বড় হতে শুরু করে, তখন সেই স্বাধীনতাই অনেক সময় বড় বিপদ ডেকে আনে। একটা ভ্যারিয়েবলে `number` রাখার কথা ছিল, ভুলে `stri"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-02",
+    "partTitle": "শুরু করা",
+    "label": "অধ্যায় ২",
+    "title": "শুরু করো ও সেটআপ (Get Started & tsconfig.json)",
+    "headings": [
+      "২.১ TypeScript ইনস্টল করা",
+      "২.২ tsconfig.json তৈরি ও গুরুত্বপূর্ণ অপশন",
+      "২.৩ প্রথম ফাইল কম্পাইল ও রান করার ওয়ার্কফ্লো",
+      "২.৪ একটা কাজের উদাহরণ চালিয়ে দেখো"
+    ],
+    "excerpt": "এই ওয়েবসাইটে তুমি ব্রাউজারেই সরাসরি TypeScript কোড চালিয়ে দেখতে পারবে। তবে নিজের কম্পিউটারে আসল প্রজেক্ট বানাতে হলে TypeScript কম্পাইলার (`tsc`) ইনস্টল এবং কনফিগার করা জানতে হবে। চলো ধাপে ধাপে সেটআপ শিখে নিই। TypeScrip"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-03",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৩",
+    "title": "সহজ টাইপসমূহ (Simple Types)",
+    "headings": [
+      "৩.১ প্রধান তিনটি সহজ টাইপ",
+      "৩.২ Explicit Type বনাম Implicit Type (Type Inference)",
+      "৩.৩ টাইপ না মিললে কী হয়?"
+    ],
+    "excerpt": "JavaScript-এর মূল তিনটি প্রিমিটিভ ডেটা টাইপই TypeScript-এর সবচেয়ে বেশি ব্যবহৃত সহজ টাইপ: `boolean`, `number` এবং `string`। এগুলো ছাড়াও আধুনিক JS-এ `bigint` ও `symbol` আছে। TypeScript-এ ভ্যারিয়েবলে টাইপ দেওয়ার দুটি উপ"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-04",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৪",
+    "title": "বিশেষ টাইপসমূহ (Special Types)",
+    "headings": [
+      "৪.১ `any` — টাইপ চেকিং বন্ধ করার সুইচ",
+      "৪.২ `unknown` — `any`-এর নিরাপদ বিকল্প",
+      "৪.৩ `never`, `undefined` এবং `null`"
+    ],
+    "excerpt": "সহজ টাইপগুলো ছাড়াও TypeScript-এ কিছু বিশেষ টাইপ আছে—`any`, `unknown`, `never`, `undefined` এবং `null`। এগুলো ঠিকমতো না বুঝলে কোডে লুকানো বাগ থেকে যেতে পারে। কোনো ভ্যারিয়েবলের টাইপ `any` দিলে TypeScript সেটির ওপর সব ধরন"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-05",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৫",
+    "title": "অ্যারে (Arrays ও readonly)",
+    "headings": [
+      "৫.১ টাইপড অ্যারে লেখার দুটি উপায়",
+      "৫.২ `readonly` অ্যারে — পরিবর্তন নিষিদ্ধ!",
+      "৫.৩ অ্যারেতে Type Inference"
+    ],
+    "excerpt": "JavaScript-এ একটা অ্যারের ভেতর সংখ্যা, স্ট্রিং, অবজেক্ট—সব মিলিয়ে জগাখিচুড়ি রাখা যেত। TypeScript-এ আমরা অ্যারের প্রতিটি উপাদানের নির্দিষ্ট টাইপ বেঁধে দিতে পারি, যাতে ভুল ডেটা ঢুকতে না পারে। TypeScript-এ অ্যারে টাইপ লেখ"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-06",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৬",
+    "title": "টাপল (Tuples ও Named Tuples)",
+    "headings": [
+      "৬.১ টাপল কীভাবে তৈরি করে?",
+      "৬.২ `readonly` টাপল — গোপন `.push()` ফাঁদ আটকানো",
+      "৬.৩ Named Tuples ও Destructuring"
+    ],
+    "excerpt": "সাধারণ অ্যারেতে যত খুশি উপাদান রাখা যায়। কিন্তু কখনো কখনো আমাদের এমন অ্যারে দরকার হয় যার দৈর্ঘ্য (length) নির্দিষ্ট এবং প্রতিটি পজিশনে কোন টাইপ থাকবে তা আগে থেকেই ঠিক করা। TypeScript-এ এর নাম টাপল (Tuple)। টাপল লিখতে হ"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-07",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৭",
+    "title": "অবজেক্ট টাইপ (Object Types)",
+    "headings": [
+      "৭.১ ইনলাইন অবজেক্ট টাইপ",
+      "৭.২ ঐচ্ছিক প্রপার্টি (Optional Properties `?`)",
+      "৭.৩ ইনডেক্স সিগনেচার (Index Signatures)"
+    ],
+    "excerpt": "বাস্তব প্রজেক্টে আমাদের বেশিরভাগ ডেটাই থাকে অবজেক্টের ভেতর—যেমন একজন ইউজার, একটি প্রোডাক্ট বা একটি অর্ডার। TypeScript-এ অবজেক্টের প্রতিটি প্রপার্টির নাম ও টাইপ সুনির্দিষ্টভাবে বলে দেওয়া যায়। অবজেক্ট ভ্যারিয়েবল লেখার স"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-08",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৮",
+    "title": "ইনাম (Enums)",
+    "headings": [
+      "৮.১ নিউমেরিক ইনাম (Numeric Enums)",
+      "৮.২ স্ট্রিং ইনাম (String Enums)",
+      "৮.৩ `enum` বনাম আধুনিক `as const` অবজেক্ট (Best Practices)"
+    ],
+    "excerpt": "অনেক সময় আমাদের প্রোগ্রামে নির্দিষ্ট কিছু স্থির মানের (constants) সেট থাকে—যেমন চারটি দিক (North, East, South, West), অর্ডারের অবস্থা (Pending, Shipped, Delivered) বা HTTP স্ট্যাটাস কোড। এগুলোকে সুন্দরভাবে গুছিয়ে রাখার"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-09",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ৯",
+    "title": "টাইপ অ্যালিয়াস ও ইন্টারফেস (Type Aliases & Interfaces)",
+    "headings": [
+      "৯.১ Type Aliases (`type`)",
+      "৯.২ Interfaces (`interface`) ও `extends`",
+      "৯.৩ `type` বনাম `interface` — কোনটা কখন ব্যবহার করবে?"
+    ],
+    "excerpt": "একই অবজেক্ট টাইপ বা ইউনিয়ন টাইপ বারবার লিখতে গেলে কোড অগোছালো হয়ে যায়। TypeScript আমাদের দুটি শক্তিশালী টুল দিয়েছে নিজস্ব নামযুক্ত টাইপ বানানোর জন্য: Type Alias (`type`) এবং Interface (`interface`)। `type` কীওয়ার্ড "
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-10",
+    "partTitle": "মূল টাইপসমূহ",
+    "label": "অধ্যায় ১০",
+    "title": "ইউনিয়ন টাইপ (Union Types)",
+    "headings": [
+      "১০.১ বেসিক ইউনিয়ন টাইপ (`|`)",
+      "১০.২ Type Narrowing (`typeof` দিয়ে টাইপ সরু করা)",
+      "১০.৩ ডিসক্রিমিনেটেড ইউনিয়ন (Discriminated Unions)"
+    ],
+    "excerpt": "কখনো কখনো একটি ভ্যারিয়েবল বা ফাংশন প্যারামিটার একাধিক টাইপের মান গ্রহণ করতে পারে—যেমন কোনো ইউজারের ID সংখ্যা (`101`) হতে পারে, আবার স্ট্রিং (`\"USR-101\"`) হতে পারে। এই পরিস্থিতিতে পাইপ চিহ্ন (`|`) দিয়ে ইউনিয়ন টাইপ তৈরি"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-11",
+    "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+    "label": "অধ্যায় ১১",
+    "title": "ফাংশন (Functions)",
+    "headings": [
+      "১১.১ প্যারামিটার টাইপ, রিটার্ন টাইপ এবং `void`",
+      "১১.২ Optional (`?`), Default ও Named প্যারামিটার",
+      "১১.৩ Rest প্যারামিটার (`...rest`) ও Function Type Alias"
+    ],
+    "excerpt": "TypeScript-এ ফাংশনের প্যারামিটার এবং রিটার্ন ভ্যালুর নির্দিষ্ট টাইপ বলে দেওয়া যায়। এতে ফাংশন কল করার সময় ভুল আর্গুমেন্ট পাস করলে বা ভুল টাইপ রিটার্ন করলে সাথে সাথেই ধরা পড়ে। প্যারামিটারের পাশে `: type` এবং ফাংশনের প্"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-12",
+    "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+    "label": "অধ্যায় ১২",
+    "title": "টাইপ কাস্টিং (Casting)",
+    "headings": [
+      "১২.১ `as` কীওয়ার্ড দিয়ে কাস্টিং",
+      "১২.২ Angle-Bracket (`<>`) সিনট্যাক্স",
+      "১২.৩ Force Casting (`as unknown as ...`)"
+    ],
+    "excerpt": "কখনো কখনো ডেভেলপার হিসেবে তুমি TypeScript কম্পাইলারের চেয়ে বেশি ভালো জানো কোনো ভ্যারিয়েবলের আসল টাইপ কী (যেমন DOM এলিমেন্ট বা `unknown` মান)। তখন কম্পাইলারকে জোর করে নির্দিষ্ট টাইপ জানিয়ে দেওয়ার প্রক্রিয়াকে Type Cas"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-13",
+    "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+    "label": "অধ্যায় ১৩",
+    "title": "ক্লাস (Classes ও OOP)",
+    "headings": [
+      "১৩.১ টাইপড মেম্বার ও ভিজিবিলিটি মডিফায়ার",
+      "১৩.২ কনস্ট্রাক্টর প্যারামিটার প্রপার্টি (Shorthand)",
+      "১৩.৩ `implements`, `extends`, `override` ও `abstract` ক্লাস"
+    ],
+    "excerpt": "TypeScript ক্লাসের ভেতর প্রপার্টির টাইপ, ভিজিবিলিটি মডিফায়ার (`public`, `private`, `protected`), `readonly`, ইন্টারফেস ইমপ্লিমেন্টেশন এবং `abstract` ক্লাস যোগ করে JavaScript-এর OOP-কে আরও শক্তিশালী করেছে। কনস্ট্রাক্টরের"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-14",
+    "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+    "label": "অধ্যায় ১৪",
+    "title": "বেসিক জেনারিক্স (Basic Generics)",
+    "headings": [
+      "১৪.১ জেনেরিক ফাংশন (`<S, T>`)",
+      "১৪.২ জেনেরিক ক্লাস ও ডিফল্ট টাইপ (`<T = string>`)",
+      "১৪.৩ জেনেরিক টাইপ অ্যালিয়াস ও `extends` সীমাবদ্ধতা (Constraints)"
+    ],
+    "excerpt": "ধরো এমন একটা ফাংশন বানাতে চাও যা যেকোনো টাইপের দুটি মান নিয়ে একটি টাপল রিটার্ন করবে। `any` দিলে টাইপ সেফটি নষ্ট হয়, আবার `string`, `number` প্রতিটার জন্য আলাদা ফাংশন লেখাও সম্ভব নয়। এর জাদুকরী সমাধান হলো Generics (`<T"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-15",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ১৫",
+    "title": "ইউটিলিটি টাইপস (Utility Types)",
+    "headings": [
+      "১৫.১ সবচেয়ে জরুরি Utility Types-এর তালিকা",
+      "১৫.২ `Partial`, `Required`, `Readonly` ও `Record`",
+      "১৫.৩ `Pick`, `Omit`, `Exclude`, `ReturnType` ও `Parameters`"
+    ],
+    "excerpt": "বাস্তব প্রজেক্টে একই অবজেক্ট টাইপের নানা সংস্করণ লাগে—কখনো সব প্রপার্টি ঐচ্ছিক করতে হয় (Update ফর্মের জন্য), কখনো দু-একটি প্রপার্টি বাদ দিতে হয় (যেমন `password` বাদ দেওয়া), আবার কখনো সব `readonly` করতে হয়। TypeScript"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-16",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ১৬",
+    "title": "Keyof অপারেটর (keyof)",
+    "headings": [
+      "১৬.১ নির্দিষ্ট কী-সহ `keyof` (`keyof Person`)",
+      "১৬.২ Index Signature-এর সাথে `keyof`",
+      "১৬.৩ জেনেরিক নিরাপদ প্রপার্টি গেটার (`K extends keyof T`)"
+    ],
+    "excerpt": "`keyof` হলো TypeScript-এর একটি দারুণ অপারেটর, যা কোনো অবজেক্ট টাইপের সব প্রপার্টি নাম (keys) বের করে একটি ইউনিয়ন টাইপ বানিয়ে দেয়। এতে ডায়নামিকভাবে অবজেক্টের প্রপার্টি অ্যাক্সেস করা হয় শতভাগ টাইপ-সেফ! ধরো `Person` ইন"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-17",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ১৭",
+    "title": "Null ও Undefined",
+    "headings": [
+      "১৭.১ `strictNullChecks` ও Nullable ইউনিয়ন",
+      "১৭.২ Optional Chaining (`?.`) ও Nullish Coalescing (`??`)",
+      "১৭.৩ Non-Null Assertion (`!`) ও অ্যারে বাউন্ডস"
+    ],
+    "excerpt": "JavaScript-এর ইতিহাসে সবচেয়ে কুখ্যাত রানটাইম এরর হলো: `Cannot read properties of undefined`। TypeScript-এর `strictNullChecks` চালু থাকলে কম্পাইলারই আগে থেকে সতর্ক করে দেয় কোথায় মান `null` বা `undefined` হতে পারে। `str"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-18",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ১৮",
+    "title": "Definitely Typed (@types/*)",
+    "headings": [
+      "১৮.১ Definitely Typed ও `@types/*` কী?",
+      "১৮.২ `.d.ts` ডিক্লেয়ারেশন ফাইল কীভাবে কাজ করে?",
+      "১৮.৩ টাইপ-সেফ র‍্যাপার দিয়ে বাইরের ডেটা ব্যবহার"
+    ],
+    "excerpt": "npm-এ লাখ লাখ JavaScript লাইব্রেরি আছে যেগুলো অনেক আগে শুধু JavaScript-এ লেখা হয়েছিল। তাহলে TypeScript প্রজেক্টে `lodash`, `express` বা `node`-এর মতো প্যাকেজ ব্যবহার করলে টাইপ সাজেশন পাই কীভাবে? উত্তর হলো: Definitely Ty"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-19",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ১৯",
+    "title": "TypeScript 5.x আপডেট",
+    "headings": [
+      "১৯.১ Template Literal Types",
+      "১৯.২ `satisfies` অপারেটর",
+      "১৯.৩ `const` টাইপ প্যারামিটার (`<const T>`)",
+      "১৯.৪ Index Signature Labels ও উন্নত টাইপ নিরাপত্তা"
+    ],
+    "excerpt": "TypeScript প্রতিনিয়ত আরও স্মার্ট ও দ্রুত হচ্ছে। TypeScript 5.x (এবং আধুনিক 4.9+) সংস্করণে এমন কিছু চমৎকার ফিচার এসেছে যা টাইপ কোডকে আগের চেয়ে অনেক বেশি শক্তিশালী ও পরিচ্ছন্ন করেছে। JavaScript-এর টেমপ্লেট স্ট্রিং (`` `h"
+  },
+  {
+    "courseId": "typescript",
+    "courseShortLabel": "TypeScript",
+    "slug": "ch-20",
+    "partTitle": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+    "label": "অধ্যায় ২০",
+    "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (Exercises)",
+    "headings": [
+      "চ্যালেঞ্জ ১: শিক্ষার্থীর রেজাল্ট কার্ড (Interface ও Optional Property)",
+      "চ্যালেঞ্জ ২: পেমেন্ট হ্যান্ডলার (Discriminated Union)",
+      "চ্যালেঞ্জ ৩: জেনেরিক স্ট্যাক ক্লাস (`Stack<T>`)",
+      "চ্যালেঞ্জ ৪: নিরাপদ ইউজার আপডেট (`Partial` ও `Omit`)",
+      "চ্যালেঞ্জ ৫: জেনেরিক পিকার (`keyof` ও Generics)"
+    ],
+    "excerpt": "অভিনন্দন! তুমি TypeScript-এর একদম শুরু থেকে অ্যাডভান্সড পর্যন্ত সব গুরুত্বপূর্ণ বিষয় শিখে ফেলেছ। এখন সময় নিজের হাত পাকানোর। নিচে ৫টি বাস্তবধর্মী চ্যালেঞ্জ দেওয়া হলো—প্রতিটি নিজে চেষ্টা করো, তারপর সমাধানটি চালিয়ে মিলি"
+  },
+  {
     "courseId": "algorithm",
     "courseShortLabel": "Algorithm",
     "slug": "intro",

@@ -1,0 +1,75 @@
+{
+  "id": "ch-14",
+  "slug": "ch-14",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৪",
+  "title": "বেসিক জেনারিক্স (Basic Generics)",
+  "pageStart": 66,
+  "pageEnd": 70,
+  "codeCount": 3,
+  "partTitle": "ফাংশন, ক্লাস ও জেনারিক্স",
+  "prevSlug": "ch-13",
+  "nextSlug": "ch-15",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো এমন একটা ফাংশন বানাতে চাও যা যেকোনো টাইপের দুটি মান নিয়ে একটি টাপল রিটার্ন করবে। `any` দিলে টাইপ সেফটি নষ্ট হয়, আবার `string`, `number` প্রতিটার জন্য আলাদা ফাংশন লেখাও সম্ভব নয়। এর জাদুকরী সমাধান হলো Generics (`<T>`)—যাকে টাইপের ভ্যারিয়েবল বলতে পারো!"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৪১-জেনেরিক-ফাংশন-s-t",
+      "level": 2,
+      "text": "১৪.১ জেনেরিক ফাংশন (`<S, T>`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "অ্যাঙ্গেল ব্র্যাকেটের ভেতর `<S, T>` লিখে আমরা ফাংশন কল করার সময় ডায়নামিকভাবে টাইপ পাস করতে পারি—অথবা TypeScript নিজেই আর্গুমেন্ট দেখে টাইপ বুঝে নেয়।"
+    },
+    {
+      "type": "code",
+      "code": "function createPair<S, T>(v1: S, v2: T): [S, T] {\n  return [v1, v2];\n}\n\n// Explicit ভাবে টাইপ বলে দেওয়া\nconst p1 = createPair<string, number>(\"বয়স\", 25);\n// TypeScript নিজেই অনুমান করে নেয়\nconst p2 = createPair(\"সক্রিয়\", true);\n\nconsole.log(\"জোড়া ১:\", p1);\nconsole.log(\"জোড়া ২:\", p2);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৪২-জেনেরিক-ক্লাস-ও-ডিফল্ট-টাইপ-t-string",
+      "level": 2,
+      "text": "১৪.২ জেনেরিক ক্লাস ও ডিফল্ট টাইপ (`<T = string>`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাংশনের মতো ক্লাস এবং `type` অ্যালিয়াসেও জেনারিক্স ব্যবহার করা যায়। এমনকি কোনো টাইপ না দিলে কী হবে, তার জন্য ডিফল্ট জেনেরিক টাইপ `<T = string>` সেট করা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "class NamedValue<T = string> {\n  private _value: T | undefined;\n\n  constructor(private name: string) {}\n\n  public setValue(value: T): void {\n    this._value = value;\n  }\n\n  public getValue(): T | undefined {\n    return this._value;\n  }\n\n  public toString(): string {\n    return `${this.name}: ${this._value}`;\n  }\n}\n\nconst scoreBox = new NamedValue<number>(\"মোট স্কোর\");\nscoreBox.setValue(98);\nconsole.log(scoreBox.toString());\n\nconst labelBox = new NamedValue(\"ডিফল্ট স্ট্রিং\"); // T = string\nlabelBox.setValue(\"হ্যালো জেনারিক্স\");\nconsole.log(labelBox.toString());",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৪৩-জেনেরিক-টাইপ-অ্যালিয়াস-ও-extends-সীমাবদ্ধতা",
+      "level": 2,
+      "text": "১৪.৩ জেনেরিক টাইপ অ্যালিয়াস ও `extends` সীমাবদ্ধতা (Constraints)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কখনো কখনো তুমি চাও জেনেরিক টাইপ `T` যেন যেকোনো কিছু না হয়ে অন্তত নির্দিষ্ট কিছু বৈশিষ্ট্য (যেমন `string | number` বা `{ length: number }`) ধারণ করে। এজন্য `extends` কীওয়ার্ড ব্যবহার করা হয়।"
+    },
+    {
+      "type": "code",
+      "code": "// জেনেরিক Type Alias\ntype ApiResponse<T> = {\n  success: boolean;\n  data: T;\n};\n\nconst userRes: ApiResponse<{ name: string; role: string }> = {\n  success: true,\n  data: { name: \"ইমরান\", role: \"Developer\" },\n};\nconsole.log(\"API রেসপন্স:\", userRes);\n\n// Generic Constraint (extends)\nfunction logLength<T extends { length: number }>(item: T): void {\n  console.log(\"দৈর্ঘ্য:\", item.length);\n}\n\nlogLength(\"জাদুর শহর\");\nlogLength([10, 20, 30, 40]);\n// logLength(123); // এরর! number-এর length প্রপার্টি নেই",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: এক অক্ষরের জেনেরিক নামকরণ রীতি",
+      "content": [
+        "সাধারণত `T` (Type), `K` (Key), `V` (Value), `S` (Second/State) ব্যবহার করা হয়। তবে জটিল কোডে `TItem` বা `TResponse`-এর মতো অর্থবহ নাম দিলে পড়া আরও সহজ হয়।"
+      ]
+    }
+  ]
+}

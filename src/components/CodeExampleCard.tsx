@@ -3,6 +3,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-markup';
 import 'prismjs/components/prism-css';
 import 'prismjs/components/prism-javascript';
+import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-bash';
 import type { CodeLanguage, RuntimeKind } from '../types/content';
 
@@ -29,6 +30,7 @@ const RUNTIME_BADGES: Record<RuntimeKind, { label: string; className: string }> 
 
 const RUNNABLE_LANGUAGES: ReadonlySet<CodeLanguage> = new Set([
   'javascript',
+  'typescript',
   'html',
   'css',
 ]);
@@ -44,6 +46,7 @@ function getPrismLanguage(language: CodeLanguage): string {
   if (language === 'html') return 'markup';
   if (language === 'css') return 'css';
   if (language === 'javascript') return 'javascript';
+  if (language === 'typescript') return 'typescript';
   if (language === 'bash') return 'bash';
   return 'text';
 }

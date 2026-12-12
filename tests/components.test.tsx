@@ -252,6 +252,33 @@ describe('CodeExampleCard', () => {
     expect(screen.queryByRole('button', { name: /নিজে চালিয়ে দেখো/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /কপি/ })).toBeInTheDocument();
   });
+
+  it('highlights typescript code and renders Try it Yourself button calling onTryIt with language typescript', () => {
+    const onTryIt = vi.fn();
+    const tsCode = 'interface User {\n  name: string;\n}\nconst u: User = { name: "Dhaka" };';
+    const { container } = render(
+      <CodeExampleCard
+        code={tsCode}
+        language="typescript"
+        runtime="both"
+        onTryIt={onTryIt}
+      />
+    );
+
+    expect(container.querySelector('code.language-typescript')).toBeInTheDocument();
+    expect(container.querySelector('.token')).toBeInTheDocument();
+
+    const tryBtn = screen.getByRole('button', { name: /নিজে চালিয়ে দেখো/ });
+    expect(tryBtn).toBeInTheDocument();
+    fireEvent.click(tryBtn);
+
+    expect(onTryIt).toHaveBeenCalledTimes(1);
+    expect(onTryIt).toHaveBeenCalledWith({
+      code: tsCode,
+      language: 'typescript',
+      runtime: 'both',
+    });
+  });
 });
 
 describe('SubjectBar', () => {

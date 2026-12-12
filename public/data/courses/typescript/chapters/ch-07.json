@@ -1,0 +1,83 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "অবজেক্ট টাইপ (Object Types)",
+  "pageStart": 31,
+  "pageEnd": 35,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব প্রজেক্টে আমাদের বেশিরভাগ ডেটাই থাকে অবজেক্টের ভেতর—যেমন একজন ইউজার, একটি প্রোডাক্ট বা একটি অর্ডার। TypeScript-এ অবজেক্টের প্রতিটি প্রপার্টির নাম ও টাইপ সুনির্দিষ্টভাবে বলে দেওয়া যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৭১-ইনলাইন-অবজেক্ট-টাইপ",
+      "level": 2,
+      "text": "৭.১ ইনলাইন অবজেক্ট টাইপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অবজেক্ট ভ্যারিয়েবল লেখার সময় সরাসরি `{ key: type }` আকারে তার গঠন (shape) বলে দেওয়া যায়। কোনো প্রয়োজনীয় প্রপার্টি বাদ পড়লে বা ভুল টাইপ দিলে TypeScript সাথে সাথে ধরে ফেলবে।"
+    },
+    {
+      "type": "code",
+      "code": "const car: { brand: string; model: string; year: number } = {\n  brand: \"Toyota\",\n  model: \"Corolla\",\n  year: 2022,\n};\n\nconsole.log(`${car.brand} ${car.model} (${car.year})`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৭২-ঐচ্ছিক-প্রপার্টি-optional-properties",
+      "level": 2,
+      "text": "৭.২ ঐচ্ছিক প্রপার্টি (Optional Properties `?`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব অবজেক্টে সব প্রপার্টি সবসময় নাও থাকতে পারে। যে প্রপার্টি থাকলেও চলে, না থাকলেও চলে, তার নামের শেষে প্রশ্নবোধক চিহ্ন (`?`) বসিয়ে দিতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "const product: { name: string; price: number; discount?: number } = {\n  name: \"যান্ত্রিক কীবোর্ড\",\n  price: 4500,\n};\n\nconsole.log(\"পণ্য:\", product.name, \"| দাম:\", product.price);\nconsole.log(\"ছাড়:\", product.discount ?? \"কোনো ছাড় নেই\");\n\nproduct.discount = 500;\nconsole.log(\"ছাড়ের পর দাম:\", product.price - product.discount);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৭৩-ইনডেক্স-সিগনেচার-index-signatures",
+      "level": 2,
+      "text": "৭.৩ ইনডেক্স সিগনেচার (Index Signatures)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরো তুমি এমন একটা অবজেক্ট বানাচ্ছো যেখানে প্রপার্টির নামগুলো আগে থেকে জানা নেই (যেমন বিভিন্ন শিক্ষার্থীর নাম ও তাদের নম্বর), কিন্তু তুমি জানো সব কী হবে `string` এবং সব মান হবে `number`। তখন Index Signature `[index: string]: number` ব্যবহার করতে হয়।"
+    },
+    {
+      "type": "code",
+      "code": "const studentScores: { [studentName: string]: number } = {};\nstudentScores[\"আরিফ\"] = 88;\nstudentScores[\"মেহজাবিন\"] = 95;\nstudentScores[\"কামাল\"] = 79;\n// studentScores[\"রহিম\"] = \"নব্বই\"; // এরর! মান অবশ্যই number হতে হবে\n\nfor (const name in studentScores) {\n  console.log(`${name}: ${studentScores[name]} নম্বর`);\n}",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: একই অবজেক্ট টাইপ বারবার লাগলে?",
+      "content": [
+        "একই অবজেক্টের গঠন যদি একাধিক জায়গায় দরকার হয়, তবে ইনলাইন না লিখে `interface` বা `type` বানিয়ে নাও—যা আমরা অধ্যায় ৯-এ বিস্তারিত শিখব।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: Optional প্রপার্টির মান `undefined` হতে পারে",
+      "content": [
+        "`discount?: number` মানে এর টাইপ আসলে `number | undefined`। তাই এটি দিয়ে যোগ-বিয়োগ করার আগে চেক করে নেওয়া (`if (product.discount !== undefined)`) অথবা `??` ব্যবহার করা জরুরি।"
+      ]
+    }
+  ]
+}

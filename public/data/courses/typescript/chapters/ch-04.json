@@ -1,0 +1,113 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-2",
+  "label": "অধ্যায় ৪",
+  "title": "বিশেষ টাইপসমূহ (Special Types)",
+  "pageStart": 16,
+  "pageEnd": 20,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সহজ টাইপগুলো ছাড়াও TypeScript-এ কিছু বিশেষ টাইপ আছে—`any`, `unknown`, `never`, `undefined` এবং `null`। এগুলো ঠিকমতো না বুঝলে কোডে লুকানো বাগ থেকে যেতে পারে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৪১-any-—-টাইপ-চেকিং-বন্ধ-করার-সুইচ",
+      "level": 2,
+      "text": "৪.১ `any` — টাইপ চেকিং বন্ধ করার সুইচ"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো ভ্যারিয়েবলের টাইপ `any` দিলে TypeScript সেটির ওপর সব ধরনের টাইপ চেকিং বন্ধ করে দেয়। তখন তাতে `string`, `number`, অবজেক্ট—যা খুশি রাখা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "let flexible: any = \"হ্যালো\";\nconsole.log(\"প্রথমে:\", flexible);\n\nflexible = 404;\nconsole.log(\"পরে সংখ্যা:\", flexible);\n\nflexible = { city: \"সিলেট\" };\nconsole.log(\"এখন অবজেক্ট:\", flexible);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: `any` হলো TypeScript-এর সবচেয়ে বড় ফাঁদ",
+      "content": [
+        "কথাই আছে—যেখানে `any` ঢোকে, সেখানে TypeScript মারা যায়! `any` ব্যবহার করলে অটোকমপ্লিট বন্ধ হয়ে যায় এবং ভুল মেথড কল করলেও কম্পাইলার ধরতে পারে না। একান্ত বাধ্য না হলে `any` এড়িয়ে চলো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৪২-unknown-—-any-এর-নিরাপদ-বিকল্প",
+      "level": 2,
+      "text": "৪.২ `unknown` — `any`-এর নিরাপদ বিকল্প"
+    },
+    {
+      "type": "paragraph",
+      "text": "যখন তুমি জানো না কী টাইপের ডেটা আসবে (যেমন ইউজার ইনপুট বা বাইরের API রেসপন্স), তখন `any`-এর বদলে `unknown` ব্যবহার করো। `unknown` টাইপের ভ্যারিয়েবলে যেকোনো মান রাখা যায়, কিন্তু সেটি ব্যবহার করার আগে `typeof` বা টাইপ গার্ড দিয়ে নিশ্চিত হতে হয়!"
+    },
+    {
+      "type": "code",
+      "code": "let apiData: unknown = \"জাদুর শহর TypeScript\";\n\n// সরাসরি apiData.toUpperCase() কল করলে TypeScript এরর দেবে!\n// আগে টাইপ চেক (Type Narrowing) করতে হবে:\nif (typeof apiData === \"string\") {\n  console.log(\"বড় হাতের অক্ষরে:\", apiData.toUpperCase());\n  console.log(\"দৈর্ঘ্য:\", apiData.length);\n}\n\napiData = 42;\nif (typeof apiData === \"number\") {\n  console.log(\"দ্বিগুণ মান:\", apiData * 2);\n}",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৪৩-never-undefined-এবং-null",
+      "level": 2,
+      "text": "৪.৩ `never`, `undefined` এবং `null`"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই তিনটি টাইপ বিশেষ পরিস্থিতিতে ব্যবহৃত হয়:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "`never`: এমন মান বোঝায় যা কখনোই ঘটবে না। যেমন কোনো ফাংশন সবসময় `Error` থ্রো করলে বা অসীম লুপে চললে তার রিটার্ন টাইপ হয় `never`।",
+        "`undefined` ও `null`: JavaScript-এর মতোই এদের নিজস্ব টাইপ আছে (`undefined` ও `null`)। `strictNullChecks: true` থাকলে এগুলো সাধারণ `string` বা `number`-এ বসানো যায় না।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "function failWithError(message: string): never {\n  throw new Error(message);\n}\n\nlet nothingYet: undefined = undefined;\nlet emptyBox: null = null;\n\nconsole.log(\"nothingYet:\", nothingYet, \"| emptyBox:\", emptyBox);\n\ntry {\n  failWithError(\"অপ্রত্যাশিত সমস্যা ঘটেছে!\");\n} catch (err) {\n  if (err instanceof Error) {\n    console.log(\"ক্যাচ করা এরর:\", err.message);\n  }\n}",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বিশেষ টাইপ",
+        "নিরাপদ?",
+        "কখন ব্যবহার করবে"
+      ],
+      "rows": [
+        [
+          "`any`",
+          "না (বিপজ্জনক)",
+          "পুরোনো JS কোড মাইগ্রেট করার সময় সাময়িকভাবে"
+        ],
+        [
+          "`unknown`",
+          "হ্যাঁ (নিরাপদ)",
+          "যখন ডেটার ধরন আগে থেকে জানা নেই (যেমন JSON.parse)"
+        ],
+        [
+          "`never`",
+          "হ্যাঁ",
+          "যে ফাংশন কখনো রিটার্ন করে না বা অসম্ভব কেস ধরতে"
+        ],
+        [
+          "`undefined` / `null`",
+          "হ্যাঁ (Union-এর সাথে)",
+          "মান অনুপস্থিত বা খালি বোঝাতে"
+        ]
+      ]
+    }
+  ]
+}

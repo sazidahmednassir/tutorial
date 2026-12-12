@@ -1,0 +1,83 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": "ইনাম (Enums)",
+  "pageStart": 36,
+  "pageEnd": 40,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অনেক সময় আমাদের প্রোগ্রামে নির্দিষ্ট কিছু স্থির মানের (constants) সেট থাকে—যেমন চারটি দিক (North, East, South, West), অর্ডারের অবস্থা (Pending, Shipped, Delivered) বা HTTP স্ট্যাটাস কোড। এগুলোকে সুন্দরভাবে গুছিয়ে রাখার জন্য TypeScript-এ আছে `enum`।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৮১-নিউমেরিক-ইনাম-numeric-enums",
+      "level": 2,
+      "text": "৮.১ নিউমেরিক ইনাম (Numeric Enums)"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো মান না দিলে TypeScript-এর নিউমেরিক ইনাম স্বয়ংক্রিয়ভাবে `0` থেকে শুরু করে `1` করে বাড়তে থাকে। আবার প্রথমটির মান বলে দিলে (যেমন `1` বা `200`) পরেরগুলো সেখান থেকেই গুনতে শুরু করে।"
+    },
+    {
+      "type": "code",
+      "code": "enum Direction {\n  North, // 0\n  East,  // 1\n  South, // 2\n  West,  // 3\n}\n\nlet currentHeading: Direction = Direction.East;\nconsole.log(\"East-এর মান:\", currentHeading);\n\n// কাস্টম শুরু মান (Initialized Numeric Enum)\nenum StatusCode {\n  NotFound = 404,\n  Success = 200,\n  Accepted = 202,\n  BadRequest = 400,\n}\n\nconsole.log(\"সফল কোড:\", StatusCode.Success);\nconsole.log(\"পাওয়া যায়নি:\", StatusCode.NotFound);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৮২-স্ট্রিং-ইনাম-string-enums",
+      "level": 2,
+      "text": "৮.২ স্ট্রিং ইনাম (String Enums)"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিউমেরিক ইনামের চেয়ে স্ট্রিং ইনাম ডিবাগ করা অনেক সহজ, কারণ `console.log` করলে `0` বা `1`-এর বদলে অর্থবহ টেক্সট দেখা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "enum OrderStatus {\n  Pending = \"PENDING\",\n  Processing = \"PROCESSING\",\n  Shipped = \"SHIPPED\",\n  Delivered = \"DELIVERED\",\n}\n\nfunction printOrderMessage(status: OrderStatus): void {\n  if (status === OrderStatus.Delivered) {\n    console.log(\"অর্ডার সফলভাবে পৌঁছে গেছে! ✅\");\n  } else {\n    console.log(\"বর্তমান অবস্থা:\", status);\n  }\n}\n\nprintOrderMessage(OrderStatus.Processing);\nprintOrderMessage(OrderStatus.Delivered);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৮৩-enum-বনাম-আধুনিক-as-const-অবজেক্ট-best-practi",
+      "level": 2,
+      "text": "৮.৩ `enum` বনাম আধুনিক `as const` অবজেক্ট (Best Practices)"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript-এ `enum` রানটাইমে অতিরিক্ত JavaScript কোড তৈরি করে। আধুনিক TypeScript প্রজেক্টে অনেকেই স্ট্রিং ইউনিয়ন অথবা `as const` অবজেক্ট পছন্দ করেন, কারণ তা আরও হালকা ও দ্রুত।"
+    },
+    {
+      "type": "code",
+      "code": "const UserRole = {\n  Admin: \"ADMIN\",\n  Editor: \"EDITOR\",\n  Viewer: \"VIEWER\",\n} as const;\n\ntype UserRoleType = (typeof UserRole)[keyof typeof UserRole];\n\nfunction checkAccess(role: UserRoleType): string {\n  return role === UserRole.Admin ? \"সম্পূর্ণ নিয়ন্ত্রণ\" : \"সীমিত অ্যাক্সেস\";\n}\n\nconsole.log(\"Admin:\", checkAccess(UserRole.Admin));\nconsole.log(\"Viewer:\", checkAccess(UserRole.Viewer));",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: কখন String Enum ব্যবহার করবে?",
+      "content": [
+        "যখন লগ, ডাটাবেজ বা API-তে মানটি পাঠাতে হবে, তখন নিউমেরিক ইনামের বদলে String Enum বা `as const` অবজেক্ট ব্যবহার করো—এতে মানগুলো পড়তে সুবিধা হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "⚠ ফাঁদ: একই ইনামে সংখ্যা ও স্ট্রিং মেশাবে না",
+      "content": [
+        "যদিও TypeScript টেকনিক্যালি মিশ্র (Heterogeneous) ইনাম অনুমোদন করে, তবে একই ইনামে `number` আর `string` মেশালে কোড বিভ্রান্তিকর হয়ে যায়। সবসময় একরকম মান রাখো।"
+      ]
+    }
+  ]
+}

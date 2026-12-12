@@ -3,18 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { BlockRenderer } from '../components/BlockRenderer';
 import type { TryItPayload } from '../components/CodeExampleCard';
 import { useChapterData } from '../hooks/useChapterData';
-import type { CourseId, CourseMeta } from '../types/content';
-
-const VALID_COURSE_IDS: readonly CourseId[] = [
-  'js',
-  'algorithm',
-  'git-github',
-  'git-cheat-sheet',
-];
-
-function isValidCourseId(value: string | undefined): value is CourseId {
-  return value !== undefined && (VALID_COURSE_IDS as readonly string[]).includes(value);
-}
+import { isValidCourseId, type CourseId, type CourseMeta } from '../types/content';
 
 export interface ChapterPageProps {
   courses: CourseMeta[];

@@ -1,0 +1,105 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-2",
+  "label": "অধ্যায় ৯",
+  "title": "টাইপ অ্যালিয়াস ও ইন্টারফেস (Type Aliases & Interfaces)",
+  "pageStart": 41,
+  "pageEnd": 45,
+  "codeCount": 3,
+  "partTitle": "মূল টাইপসমূহ",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একই অবজেক্ট টাইপ বা ইউনিয়ন টাইপ বারবার লিখতে গেলে কোড অগোছালো হয়ে যায়। TypeScript আমাদের দুটি শক্তিশালী টুল দিয়েছে নিজস্ব নামযুক্ত টাইপ বানানোর জন্য: Type Alias (`type`) এবং Interface (`interface`)।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-৯১-type-aliases-type",
+      "level": 2,
+      "text": "৯.১ Type Aliases (`type`)"
+    },
+    {
+      "type": "paragraph",
+      "text": "`type` কীওয়ার্ড দিয়ে তুমি যেকোনো টাইপের একটা কাস্টম নাম দিতে পারো—তা প্রিমিটিভ (`string`, `number`) হোক, ইউনিয়ন হোক, টাপল হোক বা অবজেক্ট হোক!"
+    },
+    {
+      "type": "code",
+      "code": "type CarYear = number;\ntype CarBrand = string;\ntype Car = {\n  year: CarYear;\n  brand: CarBrand;\n  electric?: boolean;\n};\n\nconst myCar: Car = {\n  year: 2024,\n  brand: \"Honda\",\n  electric: true,\n};\n\nconsole.log(\"গাড়ির তথ্য:\", myCar);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-৯২-interfaces-interface-ও-extends",
+      "level": 2,
+      "text": "৯.২ Interfaces (`interface`) ও `extends`"
+    },
+    {
+      "type": "paragraph",
+      "text": "`interface` বিশেষভাবে অবজেক্টের গঠন (shape) সংজ্ঞায়িত করার জন্য তৈরি। এর সবচেয়ে সুন্দর বৈশিষ্ট্য হলো `extends` কীওয়ার্ড দিয়ে একটি ইন্টারফেস থেকে আরেকটি ইন্টারফেস তৈরি করা যায়।"
+    },
+    {
+      "type": "code",
+      "code": "interface Rectangle {\n  height: number;\n  width: number;\n}\n\n// Rectangle-এর সব প্রপার্টি নিয়ে নতুন ইন্টারফেস\ninterface ColoredRectangle extends Rectangle {\n  color: string;\n}\n\nconst box: ColoredRectangle = {\n  height: 20,\n  width: 15,\n  color: \"নীল\",\n};\n\nconsole.log(`${box.color} বাক্সের ক্ষেত্রফল: ${box.height * box.width}`);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৯৩-type-বনাম-interface-—-কোনটা-কখন-ব্যবহার-করবে",
+      "level": 2,
+      "text": "৯.৩ `type` বনাম `interface` — কোনটা কখন ব্যবহার করবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "অবজেক্টের ক্ষেত্রে দুটোই প্রায় একরকম কাজ করে, তবে কিছু গুরুত্বপূর্ণ পার্থক্য আছে। নিচের তুলনামূলক টেবিলটি মনে রাখো:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "বৈশিষ্ট্য",
+        "Type Alias (`type`)",
+        "Interface (`interface`)"
+      ],
+      "rows": [
+        [
+          "প্রিমিটিভ / ইউনিয়ন / টাপল",
+          "সাপোর্ট করে (`type ID = string | number`)",
+          "সাপোর্ট করে না (শুধু অবজেক্ট/ক্লাস)"
+        ],
+        [
+          "এক্সটেন্ড করা",
+          "Intersection (`&`) ব্যবহার করে",
+          "`extends` কীওয়ার্ড ব্যবহার করে"
+        ],
+        [
+          "Declaration Merging",
+          "একই নামে দুবার লেখা যায় না",
+          "একই নামে দুবার লিখলে অটো মার্জ হয়ে যায়"
+        ],
+        [
+          "ক্লাস ইমপ্লিমেন্টেশন",
+          "`implements` করা যায় (অবজেক্ট টাইপ হলে)",
+          "`implements` করার জন্য সবচেয়ে উপযোগী"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "// type দিয়ে Intersection (&) উদাহরণ\ntype HasName = { name: string };\ntype HasAge = { age: number };\ntype Person = HasName & HasAge;\n\nconst learner: Person = { name: \"সুমাইয়া\", age: 21 };\nconsole.log(\"শিক্ষার্থী:\", learner.name, \"| বয়স:\", learner.age);",
+      "language": "typescript",
+      "runtime": "both"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🪄 জাদুর কৌশল: সহজ নিয়ম মনে রাখো",
+      "content": [
+        "অবজেক্ট ও ক্লাসের কন্ট্রাক্টের জন্য `interface` ব্যবহার করো, আর ইউনিয়ন, টাপল বা জটিল ইউটিলিটি টাইপের জন্য `type` ব্যবহার করো।"
+      ]
+    }
+  ]
+}

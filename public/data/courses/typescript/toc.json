@@ -1,0 +1,240 @@
+{
+  "bookTitle": "জাদুর শহর TypeScript",
+  "subtitle": "JavaScript-এর ওপর টাইপের বর্ম — W3Schools গাইড বাংলায়",
+  "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
+  "totalChapters": 20,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "শুরু করা",
+      "summary": "TypeScript পরিচিতি, ইনস্টলেশন ও tsconfig.json সেটআপ",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "TypeScript পরিচিতি (Introduction)",
+          "pageStart": 1,
+          "pageEnd": 5,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "শুরু করো ও সেটআপ (Get Started & tsconfig.json)",
+          "pageStart": 6,
+          "pageEnd": 10,
+          "codeCount": 5
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "মূল টাইপসমূহ",
+      "summary": "সহজ ও বিশেষ টাইপ, অ্যারে, টাপল, অবজেক্ট, ইনাম, ইন্টারফেস ও ইউনিয়ন",
+      "chapters": [
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-2",
+          "label": "অধ্যায় ৩",
+          "title": "সহজ টাইপসমূহ (Simple Types)",
+          "pageStart": 11,
+          "pageEnd": 15,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-2",
+          "label": "অধ্যায় ৪",
+          "title": "বিশেষ টাইপসমূহ (Special Types)",
+          "pageStart": 16,
+          "pageEnd": 20,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "অ্যারে (Arrays ও readonly)",
+          "pageStart": 21,
+          "pageEnd": 25,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "টাপল (Tuples ও Named Tuples)",
+          "pageStart": 26,
+          "pageEnd": 30,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "অবজেক্ট টাইপ (Object Types)",
+          "pageStart": 31,
+          "pageEnd": 35,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "ইনাম (Enums)",
+          "pageStart": 36,
+          "pageEnd": 40,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "অধ্যায় ৯",
+          "title": "টাইপ অ্যালিয়াস ও ইন্টারফেস (Type Aliases & Interfaces)",
+          "pageStart": 41,
+          "pageEnd": 45,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-2",
+          "label": "অধ্যায় ১০",
+          "title": "ইউনিয়ন টাইপ (Union Types)",
+          "pageStart": 46,
+          "pageEnd": 50,
+          "codeCount": 3
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "ফাংশন, ক্লাস ও জেনারিক্স",
+      "summary": "ফাংশন, টাইপ কাস্টিং, ক্লাস ও OOP এবং জেনারিক্স",
+      "chapters": [
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "ফাংশন (Functions)",
+          "pageStart": 51,
+          "pageEnd": 55,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "টাইপ কাস্টিং (Casting)",
+          "pageStart": 56,
+          "pageEnd": 60,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৩",
+          "title": "ক্লাস (Classes ও OOP)",
+          "pageStart": 61,
+          "pageEnd": 65,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৪",
+          "title": "বেসিক জেনারিক্স (Basic Generics)",
+          "pageStart": 66,
+          "pageEnd": 70,
+          "codeCount": 3
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "অ্যাডভান্সড টাইপস্ক্রিপ্ট",
+      "summary": "ইউটিলিটি টাইপ, keyof, Null সেফটি, @types, TS 5.x ও অনুশীলন",
+      "chapters": [
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৫",
+          "title": "ইউটিলিটি টাইপস (Utility Types)",
+          "pageStart": 71,
+          "pageEnd": 75,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৬",
+          "title": "Keyof অপারেটর (keyof)",
+          "pageStart": 76,
+          "pageEnd": 80,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৭",
+          "title": "Null ও Undefined",
+          "pageStart": 81,
+          "pageEnd": 85,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৮",
+          "title": "Definitely Typed (@types/*)",
+          "pageStart": 86,
+          "pageEnd": 90,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৯",
+          "title": "TypeScript 5.x আপডেট",
+          "pageStart": 91,
+          "pageEnd": 95,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-4",
+          "label": "অধ্যায় ২০",
+          "title": "অনুশীলন ও প্র্যাকটিস প্রবলেম (Exercises)",
+          "pageStart": 96,
+          "pageEnd": 100,
+          "codeCount": 5
+        }
+      ]
+    }
+  ]
+}
