@@ -438,6 +438,225 @@
   text-decoration: underline;
 }
 
+.home-hero-title {
+  margin: 0 0 8px;
+  font-size: 2.1rem;
+  font-weight: 800;
+}
+
+.home-hero-subtitle {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.home-hero-author {
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.home-progress {
+  margin-top: 8px;
+}
+
+.home-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.home-progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.home-progress-fill {
+  height: 100%;
+  background: var(--w3-green);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.home-city-map {
+  margin-top: 12px;
+}
+
+.part-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.part-card-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--w3-green);
+  color: #ffffff;
+}
+
+.part-card-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.part-card-title {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+}
+
+.part-card-title a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.part-card-title a:hover {
+  color: var(--w3-green);
+}
+
+.part-card-summary {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.part-card-chapter-item a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.chapter-breadcrumb-link {
+  color: var(--w3-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chapter-breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.chapter-title {
+  margin: 4px 0 0;
+  font-size: 1.95rem;
+}
+
+/* ---------- Loading Skeleton & Status Banners ---------- */
+
+.loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.skeleton-line {
+  height: 18px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  opacity: 0.75;
+}
+
+.skeleton-title {
+  height: 34px;
+  width: 65%;
+}
+
+.skeleton-short {
+  width: 40%;
+}
+
+.status-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--w3-green);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-top: 16px;
+}
+
+.status-error {
+  border-left-color: var(--callout-puzzle-border);
+  background: var(--callout-puzzle-bg);
+}
+
+.status-not-found {
+  border-left-color: var(--callout-trap-border);
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ---------- PlaygroundPage & TryIt Modal Overlay ---------- */
+
+.playground-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.playground-header {
+  margin-bottom: 16px;
+}
+
+.playground-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+}
+
+.playground-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.tryit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.tryit-modal-dialog {
+  width: min(1160px, 96vw);
+  height: min(760px, 90vh);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
 /* ---------- BlockRenderer Content ---------- */
 
 .chapter-blocks {
