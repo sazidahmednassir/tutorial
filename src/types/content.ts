@@ -1,0 +1,58 @@
+export type RuntimeKind = 'browser' | 'node' | 'both';
+export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
+export type CodeLanguage = 'javascript' | 'html' | 'css' | 'text';
+
+export interface TocChapter {
+  id: string;
+  slug: string;
+  partId: string;
+  label: string;
+  title: string;
+  pageStart: number;
+  pageEnd: number;
+  codeCount: number;
+}
+
+export interface TocPart {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  chapters: TocChapter[];
+}
+
+export interface TocData {
+  bookTitle: string;
+  subtitle: string;
+  author: string;
+  totalChapters: number;
+  parts: TocPart[];
+}
+
+export type ContentBlock =
+  | { type: 'heading'; id: string; level: 2 | 3; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'code'; code: string; language: CodeLanguage; runtime: RuntimeKind }
+  | { type: 'callout'; variant: CalloutVariant; title: string; content: string[] }
+  | { type: 'list'; ordered: boolean; items: string[] }
+  | { type: 'table'; headers: string[]; rows: string[][] };
+
+export interface ChapterData extends TocChapter {
+  partTitle: string;
+  prevSlug: string | null;
+  nextSlug: string | null;
+  blocks: ContentBlock[];
+}
+
+export interface SearchEntry {
+  slug: string;
+  partTitle: string;
+  label: string;
+  title: string;
+  headings: string[];
+  excerpt: string;
+}
+
+export function getAllChapters(toc: TocData): TocChapter[] {
+  return toc.parts.flatMap((part) => part.chapters);
+}
