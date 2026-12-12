@@ -107,7 +107,7 @@ function createFetchMock() {
       });
     }
 
-    if (url.endsWith('/data/chapters/ch-01.json')) {
+    if (url.endsWith('/data/courses/js/chapters/ch-01.json')) {
       return new Response(JSON.stringify(mockChapter1), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },

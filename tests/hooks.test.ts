@@ -1,10 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useTheme } from '../src/hooks/useTheme';
-import { useProgress } from '../src/hooks/useProgress';
+import {
+  useProgress,
+  makeProgressKey,
+  parseProgressKey,
+} from '../src/hooks/useProgress';
 import { useSearch } from '../src/hooks/useSearch';
 import { useChapterData, clearChapterCache } from '../src/hooks/useChapterData';
-import type { ChapterData, SearchEntry } from '../src/types/content';
+import { useCourseToc, clearCourseTocCache } from '../src/hooks/useCourseToc';
+import type { ChapterData, SearchEntry, TocData } from '../src/types/content';
 
 describe('useTheme', () => {
   beforeEach(() => {
@@ -51,21 +56,73 @@ describe('useTheme', () => {
 describe('useProgress', () => {
   beforeEach(() => localStorage.clear());
 
-  it('toggles completed chapters and remembers last visited slug', () => {
+  it('builds and parses composite progress keys with js fallback for legacy slugs', () => {
+    expect(makeProgressKey('js', 'ch-01')).toBe('js/ch-01');
+    expect(makeProgressKey('algorithm', 'ch-03')).toBe('algorithm/ch-03');
+    expect(parseProgressKey('algorithm/ch-03')).toEqual({
+      courseId: 'algorithm',
+      slug: 'ch-03',
+    });
+    expect(parseProgressKey('ch-01')).toEqual({
+      courseId: 'js',
+      slug: 'ch-01',
+    });
+  });
+
+  it('migrates legacy unqualified localStorage slugs to js/<slug>', () => {
+    localStorage.setItem(
+      'jadur-shohor-progress-v1',
+      JSON.stringify({
+        completedSlugs: ['ch-01', 'algorithm/ch-02', 'ch-01'],
+        lastVisitedSlug: 'ch-05',
+      })
+    );
+
     const { result } = renderHook(() => useProgress());
-    act(() => result.current.toggleComplete('ch-01'));
+    expect(result.current.completedSlugs).toEqual(['js/ch-01', 'algorithm/ch-02']);
+    expect(result.current.lastVisitedSlug).toBe('js/ch-05');
+    expect(result.current.lastVisited).toEqual({ courseId: 'js', slug: 'ch-05' });
+    expect(result.current.isCompleted('js', 'ch-01')).toBe(true);
     expect(result.current.isCompleted('ch-01')).toBe(true);
-    expect(result.current.completedSlugs).toEqual(['ch-01']);
+    expect(result.current.isCompleted('algorithm', 'ch-02')).toBe(true);
+  });
+
+  it('tracks multi-course progress, course counts, lastVisited, and legacy 1-arg calls', () => {
+    const { result } = renderHook(() => useProgress());
+    expect(result.current.lastVisited).toBeNull();
+
+    act(() => result.current.toggleComplete('js', 'ch-01'));
+    act(() => result.current.toggleComplete('algorithm', 'ch-01'));
+    act(() => result.current.toggleComplete('algorithm', 'ch-02'));
+    expect(result.current.isCompleted('js', 'ch-01')).toBe(true);
+    expect(result.current.isCompleted('ch-01')).toBe(true);
+    expect(result.current.isCompleted('algorithm', 'ch-01')).toBe(true);
+    expect(result.current.completedSlugs).toEqual([
+      'js/ch-01',
+      'algorithm/ch-01',
+      'algorithm/ch-02',
+    ]);
+    expect(result.current.getCourseCompletedCount('js')).toBe(1);
+    expect(result.current.getCourseCompletedCount('algorithm')).toBe(2);
+    expect(result.current.getCourseCompletedCount('git-github')).toBe(0);
+
+    act(() => result.current.markVisited('git-github', 'ch-04'));
+    expect(result.current.lastVisitedSlug).toBe('git-github/ch-04');
+    expect(result.current.lastVisited).toEqual({ courseId: 'git-github', slug: 'ch-04' });
 
     act(() => result.current.markVisited('ch-02'));
-    expect(result.current.lastVisitedSlug).toBe('ch-02');
+    expect(result.current.lastVisitedSlug).toBe('js/ch-02');
+    expect(result.current.lastVisited).toEqual({ courseId: 'js', slug: 'ch-02' });
 
     act(() => result.current.toggleComplete('ch-01'));
-    expect(result.current.isCompleted('ch-01')).toBe(false);
-    expect(result.current.completedSlugs).toEqual([]);
+    expect(result.current.isCompleted('js', 'ch-01')).toBe(false);
+    expect(result.current.getCourseCompletedCount('js')).toBe(0);
 
     const stored = JSON.parse(localStorage.getItem('jadur-shohor-progress-v1') ?? '{}');
-    expect(stored).toEqual({ completedSlugs: [], lastVisitedSlug: 'ch-02' });
+    expect(stored).toEqual({
+      completedSlugs: ['algorithm/ch-01', 'algorithm/ch-02'],
+      lastVisitedSlug: 'js/ch-02',
+    });
   });
 
   it('recovers gracefully from corrupted or unavailable localStorage', () => {
@@ -73,6 +130,7 @@ describe('useProgress', () => {
     const { result } = renderHook(() => useProgress());
     expect(result.current.completedSlugs).toEqual([]);
     expect(result.current.lastVisitedSlug).toBeNull();
+    expect(result.current.lastVisited).toBeNull();
   });
 });
 
@@ -98,9 +156,19 @@ describe('useSearch', () => {
       headings: ['Lexical Scope'],
       excerpt: 'closure memory',
     },
+    {
+      courseId: 'git-cheat-sheet',
+      courseShortLabel: 'Git Cheat Sheet',
+      slug: 'branching',
+      partTitle: 'কমান্ড',
+      label: 'সেকশন ১',
+      title: 'ব্রাঞ্চিং',
+      headings: ['git switch'],
+      excerpt: 'দৈনন্দিন শাখা',
+    },
   ];
 
-  it('matches Bengali and English queries case-insensitively', () => {
+  it('matches Bengali, English, and courseShortLabel queries case-insensitively', () => {
     const { result } = renderHook(() => useSearch(entries));
     expect(result.current.results).toEqual([]);
 
@@ -116,8 +184,110 @@ describe('useSearch', () => {
     act(() => result.current.setQuery('পর্ব ১'));
     expect(result.current.results.map((r) => r.slug)).toEqual(['ch-01']);
 
+    act(() => result.current.setQuery('cheat sheet'));
+    expect(result.current.results.map((r) => `${r.courseId}/${r.slug}`)).toEqual([
+      'git-cheat-sheet/branching',
+    ]);
+
     act(() => result.current.setQuery('   '));
     expect(result.current.results).toEqual([]);
+  });
+});
+
+describe('useCourseToc', () => {
+  const sampleToc: TocData = {
+    bookTitle: 'সহজ ভাষায় অ্যালগরিদম',
+    subtitle: 'অ্যালগরিদম পরিচিতি',
+    author: 'Ifte Samul Ohy',
+    totalChapters: 1,
+    parts: [
+      {
+        id: 'part-1',
+        number: '১',
+        title: 'শুরু',
+        summary: 'বেসিক',
+        chapters: [
+          {
+            id: 'ch-01',
+            slug: 'ch-01',
+            partId: 'part-1',
+            label: 'অধ্যায় ১',
+            title: 'অ্যালগরিদম কী',
+            pageStart: 1,
+            pageEnd: 5,
+            codeCount: 1,
+          },
+        ],
+      },
+    ],
+  };
+
+  beforeEach(() => {
+    clearCourseTocCache();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('fetches course TOC and serves subsequent requests from cache', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => sampleToc,
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result, unmount } = renderHook(() => useCourseToc('algorithm'));
+    expect(result.current.loading).toBe(true);
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.toc).toEqual(sampleToc);
+    expect(result.current.error).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/data/courses/algorithm/toc.json',
+      expect.objectContaining({ signal: expect.any(AbortSignal) })
+    );
+
+    unmount();
+
+    const { result: cachedResult } = renderHook(() => useCourseToc('algorithm'));
+    expect(cachedResult.current.loading).toBe(false);
+    expect(cachedResult.current.toc).toEqual(sampleToc);
+    expect(cachedResult.current.error).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('exposes error on fetch failure and recovers on retry', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce({ ok: true, json: async () => sampleToc });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result } = renderHook(() => useCourseToc('algorithm'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.toc).toBeNull();
+    expect(result.current.error).toBeTruthy();
+
+    act(() => result.current.retry());
+    expect(result.current.loading).toBe(true);
+
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.toc).toEqual(sampleToc);
+    expect(result.current.error).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('handles undefined courseId without fetching', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { result } = renderHook(() => useCourseToc(undefined));
+    expect(result.current.loading).toBe(false);
+    expect(result.current.toc).toBeNull();
+    expect(result.current.error).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
@@ -145,14 +315,24 @@ describe('useChapterData', () => {
     vi.unstubAllGlobals();
   });
 
-  it('fetches chapter data and serves subsequent requests from cache', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => sampleChapter,
-    });
+  it('fetches chapter data for a course and serves subsequent requests from cache', async () => {
+    const algoChapter: ChapterData = {
+      ...sampleChapter,
+      title: 'অ্যালগরিদম অধ্যায় ১',
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => sampleChapter,
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => algoChapter,
+      });
     vi.stubGlobal('fetch', fetchMock);
 
-    const { result, unmount } = renderHook(() => useChapterData('ch-01'));
+    const { result, unmount } = renderHook(() => useChapterData('js', 'ch-01'));
     expect(result.current.loading).toBe(true);
 
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -160,18 +340,29 @@ describe('useChapterData', () => {
     expect(result.current.error).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith(
-      '/data/chapters/ch-01.json',
+      '/data/courses/js/chapters/ch-01.json',
       expect.objectContaining({ signal: expect.any(AbortSignal) })
     );
 
     unmount();
 
-    // Second hook mount with same slug should hit the in-memory cache without fetching
-    const { result: cachedResult } = renderHook(() => useChapterData('ch-01'));
+    // Second hook mount with same courseId + slug should hit the in-memory cache
+    const { result: cachedResult } = renderHook(() => useChapterData('js', 'ch-01'));
     expect(cachedResult.current.loading).toBe(false);
     expect(cachedResult.current.chapter).toEqual(sampleChapter);
     expect(cachedResult.current.error).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Same slug under a different courseId uses a separate cache key and URL
+    const { result: algoResult } = renderHook(() => useChapterData('algorithm', 'ch-01'));
+    expect(algoResult.current.loading).toBe(true);
+    await waitFor(() => expect(algoResult.current.loading).toBe(false));
+    expect(algoResult.current.chapter).toEqual(algoChapter);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      '/data/courses/algorithm/chapters/ch-01.json',
+      expect.objectContaining({ signal: expect.any(AbortSignal) })
+    );
   });
 
   it('exposes error on fetch failure and recovers on retry', async () => {
@@ -187,7 +378,7 @@ describe('useChapterData', () => {
       });
     vi.stubGlobal('fetch', fetchMock);
 
-    const { result } = renderHook(() => useChapterData('ch-01'));
+    const { result } = renderHook(() => useChapterData('js', 'ch-01'));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.chapter).toBeNull();
@@ -202,14 +393,19 @@ describe('useChapterData', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('handles undefined slug without fetching', () => {
+  it('handles undefined courseId or slug without fetching', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
-    const { result } = renderHook(() => useChapterData(undefined));
-    expect(result.current.loading).toBe(false);
-    expect(result.current.chapter).toBeNull();
-    expect(result.current.error).toBeNull();
+    const { result: missingSlug } = renderHook(() => useChapterData('js', undefined));
+    expect(missingSlug.current.loading).toBe(false);
+    expect(missingSlug.current.chapter).toBeNull();
+    expect(missingSlug.current.error).toBeNull();
+
+    const { result: missingCourse } = renderHook(() => useChapterData(undefined, 'ch-01'));
+    expect(missingCourse.current.loading).toBe(false);
+    expect(missingCourse.current.chapter).toBeNull();
+    expect(missingCourse.current.error).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -231,16 +427,19 @@ describe('useChapterData', () => {
       });
     vi.stubGlobal('fetch', fetchMock);
 
-    const { result, rerender } = renderHook(({ slug }) => useChapterData(slug), {
-      initialProps: { slug: 'ch-01' as string | undefined },
-    });
+    const { result, rerender } = renderHook(
+      ({ slug }) => useChapterData('js', slug),
+      {
+        initialProps: { slug: 'ch-01' as string | undefined },
+      }
+    );
 
     rerender({ slug: 'ch-02' });
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.chapter).toEqual(ch2);
 
-    // Resolving the earlier request must not overwrite ch-02
+    // Resolving the earlier request must not overwrite ch-02 or populate cache for aborted ch-01
     await act(async () => {
       resolveFirst({ ok: true, json: async () => sampleChapter });
     });

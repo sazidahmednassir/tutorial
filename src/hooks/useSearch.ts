@@ -14,9 +14,14 @@ export function useSearch(entries: SearchEntry[]): {
     if (!normalized) return [];
 
     return entries.filter((entry) =>
-      [entry.title, entry.label, entry.partTitle, entry.excerpt, ...entry.headings].some((text) =>
-        text.toLowerCase().includes(normalized)
-      )
+      [
+        entry.courseShortLabel,
+        entry.title,
+        entry.label,
+        entry.partTitle,
+        entry.excerpt,
+        ...entry.headings,
+      ].some((text) => text.toLowerCase().includes(normalized))
     );
   }, [entries, query]);
 

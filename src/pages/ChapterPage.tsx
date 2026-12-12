@@ -24,7 +24,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
   firstChapterSlug = 'intro',
 }) => {
   const { slug } = useParams<{ slug: string }>();
-  const { chapter, loading, error, retry } = useChapterData(slug);
+  const { chapter, loading, error, retry } = useChapterData('js', slug);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
