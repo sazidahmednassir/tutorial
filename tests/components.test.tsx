@@ -64,6 +64,8 @@ const sampleToc: TocData = {
 
 const sampleSearchEntries: SearchEntry[] = [
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'variables',
     partTitle: 'ভিত্তি',
     label: 'অধ্যায় ১',
@@ -72,6 +74,8 @@ const sampleSearchEntries: SearchEntry[] = [
     excerpt: 'জাভাস্ক্রিপ্টে ভেরিয়েবল ঘোষণা',
   },
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'dom-intro',
     partTitle: 'ডম ও ব্রাউজার',
     label: 'অধ্যায় ৩',

@@ -23,6 +23,7 @@ const RUNTIME_BADGES: Record<RuntimeKind, { label: string; className: string }> 
   browser: { label: '🌐 Browser', className: 'runtime-browser' },
   node: { label: '🟢 Node', className: 'runtime-node' },
   both: { label: '⚡ Both', className: 'runtime-both' },
+  terminal: { label: '💻 Terminal', className: 'runtime-terminal' },
 };
 
 function escapeHtml(raw: string): string {

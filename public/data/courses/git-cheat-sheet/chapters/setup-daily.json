@@ -1,0 +1,334 @@
+{
+  "id": "setup-daily",
+  "slug": "setup-daily",
+  "partId": "part-1",
+  "label": "ধাপ ১",
+  "title": "Setup ও প্রতিদিনের কাজ",
+  "pageStart": 2,
+  "pageEnd": 2,
+  "codeCount": 0,
+  "partTitle": "Git ও GitHub কুইক রেফারেন্স",
+  "prevSlug": "overview",
+  "nextSlug": "history-undo",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Setup ও প্রতিদিনের কাজ",
+      "content": [
+        "Setup ও প্রতিদিনের কাজ ⚠ চিহ্ন = commit না করা কাজ মুছে যেতে পারে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "প্রথম দিনের setup অধ্যায় ৩"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git --version",
+          "Gitআছে কিনা,কোন version"
+        ],
+        [
+          "git config --global user.name",
+          "নিজের নাম(spaceথাকলে"
+        ],
+        [
+          "\"নাম\"",
+          "\"...\"জরুরি)"
+        ],
+        [
+          "git config --global",
+          "GitHub-এর emailবা"
+        ],
+        [
+          "user.email \"email\"",
+          "noreply email"
+        ],
+        [
+          "git config --global init.defaultBranch main",
+          "নতুন repo-তে main"
+        ],
+        [
+          "git config --global core.editor \"code --wait\"",
+          "Editorহিসেবে VS Code"
+        ],
+        [
+          "git config --global",
+          "Pull-এ merge commit-"
+        ],
+        [
+          "pull.rebase true",
+          "এর জঞ্জাল না"
+        ],
+        [
+          "git config --global",
+          "নতুন branch-এর প্রথম"
+        ],
+        [
+          "push.autoSetupRemote true",
+          "pushসহজ"
+        ],
+        [
+          "git config --global --list",
+          "সব settingদেখা"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": "শুরু করা অধ্যায় ৪, ১৯"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git init",
+          "এই ফোল্ডারকে repoবানাও"
+        ],
+        [
+          "git clone <ঠিকানা>",
+          "GitHubথেকে পুরো repo, historyসহ"
+        ],
+        [
+          "git clone <ঠিকানা> নতুন-নাম",
+          "অন্য ফোল্ডার-নামে"
+        ],
+        [
+          "git status",
+          "এখন কী অবস্থা—সন্দেহ হলেই"
+        ],
+        [
+          "git status -s",
+          "ছোট রূপে(-? A M D)"
+        ],
+        [
+          "git status -sb",
+          "সাথে GitHub-এর চেয়ে কত এগিয়ে/পিছিয়ে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "তিনটা এলাকা অধ্যায় ৫"
+    },
+    {
+      "type": "paragraph",
+      "text": "Working Staging"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "dir git add পরের",
+          "git commit Repository"
+        ],
+        [
+          "আপনার → commit-",
+          "এ → সব history"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল যা যাবে"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "status -s-এর বাম কলাম= staging,",
+          "ডান কলাম=আপনার ফাইল। MM"
+        ],
+        [
+          "মানে add-এর পরে আবার বদলেছেন—আবার",
+          "git add দিন।"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-4",
+      "level": 3,
+      "text": "প্রতিটা commit-এর আগে তিন সেকেন্ড"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git status → git diff --staged",
+          "→ git commit -m \"...\""
+        ],
+        [
+          "ধরা পড়ে ভুলে রয়ে যাওয়া পাসওয়াড",
+          "র্,.env,console.log আর অর্ধেক লেখা কোড।"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "Stage আর commit অধ্যায় ৫, ৬"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git add ফাইল",
+          "একটা ফাইল stage"
+        ],
+        [
+          "git add .",
+          "এই ফোল্ডার থেকে নিচে সব"
+        ],
+        [
+          "git add -A",
+          "পুরো repo-র সব পরিবর্তন"
+        ],
+        [
+          "git add -p",
+          "ফাইলের অংশ বেছে বেছে(y / n / s / q)"
+        ],
+        [
+          "git commit -m \"message\"",
+          "Commit"
+        ],
+        [
+          "git commit -m \"শিরোনাম\"",
+          "শিরোনাম+বিস্তারিত"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "-m \"কেন\""
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git commit -am \"message\"",
+          "চেনা ফাইল stage+commit (নতুন ফাইল নেয় না)"
+        ],
+        [
+          "git commit --amend",
+          "শেষ commitঠিক করা(push- এর আগে)"
+        ],
+        [
+          "git commit --amend",
+          "বাদ পড়া ফাইল শেষ commit-এ"
+        ],
+        [
+          "--no-edit",
+          "যোগ"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": "পরিবর্তন দেখা অধ্যায় ৭"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git diff",
+          "যা বদলেছেন, stageকরেননি"
+        ],
+        [
+          "git diff --staged",
+          "পরের commit-এ যা যাবে— commit-এর আগে দেখুন"
+        ],
+        [
+          "git diff HEAD",
+          "শেষ commit-এর পরে সব"
+        ],
+        [
+          "git diff --stat",
+          "শুধু কোন ফাইলে কত লাইন"
+        ],
+        [
+          "git diff --cached",
+          "ভুলে রয়ে যাওয়া conflict marker"
+        ],
+        [
+          "--check",
+          "খোঁজা"
+        ],
+        [
+          "Diffপড়া:- লাইন মুছেছে,+ লাইন এসেছে",
+          ",বাকিটা প্রসঙ্গ।"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "ভালো commit message অধ্যায় ৬, ২৪"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "✘ update,fix,final",
+          "✔ পাঞ্জাবির দাম ১২০০ টাকা করা"
+        ],
+        [
+          "শিরোনাম~৫০ অক্ষর,বলবে কী করে",
+          "Body-তে বলবে কেন"
+        ],
+        [
+          "একটা commit =একটা কাজ",
+          "feat: fix: docs: chore: অধ্যায় ৬.৬"
+        ]
+      ]
+    }
+  ]
+}

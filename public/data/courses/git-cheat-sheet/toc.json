@@ -1,0 +1,66 @@
+{
+  "bookTitle": "Git ও GitHub চিট শিট",
+  "subtitle": "প্রতিদিনের Git ও GitHub command, ভুল শোধরানোর ছক আর সাধারণ error-এর সমাধান — এক জায়গায়",
+  "author": "ইফতে সামউল ওহী",
+  "totalChapters": 5,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "Git ও GitHub কুইক রেফারেন্স",
+      "summary": "প্রতিদিনের command, ভুল শোধরানো ও সাধারণ error-এর একপাতার গাইড",
+      "chapters": [
+        {
+          "id": "overview",
+          "slug": "overview",
+          "partId": "part-1",
+          "label": "পরিচিতি",
+          "title": "চিট শিট সূচি ও ব্যবহারবিধি",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "codeCount": 0
+        },
+        {
+          "id": "setup-daily",
+          "slug": "setup-daily",
+          "partId": "part-1",
+          "label": "ধাপ ১",
+          "title": "Setup ও প্রতিদিনের কাজ",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "codeCount": 0
+        },
+        {
+          "id": "history-undo",
+          "slug": "history-undo",
+          "partId": "part-1",
+          "label": "ধাপ ২",
+          "title": "History ও ভুল শোধরানো",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "codeCount": 0
+        },
+        {
+          "id": "branch-github",
+          "slug": "branch-github",
+          "partId": "part-1",
+          "label": "ধাপ ৩",
+          "title": "Branch, merge ও GitHub",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "codeCount": 0
+        },
+        {
+          "id": "errors-gitignore",
+          "slug": "errors-gitignore",
+          "partId": "part-1",
+          "label": "ধাপ ৪",
+          "title": "ভুল শোধরানোর ছক, Error ও .gitignore",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "codeCount": 0
+        }
+      ]
+    }
+  ]
+}

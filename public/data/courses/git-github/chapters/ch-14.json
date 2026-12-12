@@ -1,0 +1,338 @@
+{
+  "id": "ch-14",
+  "slug": "ch-14",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৪",
+  "title": "Merge: দুই ধারা মেলানো",
+  "pageStart": 115,
+  "pageEnd": 122,
+  "codeCount": 17,
+  "partTitle": "Branch",
+  "prevSlug": "ch-13",
+  "nextSlug": "ch-15",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৪ — Merge: দুই ধারা মেলানো ঈদের অফারের ব্যানার তৈরি, রহিম ভাই দেখে খুশি। এখন এটা লাইভ সাইটে নিতে হবে, মানে eid-offer branch-এর কাজ main -এ আনতে হবে। এই কাজের নাম merge।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge দুই রকমভাবে হয়, আর কোনটা হবে সেটা Git নিজেই ঠিক করে, পরিস্থিতি দেখে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরন কখন হয় নতুন commit?"
+    },
+    {
+      "type": "code",
+      "code": "Fast-forward main  এর মধ্যে এগোয়নি না, শুধু লেবেল সরে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Three-way merge দুই branch-এই নতুন commit আছে হঁ্যা, একটা \"merge commit\""
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটোই দেখি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৪-১-merge-এর-মূল-নিয়ম-আপনি-যেখানে-সেখানে-আসবে",
+      "level": 3,
+      "text": "১৪.১ Merge-এর মূল নিয়ম: আপনি যেখানে, সেখানে আসবে"
+    },
+    {
+      "type": "code",
+      "code": "git switch main # যেখানে আনতে চাই\ngit merge eid-offer # যেটা আনতে চাই",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে গন্তব্যে যান, তারপর উৎসের নাম দিন। উল্টো করলে ( eid-offer -এ থেকে git merge main ) main -এর কাজ চলে যাবে eid-offer -এ। সেটারও দরকার হয় (১৪.৬), কিন্তু শুরুতে গুলিয়ে ফেলা খুব সাধারণ ভুল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৪-২-fast-forward",
+      "level": 3,
+      "text": "১৪.২ Fast-forward"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৩-এর অবস্থা:"
+    },
+    {
+      "type": "code",
+      "code": "* b9bc9b8 (eid-offer) অফার ব্যানারের রং\n* a8e413e ঈদ অফার ব্যানার যোগ\n* 806237d (HEAD -> main) স্টাইল যোগ\n* 9b4d850 হোমপেজ যোগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "eid-offer শুরু হওয়ার পরে main -এ নতুন কোনো commit হয়নি। মানে eid-offer হলো main -এর সরাসরি সামনে এগিয়ে যাওয়া রূপ। Merge করি:"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\ngit merge eid-offer\n\nUpdating 806237d-.b9bc9b8\nFast-forward\n index.html | 1 +\n style.css | 1 +\n 2 files changed, 2 insertions(+)\n\ngit log --oneline --decorate -3\n\nb9bc9b8 (HEAD -> main, eid-offer) অফার ব্যানারের রং\na8e413e ঈদ অফার ব্যানার যোগ\n806237d স্টাইল যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fast-forward মানে Git কিছু \"মেলায়নি\"। শুধু main লেবেলটা সামনে টেনে b9bc9b8 -এ বসিয়েছে। কোনো নতুন commit নেই, history এখনো সোজা রেখা।"
+    },
+    {
+      "type": "code",
+      "code": "আগে: A ── B ── C ── D ── E main C-তে, eid-offer E-তে\nপরে: A ── B ── C ── D ── E দুটোই E-তে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মেলানো branch মুছে ফেলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ main -এ চলে এসেছে, branch আর লাগবে না। কোন branch-গুলো পুরোপুরি মেলানো হয়ে গেছে দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git branch --merged\n\n  eid-offer\n* main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার -d আর আপত্তি করবে না:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -d eid-offer\n\nDeleted branch eid-offer (was b9bc9b8).",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৪-৩-three-way-merge",
+      "level": 3,
+      "text": "১৪.৩ Three-way merge"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার বাস্তবের মতো পরিস্থিতি। product-page branch-এ পণ্যের পেজ বানাচ্ছেন। এর মধ্যে main -এ জরুরি একটা কাজ হলো, ঠিকানায় শহরের নাম যোগ:"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c product-page\n# products.html বানানো\ngit commit -m \"পণ্যের পেজ যোগ\"\n\ngit switch main\n# ঠিকানা বদল\ngit commit -am \"ঠিকানায় শহরের নাম যোগ\"\n\ngit log --oneline --graph --all --decorate\n\n* cc5dce9 (HEAD -> main) ঠিকানায় শহরের নাম যোগ\n| * 7f4c3e5 (product-page) পণ্যের পেজ যোগ\n|/\n* b9bc9b8 অফার ব্যানারের রং\n* a8e413e ঈদ অফার ব্যানার যোগ\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই প্রথম graph-এ সত্যিকারের শাখা দেখা যাচ্ছে। দুই branch দুই দিকে এগিয়েছে, তাই এবার শুধু লেবেল টেনে কাজ হবে না। Merge:"
+    },
+    {
+      "type": "code",
+      "code": "git merge product-page",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git একটা editor খুলবে merge commit-এর message-এর জন্য, ভেতরে আগে থেকে লেখা থাকবে Merge branch 'product-page' । সাধারণত এটাই রাখা হয়, সেভ করে বন্ধ করুন। (Editor এড়াতে: git merge product-page -m \"পণ্যের পেজ মেলানো\" ।)"
+    },
+    {
+      "type": "code",
+      "code": "Merge made by the 'ort' strategy.\n products.html | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 products.html\n\ngit log --oneline --graph --all --decorate\n\n* 1444b1e (HEAD -> main) Merge branch 'product-page'\n|\\\n| * 7f4c3e5 (product-page) পণ্যের পেজ যোগ\n* | cc5dce9 ঠিকানায় শহরের নাম যোগ\n|/\n* b9bc9b8 অফার ব্যানারের রং\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন একটা commit, 1444b1e , যেটা দুই ধারাকে জুড়ে দিয়েছে। ort হলো Git-এর merge করার পদ্ধতির নাম, এটা নিয়ে ভাবতে হবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"Three-way\" কেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git মেলানোর সময় তিনটা জিনিস দেখে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "দুই branch যেখান থেকে আলাদা হয়েছিল ( b9bc9b8 ), যাকে বলে merge base",
+        "main -এর শেষ অবস্থা ( cc5dce9 )",
+        "product-page -এর শেষ অবস্থা ( 7f4c3e5 ) Merge base-এর সাথে তুলনা করে Git বোঝে কোন দিকে কী বদলেছে: main -এ ঠিকানা, product-page -এ নতুন ফাইল। দুটো আলাদা জায়গায়, তাই দুটোই রাখা যায়, নিজে নিজে। দুই দিকে একই লাইন বদলালে Git ঠিক করতে পারে না কোনটা রাখবে, তখন আপনাকে জিজ্ঞেস করে। সেটাই conflict, পরের অধ্যায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৪-৪-merge-commit-এর-ভেতরে",
+      "level": 3,
+      "text": "১৪.৪ Merge commit-এর ভেতরে"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৬-এ দেখেছিলাম প্রতিটা commit-এর একটা parent থাকে। Merge commit আলাদা:"
+    },
+    {
+      "type": "code",
+      "code": "git cat-file -p 1444b1e\n\ntree 0595429879df8473287e6fa9aa97f0a709926687\nparent cc5dce9be8fea8c8f81297997df7b8ebd4dae0ac\nparent 7f4c3e599d01f35b989c384a4ab92cedc656d0e5\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো parent। প্রথমটা যে branch-এ merge করা হয়েছে ( main ), দ্বিতীয়টা যেটা আনা হয়েছে ( product-page )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানেই অধ্যায় ১০-এর একটা প্রশ্নের উত্তর: HEAD~1 আর HEAD^ এর পার্থক্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখা মানে উদাহরণে"
+    },
+    {
+      "type": "code",
+      "code": "1444b1e^1  বা প্রথম parent cc5dce9 (main-এর দিক)\n1444b1e^\n\n1444b1e^2 দ্বিতীয় parent 7f4c3e5 (product-page-এর",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দিক)"
+    },
+    {
+      "type": "code",
+      "code": "1444b1e~1 প্রথম parent ধরে এক ধাপ      cc5dce9",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পেছনে"
+    },
+    {
+      "type": "code",
+      "code": "1444b1e~2 প্রথম parent ধরে দুই ধাপ       b9bc9b8",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পেছনে সাধারণ commit-এ (একটাই parent) ^ আর ~1 একই। পার্থক্য শুধু merge commit- এ, যেখানে ^2 দিয়ে অন্য দিকের পথে যাওয়া যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৪-৫-সবসময়-merge-commit-চাই-no-ff",
+      "level": 3,
+      "text": "১৪.৫ সবসময় merge commit চাই: --no-ff"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fast-forward-এ history সোজা থাকে, দেখতে পরিষ্কার। কিন্তু একটা অসুবিধা: পরে আর বোঝা যায় না কোন commit-গুলো একসাথে একটা branch-এ, একটা feature হিসেবে এসেছিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেক দল তাই নিয়ম রাখে, প্রতিটা feature merge-এ একটা merge commit থাকবে, fast-forward সম্ভব হলেও:"
+    },
+    {
+      "type": "code",
+      "code": "git merge --no-ff tiny\n\nMerge made by the 'ort' strategy.\n products.html | 1 +\n 1 file changed, 1 insertion(+)\n\n* 9edb68f Merge branch 'tiny'\n|\\\n| * 76a0280 ছোট মন্তব্য\n|/\n* 1444b1e Merge branch 'product-page'\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা commit হলেও graph-এ একটা আলাদা ছোট \"থলে\" দেখা যাচ্ছে। GitHub-এ Pull Request merge করলে default ভাবে ঠিক এটাই হয় (অধ্যায় ২২)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা ভালো, এ নিয়ে দলে দলে মতভেদ আছে। একা কাজে fast-forward ঠিক আছে। দলে কাজ করলে দলের নিয়ম মানুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৪-৬-উল্টো-দিকে-merge-branch-কে-হালনাগাদ-রাখা",
+      "level": 3,
+      "text": "১৪.৬ উল্টো দিকে merge: branch-কে হালনাগাদ রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা বড় feature-এর branch কয়েক সপ্তাহ চলছে। এর মধ্যে main -এ অনেক কিছু বদলেছে: বাগ ঠিক হয়েছে, নতুন পেজ এসেছে। আপনার branch পুরনো হয়ে যাচ্ছে, আর শেষে মেলাতে গেলে অনেক conflict হওয়ার ভয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান: মাঝেমধ্যে main -এর কাজ নিজের branch-এ নিয়ে আসুন।"
+    },
+    {
+      "type": "code",
+      "code": "git switch big-feature\ngit merge main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এতে main -এর সব নতুন কাজ আপনার branch-এ আসবে, আর শেষের বড় merge-টা অনেক সহজ হবে। এর বিকল্প পদ্ধতি হলো rebase, অধ্যায় ১৬-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৪-৭-কিছু-করার-নেই",
+      "level": 3,
+      "text": "১৪.৭ কিছু করার নেই"
+    },
+    {
+      "type": "code",
+      "code": "git merge tiny\n\nAlready up to date.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "tiny -এর সব কাজ আগেই এখানে আছে। কোনো ক্ষতি নেই।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "উল্টো branch-এ থেকে merge main -এ আনতে চেয়ে feature -এ দঁাড়িয়ে git merge main । আগে git branch দিয়ে দেখুন * কোথায়। ভুল হয়ে গেলে, push করার আগে: git reset --hard HEAD@{1} (অধ্যায় ১২-এর reflog কৌশল)।",
+        "Commit না করা কাজ থাকা অবস্থায় merge Git সাধারণত থামিয়ে দেয়, অধ্যায় ১৩- এর মতো \"would be overwritten\" বার্তা দিয়ে। Merge-এর আগে git status পরিষ্কার রাখুন।",
+        "Merge commit-এর editor থেকে বের হতে না পারা অধ্যায় ৩-এর editor সেটিং। Vim খুললে: Esc , তারপর :wq । অথবা -m দিয়ে message দিয়ে দিন।",
+        "মেলানোর পরে branch না মোছা মাসখানেক পরে git branch দিলে বিশটা পুরনো branch। প্রতিটা merge-এর পরে git branch -d । কোনগুলো মোছা যায়, git branch --merged দেখায়।",
+        "Merge করলে \"ভুল\" কাজ চলে আসবে ভেবে ভয় Merge-এর পরে কিছু পছন্দ না হলে, push করার আগে git reset --hard HEAD~1 (বা HEAD@{1} ) দিয়ে merge-এর আগে ফেরা যায়। Push হয়ে গেলে git revert -m 1 <merge-commit> । -m 1 বলে \"প্রথম parent-কে (main) মূল ধরো\"।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৩-এর অনুশীলনের about-page আর fix-address branch দুটো দিয়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "main -এ থেকে fix-address merge করুন। Fast-forward হলো, নাকি merge commit? কেন?",
+        "এবার about-page merge করুন। এবার কোন ধরন হলো? git log --oneline --graph --all --decorate দিয়ে ছবিটা দেখুন",
+        "Merge commit-টা git cat-file -p দিয়ে খুলে দুটো parent খুঁজুন। কোনটা কোন branch-এর?",
+        "git branch --merged দেখে দুটো branch-ই মুছুন",
+        "একটু কঠিন: একটা নতুন branch বানিয়ে এক commit করুন, তারপর main -এ এসে --no-ff দিয়ে merge করুন। Merge-টা পছন্দ হয়নি ধরে নিয়ে, reflog ব্যবহার না করে, ^ বা ~ লেখা দিয়ে main -কে merge-এর আগের অবস্থায় ফেরান"
+      ]
+    }
+  ]
+}

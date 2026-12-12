@@ -1,0 +1,412 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৩",
+  "title": "Branch কী, কেন",
+  "pageStart": 106,
+  "pageEnd": 114,
+  "codeCount": 19,
+  "partTitle": "Branch",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৩ — Branch কী, কেন রহিম ভাইয়ের সাইট এখন চালু, প্রতিদিন কাস্টমার আসে। এর মধ্যে দুটো কাজ একসাথে এলো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ঈদের অফারের একটা বড় ব্যানার, যেটা বানাতে তিন-চার দিন লাগবে",
+        "আর যেকোনো সময় আসতে পারে এমন ছোট জরুরি কাজ: ফোন নম্বর বদল, দাম ঠিক করা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা হলো, ব্যানারের কাজ অর্ধেক অবস্থায় থাকবে কয়েকদিন। এর মধ্যে জরুরি কাজ এলে, সাইট আপডেট করতে গেলে ভাঙা ব্যানারও চলে যাবে লাইভ সাইটে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১-এর stash এক-দুই ঘণ্টার জন্য ঠিক আছে, কিন্তু কয়েক দিনের কাজের জন্য না। এর আসল সমাধান হলো branch: মূল কাজকে সম্পূর্ণ নিরাপদ রেখে আলাদা একটা ধারায় নতুন কাজ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৩-১-branch-আসলে-কী",
+      "level": 3,
+      "text": "১৩.১ Branch আসলে কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "এতদিন আমাদের সব commit একটা সরল রেখায় ছিল:"
+    },
+    {
+      "type": "code",
+      "code": "A ── B ── C ← main",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch মানে ঐ রেখা থেকে একটা শাখা বের করা, যেখানে নতুন commit হবে মূল রেখাকে না ছুঁয়ে :"
+    },
+    {
+      "type": "code",
+      "code": "             D ── E ← eid-offer\n            /\nA ── B ── C ← main",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "main এখনো C -তে, লাইভ সাইট যেমন ছিল তেমন। ঈদ অফারের সব কাজ D , E তে, আলাদা। কাজ শেষ হলে দুটো ধারা আবার মেলানো হবে (অধ্যায় ১৪)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch একটা লেবেল মাত্র"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch শুনে মনে হতে পারে Git পুরো প্রজেক্টের একটা কপি বানায়। না। Branch হলো একটা commit-এর গায়ে লাগানো নাম-লেবেল, আর কিছু না। Git-এর ভেতরে দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "cat .git/refs/heads/main\n\n806237da8676894609d47869fe842de1f40521a5",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "main branch মানে একটা ছোট ফাইল, যার ভেতরে শুধু একটা commit-এর hash। নতুন commit হলে Git লেবেলটা নতুন commit-এ সরিয়ে দেয়। এজন্য Git-এ branch বানানো চোখের পলকে হয়, আর দশটা বা একশটা branch থাকলেও প্রজেক্ট ভারী হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর HEAD ? সেটা জানায় আপনি এখন কোন লেবেলে আছেন:"
+    },
+    {
+      "type": "code",
+      "code": "cat .git/HEAD\n\nref: refs/heads/main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৩-২-branch-দেখা",
+      "level": 3,
+      "text": "১৩.২ Branch দেখা"
+    },
+    {
+      "type": "code",
+      "code": "git branch\n\n* main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন একটাই branch, আর * চিহ্ন বলছে আপনি এটাতেই আছেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৩-৩-নতুন-branch-বানানো-ও-তাতে-যাওয়া",
+      "level": 3,
+      "text": "১৩.৩ নতুন branch বানানো ও তাতে যাওয়া"
+    },
+    {
+      "type": "code",
+      "code": "git branch eid-offer\ngit branch\n  eid-offer\n* main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch তৈরি হয়েছে, কিন্তু * এখনো main -এ। শুধু বানালে branch-এ যাওয়া হয় না। যেতে:"
+    },
+    {
+      "type": "code",
+      "code": "git switch eid-offer\n\nSwitched to branch 'eid-offer'\n\ngit branch\n\n* eid-offer\n  main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক ধাপে বানানো আর যাওয়া"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিন এটাই বেশি ব্যবহার হয়:"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c new-menu\n\nSwitched to a new branch 'new-menu'",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "-c মানে create। নতুন branch তৈরি হয় আপনি এখন যেখানে আছেন সেখান থেকে। অন্য কোথাও থেকে শুরু করতে চাইলে শেষে বলে দিন: git switch -c hotfix main ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো টিউটোরিয়ালে দেখবেন git checkout -b নাম । একই কাজ। এই বইয়ে switch ব্যবহার করবো, অধ্যায় ৭-এ কারণ বলেছি।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৩-৪-branch-এ-কাজ-করা",
+      "level": 3,
+      "text": "১৩.৪ Branch-এ কাজ করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "eid-offer branch-এ গিয়ে ব্যানারের কাজ করি:"
+    },
+    {
+      "type": "code",
+      "code": "git switch eid-offer\necho '<div class=\"offer\">ঈদ অফার-/div>' -> index.html\ngit commit -am \"ঈদ অফার ব্যানার যোগ\"\necho \".offer{color:red}\" -> style.css\ngit commit -am \"অফার ব্যানারের রং\"\ngit log --oneline\n\nb9bc9b8 অফার ব্যানারের রং\na8e413e ঈদ অফার ব্যানার যোগ\n806237d স্টাইল যোগ\n9b4d850 হোমপেজ যোগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার main -এ ফিরে দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git switch main\ncat index.html\n\n<h1>রহিমের দোকান-/h1>\n<p>ঠিকানা: মিরপুর ১১-/p>",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যানার নেই! git log --oneline দিলেও ব্যানারের দুটো commit দেখাবে না। main ঠিক যেমন ছিল তেমন। আপনার ফোল্ডারের ফাইলগুলো Git বদলে দিয়েছে main -এর অবস্থা অনুযায়ী।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আবার git switch eid-offer দিলে ব্যানার ফিরে আসবে। একই ফোল্ডার, branch বদলালেই ভেতরের ফাইল বদলে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব branch একসাথে দেখা"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline --graph --all --decorate\n* b9bc9b8 (eid-offer) অফার ব্যানারের রং\n* a8e413e ঈদ অফার ব্যানার যোগ\n* 806237d (HEAD -> main, new-menu) স্টাইল যোগ\n* 9b4d850 হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বন্ধনীর লেখাগুলো লেবেল। HEAD -> main মানে আপনি main -এ আছেন। eid- offer দুই commit এগিয়ে। আর new-menu , যেটা ১৩.৩-এ বানিয়েছিলাম কিন্তু কোনো কাজ করিনি, এখনো main -এর সাথে একই commit-এ দঁাড়িয়ে আছে। একই commit-এ একাধিক লেবেল থাকতে পারে। এই command টা পার্ট ৪-এ বারবার লাগবে, এতই কাজের যে অনেকে একটা ছোট নাম দিয়ে রাখেন (পরিশিষ্টে alias দেখুন)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা branch-এর শেষ commit সহ দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -v\n\n  eid-offer b9bc9b8 অফার ব্যানারের রং\n  main 806237d স্টাইল যোগ\n* new-menu 806237d স্টাইল যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৩-৫-জরুরি-কাজ-branch-দিয়ে",
+      "level": 3,
+      "text": "১৩.৫ জরুরি কাজ, branch দিয়ে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার শুরুর সমস্যার সমাধান। ব্যানারের কাজ চলছে eid-offer -এ, এমন সময় ফোন নম্বর বদলানোর অনুরোধ:"
+    },
+    {
+      "type": "code",
+      "code": "git switch main # লাইভ সাইটের অবস্থায় ফেরা\n# ফোন নম্বর ঠিক করা\ngit commit -am \"ফোন নম্বর বদল\"\n# সাইট আপডেট করা (পার্ট ৭-এ এটা নিজে নিজে হবে)\ngit switch eid-offer # ব্যানারের কাজে ফেরা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যানারের অর্ধেক কাজ কখনো main -এ যায়নি, আর ফোন নম্বরের ঠিক করাটা ব্যানারের মধ্যে মেশেনি। দুটো কাজ সম্পূর্ণ আলাদা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৩-৬-commit-না-করা-কাজ-নিয়ে-branch-বদলানো",
+      "level": 3,
+      "text": "১৩.৬ Commit না করা কাজ নিয়ে branch বদলানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch বদলানোর সময় ফোল্ডারে commit না করা পরিবর্তন থাকলে কী হয়? দুই রকম হতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) পরিবর্তনটা অন্য branch-এর সাথে সংঘর্ষ করে না: Git পরিবর্তনটা সাথে করে নিয়ে যায়। যেমন একটা নতুন notes.txt বানিয়ে branch বদলালে, notes.txt নতুন branch-এও থাকবে। এটা অনেক সময় বিভ্রান্তিকর, কারণ মনে হয় কাজটা দুই branch-এই আছে। আসলে এটা কোনো branch-এই নেই, শুধু আপনার ফোল্ডারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "খ) সংঘর্ষ করে: যে ফাইল বদলেছেন, অন্য branch-এ সেই ফাইল আলাদা। তখন Git থামিয়ে দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "error: Your local changes to the following files would be\noverwritten by checkout:\n    index.html\nPlease commit your changes or stash them before you switch\nbranches.\nAborting",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git আপনার কাজ রক্ষা করছে। সমাধান বার্তাতেই আছে: commit করুন, বা অধ্যায় ১১-এর git stash দিয়ে সরিয়ে রাখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো অভ্যাস: branch বদলানোর আগে git status পরিষ্কার রাখুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৩-৭-branch-এর-নাম-রাখা",
+      "level": 3,
+      "text": "১৩.৭ Branch-এর নাম রাখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch-এর নাম পড়ে যেন বোঝা যায় ভেতরে কী কাজ:"
+    },
+    {
+      "type": "paragraph",
+      "text": "খারাপ ভালো"
+    },
+    {
+      "type": "code",
+      "code": "test , new , rahima eid-offer , fix-phone-number\n\nbranch1 , branch2 product-page , bkash-payment",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রচলিত কিছু নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "ছোট হাতের অক্ষর, শব্দের মাঝে -",
+        "স্পেস দেওয়া যায় না",
+        "দলে কাজ করলে সামনে ধরন লেখা হয়: feature/bkash-payment , fix/ phone-number , hotfix/price-bug (অধ্যায় ২৪-এ বিস্তারিত)",
+        "বাংলা নাম Git-এ চলে, কিন্তু terminal-এ টাইপ করা আর অন্য tool-এ সমস্যা হতে পারে। Branch-এর নাম ইংরেজিতে রাখুন, commit message যেভাবে খুশি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম বদলানো"
+    },
+    {
+      "type": "code",
+      "code": "git branch -m new-menu menu-redesign",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন যে branch-এ আছেন তার নাম বদলাতে শুধু নতুন নামটা দিলেই হয়: git branch -m নতুন-নাম ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৩-৮-branch-মোছা",
+      "level": 3,
+      "text": "১৩.৮ Branch মোছা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ শেষ, মেলানো হয়ে গেছে (অধ্যায় ১৪), branch আর লাগবে না:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -d eid-offer",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিন্তু কাজটা যদি এখনো main -এ না মেলানো হয়ে থাকে, Git থামিয়ে দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "error: the branch 'eid-offer' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D eid-\noffer'",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে \"এই branch-এ এমন commit আছে যেগুলো আর কোথাও নেই, মুছলে হারাবে\"। সত্যিই ফেলে দিতে চাইলে বড় হাতের -D । আর ভুল করে মুছে ফেললে? অধ্যায় ১২-এ দেখেছি, reflog দিয়ে ফেরত আনা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে branch-এ আছেন, সেটা মোছা যায় না। আগে অন্য branch-এ যান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৩-৯-detached-head-আবার",
+      "level": 3,
+      "text": "১৩.৯ Detached HEAD, আবার"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৭-এ git switch --detach দিয়ে পুরনো commit-এ গিয়েছিলাম, আর বলেছিলাম সেখানে কাজ করবেন না। এখন কারণটা পরিষ্কার:"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ অবস্থায় HEAD একটা branch-এর লেবেলকে দেখায়, আর নতুন commit হলে লেবেলটা এগিয়ে যায়। Detached অবস্থায় HEAD সরাসরি একটা commit-কে দেখায়, কোনো লেবেল নেই। সেখানে নতুন commit করলে সেটাকে ধরে রাখার কোনো লেবেল থাকে না, তাই অন্য branch-এ গেলেই সেগুলো \"হারিয়ে\" যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো commit থেকে নতুন কাজ শুরু করতে চাইলে সোজা ওখান থেকে branch বানান:"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c old-design-try 9b4d850",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Branch বানিয়ে switch করতে ভুলে যাওয়া git branch নাম শুধু বানায়। তারপর কাজ করে commit করলে সেটা চলে যায় আগের branch-এ। git switch -c এক ধাপে দুটো করে, ওটাই অভ্যাস করুন।",
+        "ভুল branch-এ commit কোন branch-এ আছেন খেয়াল না করে commit। সমাধান অধ্যায় ২৯-এ। প্রতিরোধ: অনেক terminal আর VS Code-এর নিচের বারে branch-এর নাম দেখায়, চোখ রাখুন।",
+        "\"আমার ফাইল উধাও!\" অন্য branch-এ গেলে সেই branch-এর ফাইল দেখায়। কাজ হারায়নি, যে branch-এ commit করেছিলেন সেখানে আছে। git log --oneline -- graph --all --decorate দিয়ে দেখুন কোথায়।",
+        "Untracked ফাইল দুই branch-এই দেখা ১৩.৬-এর (ক)। Commit না করা ফাইল কোনো branch-এর না।",
+        "main আর master পুরনো প্রজেক্টে বা পুরনো টিউটোরিয়ালে মূল branch-এর নাম master । কাজে কোনো পার্থক্য নেই, শুধু নাম। অধ্যায় ৩-এ init.defaultBranch main দেওয়ার কারণ এটাই।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "about-page নামে branch বানিয়ে তাতে যান (এক command-এ), একটা about.html বানিয়ে দুটো commit করুন",
+        "main -এ ফিরুন। about.html আছে? git log --oneline এ কয়টা commit দেখাচ্ছে?",
+        "main থেকে fix-address নামে আরেকটা branch বানিয়ে ঠিকানা বদলে commit করুন",
+        "git log --oneline --graph --all --decorate চালিয়ে ছবিটা খাতায় আঁকুন। কোন branch কোন commit-এ?",
+        "about-page মোছার চেষ্টা করুন -d দিয়ে। কী বার্তা আসে, আর কেন?",
+        "একটু কঠিন: main -এ থেকে index.html -এ কিছু বদলান কিন্তু commit করবেন না। এবার fix-address -এ যাওয়ার চেষ্টা করুন। যেতে দিচ্ছে? না দিলে কেন, আর দুটো উপায়ে সমাধান করুন (একবার commit দিয়ে, একবার stash দিয়ে)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "about-page আর fix-address মুছবেন না, পরের অধ্যায়ে মেলাবো।"
+    }
+  ]
+}

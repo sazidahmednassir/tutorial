@@ -1,6 +1,23 @@
-export type RuntimeKind = 'browser' | 'node' | 'both';
+export type CourseId = 'js' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
+export type RuntimeKind = 'browser' | 'node' | 'both' | 'terminal';
 export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
-export type CodeLanguage = 'javascript' | 'html' | 'css' | 'text';
+export type CodeLanguage = 'javascript' | 'html' | 'css' | 'bash' | 'text';
+
+export interface CourseMeta {
+  id: CourseId;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  icon: string;
+  hasRunnableJs: boolean;
+  totalChapters: number;
+  totalParts: number;
+}
+
+export interface CoursesManifest {
+  courses: CourseMeta[];
+}
 
 export interface TocChapter {
   id: string;
@@ -45,6 +62,8 @@ export interface ChapterData extends TocChapter {
 }
 
 export interface SearchEntry {
+  courseId: CourseId;
+  courseShortLabel: string;
   slug: string;
   partTitle: string;
   label: string;

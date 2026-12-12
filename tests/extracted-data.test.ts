@@ -1,82 +1,139 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { TocData, ChapterData, SearchEntry } from '../src/types/content';
+import type {
+  CoursesManifest,
+  CourseId,
+  TocData,
+  ChapterData,
+  SearchEntry,
+} from '../src/types/content';
 
 const DATA_DIR = path.resolve(process.cwd(), 'public/data');
+const EXPECTED_COURSES: CourseId[] = ['js', 'algorithm', 'git-github', 'git-cheat-sheet'];
 
-describe('extracted book JSON integrity', () => {
-  it('generates toc.json with all 10 parts and at least 46 chapters', () => {
-    const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
-    expect(toc.parts.length).toBeGreaterThanOrEqual(10);
-    const total = toc.parts.reduce((sum, p) => sum + p.chapters.length, 0);
-    expect(total).toBeGreaterThanOrEqual(46);
-    expect(toc.totalChapters).toBe(total);
+describe('extracted multi-course JSON integrity', () => {
+  it('generates courses.json with all 4 courses and removes legacy root toc/chapters', () => {
+    expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
+    expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
+
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    expect(manifest.courses.map((c) => c.id)).toEqual(EXPECTED_COURSES);
+
+    for (const course of manifest.courses) {
+      const tocPath = path.join(DATA_DIR, 'courses', course.id, 'toc.json');
+      expect(fs.existsSync(tocPath), `Missing ${tocPath}`).toBe(true);
+      const toc: TocData = JSON.parse(fs.readFileSync(tocPath, 'utf8'));
+      const total = toc.parts.reduce((sum, p) => sum + p.chapters.length, 0);
+      expect(total).toBeGreaterThan(0);
+      expect(toc.totalChapters).toBe(total);
+      expect(course.totalChapters).toBe(total);
+      expect(course.totalParts).toBe(toc.parts.length);
+    }
+
+    const jsToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'js', 'toc.json'), 'utf8')
+    );
+    expect(jsToc.parts.length).toBeGreaterThanOrEqual(10);
+    expect(jsToc.totalChapters).toBeGreaterThanOrEqual(46);
   });
 
-  it('generates valid non-empty chapter JSON files with zero license leaks and clean prev/next links', () => {
-    const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
-    const all = toc.parts.flatMap((p) => p.chapters);
-    for (let i = 0; i < all.length; i++) {
-      const ch = all[i];
-      const filePath = path.join(DATA_DIR, 'chapters', `${ch.slug}.json`);
-      expect(fs.existsSync(filePath), `Missing ${ch.slug}.json`).toBe(true);
-      const raw = fs.readFileSync(filePath, 'utf8');
-      expect(raw).not.toMatch(/Licensed to/i);
-      expect(raw).not.toMatch(/Do not redistribute/i);
-      const parsed: ChapterData = JSON.parse(raw);
-      expect(parsed.blocks.length).toBeGreaterThan(0);
-      expect(parsed.prevSlug).toBe(i > 0 ? all[i - 1].slug : null);
-      expect(parsed.nextSlug).toBe(i < all.length - 1 ? all[i + 1].slug : null);
+  it('generates valid non-empty chapter JSON files with zero license leaks and clean prev/next links across all 4 courses', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+
+    for (const course of manifest.courses) {
+      const toc: TocData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', course.id, 'toc.json'), 'utf8')
+      );
+      const all = toc.parts.flatMap((p) => p.chapters);
+      for (let i = 0; i < all.length; i++) {
+        const ch = all[i];
+        const filePath = path.join(DATA_DIR, 'courses', course.id, 'chapters', `${ch.slug}.json`);
+        expect(fs.existsSync(filePath), `Missing ${course.id}/${ch.slug}.json`).toBe(true);
+        const raw = fs.readFileSync(filePath, 'utf8');
+        expect(raw, `License leak in ${course.id}/${ch.slug}`).not.toMatch(/Licensed to/i);
+        expect(raw, `Redistribute leak in ${course.id}/${ch.slug}`).not.toMatch(/Do not redistribute/i);
+        const parsed: ChapterData = JSON.parse(raw);
+        expect(parsed.blocks.length, `Empty blocks in ${course.id}/${ch.slug}`).toBeGreaterThan(0);
+        expect(parsed.prevSlug).toBe(i > 0 ? all[i - 1].slug : null);
+        expect(parsed.nextSlug).toBe(i < all.length - 1 ? all[i + 1].slug : null);
+      }
     }
   });
 
-  it('has zero title-only callouts, zero pre-base-before-bullet artifacts, and zero undecoded FreeSerif glyphs', () => {
-    const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
-    const all = toc.parts.flatMap((p) => p.chapters);
+  it('has zero title-only callouts, zero pre-base-before-bullet artifacts, zero undecoded glyphs, and zero leftover code badges across all 4 courses', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+
     let titleOnlyCallouts = 0;
     let preBulletArtifacts = 0;
-    let undecodedFreeSerif = 0;
+    let undecodedGlyphs = 0;
+    let puaLeaks = 0;
     let uKarSplits = 0;
     let htmlCommentMisclassified = 0;
     let leftoverCodeBadges = 0;
 
-    for (const ch of all) {
-      const raw = fs.readFileSync(path.join(DATA_DIR, 'chapters', `${ch.slug}.json`), 'utf8');
-      const parsed: ChapterData = JSON.parse(raw);
+    for (const course of manifest.courses) {
+      const toc: TocData = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, 'courses', course.id, 'toc.json'), 'utf8')
+      );
+      const all = toc.parts.flatMap((p) => p.chapters);
 
-      if (/[েিৈ][•▪▸]/.test(raw)) preBulletArtifacts++;
-      // FreeSerif unmapped GIDs fall in U+2800..U+29FF and U+2C00..U+2DFF (U+2B00..U+2BFF holds valid emojis ⭐⬆⬇)
-      if (/[\u2800-\u29FF\u2C00-\u2DFF]/.test(raw)) undecodedFreeSerif++;
-      if (/(?:গু\s+লো|গু\s+রুত্ব|দ্রু\s+ত|শু\s+ধু)/.test(raw)) uKarSplits++;
+      for (const ch of all) {
+        const raw = fs.readFileSync(
+          path.join(DATA_DIR, 'courses', course.id, 'chapters', `${ch.slug}.json`),
+          'utf8'
+        );
+        const parsed: ChapterData = JSON.parse(raw);
 
-      for (const b of parsed.blocks) {
-        if (b.type === 'callout' && b.content.length === 1 && b.content[0].trim() === b.title.trim()) {
-          titleOnlyCallouts++;
-        }
-        if (b.type === 'code' && b.code.trim().startsWith('<!--') && b.language !== 'html') {
-          htmlCommentMisclassified++;
-        }
-        if (b.type === 'code' && /^\s*(?:js|ts|jsx|html)\s+/i.test(b.code)) {
-          leftoverCodeBadges++;
+        if (/[েিৈ][•▪▸]/.test(raw)) preBulletArtifacts++;
+        if (/[\u2800-\u29FF\u2C00-\u2DFF]/.test(raw)) undecodedGlyphs++;
+        if (/[\uE000-\uF0FF]/.test(raw)) puaLeaks++;
+        if (/(?:গু\s+লো|গু\s+রুত্ব|দ্রু\s+ত|শু\s+ধু)/.test(raw)) uKarSplits++;
+
+        for (const b of parsed.blocks) {
+          if (b.type === 'callout' && b.content.length === 1 && b.content[0].trim() === b.title.trim()) {
+            titleOnlyCallouts++;
+          }
+          if (b.type === 'code' && b.code.trim().startsWith('<!--') && b.language !== 'html') {
+            htmlCommentMisclassified++;
+          }
+          if (b.type === 'code' && /^\s*(?:js|ts|jsx|html|bash|sh|shell)\s+/i.test(b.code)) {
+            leftoverCodeBadges++;
+          }
         }
       }
     }
 
     expect(titleOnlyCallouts).toBe(0);
     expect(preBulletArtifacts).toBe(0);
-    expect(undecodedFreeSerif).toBe(0);
+    expect(undecodedGlyphs).toBe(0);
+    expect(puaLeaks).toBe(0);
     expect(uKarSplits).toBe(0);
     expect(htmlCommentMisclassified).toBe(0);
     expect(leftoverCodeBadges).toBe(0);
   });
 
-  it('generates search-index.json matching toc chapters', () => {
-    const toc: TocData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'toc.json'), 'utf8'));
+  it('generates unified search-index.json covering all 4 courses with courseId and courseShortLabel', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
     const index: SearchEntry[] = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'search-index.json'), 'utf8')
     );
-    expect(index.length).toBeGreaterThanOrEqual(46);
-    expect(index.length).toBe(toc.totalChapters);
+
+    const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
+    expect(index.length).toBe(expectedTotal);
+
+    for (const course of manifest.courses) {
+      const courseEntries = index.filter((e) => e.courseId === course.id);
+      expect(courseEntries.length).toBe(course.totalChapters);
+      expect(courseEntries.every((e) => e.courseShortLabel === course.shortLabel)).toBe(true);
+    }
   });
 });

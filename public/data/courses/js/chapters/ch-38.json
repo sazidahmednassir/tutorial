@@ -292,8 +292,8 @@
     {
       "type": "code",
       "code": "npm init -y",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -324,8 +324,8 @@
     {
       "type": "code",
       "code": "npm install nanoid",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -357,8 +357,8 @@
     {
       "type": "code",
       "code": "npm install --save-dev prettier",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "heading",
@@ -410,8 +410,8 @@
     {
       "type": "code",
       "code": "npm install # package.json  থেকে সব package আনো\nnpm uninstall nanoid # সরাও\nnpm outdated #  কোন package এর নতুন সংস্করণ এসেছে\nnpm audit # জানা নিরাপত্তা ত্রুটি খোঁজো (অধ্যায় ৩৭.৫)\nnpx prettier --write . # install না করেই একটা package এর command চালাও",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -450,8 +450,8 @@
     {
       "type": "code",
       "code": "npm create vite@latest jadur-dokan",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -460,8 +460,8 @@
     {
       "type": "code",
       "code": "cd jadur-dokan\nnpm install\nnpm run dev",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -484,8 +484,8 @@
     {
       "type": "code",
       "code": "npm run build",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -570,9 +570,9 @@
     },
     {
       "type": "code",
-      "code": " bash npm create vite@latest my-app -- --template react # React npm create\n vue@latest # Vue (নিজেও Vite ব্যবহার করে) npx @angular/cli new my-app # Angular",
-      "language": "javascript",
-      "runtime": "both"
+      "code": "npm create vite@latest my-app -- --template react # React npm create\n vue@latest # Vue (নিজেও Vite ব্যবহার করে) npx @angular/cli new my-app # Angular",
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

@@ -366,8 +366,8 @@
     {
       "type": "code",
       "code": "npm create vite@latest jadur-talika -- --template react\ncd jadur-talika\nnpm install\nnpm run dev",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

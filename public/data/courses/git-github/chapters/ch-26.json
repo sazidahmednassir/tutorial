@@ -1,0 +1,406 @@
+{
+  "id": "ch-26",
+  "slug": "ch-26",
+  "partId": "part-7",
+  "label": "অধ্যায় ২৬",
+  "title": "GitHub Actions পরিচিতি",
+  "pageStart": 232,
+  "pageEnd": 242,
+  "codeCount": 15,
+  "partTitle": "বাস্তব কাজে Git",
+  "prevSlug": "ch-25",
+  "nextSlug": "ch-27",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৬ — GitHub Actions পরিচিতি অধ্যায় ২৩-এ review-এর চেকলিস্টের প্রথম লাইন ছিল: \"কাজটা কি আসলেই হচ্ছে?\" আর অধ্যায় ১৫-এর শেষ সাধারণ ভুল: \"Merge-এর পরে কোড চালিয়ে না দেখা।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "সমস্যা হলো, মানুষ ভুলে যায়। করিম তাড়াহুড়োয় test না চালিয়ে PR খোলে। আপনি review-এর সময় শুধু diff পড়েন, চালান না। আর একদিন কার্টের মোট দামের হিসাব ভেঙে যায়, কেউ টের পায় না যতক্ষণ না কাস্টমার অভিযোগ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "যে কাজ প্রতিবার একইভাবে করতে হয়, সেটা মানুষকে দিয়ে না করিয়ে যন্ত্রকে দিয়ে করানো ভালো। GitHub Actions ঠিক সেটাই করে: GitHub-এ কিছু ঘটলে (push, PR খোলা) নিজে নিজে একটা কম্পিউটার চালু করে, আপনার বলে দেওয়া কাজগুলো করে, আর ফলাফল জানায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে প্রতিটা push আর PR-এ স্বয়ংক্রিয় test চালানো শিখবো। পরের অধ্যায়ে এর উপর দঁাড়িয়ে স্বয়ংক্রিয় deploy।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২৬-১-চারটা-শব্দ",
+      "level": 3,
+      "text": "২৬.১ চারটা শব্দ"
+    },
+    {
+      "type": "paragraph",
+      "text": "শব্দ মানে উদাহরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Workflow পুরো স্বয়ংক্রিয় কাজের একটা তালিকা, একটা YAML \"Tests\" ফাইলে"
+    },
+    {
+      "type": "code",
+      "code": "Event       কখন চলবে main -এ push হলে, PR\n( on )                খুললে\n\nJob একটা কম্পিউটারে চলা কাজের দল test",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Step Job-এর ভেতরের একেকটা ধাপ \"Python সেটআপ\", \"Test চালানো\" আর runner হলো সেই কম্পিউটার, যেটা GitHub আপনার জন্য প্রতিবার নতুন করে চালু করে (সাধারণত Ubuntu Linux), কাজ শেষে মুছে ফেলে।"
+    },
+    {
+      "type": "code",
+      "code": "push / PR ──→ Workflow ──→ Job: test (নতুন Ubuntu কম্পিউটারে)\n                              ├─ Step: কোড নামানো\n                              ├─ Step: Python সেটআপ\n                              ├─ Step: dependency install\n                              └─ Step: test চালানো ──→ ✔ বা ✘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২৬-২-workflow-ফাইল-কোথায়-থাকে",
+      "level": 3,
+      "text": "২৬.২ Workflow ফাইল কোথায় থাকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র মধ্যে এই ফোল্ডারে, YAML ফাইল হিসেবে:"
+    },
+    {
+      "type": "code",
+      "code": ".github/\n  workflows/\n    test.yml",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": ".github/workflows/ -এর ভেতরের যেকোনো .yml ফাইল GitHub নিজে খুঁজে নেয়। অন্য কোনো setup লাগে না: ফাইলটা commit করে push করলেই চালু।"
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML-এর দুটো নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "YAML হলো সেটিং লেখার একটা ধরন, দেখতে সহজ, কিন্তু দুটো জিনিস নিয়ে খুব কঠোর:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Indentation দিয়ে গঠন বোঝায়। কোনটা কার ভেতরে, সেটা ঠিক হয় সামনের space দিয়ে। একটা space কম-বেশি হলেই অর্থ বদলে যায়",
+        "Tab চলে না, শুধু space। VS Code-এ .yml ফাইলে সাধারণত নিজে নিজে space বসায়, তবু খেয়াল রাখুন"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২৬-৩-প্রথম-workflow-প্রতিটা-push-এ-test",
+      "level": 3,
+      "text": "২৬.৩ প্রথম workflow: প্রতিটা push-এ test"
+    },
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের Django সাইটে একটা ছোট test আছে, কার্টের মোট দামের:"
+    },
+    {
+      "type": "code",
+      "code": "# shop/tests.py\nfrom django.test import TestCase\n\ndef cart_total(prices):\n    return sum(prices)\n\nclass CartTest(TestCase):\n    def test_two_items(self):\n       self.assertEqual(cart_total([1500, 1200]), 2700)",
+      "language": "javascript",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজের কম্পিউটারে চালালে:"
+    },
+    {
+      "type": "code",
+      "code": "python manage.py test\n\nRan 1 test in 0.001s\n\nOK",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার এটা GitHub-কে দিয়ে প্রতিবার চালাই। .github/workflows/test.yml :"
+    },
+    {
+      "type": "code",
+      "code": "name: Tests\n\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n     - name: কোড নামানো\n       uses: actions/checkout@v6\n\n     - name: Python সেটআপ\n       uses: actions/setup-python@v5\n       with:\n         python-version: \"3.12\"\n         cache: pip\n\n     - name: Dependency install\n       run: pip install -r requirements.txt\n\n     - name: Test চালানো\n       run: python manage.py test",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লাইন ধরে পড়ি:"
+    },
+    {
+      "type": "paragraph",
+      "text": "অংশ মানে"
+    },
+    {
+      "type": "code",
+      "code": "name: Tests GitHub-এ এই নামে দেখাবে\n\non: push: branches:     main -এ push হলে চলো\n[main]\n\npull_request: যেকোনো PR খুললে বা PR-এ নতুন commit এলে চলো\n\njobs: test: test  নামে একটা job\n\nruns-on: ubuntu-      GitHub-এর দেওয়া সর্বশেষ Ubuntu কম্পিউটারে\nlatest\n\nuses: actions/        আগে থেকে বানানো একটা action, যেটা repo-র কোড runner-এ\ncheckout@v6           নামায়। নতুন কম্পিউটারে আপনার কোড নেই, তাই প্রায় সব workflow",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা দিয়েই শুরু হয়"
+    },
+    {
+      "type": "code",
+      "code": "uses: actions/setup-   Python install করে দেয়।  cache: pip  দিলে dependency মনে\npython@v5             রাখে, পরেরবার দ্রুত হয়\n\nrun: --. সাধারণ terminal command, যেমন আপনি নিজে চালাতেন",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "uses বনাম run : uses মানে অন্য কারো বানানো তৈরি action ব্যবহার, run মানে নিজের command। @v6 , @v5 হলো ঐ action-এর version (অধ্যায় ১৭-এর tag!), যাতে action-এর মালিক কিছু বদলালেও আপনার workflow হঠাৎ ভেঙে না যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "requirements.txt repo-তে থাকতে হবে, নইলে runner জানবে না কী install করতে হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২৬-৪-চালু-করা-আর-ফল-দেখা",
+      "level": 3,
+      "text": "২৬.৪ চালু করা আর ফল দেখা"
+    },
+    {
+      "type": "code",
+      "code": "git add .github/workflows/test.yml\ngit commit -m \"ci: প্রতিটা push আর PR-এ test চালানো\"\ngit push",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ repo-র Actions tab খুলুন। বাম পাশে \"Tests\" workflow, ডানে চলমান run, পাশে হলুদ ঘুরন্ত বৃত্ত। এক-দুই মিনিটে সবুজ ✔ বা লাল ✘।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা run-এ ক্লিক করে test job খুললে প্রতিটা step আলাদা দেখাবে। যেকোনো step- এ ক্লিক করলে তার পুরো output, ঠিক যেমন terminal-এ দেখতেন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র মূল পাতায় শেষ commit-এর পাশেও একটা ছোট ✔ বা ✘ দেখাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test ভাঙলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন কেউ ভুল করে হিসাব বদলে ফেললো। Runner-এ python manage.py test এর output:"
+    },
+    {
+      "type": "code",
+      "code": "FAIL: test_two_items (shop.tests.CartTest.test_two_items)\n-------------------------------------------------------------------\n---\nTraceback (most recent call last):\n  File \"--./shop/tests.py\", line 8, in test_two_items\n    self.assertEqual(cart_total([1500, 1200]), 2600)\nAssertionError: 2700 -= 2600\n\n-------------------------------------------------------------------\n---\nRan 1 test in 0.001s\n\nFAILED (failures=1)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test ব্যর্থ হলে command-টা ব্যর্থতার সংকেত দেয় (exit code ০ ছাড়া অন্য কিছু), আর যেকোনো step ব্যর্থ হলে GitHub পুরো job-কে লাল ✘ দেখায়, পরের step-গুলো চালায় না। আপনার repo-র ব্যবহারকারী হিসেবে GitHub আপনাকে email-ও পাঠাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-২৬-৫-pr-এ-test-আসল-লাভ",
+      "level": 3,
+      "text": "২৬.৫ PR-এ test: আসল লাভ"
+    },
+    {
+      "type": "paragraph",
+      "text": "pull_request: লাইনটা দিয়েছিলাম বলে প্রতিটা PR-এ এই workflow চলে। ফলাফল দেখা যায় PR পাতায়, merge বোতামের ঠিক উপরে, আর Checks tab-এ (অধ্যায় ২২.৪)।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন review-এর আগেই জানা যায় কোডটা অন্তত test পাস করে কিনা। Reviewer-এর কাজ সহজ, আর \"চালিয়ে দেখতে ভুলে গেছি\" সমস্যা শেষ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test পাস না করলে merge বন্ধ"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২৪.৪-এর protection rule-এ Require status checks to pass চালু করে তালিকা থেকে test job বেছে দিন। এখন লাল ✘ থাকা অবস্থায় merge বোতাম কাজ করবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(মনে রাখুন: free plan-এ protected branch শুধু public repo-তে।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২৬-৬-খরচ",
+      "level": 3,
+      "text": "২৬.৬ খরচ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo Free plan-এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Public GitHub-এর সাধারণ runner বিনামূল্যে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Private প্রতি মাসে ২,০০০ মিনিট বিনামূল্যে, তার বেশি হলে paid"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট প্রজেক্টের test এক-দুই মিনিটে শেষ হয়, তাই মাসে কয়েকশো run-এও সাধারণত সীমার মধ্যে থাকে। Repo-র Settings → Billing বা account-এর billing পাতায় কত মিনিট গেলো দেখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-২৬-৭-secret-গোপন-তথ্য-workflow-এ",
+      "level": 3,
+      "text": "২৬.৭ Secret: গোপন তথ্য workflow-এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Workflow-এর কোনো ধাপে পাসওয়ার্ড বা key লাগলে (পরের অধ্যায়ে server-এ ঢোকার key লাগবে), সেটা কখনো YAML ফাইলে লিখবেন না, কারণ ফাইলটা repo-তে commit হয়। অধ্যায় ৮-এর নিয়ম এখানেও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তার বদলে GitHub-এ Secret হিসেবে রাখুন:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Repo-র Settings → Secrets and variables → Actions",
+        "Secrets tab → New repository secret",
+        "Name (যেমন SSH_KEY ) আর Secret-এ মান",
+        "Add secret"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Workflow-এ ব্যবহার:"
+    },
+    {
+      "type": "code",
+      "code": "- name: কোনো কাজ\n  env:\n    MY_KEY: ${{ secrets.SSH_KEY }}\n  run: some-command \"$MY_KEY\"",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "${{ secrets.NAME }} লিখলে GitHub চালানোর সময় আসল মান বসায়। কয়েকটা কথা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একবার রাখার পরে secret-এর মান কেউ আর দেখতে পারে না, এমনকি আপনিও না। শুধু বদলানো বা মোছা যায়",
+        "Log-এ secret-এর মান ছাপা হলে GitHub সাধারণত সেটা --* দিয়ে ঢেকে দেয়, কিন্তু এর উপর নির্ভর করবেন না। ইচ্ছা করে কখনো echo করবেন না",
+        "Fork থেকে আসা PR-এর workflow-এ secret যায় না। নইলে যে কেউ fork করে একটা workflow বদলে আপনার key চুরি করতে পারতো"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-২৬-৮-আরো-কয়েকটা-কাজের-জিনিস",
+      "level": 3,
+      "text": "২৬.৮ আরো কয়েকটা কাজের জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিজে হাতে চালানোর বোতাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "on -এ এটা যোগ করলে Actions tab-এ একটা Run workflow বোতাম আসে:"
+    },
+    {
+      "type": "code",
+      "code": "on:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নির্দিষ্ট সময়ে চালানো"
+    },
+    {
+      "type": "code",
+      "code": "on:\n  schedule:\n    - cron: \"0 3 * * *\" # প্রতিদিন UTC রাত ৩টা = ঢাকায় সকাল ৯টা",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সময় সবসময় UTC-তে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একাধিক Python version-এ test"
+    },
+    {
+      "type": "code",
+      "code": "jobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n     matrix:\n       python-version: [\"3.11\", \"3.12\", \"3.13\"]\n    steps:\n     - uses: actions/checkout@v6\n     - uses: actions/setup-python@v5\n       with:\n         python-version: ${{ matrix.python-version }}\n     # --.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই job তিনটা আলাদা কম্পিউটারে, তিনটা version-এ, একসাথে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তৈরি workflow template"
+    },
+    {
+      "type": "paragraph",
+      "text": "Actions tab-এ প্রথমবার গেলে GitHub আপনার repo-র ভাষা দেখে কিছু তৈরি workflow প্রস্তাব করে (Python, Node, Django ইত্যাদি)। শুরু করার ভালো জায়গা, তবে প্রতিটা লাইন বুঝে নিয়ে নিজের প্রজেক্ট অনুযায়ী বদলান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node.js প্রজেক্ট হলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কাঠামো, শুধু setup আর command আলাদা:"
+    },
+    {
+      "type": "code",
+      "code": "steps:\n  - uses: actions/checkout@v6\n  - uses: actions/setup-node@v4\n    with:\n     node-version: 22\n     cache: npm\n  - run: npm ci\n  - run: npm test",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "ফাইল ভুল জায়গায় .github/workflow/ (শেষে s নেই), বা github/ workflows/ (সামনে ডট নেই)। GitHub খুঁজেই পাবে না, কোনো error-ও দেখাবে না। পথ হুবহু .github/workflows/ ।",
+        "YAML-এ indentation বা tab Actions tab-এ workflow-এর পাশে \"Invalid workflow file\" জাতীয় লাল বার্তা আসবে। Space গুনে মিলিয়ে নিন। চাইলে নিজের কম্পিউটারে actionlint নামে একটা tool দিয়ে push-এর আগেই পরীক্ষা করা যায়।",
+        "নিজের কম্পিউটারে চলে, runner-এ চলে না সবচেয়ে প্রচলিত কারণ: কোনো package requirements.txt -এ নেই, কারণ আপনার কম্পিউটারে আগে থেকে install করা ছিল। Runner প্রতিবার একদম খালি কম্পিউটার। Error-এর ModuleNotFoundError দেখলে প্রথমে এটাই মিলিয়ে নিন।",
+        "YAML-এ key বা পাসওয়ার্ড ২৬.৭। Secret ব্যবহার করুন। ভুলে commit হয়ে গেলে অধ্যায় ২৯-এর পদ্ধতি, আর সবার আগে key বদলান।",
+        "লাল ✘ উপেক্ষা করে merge Test-এর মানেই থাকে না। ২৬.৫-এর protection rule চালু করুন, অথবা দলের নিয়ম: লাল থাকলে merge না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নিজের যেকোনো প্রজেক্টে (বা dokan -এ) ২৬.৩-এর মতো একটা test workflow যোগ করুন। প্রজেক্টে test না থাকলে একটা সহজ test লিখুন। Push করে Actions tab-এ সবুজ ✔ দেখুন",
+        "ইচ্ছা করে test ভেঙে একটা branch-এ push করে PR খুলুন। PR পাতায় লাল ✘ কোথায় দেখাচ্ছে? Log খুলে ব্যর্থ লাইনটা খুঁজুন। তারপর ঠিক করে push করুন, সবুজ হতে দেখুন",
+        "workflow_dispatch যোগ করে Actions tab থেকে হাতে workflow চালান",
+        "একটা secret বানান GREETING নামে, মান \"আসসালামু আলাইকুম\"। একটা step-এ সেটা env দিয়ে নিয়ে শুধু এর দৈর্ঘ্য ছাপান: run: echo \"${#GREETING}\" । মান নিজে ছাপাবেন না",
+        "একটু কঠিন: matrix দিয়ে তিনটা Python version-এ test চালান। একটা version-এ ইচ্ছা করে ব্যর্থ করানোর উপায় ভাবুন (যেমন নতুন version-এর কোনো ফিচার ব্যবহার), আর দেখুন বাকি দুটোর ফল কী হয়"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-5",
+  "label": "অধ্যায় ১৯",
+  "title": "Remote নিয়ে কাজ: push, pull, fetch, clone",
+  "pageStart": 161,
+  "pageEnd": 175,
+  "codeCount": 40,
+  "partTitle": "GitHub",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-remote-নিয়ে-কাজ-push-pull-fetch",
+      "level": 2,
+      "text": "Remote নিয়ে কাজ: push, pull, fetch,"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-clone",
+      "level": 2,
+      "text": "clone"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৯ — Remote নিয়ে কাজ: push, pull, fetch, clone এখন দুজন মানুষ, দুটো কম্পিউটার, একটা GitHub repo:"
+    },
+    {
+      "type": "code",
+      "code": "আপনার ল্যাপটপ                GitHub করিমের কম্পিউটার\n  ┌──────────────┐ ┌──────────────┐\n┌──────────────┐\n  │ dokan repo │ ─push─→ │ dokan repo │ ←─push── │ dokan repo\n│\n  │ (পুরো │ ←─pull─ │ (পুরো │ ──pull─→ │ (পুরো │\n  │ history) │ │ history) │ │ history)\n│\n  └──────────────┘ └──────────────┘\n└──────────────┘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটাই পূর্ণ Git repo, প্রত্যেকটায় পুরো history (অধ্যায় ১-এর \"distributed\" কথাটা মনে করুন)। GitHub-এরটা বিশেষ কিছু না, শুধু সবাই একমত হয়েছে যে ওটাকেই \"মূল\" ধরা হবে, সবাই ওখানেই কাজ পাঠাবে আর ওখান থেকেই আনবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার repo-র কাছে GitHub-এর repo-টা হলো একটা remote: অন্য কোথাও থাকা একই প্রজেক্টের আরেকটা কপি। এই অধ্যায়ে remote-এর সাথে কাজের চারটা মূল command:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কী করে"
+    },
+    {
+      "type": "code",
+      "code": "git push আমার নতুন commit GitHub-এ পাঠাও\n\ngit fetch GitHub-এ নতুন কী আছে, নিয়ে আসো কিন্তু আমার কাজে মিশিও না\n\ngit pull নিয়ে আসো এবং আমার কাজের সাথে মেলাও\n\ngit clone GitHub থেকে পুরো repo প্রথমবার নামাও",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৯-১-remote-যোগ-করা",
+      "level": 3,
+      "text": "১৯.১ Remote যোগ করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮-এর তিন লাইনের প্রথমটা:"
+    },
+    {
+      "type": "code",
+      "code": "git remote add origin git@github.com:rahima-akter/dokan.git",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে \"এই ঠিকানার repo-টাকে আমি origin নামে ডাকবো\"। origin শুধু একটা ডাকনাম, যা খুশি দেওয়া যায়, কিন্তু মূল remote-এর নাম origin রাখাই প্রচলিত রীতি। পুরো দুনিয়ার টিউটোরিয়াল এই নাম ধরে লেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git remote -v\n\norigin git@github.com:rahima-akter/dokan.git (fetch)\norigin git@github.com:rahima-akter/dokan.git (push)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই ঠিকানা দুইবার, কারণ আনা (fetch) আর পাঠানোর (push) জন্য চাইলে আলাদা ঠিকানা দেওয়া যায়। প্রায় কখনো লাগে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Remote-এর অন্য কাজ:"
+    },
+    {
+      "type": "code",
+      "code": "git remote rename origin github # নাম বদল\ngit remote set-url origin <নতুন-ঠিকানা> # ঠিকানা বদল (যেমন HTTPS\nথেকে SSH)\ngit remote remove origin # মুছে ফেলা",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৯-২-প্রথম-push-আর-upstream",
+      "level": 3,
+      "text": "১৯.২ প্রথম push আর upstream"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিন লাইনের বাকি দুটো:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -M main\ngit push -u origin main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম লাইন branch-এর নাম main নিশ্চিত করে (অধ্যায় ৩-এ সেটিং দিয়ে থাকলে আগে থেকেই main , তবু ক্ষতি নেই)। দ্বিতীয়টাই আসল:"
+    },
+    {
+      "type": "code",
+      "code": "To github.com:rahima-akter/dokan.git\n * [new branch] main -> main\nbranch 'main' set up to track 'origin/main'.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "git push origin main মানে \" origin -এ আমার main branch পাঠাও\"",
+        "* [new branch] মানে GitHub-এ main আগে ছিল না, এখন তৈরি হলো",
+        "-u (পুরো নাম --set-upstream ) একটা সম্পর্ক বেঁধে দেয়: আমার main এখন থেকে origin/main -কে track করবে। শেষ লাইন সেটাই বলছে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ repo-র পেজটা refresh করুন। আপনার সব ফাইল, সব commit, পুরো history এখন সেখানে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Upstream থাকলে কী সুবিধা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একবার -u দিলে আর কখনো ঠিকানা আর branch বলতে হয় না। শুধু:"
+    },
+    {
+      "type": "code",
+      "code": "git push\ngit pull",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর git status এখন GitHub-এর সাথে তুলনাও করে:"
+    },
+    {
+      "type": "code",
+      "code": "On branch main\nYour branch is up to date with 'origin/main'.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন branch কোনটাকে track করছে:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -vv\n\n* main bd9125a [origin/main] স্টাইল যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৯-৩-origin-main-আসলে-কী",
+      "level": 3,
+      "text": "১৯.৩ origin/main আসলে কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই জায়গাটা পরিষ্কার না হলে push-pull সবসময় রহস্যময় লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার repo-তে এখন দুটো main :"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "main : আপনার নিজের branch, যেখানে আপনি commit করেন",
+        "origin/main : GitHub-এর main শেষবার যখন দেখেছিলেন তখন কোথায় ছিল, তার একটা স্মৃতি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "origin/main কে বলে remote-tracking branch। এটা আপনার কম্পিউটারেই থাকে, কিন্তু আপনি এতে সরাসরি commit করতে পারেন না। এটা শুধু হালনাগাদ হয় যখন আপনি GitHub-এর সাথে কথা বলেন ( push , fetch , pull )।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই git status যখন বলে \"up to date with 'origin/main'\", তার মানে শেষবার দেখার সময় GitHub-এর সাথে মিল ছিল। এর মধ্যে করিম কিছু push করে থাকলে আপনার কম্পিউটার সেটা জানে না, যতক্ষণ না fetch করছেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৯-৪-নিজের-কাজ-পাঠানো-git-push",
+      "level": 3,
+      "text": "১৯.৪ নিজের কাজ পাঠানো: git push"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা নতুন commit করলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git commit -am \"ফোন নম্বর যোগ\"\ngit status\n\nOn branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ahead মানে আপনার কাছে এমন commit আছে যেটা GitHub-এ নেই।"
+    },
+    {
+      "type": "code",
+      "code": "git push\nTo github.com:rahima-akter/dokan.git\n   bd9125a-.2412591 main -> main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "bd9125a-.2412591 মানে GitHub-এর main এই commit থেকে ঐ commit-এ এগিয়ে গেলো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছোট করে অবস্থা দেখার একটা কাজের রূপ:"
+    },
+    {
+      "type": "code",
+      "code": "git status -sb\n\n-# main--.origin/main [ahead 1]",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৯-৫-git-clone-করিমের-প্রথম-দিন",
+      "level": 3,
+      "text": "১৯.৫ git clone : করিমের প্রথম দিন"
+    },
+    {
+      "type": "paragraph",
+      "text": "করিম প্রথমবার প্রজেক্টে যোগ দিলো। তার কম্পিউটারে কিছুই নেই। (আপনাকে আগে GitHub-এ repo-র Settings → Collaborators-এ করিমের account যোগ করে দিতে হবে, private repo হলে।)"
+    },
+    {
+      "type": "code",
+      "code": "git clone git@github.com:rahima-akter/dokan.git\n\nCloning into 'dokan'--.\ndone.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক command-এ:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "dokan নামে ফোল্ডার তৈরি",
+        "পুরো history নামানো",
+        "origin remote নিজে নিজে যোগ",
+        "main branch তৈরি, origin/main -কে track করছে"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "cd dokan\ngit log --oneline\n2412591 ফোন নম্বর যোগ\nbd9125a স্টাইল যোগ\n5edc67d হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার সব commit, হুবহু। অধ্যায় ২-এ বলেছিলাম GitHub থেকে zip download আর clone এক না, এখানে পার্থক্যটা দেখা যাচ্ছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্য নামে ফোল্ডার চাইলে শেষে নাম দিন: git clone <ঠিকানা> dokan-copy ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব branch দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -a\n\n* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "remotes/origin/--. লাইনগুলো ১৯.৩-এর remote-tracking branch।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৯-৬-অন্যের-কাজ-আনা-fetch-আর-pull",
+      "level": 3,
+      "text": "১৯.৬ অন্যের কাজ আনা: fetch আর pull"
+    },
+    {
+      "type": "paragraph",
+      "text": "করিম পণ্যের পেজ বানিয়ে push করলো। আপনার কম্পিউটারে git status :"
+    },
+    {
+      "type": "code",
+      "code": "On branch main\nYour branch is up to date with 'origin/main'.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "\"Up to date\" বলছে! কারণ ১৯.৩: আপনার কম্পিউটার এখনো GitHub-এর সাথে কথা বলেনি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git fetch : শুধু দেখা"
+    },
+    {
+      "type": "code",
+      "code": "git fetch\nFrom github.com:rahima-akter/dokan\n   2412591-.aa37687 main -> origin/main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "origin/main হালনাগাদ হলো। আপনার নিজের main আর ফাইল কিছুই বদলায়নি। এবার status:"
+    },
+    {
+      "type": "code",
+      "code": "On branch main\nYour branch is behind 'origin/main' by 1 commit, and can be fast-\nforwarded.\n  (use \"git pull\" to update your local branch)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মেলানোর আগে দেখে নিন করিম কী করেছে:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline main-.origin/main # কোন commit আসবে\ngit diff main origin/main --stat # কোন ফাইল বদলাবে\n\naa37687 পণ্যের পেজ যোগ (করিম)\n\n products.html | 1 +\n 1 file changed, 1 insertion(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "fetch সবসময় নিরাপদ, কারণ এটা আপনার কাজে হাত দেয় না। যখন খুশি চালান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git pull : আনা আর মেলানো"
+    },
+    {
+      "type": "code",
+      "code": "git pull\n\nUpdating 2412591-.aa37687\nFast-forward\n products.html | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 products.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "চেনা লাগছে? অধ্যায় ১৪-এর fast-forward। কারণ git pull আসলে দুটো command একসাথে:"
+    },
+    {
+      "type": "code",
+      "code": "git pull = git fetch + git merge origin/main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "(অথবা git rebase origin/main , সেটিং অনুযায়ী, ১৯.৮-এ।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১৯-৭-push-আটকে-গেলে",
+      "level": 3,
+      "text": "১৯.৭ Push আটকে গেলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার বাস্তবের মতো পরিস্থিতি। আপনি ফুটার যোগ করে commit করলেন। এর মধ্যে করিমও স্টাইল ঠিক করে push করে দিয়েছে। আপনি push করতে গেলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git push\n\nTo github.com:rahima-akter/dokan.git\n ! [rejected] main -> main (fetch first)\nerror: failed to push some refs to 'github.com:rahima-akter/\ndokan.git'\nhint: Updates were rejected because the remote contains work that\nyou do not\nhint: have locally. This is usually caused by another repository\npushing to\nhint: the same ref. If you want to integrate the remote changes,\nuse\nhint: 'git pull' before pushing again.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ এমন commit আছে (করিমের) যেটা আপনার কাছে নেই। আপনার push গ্রহণ করলে করিমের কাজ মুছে যেতো, তাই GitHub না বলছে। এটা ভুল না, সুরক্ষা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সমাধান Git নিজেই বলছে: আগে pull , তারপর push ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-১৯-৮-দুই-দিকে-কাজ-pull-এর-সময়-merge-না-rebase",
+      "level": 3,
+      "text": "১৯.৮ দুই দিকে কাজ: pull-এর সময় merge না rebase?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে একটা ঝামেলা। আপনার কাছে আপনার ফুটারের commit, GitHub-এ করিমের স্টাইলের commit। দুই দিক আলাদা হয়ে গেছে (অধ্যায় ১৪-এর three-way অবস্থা)। নতুন Git-এ git pull দিলে আসে:"
+    },
+    {
+      "type": "code",
+      "code": "hint: You have divergent branches and need to specify how to\nreconcile them.\nhint: You can do so by running one of the following commands\nsometime before\nhint: your next pull:\nhint:\nhint: git config pull.rebase false # merge\nhint: git config pull.rebase true # rebase\nhint: git config pull.ff only # fast-forward only\n--.\nfatal: Need to specify how to reconcile divergent branches.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git জানতে চাইছে, দুই দিকের কাজ কীভাবে মেলাবে? তিনটা উত্তর:"
+    },
+    {
+      "type": "paragraph",
+      "text": "সেটিং কী হয় History"
+    },
+    {
+      "type": "code",
+      "code": "pull.rebase     Merge, একটা merge commit     \"Merge branch 'main' of\nfalse           তৈরি                github.com...\" commit-এ ভরে যায়\n\npull.rebase     আপনার না-push-করা commit     সোজা রেখা, পরিষ্কার\ntrue            করিমের কাজের উপর rebase\n\npull.ff only শুধু fast-forward হলে pull করো,   আপনি নিজে ঠিক করবেন কী করবেন",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নইলে থামো"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৬.৭-এ যেমন বলেছিলাম, প্রতিদিনের কাজে rebase সবচেয়ে প্রচলিত আর নিরাপদ, কারণ যে commit-গুলো rebase হচ্ছে সেগুলো এখনো কেউ দেখেনি (আপনি push করেননি)। একবার সেট করে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global pull.rebase true",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার:"
+    },
+    {
+      "type": "code",
+      "code": "git pull\n\nSuccessfully rebased and updated refs/heads/main.\n\ngit log --oneline --graph -4\n\n* 32fbfa5 ফুটার যোগ (রহিমা)\n* 86fe35e স্টাইল ঠিক (করিম)\n* aa37687 পণ্যের পেজ যোগ (করিম)\n* 2412591 ফোন নম্বর যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনার ফুটার করিমের স্টাইলের পরে বসেছে, সোজা রেখায়। এখন push চলবে:"
+    },
+    {
+      "type": "code",
+      "code": "git push\n\n   86fe35e-.32fbfa5 main -> main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একবারের জন্য সেটিং ছাড়াই: git pull --rebase বা git pull --no-rebase ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pull-এ conflict হলে? অধ্যায় ১৫ (merge) বা ১৬.৩ (rebase) এর পদ্ধতি হুবহু।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিনের ছন্দ"
+    },
+    {
+      "type": "code",
+      "code": "git pull # কাজ শুরুর আগে, অন্যদের কাজ আনো\n# কাজ, commit, commit--.\ngit pull # push-এর আগে আবার, এর মধ্যে কেউ কিছু দিয়েছে কিনা\ngit push",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-১৯-৯-branch-push-করা",
+      "level": 3,
+      "text": "১৯.৯ Branch push করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঈদ অফার eid-offer branch-এ করছেন, আর চান করিম দেখুক। নতুন branch-এ upstream নেই, তাই শুধু git push দিলে:"
+    },
+    {
+      "type": "code",
+      "code": "fatal: The current branch eid-offer has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin eid-offer\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমবার -u দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "git push -u origin eid-offer\n\nTo github.com:rahima-akter/dokan.git\n * [new branch] eid-offer -> eid-offer\nbranch 'eid-offer' set up to track 'origin/eid-offer'.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিবার এটা না লিখতে, বার্তায় বলা সেটিং চালু করে দিন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global push.autoSetupRemote true",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এরপর নতুন branch-এ প্রথম git push -ই নিজে নিজে upstream বানাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "করিম কীভাবে আপনার branch পাবে"
+    },
+    {
+      "type": "code",
+      "code": "git fetch\ngit branch -a\n\n* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/eid-offer\n  remotes/origin/main\n\ngit switch eid-offer\nSwitched to a new branch 'eid-offer'\nbranch 'eid-offer' set up to track 'origin/eid-offer'.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "করিমের কাছে eid-offer নামে কোনো branch ছিল না, কিন্তু origin/eid-offer আছে দেখে Git নিজেই একটা বানিয়ে track করিয়ে দিয়েছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এর branch মোছা"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ শেষ, merge হয়ে গেছে:"
+    },
+    {
+      "type": "code",
+      "code": "git push origin --delete eid-offer\n\nTo github.com:rahima-akter/dokan.git\n - [deleted] eid-offer",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অন্যরা কেউ GitHub থেকে branch মুছে দিলে, আপনার কাছে origin/eid-offer স্মৃতিটা থেকে যায়। পরিষ্কার করতে:"
+    },
+    {
+      "type": "code",
+      "code": "git fetch --prune\ngit branch -vv\n\n* eid-offer 5329d2f [origin/eid-offer: gone] ঈদ অফার\n  main 32fbfa5 [origin/main] ফুটার যোগ (রহিমা)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "gone মানে যে branch-কে track করতো সেটা GitHub-এ আর নেই। নিজের কপিটা লাগবে না হলে git branch -d eid-offer ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবসময় prune করতে: git config --global fetch.prune true ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-১৯-১০-tag-পাঠানো",
+      "level": 3,
+      "text": "১৯.১০ Tag পাঠানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৭.৮-এ বলেছিলাম git push tag পাঠায় না। এখন দেখি:"
+    },
+    {
+      "type": "code",
+      "code": "git tag -a v1.0.0 -m \"প্রথম সংস্করণ\"\ngit push\n\nEverything up-to-date",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tag যায়নি। আলাদা করে:"
+    },
+    {
+      "type": "code",
+      "code": "git push origin v1.0.0\n\nTo github.com:rahima-akter/dokan.git\n * [new tag] v1.0.0 -> v1.0.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব tag একসাথে: git push origin --tags ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-১৯-১১-readme-সহ-বানানো-repo-তে-পুরনো-প্রজেক্ট",
+      "level": 3,
+      "text": "১৯.১১ README সহ বানানো repo-তে পুরনো প্রজেক্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৮.২-এ সতর্ক করেছিলাম। ভুল করে GitHub-এ README সহ repo বানিয়ে পুরনো প্রজেক্ট push করলে:"
+    },
+    {
+      "type": "code",
+      "code": " ! [rejected] main -> main (fetch first)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "pull দিলেও:"
+    },
+    {
+      "type": "code",
+      "code": "fatal: refusing to merge unrelated histories",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই repo-র কোনো সাধারণ শুরু নেই, তাই Git মেলাতে রাজি না। একবারের জন্য জোর করে মেলাতে:"
+    },
+    {
+      "type": "code",
+      "code": "git pull --no-rebase origin main --allow-unrelated-histories\ngit push -u origin main",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এর README আর আপনার history একটা merge commit দিয়ে জুড়ে যাবে। অথবা আরো সহজ: GitHub-এর repo মুছে খালি অবস্থায় নতুন করে বানান।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-14-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "fetch না করে \"up to date\" দেখে নিশ্চিন্ত হওয়া ১৯.৩ আর ১৯.৬। status শুধু শেষবার দেখা অবস্থা জানে।",
+        "rejected দেখে git push --force এতে অন্যের কাজ GitHub থেকে মুছে যায়। সঠিক পথ pull তারপর push । Force শুধু নিজের একার branch-এ, তাও --force- with-lease (অধ্যায় ১০.৫)।",
+        "Commit না করা কাজ নিয়ে pull Pull ফাইল বদলাতে গিয়ে আটকাতে পারে (\"would be overwritten\")। আগে commit বা stash। Rebase সেটিং থাকলে git pull --autostash নিজে stash করে নেয়।",
+        "ভুল ঠিকানা Repository not found বা does not appear to be a git repository । git remote -v দেখুন, বানান মিলিয়ে নিন। Private repo-তে অনুমতি না থাকলেও একই বার্তা আসে।",
+        "git pull origin আর git pull origin main গুলিয়ে ফেলা Upstream সেট থাকলে শুধু git pull যথেষ্ট। ঠিকানা আর branch দিলে সেই নির্দিষ্ট branch আপনার এখনকার branch-এ মেলাবে, যেটা সবসময় আপনার চাওয়া না-ও হতে পারে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-15-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অনুশীলনের জন্য দুই জন মানুষ লাগে। একা থাকলে একই কম্পিউটারে দুটো আলাদা ফোল্ডারে একই repo দুইবার clone করুন, একটাকে \"আপনি\" আর অন্যটাকে \"করিম\" ধরে।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "অধ্যায় ১৮-এ বানানো খালি GitHub repo-তে dokan push করুন, -u দিয়ে। GitHub-এ গিয়ে history দেখুন",
+        "অন্য একটা ফোল্ডারে repo-টা clone করুন (\"করিম\")। সেখানে একটা commit করে push করুন",
+        "প্রথম ফোল্ডারে (\"আপনি\") ফিরে git status দেখুন, তারপর git fetch , তারপর আবার git status । পার্থক্যটা কী? git log main-.origin/main দিয়ে দেখুন কী আসবে, তারপর pull",
+        "দুই ফোল্ডারে একই সময়ে আলাদা ফাইলে commit করুন। একটা থেকে push করুন, অন্যটা থেকে push করে rejected দেখুন। pull.rebase true দিয়ে সমাধান করুন",
+        "একটা branch push করুন, অন্য ফোল্ডারে fetch দিয়ে সেই branch-এ switch করুন। তারপর GitHub থেকে branch-টা মুছুন আর অন্য ফোল্ডারে fetch -- prune দিয়ে gone দেখুন",
+        "একটু কঠিন: দুই ফোল্ডারে একই ফাইলের একই লাইন আলাদাভাবে বদলে commit করুন। একটা push করুন, অন্যটায় git pull দিয়ে rebase-এর conflict সামলান (অধ্যায় ১৬.৩), তারপর push"
+      ]
+    }
+  ]
+}

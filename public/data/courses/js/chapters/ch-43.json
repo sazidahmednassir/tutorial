@@ -353,8 +353,8 @@
     {
       "type": "code",
       "code": "npm create vue@latest",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "heading",

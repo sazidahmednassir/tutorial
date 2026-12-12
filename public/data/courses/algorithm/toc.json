@@ -1,0 +1,180 @@
+{
+  "bookTitle": "ডাকঘরে Algorithm",
+  "subtitle": "গল্পে গল্পে ডেটা স্ট্রাকচার ও অ্যালগরিদম",
+  "author": "Ifte Samul Ohy",
+  "totalChapters": 14,
+  "parts": [
+    {
+      "id": "part-0",
+      "number": "০",
+      "title": "শুরুর আগে",
+      "summary": "বইটা কীভাবে পড়বে এবং ডাকঘরের গল্পের পরিচিতি",
+      "chapters": [
+        {
+          "id": "intro",
+          "slug": "intro",
+          "partId": "part-0",
+          "label": "ভূমিকা",
+          "title": "শুরুর আগে",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "মৌলিক ধারণা ও খোঁজা",
+      "summary": "Algorithm, Big-O, Linear Search ও Binary Search",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "ডাকঘরে প্রথম দিন",
+          "pageStart": 4,
+          "pageEnd": 10,
+          "codeCount": 7
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "পিয়নের ঘড়ি",
+          "pageStart": 11,
+          "pageEnd": 17,
+          "codeCount": 5
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "রেজিস্টার খাতা",
+          "pageStart": 18,
+          "pageEnd": 23,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-1",
+          "label": "অধ্যায় ৪",
+          "title": "অর্ধেক করে খোঁজা",
+          "pageStart": 24,
+          "pageEnd": 30,
+          "codeCount": 4
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "সাজানো ও ডেটা স্ট্রাকচার",
+      "summary": "Sorting, Recursion, Stack, Queue ও Hashing",
+      "chapters": [
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-2",
+          "label": "অধ্যায় ৫",
+          "title": "চিঠি সাজানো ১",
+          "pageStart": 31,
+          "pageEnd": 37,
+          "codeCount": 12
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "বড় বাবু ছোট বাবুকে কাজ দেন",
+          "pageStart": 38,
+          "pageEnd": 44,
+          "codeCount": 7
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "চিঠি সাজানো ২",
+          "pageStart": 45,
+          "pageEnd": 53,
+          "codeCount": 8
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "চিঠির স্তূপ আর কাউন্টারের লাইন",
+          "pageStart": 54,
+          "pageEnd": 61,
+          "codeCount": 9
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "অধ্যায় ৯",
+          "title": "PO Box নম্বর",
+          "pageStart": 62,
+          "pageEnd": 70,
+          "codeCount": 6
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "অ্যাডভান্সড অ্যালগরিদম",
+      "summary": "Greedy, Graph (BFS/DFS), Dynamic Programming ও Problem Solving",
+      "chapters": [
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-3",
+          "label": "অধ্যায় ১০",
+          "title": "এখনই যেটা সবচেয়ে ভালো",
+          "pageStart": 71,
+          "pageEnd": 77,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "পিয়নের রুট",
+          "pageStart": 78,
+          "pageEnd": 88,
+          "codeCount": 8
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "আগের হিসাব মনে রাখা",
+          "pageStart": 89,
+          "pageEnd": 98,
+          "codeCount": 6
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৩",
+          "title": "সমস্যা দেখে algorithm চেনা",
+          "pageStart": 99,
+          "pageEnd": 107,
+          "codeCount": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-3",
+  "label": "অধ্যায় ১২",
+  "title": "Reflog: \"সব হারিয়ে ফেলেছি\" থেকে উদ্ধার",
+  "pageStart": 96,
+  "pageEnd": 104,
+  "codeCount": 16,
+  "partTitle": "ভুল শোধরানো",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-reflog-সব-হারিয়ে-ফেলেছি-থেকে",
+      "level": 2,
+      "text": "Reflog: \"সব হারিয়ে ফেলেছি\" থেকে"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-উদ্ধার",
+      "level": 2,
+      "text": "উদ্ধার"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১২ — Reflog: \"সব হারিয়ে ফেলেছি\" থেকে উদ্ধার রাত দুইটা। রহিম ভাইয়ের সাইটে সারা সপ্তাহ ধরে পণ্যের তালিকা, অর্ডার ফর্ম আর বিকাশ পেমেন্ট যোগ করেছেন, তিনটা সুন্দর commit। ঘুম চোখে একটা পুরনো জিনিস দেখতে গিয়ে টাইপ করলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git reset --hard HEAD~3\n\nHEAD is now at bd9089f হোমপেজ যোগ\n\ngit log --oneline\n\nbd9089f হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক সপ্তাহের কাজ। History থেকে নেই, ফাইল থেকে নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বুক ধড়ফড় করার আগে জেনে রাখুন: কাজটা হারায়নি। Git commit সহজে মোছে না। যে commit একবার হয়েছে, সেটা সাধারণত কয়েক সপ্তাহ পর্যন্ত Git-এর গুদামে পড়ে থাকে, শুধু কোনো branch আর সেটাকে দেখাচ্ছে না। আর সেটা খুঁজে বের করার খাতাটার নাম reflog।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১২-১-reflog-কী",
+      "level": 3,
+      "text": "১২.১ Reflog কী"
+    },
+    {
+      "type": "paragraph",
+      "text": "git log দেখায় history: কোন commit-এর পরে কোন commit এসেছে। Reset করলে history বদলে যায়, তাই log-এ পুরনো commit আর দেখা যায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git reflog দেখায় আপনার নিজের চলাফেরা: HEAD কখন, কোথা থেকে কোথায় গেছে। প্রতিটা commit, reset, branch বদল, amend, সব এখানে লেখা থাকে, আর reset করলেও এই খাতা মোছে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তুলনাটা এরকম: git log হলো দোকানের হিসাবের খাতা, যেখান থেকে পাতা র্ছিড়ে ফেলা যায়। git reflog হলো দোকানের CCTV, যেখানে পাতা ছেঁ ড়ার দৃশ্যটাও রেকর্ড হয়ে আছে।"
+    },
+    {
+      "type": "code",
+      "code": "git reflog\n\nbd9089f HEAD@{0}: reset: moving to HEAD~3\na7edfa1 HEAD@{1}: commit: বিকাশ পেমেন্ট যোগ\n1040504 HEAD@{2}: commit: অর্ডার ফর্ম যোগ\n9fa42ee HEAD@{3}: commit: পণ্যের তালিকা যোগ\nbd9089f HEAD@{4}: commit (initial): হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচ থেকে উপরে পড়লে পুরো ঘটনা:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "HEAD@{4} : প্রথম commit",
+        "HEAD@{3} থেকে HEAD@{1} : সপ্তাহের তিনটা commit",
+        "HEAD@{0} : সর্বনাশা reset, তিন ধাপ পেছনে"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "হারানো commit-টা চোখের সামনে: a7edfa1 বিকাশ পেমেন্ট যোগ ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১২-২-উদ্ধার",
+      "level": 3,
+      "text": "১২.২ উদ্ধার"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেখানে ছিলেন, সেখানে ফেরত যান। HEAD@{1} মানে \"এক ধাপ আগে HEAD যেখানে ছিল\":"
+    },
+    {
+      "type": "code",
+      "code": "git reset --hard HEAD@{1}\n\nHEAD is now at a7edfa1 বিকাশ পেমেন্ট যোগ\ngit log --oneline\n\na7edfa1 বিকাশ পেমেন্ট যোগ\n1040504 অর্ডার ফর্ম যোগ\n9fa42ee পণ্যের তালিকা যোগ\nbd9089f হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এক সপ্তাহের কাজ ফেরত। Hash দিয়েও একই কাজ হতো: git reset --hard a7edfa1 ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কেন এখানে --hard নিরাপদ? অধ্যায় ১০-এ বলেছিলাম --hard সাবধানে ব্যবহার করতে, কারণ এটা commit না করা কাজ মুছে দেয়। এখানে ফোল্ডারে commit না করা কিছু নেই (একটু আগের reset সব পরিষ্কার করে দিয়েছে), তাই হারানোর কিছু নেই। তবু উদ্ধারের আগে একবার git status দেখে নেওয়ার অভ্যাস রাখুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "উদ্ধারটাও reflog-এ লেখা থাকে"
+    },
+    {
+      "type": "code",
+      "code": "git reflog\n\na7edfa1 HEAD@{0}: reset: moving to HEAD@{1}\nbd9089f HEAD@{1}: reset: moving to HEAD~3\na7edfa1 HEAD@{2}: commit: বিকাশ পেমেন্ট যোগ\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লক্ষ্য করুন, নম্বরগুলো সরে গেছে। আগে যেটা HEAD@{1} ছিল, সেটা এখন HEAD@{2} । প্রতিটা নতুন চলাফেরা উপরে HEAD@{0} হয়ে বসে, বাকিরা এক ধাপ নিচে নামে। তাই উদ্ধারের আগে প্রতিবার নতুন করে git reflog দেখে নম্বর মিলিয়ে নিন, পুরনো নম্বর মুখস্থ রেখে চালাবেন না। আরো নিরাপদ হলো নম্বরের বদলে hash ব্যবহার করা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১২-৩-অধ্যায়-১০-এর-অনুশীলনের-সমাধান",
+      "level": 3,
+      "text": "১২.৩ অধ্যায় ১০-এর অনুশীলনের সমাধান"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১০-এর শেষ অনুশীলনে বলা হয়েছিল: revert commit-টা reset --hard দিয়ে মুছে, শুধু Git দিয়ে ফেরত আনুন। এখন উত্তর সহজ:"
+    },
+    {
+      "type": "code",
+      "code": "git reflog\n# reset-এর ঠিক আগের লাইনে revert commit-টা খুঁজুন, যেমন:\n# 7c2e1a9 HEAD@{1}: revert: Revert \"--.\"\ngit reset --hard 7c2e1a9",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ের বাকি অংশ একই কৌশলের বিভিন্ন রূপ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১২-৪-মুছে-ফেলা-branch-ফেরত-আনা",
+      "level": 3,
+      "text": "১২.৪ মুছে ফেলা branch ফেরত আনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "পার্ট ৪-এ branch শিখবো, কিন্তু এই উদ্ধারের কৌশলটা এখানেই জেনে রাখুন। ধরুন payment নামে একটা branch-এ নগদ পেমেন্টের কাজ করছিলেন, তারপর ভুল করে branch-টা মুছে দিলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git branch -D payment\n\nDeleted branch payment (was fe9a884).",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git নিজেই বার্তায় hash দিয়ে দিয়েছে: fe9a884 । সেটা মনে না থাকলে reflog:"
+    },
+    {
+      "type": "code",
+      "code": "git reflog\n\na7edfa1 HEAD@{0}: checkout: moving from payment to main\nfe9a884 HEAD@{1}: commit: নগদ পেমেন্ট যোগ\na7edfa1 HEAD@{2}: checkout: moving from main to payment\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঐ hash থেকে একই নামে branch আবার বানান:"
+    },
+    {
+      "type": "code",
+      "code": "git branch payment fe9a884\ngit log --oneline payment -1\n\nfe9a884 নগদ পেমেন্ট যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch মুছলে শুধু নামটা মোছে, commit-গুলো না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১২-৫-ভুল-amend-ফেরত-আনা",
+      "level": 3,
+      "text": "১২.৫ ভুল amend ফেরত আনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১০-এ দেখেছি --amend আসলে পুরনো commit সরিয়ে নতুন একটা বানায়। পুরনোটা দরকার হলে:"
+    },
+    {
+      "type": "code",
+      "code": "git reflog\n\n2251b8c HEAD@{0}: commit (amend): ডেলিভারি চার্জ ৬০ টাকা যোগ\n0e36f8d HEAD@{1}: commit: ডেলিভারি চার্জ যোগ\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "commit (amend) লেখা দেখে চেনা যায়, আর ঠিক নিচের লাইনটা হলো amend-এর আগের commit। শুধু দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git show HEAD@{1}",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরোপুরি সেখানে ফিরতে: git reset --hard HEAD@{1} ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১২-৬-detached-head-এ-করা-commit",
+      "level": 3,
+      "text": "১২.৬ Detached HEAD-এ করা commit"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৭-এ বলেছিলাম পুরনো commit-এ গিয়ে কাজ করবেন না। কেউ যদি করে ফেলে আর তারপর main -এ ফেরে, Git একটা সতর্কবার্তা দেয়:"
+    },
+    {
+      "type": "code",
+      "code": "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  f971481 detached কাজ\n\nIf you want to keep it by creating a new branch, this may be a good\ntime\nto do so with:\n\n git branch <new-branch-name> f971481",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git নিজেই উদ্ধারের command বলে দিচ্ছে। বার্তাটা না পড়ে এগিয়ে গেলেও সমস্যা নেই: git reflog -এ f971481 খুঁজে একই কাজ করুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-১২-৭-মুছে-ফেলা-stash-ফেরত-আনা",
+      "level": 3,
+      "text": "১২.৭ মুছে ফেলা stash ফেরত আনা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১-তে git stash clear বা drop দিয়ে দরকারি stash মুছে ফেলেছেন? এটা একটু কঠিন, কারণ stash সাধারণ reflog-এ থাকে না। তবে Git-এর গুদামে এখনো আছে, শুধু কেউ সেটাকে দেখাচ্ছে না। এমন \"অনাথ\" commit খুঁজতে:"
+    },
+    {
+      "type": "code",
+      "code": "git fsck --unreachable --no-reflogs | grep commit\n\nunreachable commit 819bf60083df33afa3b0048f5f434e7b5789c97d\nunreachable commit d2443fd764982dbf37657fd8cc3e61312da4ea10\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু hash দেখে চেনা যায় না, তাই প্রতিটার message দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git log -1 --format=\"%h %s\" d2443fd\n\nd2443fd On main: দরকারি stash",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই কারণেই অধ্যায় ১১-তে বলেছিলাম প্রতিটা stash-এ -m দিয়ে নাম দিতে। পাওয়া গেলে:"
+    },
+    {
+      "type": "code",
+      "code": "git stash apply d2443fd",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "(তালিকায় index on main লেখা কিছু commit-ও দেখবেন, ওগুলো stash-এর ভেতরের অংশ, উপেক্ষা করুন।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-১২-৮-reflog-এর-সীমা",
+      "level": 3,
+      "text": "১২.৮ Reflog-এর সীমা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reflog জাদু না। চারটা সীমা জানা জরুরি:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Commit না করা কাজ ফেরানো যায় না। Reflog শুধু commit-এর হিসাব রাখে। git restore . , git reset --hard বা git clean -f দিয়ে যে কাজ মুছেছেন সেটা কখনো commit না হয়ে থাকলে, reflog-এ নেই।"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা শেষ আশা: কাজটা যদি অন্তত git add করা হয়ে থাকে, তাহলে Git ফাইলের ঐ মুহূর্তের কপি গুদামে রেখেছিল। খুঁজতে:"
+    },
+    {
+      "type": "code",
+      "code": "git fsck --lost-found\n\ndangling blob 904c49ae26d1a1810cba2c5ff7dbbd0a6a0ba306",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git এই ফাইলগুলো .git/lost-found/other/ ফোল্ডারে রেখে দেয়। ফাইলের নাম থাকে না, শুধু ভেতরের লেখা, তাই একটা একটা খুলে খুঁজতে হয়। কাজ করে, কিন্তু কষ্টের। আর git add -ও না করা কাজের জন্য কোনো উপায় নেই।"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "চিরকাল থাকে না। Reflog-এর লেখা default ভাবে ৯০ দিন থাকে। কোনো branch থেকে বিচ্ছিন্ন হয়ে যাওয়া commit-এর লেখা থাকে ৩০ দিন। তার পরে Git-এর পরিষ্কারের কাজ (garbage collection) এগুলো সত্যিই মুছে দিতে পারে। তাই ভুল ধরা পড়লে দেরি না করে উদ্ধার করুন।",
+        "শুধু আপনার কম্পিউটারে। Reflog push হয় না, GitHub-এ যায় না। অন্যের কম্পিউটারের reflog আপনি দেখতে পারবেন না, আর repo নতুন করে clone করলে reflog খালি থাকে।",
+        "পুরো ফোল্ডার মুছলে শেষ। .git ফোল্ডার মুছে দিলে reflog-ও যায়। তখন একমাত্র ভরসা GitHub বা অন্য কোথাও push করা কপি।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-১২-৯-উদ্ধারের-ছক",
+      "level": 3,
+      "text": "১২.৯ উদ্ধারের ছক"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ হারিয়েছে"
+    },
+    {
+      "type": "code",
+      "code": "│\n├── কাজটা কি কখনো commit হয়েছিল?\n│ │\n│ ├── হঁ্যা\n│ │ ├── reset / amend / branch মোছা → git reflog → hash খুঁজে\nreset বা branch\n│ │ └── stash মোছা → git fsck --unreachable\n--no-reflogs\n│ │\n│ └── না\n│ ├── git add করা হয়েছিল → git fsck --lost-found (শেষ\nআশা)\n│ └── add-ও না → ফেরানো যাবে না\n│\n└── এবং ভবিষ্যতের জন্য: ছোট ছোট commit (অধ্যায় ৬), সন্দেহ হলে stash (অধ্যায় ১১)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষ লাইনটাই আসল শিক্ষা: যা commit হয়েছে, তা প্রায় কখনো হারায় না। তাই ঘনঘন commit করার অভ্যাসই সবচেয়ে বড় বীমা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-12-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "পুরনো HEAD@{n} নম্বর দিয়ে উদ্ধার প্রতিটা নতুন কাজে নম্বর সরে যায় (১২.২)। প্রতিবার নতুন করে git reflog দেখুন, অথবা hash ব্যবহার করুন।",
+        "আতঙ্কে আরো command চালানো কাজ হারিয়েছে মনে হলে প্রথম কাজ: থামুন। নতুন commit, reset বা git gc চালাবেন না। শুধু git reflog দেখুন। প্রতিটা নতুন command উদ্ধারকে জটিল করে।",
+        "git log -এ না পেয়ে হাল ছেড়ে দেওয়া Reset-এর পরে git log পুরনো commit দেখাবেই না, সেটাই স্বাভাবিক। খুঁজতে হবে git reflog -এ।",
+        "উদ্ধারের সময় commit না করা কাজ থাকা উদ্ধারের জন্য reset --hard দেওয়ার আগে git status দেখুন। ফোল্ডারে নতুন কিছু থাকলে আগে stash বা commit করুন, নইলে এক কাজ উদ্ধার করতে গিয়ে আরেকটা হারাবেন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-13-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা নতুন repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "পাঁচটা commit বানান। তারপর git reset --hard HEAD~4 দিয়ে চারটা \"মুছে\" ফেলুন, আর reflog দিয়ে সব ফিরিয়ে আনুন",
+        "উপরের কাজের পরে git reflog দেখুন। ধাপ ১-এর reset আর উদ্ধার দুটোই কি তালিকায় আছে? HEAD@{0} আর HEAD@{1} এখন কী?",
+        "একটা commit-এর message --amend দিয়ে বদলান, তারপর reflog থেকে পুরনো message-ওয়ালা commit-টা git show দিয়ে দেখুন",
+        "একটা ফাইলে কিছু লিখে git add করুন, তারপর git reset --hard দিন। git fsck --lost-found দিয়ে লেখাটা খুঁজে বের করুন",
+        "একটু কঠিন: একটা নাম দিয়ে stash বানান, git stash clear দিয়ে সব মুছুন, তারপর ১২.৭-এর পদ্ধতিতে ফেরত আনুন। কয়টা unreachable commit পেলেন, আর কোনটা আপনার stash, কীভাবে চিনলেন?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৭",
+  "title": "Tag ও release: version নম্বর দেওয়া",
+  "pageStart": 143,
+  "pageEnd": 150,
+  "codeCount": 21,
+  "partTitle": "Branch",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৭ — Tag ও release: version নম্বর দেওয়া রহিম ভাইয়ের সাইটের প্রথম পূর্ণ সংস্করণ লাইভ: হোমপেজ, পণ্যের পেজ, ঈদ অফার। দুই মাস পরে নতুন অর্ডার সিস্টেম যোগ হলো, আর তার পরের দিন থেকে কাস্টমাররা অভিযোগ করছে পেমেন্ট আটকে যাচ্ছে। রহিম ভাই বললেন, \"আগের যে ভার্সনটা ঠিক চলছিল, সেটায় ফিরিয়ে দেন আপাতত।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "\"আগের ভার্সন\" কোনটা? History-তে দুইশো commit। কোনটা ঠিক লাইভ ছিল, মনে নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এর জন্যই tag: গুরুত্বপূর্ণ কোনো commit-এর গায়ে একটা স্থায়ী নাম, যেমন v1.0.0 । তাহলে \"আগের ভার্সন\" খুঁজতে হয় না, শুধু নাম বললেই হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১৭-১-tag-বনাম-branch",
+      "level": 3,
+      "text": "১৭.১ Tag বনাম branch"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১৩-এ দেখেছি branch হলো একটা commit-এর গায়ে লেবেল। Tag-ও তাই, একটাই পার্থক্য:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch Tag"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন commit হলে লেবেল সামনে এগিয়ে যায় কখনো নড়ে না"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজ চলমান কাজের ধারা ইতিহাসের একটা নির্দিষ্ট মুহূর্ত চিহ্নিত করা"
+    },
+    {
+      "type": "code",
+      "code": "উদাহরণ main , eid-offer v1.0.0 , v2.1.3",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch হলো বইয়ের ভেতরে রাখা bookmark, যেটা আপনি পড়তে পড়তে সরান। Tag হলো পাতার মার্জিনে কলম দিয়ে লেখা নোট: \"এখানে প্রথম সংস্করণ শেষ\"। লেখা থাকে চিরকাল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১৭-২-version-নম্বর-semantic-versioning",
+      "level": 3,
+      "text": "১৭.২ Version নম্বর: Semantic Versioning"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tag-এর নাম যা খুশি দেওয়া যায়, কিন্তু প্রায় সবাই একটা নিয়ম মানে, যার নাম Semantic Versioning বা SemVer:"
+    },
+    {
+      "type": "code",
+      "code": "v 2 . 4 . 1\n  │ │ │\n  │ │ └── PATCH: বাগ ঠিক, কিছু ভাঙেনি (ফোন নম্বরের বানান ঠিক)\n  │ └────── MINOR: নতুন ফিচার, কিছু ভাঙেনি (নতুন রিভিউ পেজ)\n  └────────── MAJOR: বড় পরিবর্তন, পুরনো কিছু আর আগের মতো কাজ নাও করতে পারে\n                                            (পুরো সাইট নতুন ডিজাইনে,\nপুরনো লিংক বদলে গেছে)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "বাগ ঠিক করলে শেষের নম্বর বাড়ান: v1.0.0 → v1.0.1",
+        "নতুন ফিচার যোগ করলে মাঝেরটা বাড়ান, শেষেরটা শূন্য: v1.0.1 → v1.1.0",
+        "বড় পরিবর্তনে প্রথমটা বাড়ান, বাকি দুটো শূন্য: v1.4.2 → v2.0.0",
+        "প্রথম লাইভ হওয়ার আগে v0.x.y দিয়ে শুরু করা প্রচলিত, মানে \"এখনো তৈরি হচ্ছে\""
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "সামনের v রাখা প্রচলিত রীতি, বাধ্যতামূলক না। শুধু একটা প্রজেক্টে একটাই ধরন রাখুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১৭-৩-দুই-রকম-tag",
+      "level": 3,
+      "text": "১৭.৩ দুই রকম tag"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lightweight tag"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু একটা নাম, আর কিছু না:"
+    },
+    {
+      "type": "code",
+      "code": "git tag v0.9",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Annotated tag"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম, সাথে কে বানিয়েছে, কখন, আর একটা message:"
+    },
+    {
+      "type": "code",
+      "code": "git tag -a v1.0.0 -m \"প্রথম সংস্করণ: হোমপেজ, পণ্য, ঈদ অফার\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পার্থক্যটা git show দিলে দেখা যায়। Lightweight:"
+    },
+    {
+      "type": "code",
+      "code": "git show v0.9 --stat --oneline\n9edb68f Merge branch 'tiny'\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সরাসরি commit-টা দেখায়, tag-এর নিজের কোনো তথ্য নেই। Annotated:"
+    },
+    {
+      "type": "code",
+      "code": "git show v1.0.0\n\ntag v1.0.0\nTagger: Rahima Akter <rahima@example.com>\nDate: Thu Oct 8 16:42:03 2026 +0600\n\nপ্রথম সংস্করণ: হোমপেজ, পণ্য, ঈদ অফার\n\ncommit 9edb68f2f07603d6fdb7a4bb27723359ec9c1974\nMerge: 1444b1e 76a0280\nAuthor: Rahima Akter <rahima@example.com>\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে tag-এর তথ্য (কে, কখন, কেন), তারপর commit।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা কখন: release-এর জন্য সবসময় annotated ( -a )। কে কবে release দিয়েছে আর কী ছিল তাতে, এই তথ্য পরে খুব কাজে লাগে। Lightweight রাখুন শুধু নিজের জন্য সাময়িক চিহ্ন হিসেবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১৭-৪-পুরনো-commit-এ-tag",
+      "level": 3,
+      "text": "১৭.৪ পুরনো commit-এ tag"
+    },
+    {
+      "type": "paragraph",
+      "text": "Release দিয়েছিলেন কিন্তু tag দিতে ভুলে গিয়েছিলেন? পরে দেওয়া যায়, commit-এর hash দিয়ে:"
+    },
+    {
+      "type": "code",
+      "code": "git tag -a v0.1.0 9b4d850 -m \"শুধু হোমপেজ\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১৭-৫-tag-দেখা-ও-খোঁজা",
+      "level": 3,
+      "text": "১৭.৫ Tag দেখা ও খোঁজা"
+    },
+    {
+      "type": "code",
+      "code": "git tag\nv0.1.0\nv0.9\nv1.0.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বর্ণানুক্রমে সাজানো (তারিখ অনুযায়ী না)। নির্দিষ্ট ধরনের tag:"
+    },
+    {
+      "type": "code",
+      "code": "git tag -l \"v1*\"\n\nv1.0.0",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা tag-এর message সহ:"
+    },
+    {
+      "type": "code",
+      "code": "git tag -n\n\nv0.1.0 শুধু হোমপেজ\nv0.9 Merge branch 'tiny'\nv1.0.0 প্রথম সংস্করণ: হোমপেজ, পণ্য, ঈদ অফার",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "(Lightweight tag-এর নিজের message নেই, তাই commit-এর message দেখায়।)"
+    },
+    {
+      "type": "paragraph",
+      "text": "History-তে tag কোথায়:"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline --decorate -2\n\n9edb68f (HEAD -> main, tag: v1.0.0, tag: v0.9) Merge branch 'tiny'\n1444b1e Merge branch 'product-page'",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন কোন version-এর কাছাকাছি আছি"
+    },
+    {
+      "type": "code",
+      "code": "git describe\n\nv1.0.0-1-gc4ab6c3",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পড়ার নিয়ম: \"সবচেয়ে কাছের annotated tag v1.0.0 , তার পরে 1 টা commit হয়েছে, এখনকার commit c4ab6c3 \" (সামনের g মানে git, hash-এর অংশ না)। সাইটের ফুটারে বা লগে version দেখাতে অনেকে এটা ব্যবহার করেন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১৭-৬-tag-ব্যবহার-করা",
+      "level": 3,
+      "text": "১৭.৬ Tag ব্যবহার করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুর সমস্যায় ফিরি: আগের ভার্সনে কী ছিল?"
+    },
+    {
+      "type": "code",
+      "code": "git show v1.0.0:index.html # একটা ফাইল কেমন ছিল (অধ্যায় ৭)\ngit diff v1.0.0 HEAD --stat # তারপর থেকে কী কী বদলেছে\ngit log --oneline v1.0.0-.HEAD # তারপর থেকে কোন কোন commit",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই release-এর মধ্যে কী বদলেছে, release note লেখার জন্য এটাই লাগে:"
+    },
+    {
+      "type": "code",
+      "code": "git diff v0.1.0 v1.0.0 --stat\n\n 3 files changed, 6 insertions(+), 1 deletion(-)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো প্রজেক্ট ঐ version-এ খোলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tag-এ সরাসরি switch দিলে Git আটকায়, কারণ tag branch না:"
+    },
+    {
+      "type": "code",
+      "code": "git switch v0.1.0\n\nfatal: a branch is expected, got tag 'v0.1.0'\nhint: If you want to detach HEAD at the commit, try again with the\n--detach option.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু দেখতে (অধ্যায় ৭-এর মতো):"
+    },
+    {
+      "type": "code",
+      "code": "git switch --detach v0.1.0\n\nHEAD is now at 9b4d850 হোমপেজ যোগ",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরনো version-এ বাগ ঠিক করতে হলে সেখান থেকে branch বানান:"
+    },
+    {
+      "type": "code",
+      "code": "git switch -c hotfix-1.0 v1.0.0\n# বাগ ঠিক, commit\ngit tag -a v1.0.1 -m \"পেমেন্ট আটকে যাওয়া ঠিক\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১৭-৭-tag-মোছা",
+      "level": 3,
+      "text": "১৭.৭ Tag মোছা"
+    },
+    {
+      "type": "code",
+      "code": "git tag -d v0.9\n\nDeleted tag 'v0.9' (was 9edb68f)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই নামে দুটো tag হয় না:"
+    },
+    {
+      "type": "code",
+      "code": "git tag v1.0.0\n\nfatal: tag 'v1.0.0' already exists",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল commit-এ tag দিয়ে ফেললে আগে মুছে নতুন করে দিন। কিন্তু একটা নিয়ম: যে tag একবার GitHub-এ push হয়ে অন্যরা দেখেছে, সেটা সরাবেন না। কেউ হয়তো ঐ version download করেছে বা deploy করেছে। ভুল হলে নতুন নম্বর দিন ( v1.0.1 ), পুরনোটা যেমন আছে থাকুক। এটা অধ্যায় ১৬-এর সোনালি নিয়মেরই আরেক রূপ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-১৭-৮-github-এ-tag-আর-release",
+      "level": 3,
+      "text": "১৭.৮ GitHub-এ tag আর Release"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জিনিস অনেককে অবাক করে: git push দিলে tag যায় না। আলাদা করে পাঠাতে হয়:"
+    },
+    {
+      "type": "code",
+      "code": "git push origin v1.0.0 # একটা tag\ngit push origin --tags # সব tag",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "অথবা commit-এর সাথে শুধু annotated tag-গুলো নিজে নিজে যাক, এমন সেটিং:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global push.followTags true",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ tag পৌঁছালে সেখান থেকে একটা Release বানানো যায়: tag-এর সাথে একটা সুন্দর পেজ, যেখানে কী নতুন এসেছে তার বিবরণ, আর চাইলে download করার ফাইল (যেমন একটা app-এর installer বা একটা PDF)। এই বইটা যদি GitHub-এ থাকতো, প্রতিটা সংস্করণের PDF এভাবে Release-এ রাখা যেতো। Push আর remote নিয়ে পুরোটা পার্ট ৫-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "শুধু git push দিয়ে ভাবা tag GitHub-এ গেছে ১৭.৮ দেখুন। --tags বা followTags ।",
+        "Release-এ lightweight tag কে কবে কেন release দিলো, কোনো তথ্য থাকে না। git describe -ও default ভাবে lightweight tag দেখে না। Release মানেই -a ।",
+        "v1.0.0 আর 1.0.0 মিশিয়ে ফেলা একই প্রজেক্টে কোথাও v আছে, কোথাও নেই। খুঁজতে গেলে আর সাজাতে গেলে ঝামেলা। একটা ধরন বেছে নিন।",
+        "Version নম্বর যেমন খুশি বাড়ানো একটা বাগ ঠিক করে v2.0.0 , বা পুরো ডিজাইন বদলে v1.0.1 । নম্বরটা ব্যবহারকারীদের কাছে একটা প্রতিশ্রুতি: শেষের নম্বর বাড়লে নিশ্চিন্তে আপডেট করা যায়। ১৭.২-এর নিয়ম মানুন।",
+        "Tag-এ বসে কাজ করা --detach দিয়ে tag-এ গিয়ে commit করলে অধ্যায় ১৩.৯- এর সমস্যা। কাজ করতে হলে tag থেকে branch বানান।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "এখনকার অবস্থায় একটা annotated tag দিন v1.0.0 , message সহ। git show v1.0.0 দিয়ে দেখুন",
+        "History-র একদম প্রথম commit-এ v0.1.0 tag দিন (hash খুঁজে নিয়ে)",
+        "দুটো ছোট পরিবর্তন commit করুন, তারপর git describe চালান। Output-এর প্রতিটা অংশের মানে খাতায় লিখুন",
+        "নিচের প্রতিটার জন্য পরের version নম্বর কী হবে, v1.3.2 থেকে শুরু করে: - ফুটারে বানান ভুল ঠিক - নতুন একটা \"যোগাযোগ\" ফর্ম - পুরো সাইট নতুন framework-এ, সব URL বদলে গেছে",
+        "v0.1.0 আর v1.0.0 এর মধ্যে কোন কোন commit হয়েছে, তালিকা বের করুন। এটা দিয়ে v1.0.0 -এর জন্য তিন লাইনের একটা release note লিখুন",
+        "একটু কঠিন: v1.0.0 থেকে একটা hotfix branch বানান, একটা বাগ ঠিক করে commit করুন, v1.0.1 tag দিন। তারপর hotfix-টা main -এ merge করুন। git log --oneline --graph --all --decorate দিয়ে দেখুন দুটো tag কোথায় বসে আছে"
+      ]
+    }
+  ]
+}

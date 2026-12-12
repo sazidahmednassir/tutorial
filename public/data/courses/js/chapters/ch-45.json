@@ -313,8 +313,8 @@
     {
       "type": "code",
       "code": "npx @angular/cli new jadur-talika\ncd jadur-talika\nnpx ng serve\nnpx ng generate component pondo-sari",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

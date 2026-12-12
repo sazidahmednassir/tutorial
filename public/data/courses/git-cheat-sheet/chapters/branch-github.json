@@ -1,0 +1,385 @@
+{
+  "id": "branch-github",
+  "slug": "branch-github",
+  "partId": "part-1",
+  "label": "ধাপ ৩",
+  "title": "Branch, merge ও GitHub",
+  "pageStart": 4,
+  "pageEnd": 4,
+  "codeCount": 0,
+  "partTitle": "Git ও GitHub কুইক রেফারেন্স",
+  "prevSlug": "history-undo",
+  "nextSlug": "errors-gitignore",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Branch, merge ও GitHub",
+      "content": [
+        "Branch, merge ও GitHub push = পাঠাও · fetch = দেখো · pull = আনো ও মেলাও"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "Branch অধ্যায় ১৩"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git branch -v",
+          "সব branch,শেষ commitসহ"
+        ],
+        [
+          "git switch -c fix/cart-total",
+          "নতুন branchবানিয়ে যাও"
+        ],
+        [
+          "git switch নাম",
+          "Branch-এ যাও"
+        ],
+        [
+          "git switch -",
+          "আগের branch-এ ফেরো"
+        ],
+        [
+          "git branch -m নতুন-নাম",
+          "নাম বদল"
+        ],
+        [
+          "git branch --merged",
+          "কোনগুলো মেলানো শেষ"
+        ],
+        [
+          "git branch -d নাম",
+          "মেলানো branchমোছা"
+        ],
+        [
+          "git branch -D নাম",
+          "না মেলানো branchজোর করে মোছা ⚠"
+        ],
+        [
+          "নাম:feature/… fix/… hotfix/… docs/…",
+          "— spaceচলে না,শুধু feature"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নামে branch বানাবেন না।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": "Merge ও conflict অধ্যায় ১৪, ১৫"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git switch main",
+          "আগে গন্তব্যে যান,তারপর উৎসের"
+        ],
+        [
+          "git merge feature",
+          "নাম"
+        ],
+        [
+          "git merge --no-ff feature",
+          "সবসময় merge commit"
+        ],
+        [
+          "git merge --abort",
+          "Conflictদেখে পিছিয়ে আসা"
+        ],
+        [
+          "git add ফাইল → git commit",
+          "Conflictমিটিয়ে mergeশেষ"
+        ],
+        [
+          "git restore --ours ফাইল",
+          "পুরো ফাইলে আমার দিক"
+        ],
+        [
+          "git restore --theirs ফাইল",
+          "পুরো ফাইলে ওদের দিক"
+        ],
+        [
+          "git config --global merge.conflictStyle diff3",
+          "Conflict-এ মূল লেখাও দেখাও"
+        ],
+        [
+          "<<<<<<< HEAD আমার দিক·======= দেয়াল",
+          "·>>>>>>> feature যেটা"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আনছি। চিহ্নগুলো মুছে ফাইল যেমন হওয়া উচিত তেমন লিখুন।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "Rebase ও tag অধ্যায় ১৬, ১৭"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git rebase main",
+          "নিজের branchmain-এর উপর বসাও"
+        ],
+        [
+          "git rebase --continue",
+          "Conflictমিটিয়ে git add-এর পরে"
+        ],
+        [
+          "git rebase --abort",
+          "সব বাতিল"
+        ],
+        [
+          "git rebase -i HEAD~4",
+          "শেষ ৪টা commitগোছানো(pick / reword / squash / fixup / drop)"
+        ],
+        [
+          "git tag -a v1.0.0 -m \"--.\"",
+          "Releaseচিহ্ন"
+        ],
+        [
+          "git tag -n",
+          "সব tag, messageসহ"
+        ],
+        [
+          "git describe",
+          "সবচেয়ে কাছের versionথেকে কত দূরে"
+        ],
+        [
+          "git cherry-pick <hash>",
+          "একটা commitএখানে কপি"
+        ],
+        [
+          "শেয়ার করা branch-এ কখনো rebaseনা। SemVer:",
+          "MAJOR.MINOR.PATCH—বাগ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিক → PATCH, নতুন ফিচার → MINOR।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-1",
+      "level": 3,
+      "text": "Remote: push, pull, fetch অধ্যায় ১৯"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git remote -v",
+          "Remote-এর তালিকা"
+        ],
+        [
+          "git remote add origin",
+          "GitHub repoযোগ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "<ঠিকানা>"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git remote set-url origin",
+          "ঠিকানা বদল(HTTPS↔SSH)"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "<ঠিকানা>"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git push -u origin main",
+          "প্রথম push, upstreamসহ"
+        ],
+        [
+          "git push",
+          "নিজের commitপাঠাও"
+        ],
+        [
+          "git fetch",
+          "নতুন কী আছে আনো,মেলাবে না"
+        ],
+        [
+          "git log main-.origin/main",
+          "Pullকরলে কোন commitআসবে"
+        ],
+        [
+          "git pull",
+          "আনো আর মেলাও"
+        ],
+        [
+          "git pull --rebase --autostash",
+          "অর্ধেক কাজ থাকা অবস্থায় pull"
+        ],
+        [
+          "git push origin --delete",
+          "GitHub-এর branchমোছা"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git fetch --prune",
+          "মুছে যাওয়া remote branchপরিষ্কার"
+        ],
+        [
+          "git push origin --tags",
+          "Tagপাঠানো(সাধারণ push-এ যায় না)"
+        ],
+        [
+          "git push --force-with-lease",
+          "শুধু নিজের branch-এ, rebase-এর পরে ⚠"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "cs-2",
+      "level": 3,
+      "text": "Fork ও Pull Request অধ্যায় ২২"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git remote add upstream",
+          "Fork-এ মূল repoযোগ"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "<মূল-repo>"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git fetch upstream",
+          "মূল repo-র নতুন কাজ আনো"
+        ],
+        [
+          "git merge upstream/main",
+          "Fork-এর main হালনাগাদ"
+        ],
+        [
+          "git fetch origin",
+          "PR #42নিজের কম্পিউটারে চালিয়ে"
+        ],
+        [
+          "pull/42/head:pr-42",
+          "দেখা"
+        ],
+        [
+          "gh pr create",
+          "Terminalথেকে PR"
+        ],
+        [
+          "gh pr checkout 42",
+          "PRনামানো,এক লাইনে"
+        ],
+        [
+          "PRবিবরণে Closes #7 লিখলে merge",
+          "হলেই issueবন্ধ। pushorigin-এ, fetch"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "upstream থেকে।"
+    },
+    {
+      "type": "heading",
+      "id": "cs-3",
+      "level": 3,
+      "text": "প্রতিদিনের ছন্দ (GitHub Flow) অধ্যায় ২৪"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command / অবস্থা",
+        "ব্যাখ্যা / সমাধান"
+      ],
+      "rows": [
+        [
+          "git pull → switch -c",
+          "→ commit → push →"
+        ],
+        [
+          "PR → review → merge",
+          "→ deploy"
+        ],
+        [
+          "main সবসময় চালু অবস্থায়। Branch-এর আয়ু ১",
+          "–৩ দিন। একটা PR =একটা কাজ।"
+        ]
+      ]
+    }
+  ]
+}

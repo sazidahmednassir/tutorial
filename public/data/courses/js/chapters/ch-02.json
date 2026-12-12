@@ -319,8 +319,8 @@
     {
       "type": "code",
       "code": "cd ch02\nnode hello.js",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -482,9 +482,9 @@
     },
     {
       "type": "code",
-      "code": " bash npm create vite@latest",
-      "language": "javascript",
-      "runtime": "both"
+      "code": "npm create vite@latest",
+      "language": "bash",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

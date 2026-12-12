@@ -1,17 +1,34 @@
 import { normalizeBengaliText } from './bengali-normalizer.mjs';
 
-export function detectRuntime(code) {
+const BASH_BADGE_RE = /^(?:bash|sh|shell|zsh|terminal)\s+/i;
+const BASH_COMMAND_RE =
+  /^(?:\$\s+|(?:git|cd|mkdir|ls|rm|cp|mv|cat|echo|pwd|touch|chmod|npm|npx|yarn|pnpm|gh|ssh|ssh-keygen|curl|wget|brew|apt|sudo|export|code|nano|vim|tail|head|grep|find)\b(?:\s|$))/m;
+
+/**
+ * @param {string} code
+ * @param {string | null} [language]
+ */
+export function detectRuntime(code, language = null) {
+  if (language === 'bash') {
+    return 'terminal';
+  }
   if (/\/\/\s*🌐\s*browser/i.test(code) || /<!--\s*🌐\s*browser/i.test(code) || /document\.(querySelector|getElementById|body|createElement)/.test(code)) {
     return 'browser';
   }
   if (/\/\/\s*🟢\s*node/i.test(code) || /\brequire\(['"](fs|path|http|os)['"]\)/.test(code)) {
     return 'node';
   }
+  if (detectCodeLanguage(code) === 'bash') {
+    return 'terminal';
+  }
   return 'both';
 }
 
 export function detectCodeLanguage(code) {
   const trimmed = code.trim();
+  if (BASH_BADGE_RE.test(trimmed)) {
+    return 'bash';
+  }
   const badge = trimmed.match(/^(js|ts|jsx|html)\s+/i);
   if (badge) {
     return badge[1].toLowerCase() === 'html' ? 'html' : 'javascript';
@@ -21,6 +38,12 @@ export function detectCodeLanguage(code) {
   }
   if (/^[.#a-z][\w-]*\s*\{[^}]*:[^}]*\}/im.test(trimmed) && !/\b(const|let|var|function)\b/.test(trimmed)) {
     return 'css';
+  }
+  if (
+    !/\b(const|let|var|function|class|console\.log|return)\b/.test(trimmed) &&
+    BASH_COMMAND_RE.test(trimmed)
+  ) {
+    return 'bash';
   }
   return 'javascript';
 }
@@ -82,13 +105,13 @@ export function classifyLinesToBlocks(lines) {
       const rawCode = codeLines.join('\n').trimEnd();
       if (rawCode.trim()) {
         const language = detectCodeLanguage(rawCode);
-        // Strip leading (possibly indented) inline language-badge prefix ("js ", "ts ", "jsx ", "html ")
-        const cleanedCode = rawCode.replace(/^\s*(?:js|ts|jsx|html)\s+(?=\S)/i, '');
+        // Strip leading (possibly indented) inline language-badge prefix
+        const cleanedCode = rawCode.replace(/^\s*(?:js|ts|jsx|html|bash|sh|shell|zsh|terminal)\s+(?=\S)/i, '');
         blocks.push({
           type: 'code',
           code: cleanedCode,
           language,
-          runtime: detectRuntime(cleanedCode),
+          runtime: detectRuntime(cleanedCode, language),
         });
       }
       continue;

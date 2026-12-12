@@ -1,0 +1,361 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-5",
+  "label": "অধ্যায় ২০",
+  "title": "README, License আর Markdown",
+  "pageStart": 176,
+  "pageEnd": 184,
+  "codeCount": 11,
+  "partTitle": "GitHub",
+  "prevSlug": "ch-19",
+  "nextSlug": "ch-21",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ২০ — README, License আর Markdown GitHub-এ কারো repo খুললেন। প্রথমে দেখলেন ত্রিশটা ফাইলের একটা তালিকা: manage.py , settings.py , requirements.txt , static/ ... আর কিছু না। প্রজেক্টটা কী করে? চালাবো কীভাবে? কোনো ধারণা নেই। পাঁচ সেকেন্ড পরে tab বন্ধ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার আরেকটা repo। ফাইলের তালিকার নিচে একটা সুন্দর পেজ: প্রজেক্টের নাম, এক লাইনে কী করে, একটা screenshot, তিনটা command দিয়ে কীভাবে চালাতে হয়। এই পেজটার নাম README।"
+    },
+    {
+      "type": "paragraph",
+      "text": "README হলো আপনার repo-র দরজা। একজন ক্লায়েন্ট, একজন recruiter, বা ছয় মাস পরের আপনি নিজে, সবাই এখান দিয়েই ঢোকে। এই অধ্যায়ে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Markdown: README যে ভাষায় লেখা হয়",
+        "ভালো README-তে কী থাকে",
+        "License: আপনার কোড অন্যরা কীভাবে ব্যবহার করতে পারবে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-২০-১-readme-কোথায়-কী-নামে",
+      "level": 3,
+      "text": "২০.১ README কোথায়, কী নামে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repo-র মূল ফোল্ডারে README.md নামে একটা ফাইল রাখলেই GitHub সেটাকে repo-র প্রথম পাতায় সুন্দর করে সাজিয়ে দেখায়। .md মানে Markdown।"
+    },
+    {
+      "type": "code",
+      "code": "echo \"# রহিমের দোকান\" > README.md\ngit add README.md\ngit commit -m \"README যোগ\"\ngit push",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ repo-র পাতা refresh করুন। ফাইলের তালিকার নিচে বড় অক্ষরে \"রহিমের দোকান\"।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-২০-২-markdown-দশ-মিনিটে",
+      "level": 3,
+      "text": "২০.২ Markdown: দশ মিনিটে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Markdown হলো সাধারণ text-এ কয়েকটা চিহ্ন দিয়ে লেখা সাজানোর একটা উপায়। ফাইলটা যেকোনো editor-এ পড়া যায়, আর GitHub (আর অনেক জায়গা) সেটাকে সাজিয়ে দেখায়। এই বইটাও Markdown-এ লেখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিরোনাম"
+    },
+    {
+      "type": "code",
+      "code": "# সবচেয়ে বড় শিরোনাম (প্রজেক্টের নাম)\n-# বিভাগ\n--# ছোট বিভাগ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "# এর পরে একটা space জরুরি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখার ধরন"
+    },
+    {
+      "type": "code",
+      "code": "**মোটা অক্ষর**\n*বাঁকা অক্ষর*\n-~কাটা দাগ-~\n`কোড বা command`",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তালিকা"
+    },
+    {
+      "type": "code",
+      "code": "- একটা জিনিস\n- আরেকটা জিনিস\n  - ভেতরের জিনিস (দুই space সরিয়ে)\n\n1. প্রথম ধাপ\n2. দ্বিতীয় ধাপ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজের তালিকা (GitHub-এ টিক দেওয়ার ঘর সহ দেখায়)"
+    },
+    {
+      "type": "code",
+      "code": "- [x] হোমপেজ\n- [x] পণ্যের পেজ\n- [ ] বিকাশ পেমেন্ট",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "লিংক আর ছবি"
+    },
+    {
+      "type": "code",
+      "code": "[দোকানের সাইট](https:-/example.com)\n![হোমপেজের screenshot](docs/screenshot.png)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছবির জন্য সামনে একটা ! । ছবিটা repo-র ভেতরে রাখলে (যেমন docs/ ফোল্ডারে) পথ দিয়েই দেখানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোড ব্লক"
+    },
+    {
+      "type": "paragraph",
+      "text": "তিনটা backtick দিয়ে শুরু আর শেষ, সাথে ভাষার নাম দিলে রং করে দেখায়:"
+    },
+    {
+      "type": "code",
+      "code": "```bash\npip install -r requirements.txt\npython manage.py runserver\n```",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "টেবিল"
+    },
+    {
+      "type": "code",
+      "code": "| পণ্য | দাম |\n|---|---|\n| শাড়ি | ৳১৫০০ |\n| পাঞ্জাবি | ৳১২০০ |",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "উদ্ধৃতি আর সতর্কবার্তা"
+    },
+    {
+      "type": "code",
+      "code": "> সাধারণ উদ্ধৃতি\n\n> [!NOTE]\n> GitHub-এ এটা নীল একটা \"Note\" বক্স হয়ে দেখায়\n\n> [!WARNING]\n> আর এটা হলুদ \"Warning\" বক্স",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "[!TIP] , [!IMPORTANT] , [!CAUTION] -ও আছে। এগুলো GitHub-এর নিজস্ব সংযোজন, অন্য জায়গায় সাধারণ উদ্ধৃতি হিসেবে দেখাবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখে নেওয়ার উপায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "VS Code-এ .md ফাইল খুলে Ctrl+Shift+V (Mac-এ Cmd+Shift+V ) চাপলে সাজানো রূপটা দেখায়। GitHub-এ ফাইল edit করার সময় Preview tab-এও দেখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-২০-৩-ভালো-readme-তে-কী-থাকে",
+      "level": 3,
+      "text": "২০.৩ ভালো README-তে কী থাকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা README-কে পাঁচটা প্রশ্নের উত্তর দিতে হয়, এই ক্রমে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রশ্ন অংশ"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা কী? নাম আর এক লাইনের বিবরণ"
+    },
+    {
+      "type": "paragraph",
+      "text": "দেখতে কেমন? Screenshot বা লাইভ লিংক"
+    },
+    {
+      "type": "paragraph",
+      "text": "কী কী করে? মূল ফিচারের তালিকা"
+    },
+    {
+      "type": "paragraph",
+      "text": "চালাবো কীভাবে? Install আর run করার ধাপ"
+    },
+    {
+      "type": "paragraph",
+      "text": "আর কী জানা দরকার? Tech stack, অবদান রাখার নিয়ম, license, যোগাযোগ"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম তিনটা পড়ে মানুষ ঠিক করে আগ্রহী কিনা। চতুর্থটা পড়ে যে সত্যিই ব্যবহার করবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা পূর্ণ উদাহরণ"
+    },
+    {
+      "type": "code",
+      "code": "# রহিমের দোকান\n\nমিরপুরের একটা কাপড়ের দোকানের ওয়েবসাইট, অনলাইন অর্ডার আর বিকাশ পেমেন্ট সহ।\n\n**লাইভ:** https:-/example.com\n\n![হোমপেজ](docs/screenshot.png)\n\n-# ফিচার\n\n- পণ্যের তালিকা, ক্যাটাগরি অনুযায়ী\n- অনলাইন অর্ডার ফর্ম, ফোন নম্বর যাচাই সহ\n- বিকাশ পেমেন্ট\n- অ্যাডমিন প্যানেল থেকে পণ্য আর দাম বদলানো\n\n-# Tech stack\n\nDjango · HTMX · PostgreSQL · Nginx\n\n-# নিজের কম্পিউটারে চালানো\n\n```bash\ngit clone git@github.com:rahima-akter/dokan.git\ncd dokan\npython -m venv venv\nsource venv/bin/activate # Windows: venv\\Scripts\\activate\npip install -r requirements.txt\ncp .env.example .env # তারপর .env-এ নিজের মান বসান\npython manage.py migrate\npython manage.py runserver\n```\n\nব্রাউজারে খুলুন: http:-/127.0.0.1:8000\n\n-# License\n\nMIT, বিস্তারিত [LICENSE](LICENSE) ফাইলে।",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কয়েকটা পরামর্শ"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Install-এর ধাপ নিজে পরীক্ষা করুন। নতুন একটা ফোল্ডারে clone করে README-র প্রতিটা command হুবহু চালান। যেখানে আটকান, অন্যরাও আটকাবে",
+        ".env.example -এর কথা বলুন (অধ্যায় ৮)। নতুন কেউ জানবে কোন setting লাগবে",
+        "Screenshot সবচেয়ে বড় পার্থক্য গড়ে। বিশেষ করে portfolio-র জন্য (পরের অধ্যায়)",
+        "ভাষা: দেশি ক্লায়েন্ট বা বাংলা পাঠকের জন্য বাংলা চলে। আন্তর্জাতিক ক্লায়েন্ট, open source বা চাকরির portfolio-র জন্য ইংরেজি। দুটোই চাইলে উপরে ইংরেজি, নিচে \"বাংলায় পড়ুন\" অংশ",
+        "ছোট রাখুন। README ডকুমেন্টেশনের বই না। বড় হয়ে গেলে docs/ ফোল্ডারে আলাদা ফাইল বানিয়ে README থেকে লিংক দিন"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-২০-৪-license-আপনার-কোড-কে-কীভাবে-ব্যবহার-করতে",
+      "level": 3,
+      "text": "২০.৪ License: আপনার কোড কে কীভাবে ব্যবহার করতে"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-পারবে",
+      "level": 3,
+      "text": "পারবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Public repo-তে কোড রাখা মানে যে কেউ সেটা দেখতে পারবে। কিন্তু দেখা আর ব্যবহার করা এক না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা জিনিস অনেকে জানেন না: কোনো license না দিলে, আইনের চোখে আপনার কোডের সব অধিকার আপনার। অন্যরা দেখতে পারবে, কিন্তু কপি করা, নিজের প্রজেক্টে ব্যবহার করা বা বদলে আবার প্রকাশ করার অনুমতি নেই। \"Open source\" হতে হলে স্পষ্ট করে অনুমতি দিতে হয়, আর সেটাই license।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রচলিত তিনটা"
+    },
+    {
+      "type": "paragraph",
+      "text": "License এক কথায় কে ব্যবহার করে"
+    },
+    {
+      "type": "paragraph",
+      "text": "MIT যা খুশি করো, শুধু আমার নাম আর license-এর সবচেয়ে জনপ্রিয়; ছোট tool, লেখাটা রেখে দাও library, শেখার প্রজেক্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "Apache MIT-এর মতোই উদার, সাথে patent নিয়ে বাড়তি বড় কোম্পানির open source 2.0 সুরক্ষা প্রজেক্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "GPL v3 ব্যবহার করো, বদলাও, কিন্তু তোমার বদলানো রূপও যারা চায় কোড চিরকাল open GPL-এ, open source রাখতে হবে থাকুক"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনটা বেছে নেবেন বুঝতে না পারলে choosealicense.com সহজ ভাষায় সাহায্য করে। শেখার প্রজেক্ট বা portfolio-র জন্য MIT নিশ্চিন্তে নেওয়া যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub-এ license যোগ করা"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Repo-তে Add file → Create new file",
+        "ফাইলের নাম লিখুন LICENSE",
+        "ডানদিকে Choose a license template বোতাম আসবে, সেখান থেকে বেছে নিন",
+        "নাম আর সাল GitHub নিজে বসিয়ে দেবে। Commit changes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর নিজের কম্পিউটারে git pull দিয়ে ফাইলটা নিয়ে আসুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক্লায়েন্টের কাজে"
+    },
+    {
+      "type": "paragraph",
+      "text": "রহিম ভাইয়ের সাইটের মতো ক্লায়েন্টের কাজ সাধারণত private repo-তে থাকে, আর সেখানে open source license দেওয়ার প্রশ্নই আসে না। কোডের মালিকানা কার (আপনার না ক্লায়েন্টের) সেটা ঠিক হয় আপনাদের চুক্তিতে, license ফাইলে না। কাজ শুরুর আগে এটা লিখিতভাবে ঠিক করে নেওয়া ভালো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আমি আইনজীবী নই, আর এই অংশ আইনি পরামর্শ না। বাণিজ্যিক বা গুরুত্বপূর্ণ প্রজেক্টে license বা মালিকানা নিয়ে সন্দেহ থাকলে একজন আইনজীবীর সাথে কথা বলুন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-২০-৫-আরো-কয়েকটা-ফাইল-যেগুলো-github-চেনে",
+      "level": 3,
+      "text": "২০.৫ আরো কয়েকটা ফাইল যেগুলো GitHub চেনে"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল কাজ"
+    },
+    {
+      "type": "code",
+      "code": "README.md প্রথম পাতা\n\nLICENSE License, GitHub repo-র পাশে নাম দেখায়\n\n.gitignore অধ্যায় ৮\n\nCONTRIBUTING.md কেউ অবদান রাখতে চাইলে কী নিয়ম মানতে হবে (অধ্যায় ২৫)\n\nCHANGELOG.md প্রতিটা version-এ কী বদলেছে (অধ্যায় ১৭-এর tag-এর সাথে মিলিয়ে)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরুতে প্রথম তিনটাই যথেষ্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "#শিরোনাম (space ছাড়া) অনেক জায়গায় শিরোনাম হিসেবে দেখায় না। # শিরোনাম ।",
+        "তালিকার আগে ফাঁকা লাইন না দেওয়া অনুচ্ছেদের ঠিক পরের লাইনেই - দিলে কখনো তালিকা হয় না। মাঝে একটা ফাঁকা লাইন রাখুন।",
+        "ছবির পথ ভুল নিজের কম্পিউটারের পথ দেওয়া ( C:\\Users\\--.\\screenshot.png )। ছবিটা repo-তে রেখে repo-র ভেতরের পথ দিন ( docs/screenshot.png ), আর ছবিটা commit করতে ভুলবেন না।",
+        "README-তে গোপন তথ্য উদাহরণ দিতে গিয়ে আসল পাসওয়ার্ড বা API key। README public repo-তে সবাই পড়ে। অধ্যায় ৮-এর নিয়ম এখানেও।",
+        "\"License নেই মানে সবাই ব্যবহার করতে পারবে\" ভাবা উল্টো। ২০.৪ দেখুন।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "dokan repo-র জন্য একটা README লিখুন, ২০.৩-এর পাঁচটা প্রশ্নের উত্তর দিয়ে। অন্তত একটা শিরোনাম, একটা তালিকা, একটা কোড ব্লক আর একটা টেবিল থাকবে",
+        "VS Code-এর preview-তে দেখুন, তারপর commit আর push করে GitHub-এ দেখুন। দুই জায়গায় কি একই রকম দেখাচ্ছে?",
+        "একটা screenshot নিয়ে docs/ ফোল্ডারে রাখুন আর README-তে দেখান",
+        "README-তে একটা [!WARNING] বক্স যোগ করুন, যেখানে বলা থাকবে .env ফাইল কখনো commit করবেন না",
+        "একটু কঠিন: নতুন একটা ফোল্ডারে নিজের repo clone করুন, আর README-র install ধাপগুলো হুবহু, কিছু না জানার ভান করে, চালান। যেখানে আটকালেন বা কিছু বাদ পড়েছে মনে হলো, README ঠিক করে commit করুন"
+      ]
+    }
+  ]
+}

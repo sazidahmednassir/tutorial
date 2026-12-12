@@ -44,6 +44,8 @@ const mockToc: TocData = {
 
 const mockSearchIndex: SearchEntry[] = [
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'ch-01',
     partTitle: 'পর্ব ১: শহরের দরজা',
     label: 'অধ্যায় ১',
@@ -52,6 +54,8 @@ const mockSearchIndex: SearchEntry[] = [
     excerpt: 'জাদুর শহরে স্বাগতম।',
   },
   {
+    courseId: 'js',
+    courseShortLabel: 'JavaScript',
     slug: 'ch-02',
     partTitle: 'পর্ব ১: শহরের দরজা',
     label: 'অধ্যায় ২',

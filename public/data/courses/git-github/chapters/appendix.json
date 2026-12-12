@@ -1,0 +1,379 @@
+{
+  "id": "appendix",
+  "slug": "appendix",
+  "partId": "part-appendix",
+  "label": "পরিশিষ্ট",
+  "title": "Cheat sheet ও শব্দকোষ",
+  "pageStart": 283,
+  "pageEnd": 291,
+  "codeCount": 16,
+  "partTitle": "পরিশিষ্ট",
+  "prevSlug": "ch-29",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "পরিশিষ্ট"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিশিষ্ট"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-ক-command-cheat-sheet",
+      "level": 3,
+      "text": "ক. Command cheat sheet"
+    },
+    {
+      "type": "paragraph",
+      "text": "বইয়ের সব প্রতিদিনের command, কাজ অনুযায়ী সাজানো। পাশের সংখ্যা বিস্তারিতের অধ্যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম দিন"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git --version Git আছে কিনা, কোন version ৩\n\ngit config --global user.name \"নাম\" নিজের নাম ৩\n\ngit config --global user.email        নিজের email ৩\n\"email\"\n\ngit config --global                নতুন repo-তে  main ৩\ninit.defaultBranch main\n\ngit config --global core.editor \"code  Editor ঠিক করা ৩\n--wait\"\n\ngit config --global pull.rebase true Pull-এ rebase ১৯\n\ngit config --global                নতুন branch-এ প্রথম push-এ     ১৯\npush.autoSetupRemote true              নিজে upstream",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুরু করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git init ফোল্ডারকে repo বানানো ৪\n\ngit clone <ঠিকানা> GitHub থেকে repo নামানো ১৯\n\ngit status / git status -s কী অবস্থা ৪, ৫",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিনের কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git add ফাইল Stage করা ৫\n\ngit add -p ফাইলের অংশ বেছে stage ৫\n\ngit commit -m \"message\" Commit ৬\n\ngit commit --amend শেষ commit ঠিক করা (push-এর আগে) ১০\n\ngit diff Stage না করা পরিবর্তন ৭\n\ngit diff --staged পরের commit-এ যা যাবে ৭",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "History"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git log --oneline Commit-এর তালিকা ৭\n\ngit log --oneline --graph --all --decorate সব branch-এর ছবি ১৩\n\ngit log --oneline -- ফাইল একটা ফাইলের history ৭\n\ngit log --grep=\"শব্দ\" Message-এ খোঁজা ৭\n\ngit show <hash> একটা commit-এর       ৭",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে"
+    },
+    {
+      "type": "code",
+      "code": "git show <hash-:ফাইল পুরনো ভার্সনের ফাইল ৭",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল শোধরানো"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git restore ফাইল Commit না করা পরিবর্তন বাতিল ⚠ ৯\n\ngit restore --staged ফাইল Staging থেকে নামানো ৯\n\ngit restore --source=<hash> ফাইল পুরনো commit থেকে ফাইল ৯\n\ngit clean -n  তারপর  -fd Untracked ফাইল মোছা ⚠ ৯\n\ngit reset --soft HEAD~1 শেষ commit ভাঙা, কাজ staged ১০\n\ngit reset --hard <hash> সেখানে ফেরা, সব মুছে ⚠ ১০\n\ngit revert <hash> উল্টো commit (push করা commit-এ) ১০\n\ngit stash push -u -m \"নাম\" অর্ধেক কাজ সরিয়ে রাখা ১১\n\ngit stash pop ফেরত আনা ১১\n\ngit reflog হারানো commit খোঁজা ১২",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git branch / git branch -v Branch-এর তালিকা ১৩\n\ngit switch -c নাম নতুন branch বানিয়ে যাওয়া ১৩\n\ngit switch নাম Branch-এ যাওয়া ১৩\n\ngit branch -d নাম মেলানো branch মোছা ১৩\n\ngit merge নাম এখানে মেলানো ১৪\n\ngit merge --abort Merge বাতিল ১৫\n\ngit rebase main নিজের branch main -এর উপর বসানো ১৬\n\ngit rebase -i HEAD~n শেষ n commit গোছানো ১৬\n\ngit tag -a v1.0.0 -m \"--.\" Version চিহ্ন ১৭\n\ngit cherry-pick <hash> একটা commit এখানে কপি ২৯\n\ngit worktree add -b নাম -./ফোল্ডার আলাদা ফোল্ডারে আরেকটা branch ২৮",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub আর remote"
+    },
+    {
+      "type": "paragraph",
+      "text": "Command কাজ অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "git remote -v Remote-এর তালিকা ১৯\n\ngit remote add origin <ঠিকানা> Remote যোগ ১৯\n\ngit push -u origin নাম প্রথম push, upstream সহ ১৯\n\ngit push / git pull পাঠানো / আনা ১৯\n\ngit fetch শুধু দেখা, মেলানো না ১৯\n\ngit push --force-with-lease নিজের branch-এ rebase-এর পরে ১০, ২২\n\ngit push origin --delete নাম GitHub-এর branch মোছা ১৯\n\ngit push origin --tags Tag পাঠানো ১৭, ১৯\n\ngit fetch upstream Fork-এ মূল repo-র কাজ আনা ২২\n\ngit fetch origin pull/42/head:pr-42 অন্যের PR নামানো ২২",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "⚠ চিহ্ন দেওয়াগুলো commit না করা কাজ চিরতরে মুছে দিতে পারে। চালানোর আগে git status ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো কাজের alias"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিদিন লম্বা command না লিখতে, ছোট নাম দিয়ে রাখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git config --global alias.lg \"log --oneline --graph --all --\ndecorate\"\ngit config --global alias.st \"status -sb\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন git lg দিলে সব branch-এর ছবি, git st দিলে ছোট status:"
+    },
+    {
+      "type": "code",
+      "code": "-# main",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-খ-শব্দকোষ",
+      "level": 3,
+      "text": "খ. শব্দকোষ"
+    },
+    {
+      "type": "paragraph",
+      "text": "শব্দ সহজ বাংলায় অধ্যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "Repository (repo) যে ফোল্ডারের history Git রাখছে ৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "Working directory আপনার ফোল্ডারের ফাইল, যেমন editor-এ দেখছেন ৫"
+    },
+    {
+      "type": "paragraph",
+      "text": "Staging area / index পরের commit-এ যা যাবে, তার তালিকা (\"প্যাকিং টেবিল\") ৫"
+    },
+    {
+      "type": "paragraph",
+      "text": "Untracked যে ফাইল Git চেনে না ৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "Commit প্রজেক্টের একটা মুহূর্তের পূর্ণ ছবি, message সহ ৬"
+    },
+    {
+      "type": "code",
+      "code": "Hash প্রতিটা commit-এর অনন্য ID, যেমন  1538610 ৬",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "HEAD আপনি এখন কোথায় আছেন ৬, ১৩"
+    },
+    {
+      "type": "code",
+      "code": "HEAD~1 , HEAD~2 এক, দুই commit পেছনে ১০\n\nHEAD^2 Merge commit-এর দ্বিতীয় parent ১৪",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Parent ঠিক আগের commit ৬"
+    },
+    {
+      "type": "paragraph",
+      "text": "Diff কী বদলেছে, লাইন ধরে ৭"
+    },
+    {
+      "type": "paragraph",
+      "text": "Detached HEAD কোনো branch-এ না, সরাসরি একটা commit-এ দঁাড়ানো ৭, ১৩"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stash অর্ধেক কাজ সাময়িকভাবে সরিয়ে রাখার তাক ১১"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reflog HEAD-এর চলাফেরার খাতা, হারানো commit খোঁজার জায়গা ১২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Branch একটা commit-এর গায়ে লাগানো নড়াচড়া করা লেবেল ১৩"
+    },
+    {
+      "type": "code",
+      "code": "main / master মূল branch (পুরনো নাম master) ৩, ১৩",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge দুই branch-এর কাজ মেলানো ১৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fast-forward নতুন commit ছাড়া, শুধু লেবেল সামনে টানা ১৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "Merge base দুই branch যেখান থেকে আলাদা হয়েছিল ১৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "Conflict দুই দিক একই জায়গা আলাদাভাবে বদলেছে ১৫"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rebase Commit-গুলো তুলে নতুন জায়গায় বসানো , নতুন hash সহ ১৬"
+    },
+    {
+      "type": "paragraph",
+      "text": "Squash কয়েকটা commit মিলিয়ে একটা ১৬, ২২"
+    },
+    {
+      "type": "code",
+      "code": "Tag একটা commit-এ স্থায়ী নাম, যেমন  v1.0.0 ১৭",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "SemVer MAJOR.MINOR.PATCH version নম্বরের নিয়ম ১৭ শব্দ সহজ বাংলায় অধ্যায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "Remote অন্য কোথাও থাকা একই repo-র কপি ১৯"
+    },
+    {
+      "type": "paragraph",
+      "text": "origin মূল remote-এর প্রচলিত নাম ১৯"
+    },
+    {
+      "type": "paragraph",
+      "text": "upstream Fork-এর ক্ষেত্রে মূল repo; অথবা কোনো branch যেটাকে ১৯, ২২ track করে"
+    },
+    {
+      "type": "code",
+      "code": "origin/main GitHub-এর  main  শেষবার যখন দেখেছিলেন (remote-     ১৯",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "tracking branch)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Push / Pull / Fetch পাঠানো / আনা ও মেলানো / শুধু আনা ১৯"
+    },
+    {
+      "type": "paragraph",
+      "text": "Clone পুরো repo, history সহ নামানো ১৯"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fork অন্যের repo-র কপি, নিজের GitHub account-এ ২২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pull Request (PR) \"আমার কাজ দেখে মেলাও\" অনুরোধ ২২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Draft PR অর্ধেক কাজের PR, merge করা যায় না ২২"
+    },
+    {
+      "type": "paragraph",
+      "text": "Issue কাজ বা সমস্যার আলাদা পাতা ২৩"
+    },
+    {
+      "type": "paragraph",
+      "text": "Review PR-এর কোড পড়ে মতামত দেওয়া ২৩"
+    },
+    {
+      "type": "paragraph",
+      "text": "Protected branch GitHub যে branch-কে নিয়ম দিয়ে পাহারা দেয় ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "CODEOWNERS কোন অংশের দায়িত্ব কার, তার ফাইল ২৪"
+    },
+    {
+      "type": "paragraph",
+      "text": "SSH key পাসওয়ার্ডের বদলে পরিচয়ের তালা-চাবি জোড়া ১৮"
+    },
+    {
+      "type": "paragraph",
+      "text": "Personal Access Token HTTPS-এ পাসওয়ার্ডের জায়গায় দেওয়া গোপন সংকেত ১৮"
+    },
+    {
+      "type": "paragraph",
+      "text": "Deploy key শুধু একটা repo-তে ঢোকার key, সাধারণত server-এর জন্য ২৭"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Actions GitHub-এ কিছু ঘটলে নিজে নিজে চলা কাজ ২৬"
+    },
+    {
+      "type": "paragraph",
+      "text": "Workflow / Job / Actions-এর তালিকা / কাজের দল / একেকটা ধাপ / যে ২৬ Step / Runner কম্পিউটারে চলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Secret Actions-এর জন্য GitHub-এ রাখা গোপন মান ২৬"
+    },
+    {
+      "type": "paragraph",
+      "text": "CI/CD স্বয়ংক্রিয় test (Continuous Integration) আর স্বয়ংক্রিয় ২৬, ২৭ deploy (Continuous Deployment)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Worktree একই repo-র আরেকটা কাজের ফোল্ডার, আলাদা branch-এ ২৮ শব্দ সহজ বাংলায় অধ্যায়"
+    },
+    {
+      "type": "code",
+      "code": "Trailer Commit message-এর শেষে বিশেষ লাইন, যেমন  Co-      ২৫,\n                   authored-by:                ২৮",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cherry-pick একটা commit অন্য branch-এ কপি করা ২৯"
+    }
+  ]
+}

@@ -79,6 +79,8 @@ describe('useProgress', () => {
 describe('useSearch', () => {
   const entries: SearchEntry[] = [
     {
+      courseId: 'js',
+      courseShortLabel: 'JavaScript',
       slug: 'ch-01',
       partTitle: 'পর্ব ১',
       label: 'অধ্যায় ১',
@@ -87,6 +89,8 @@ describe('useSearch', () => {
       excerpt: 'JavaScript শুরু',
     },
     {
+      courseId: 'js',
+      courseShortLabel: 'JavaScript',
       slug: 'ch-15',
       partTitle: 'পর্ব ৪',
       label: 'অধ্যায় ১৫',

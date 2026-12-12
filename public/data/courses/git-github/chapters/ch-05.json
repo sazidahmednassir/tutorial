@@ -1,0 +1,376 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-2",
+  "label": "অধ্যায় ৫",
+  "title": "তিনটা এলাকা: working directory, staging, repository",
+  "pageStart": 33,
+  "pageEnd": 40,
+  "codeCount": 16,
+  "partTitle": "নিজের কম্পিউটারে Git",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-তিনটা-এলাকা-working-directory",
+      "level": 2,
+      "text": "তিনটা এলাকা: working directory,"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-staging-repository",
+      "level": 2,
+      "text": "staging, repository"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৫ — তিনটা এলাকা: working directory, staging, repository ঈদের আগে রহিম ভাইয়ের দোকানে কুরিয়ারে পার্সেল পাঠানোর ধুম। দোকানের পেছনে তিনটা জায়গা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "তাক, যেখানে সব কাপড় রাখা। এখানে কাপড় নাড়াচাড়া হয়, ভাঁজ খোলে, জায়গা বদলায়",
+        "প্যাকিং টেবিল, যেখানে একটা পার্সেলে যা যা যাবে শুধু সেগুলো বেছে এনে রাখা হয়",
+        "সিল করা পার্সেল, যেটার গায়ে তারিখ আর ঠিকানা লেখা, আর খোলা হবে না"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "তাক থেকে সরাসরি পার্সেল সিল হয় না। আগে টেবিলে বেছে রাখা হয়, মিলিয়ে দেখা হয়, তারপর সিল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git ঠিক এভাবেই কাজ করে। আর এই একটা ধারণা বুঝলে Git-এর অর্ধেক রহস্য শেষ।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-৫-১-তিন-এলাকা-এক-নজরে",
+      "level": 3,
+      "text": "৫.১ তিন এলাকা এক নজরে"
+    },
+    {
+      "type": "code",
+      "code": " Working directory Staging area Repository\n (তাক) (প্যাকিং টেবিল) (সিল করা পার্সেল)\n┌──────────────┐ ┌──────────────┐ ┌──────────────┐\n│ আপনি যে ফাইল │ git add │ পরের commit-এ │ git │ সব commit, │\n│ লিখছেন, │ ──────→ │ যা যাবে │ commit │ পুরো history │\n│ বদলাচ্ছেন │ │ │ ─────→ │ │\n└──────────────┘ └──────────────┘ └──────────────┘",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এলাকা কী কোথায় থাকে"
+    },
+    {
+      "type": "paragraph",
+      "text": "Working directory আপনার ফোল্ডারের ফাইল, যেমন editor-এ আপনার ফোল্ডারে দেখছেন"
+    },
+    {
+      "type": "code",
+      "code": "Staging area (বা পরের commit-এ কী কী যাবে তার তালিকা .git/index",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "index) ফাইলে"
+    },
+    {
+      "type": "code",
+      "code": "Repository Commit হয়ে যাওয়া সবকিছু .git/objects/ -",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এ"
+    },
+    {
+      "type": "paragraph",
+      "text": "git add ফাইলকে working directory থেকে staging-এ নেয়। git commit staging-এর সবকিছু নিয়ে একটা commit বানায়।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-৫-২-git-add-প্যাকিং-টেবিলে-তোলা",
+      "level": 3,
+      "text": "৫.২ git add : প্যাকিং টেবিলে তোলা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ৪-এর dokan repo-তে index.html untracked অবস্থায় আছে। Staging-এ তুলি:"
+    },
+    {
+      "type": "code",
+      "code": "git add index.html\ngit status\n\nOn branch main\n\nNo commits yet\n\nChanges to be committed:\n  (use \"git rm --cached <file>--.\" to unstage)\n    new file: index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিরোনাম বদলে গেছে: Changes to be committed। মানে ফাইলটা টেবিলে উঠেছে, পরের commit-এ যাবে। new file বলছে এটা Git-এর কাছে একদম নতুন।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার প্রথম commit (commit নিয়ে বিস্তারিত পরের অধ্যায়ে, এখন শুধু চালিয়ে দিন):"
+    },
+    {
+      "type": "code",
+      "code": "git commit -m \"হোমপেজ যোগ\"\ngit status\nOn branch main\nnothing to commit, working tree clean",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Working tree clean মানে তিন এলাকা মিলে আছে: ফোল্ডারে যা, শেষ commit-এও তা। Git-এ এটাই \"সব ঠিক আছে\" অবস্থা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-৫-৩-এক-commit-এ-কী-যাবে-আপনি-ঠিক-করবেন",
+      "level": 3,
+      "text": "৫.৩ এক commit-এ কী যাবে, আপনি ঠিক করবেন"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার দুটো কাজ একসাথে করি: একটা নতুন স্টাইল ফাইল, আর হোমপেজে ঠিকানা যোগ।"
+    },
+    {
+      "type": "code",
+      "code": "echo \"body { font-family: sans-serif; }\" > style.css\necho \"<p>ঠিকানা: মিরপুর ১০-/p>\" -> index.html\ngit status\n\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>--.\" to update what will be committed)\n  (use \"git restore <file>--.\" to discard changes in working\ndirectory)\n    modified: index.html\n\nUntracked files:\n  (use \"git add <file>--.\" to include in what will be committed)\n    style.css\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো আলাদা অবস্থা:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "index.html হলো modified: Git এটা চেনে, কিন্তু শেষ commit-এর পরে বদলেছে, আর বদলটা এখনো staging-এ ওঠেনি",
+        "style.css হলো untracked: Git একে চেনেই না"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন আপনি চান স্টাইল আলাদা commit-এ যাক। শুধু ওটাই তুলুন:"
+    },
+    {
+      "type": "code",
+      "code": "git add style.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার status-এর ছোট রূপটা দেখি, যেটা প্রতিদিন বেশি কাজে লাগে:"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n\n M index.html\nA style.css",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "status -s পড়ার নিয়ম"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা লাইনের শুরুতে দুটো কলাম:"
+    },
+    {
+      "type": "code",
+      "code": " M index.html\n↑↑\n│└── ডান কলাম: working directory-তে কী অবস্থা (staging-এর তুলনায়)\n└─── বাম কলাম: staging-এ কী অবস্থা (শেষ commit-এর তুলনায়)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "চিহ্ন মানে"
+    },
+    {
+      "type": "code",
+      "code": "-? Untracked, Git চেনে না\n\nA নতুন ফাইল, staged (Added)\n\nM বদলেছে, এখনো staged না\n\nM বদলেছে, staged\n\nMM বদল staged হয়েছে, তারপর আবার বদলেছে\n\nD মোছা, staged (Deleted)",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাহলে উপরের output-এর মানে: style.css টেবিলে উঠেছে ( A বাম কলামে), index.html -এর বদল এখনো তাকে ( M ডান কলামে)। এখন commit দিলে শুধু style.css যাবে।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-৫-৪-mm-staging-হলো-একটা-ছবি",
+      "level": 3,
+      "text": "৫.৪ MM : staging হলো একটা ছবি"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই জায়গাটায় অনেকে আটকায়, তাই আলাদা করে দেখি।"
+    },
+    {
+      "type": "code",
+      "code": "echo \"<p>লাইন ১-/p>\" -> index.html\ngit add index.html\necho \"<p>লাইন ২-/p>\" -> index.html\ngit status -s\n\nMM index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো কলামেই M । কারণ git add ফাইলটার ঐ মুহূর্তের একটা কপি টেবিলে তুলেছে, যেখানে শুধু \"লাইন ১\" আছে। তারপর আপনি \"লাইন ২\" যোগ করলেন, কিন্তু সেটা টেবিলের কপিতে নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন commit দিলে শুধু \"লাইন ১\" যাবে। \"লাইন ২\"-ও নিতে চাইলে আবার git add index.html দিতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শিক্ষা: git add মানে \"এই ফাইলটা track করো\" না। মানে \"এই ফাইলের এখনকার অবস্থাটা পরের commit-এর জন্য রাখো\"।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-৫-৫-কেন-এই-বাড়তি-ধাপ",
+      "level": 3,
+      "text": "৫.৫ কেন এই বাড়তি ধাপ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেকে প্রশ্ন করেন, সরাসরি commit হলেই তো সহজ হতো, staging কেন? কারণ বাস্তবে একবারে সাধারণত একাধিক কাজ চলে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "একটা বাগ ঠিক করছেন, পাশাপাশি একটা ফাইলে debug করার জন্য কয়েকটা print বসিয়েছেন। Staging থাকায় শুধু বাগ ঠিক করার অংশটা commit করবেন, print গুলো না",
+        "নতুন feature লিখতে লিখতে অন্য ফাইলে একটা বানান ভুল চোখে পড়লো, ঠিক করলেন। দুটো আলাদা commit বানাবেন, যাতে history পরিষ্কার থাকে",
+        "AI agent একসাথে পাঁচটা ফাইল বদলে দিয়েছে। আপনি একটা একটা করে দেখে যেগুলো ঠিক আছে শুধু সেগুলো stage করবেন"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Staging হলো commit করার আগে শেষবার মিলিয়ে দেখার জায়গা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-৫-৬-git-add-এর-কয়েকটা-রূপ",
+      "level": 3,
+      "text": "৫.৬ git add -এর কয়েকটা রূপ"
+    },
+    {
+      "type": "code",
+      "code": "git add index.html # একটা নির্দিষ্ট ফাইল\ngit add index.html style.css # একাধিক ফাইল\ngit add css/ # একটা ফোল্ডারের সবকিছু\ngit add . # বর্তমান ফোল্ডার আর তার ভেতরের সব\ngit add -A # পুরো repo-র সব পরিবর্তন, যেখানেই থাকুন",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "git add . আর git add -A প্রায় একই, শুধু একটা পার্থক্য: . মানে \"এই ফোল্ডার থেকে নিচে\"। Repo-র মূল ফোল্ডারে থাকলে দুটো একই কাজ করে। কিন্তু কোনো ভেতরের ফোল্ডারে থেকে git add . দিলে বাইরের ফাইলগুলো বাদ পড়বে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "git add -p : ফাইলের একটা অংশ stage করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা ফাইলেই দুই রকম কাজ মিশে গেছে? -p (patch) দিলে Git ফাইলের প্রতিটা পরিবর্তিত অংশ একটা একটা করে দেখাবে আর জিজ্ঞেস করবে stage করবেন কিনা:"
+    },
+    {
+      "type": "code",
+      "code": "git add -p index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা অংশের নিচে একটা প্রশ্ন আসবে। মূল উত্তরগুলো:"
+    },
+    {
+      "type": "paragraph",
+      "text": "চাপুন মানে"
+    },
+    {
+      "type": "code",
+      "code": "y হঁ্যা, এই অংশটা stage করো\n\nn না, এটা বাদ\n\ns অংশটা আরো ছোট করে ভাগ করো\n\nq থামো, বাকিগুলো বাদ\n\n? সব অপশনের তালিকা",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে একটু অদ্ভুত লাগে, কিন্তু অভ্যাস হলে পরিষ্কার commit বানানোর সবচেয়ে কাজের হাতিয়ার এটা।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-৫-৭-টেবিল-থেকে-নামানো-unstage",
+      "level": 3,
+      "text": "৫.৭ টেবিল থেকে নামানো (unstage)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল ফাইল stage করে ফেলেছেন? Git নিজেই বলে দেয় কী করতে হবে। একটা commit হয়ে যাওয়া repo-তে staged ফাইলের status দেখুন:"
+    },
+    {
+      "type": "code",
+      "code": "Changes to be committed:\n  (use \"git restore --staged <file>--.\" to unstage)\n    modified: index.html",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --staged index.html",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা শুধু টেবিল থেকে নামায়। ফাইলে আপনার লেখা পরিবর্তন অক্ষত থাকে, শুধু আবার \"not staged\" অবস্থায় ফেরে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "(একদম প্রথম commit-এর আগে Git git rm --cached বলে, ৫.২-এর output দেখুন। কারণ তখনো কোনো commit নেই যেখানে \"ফেরত\" যাওয়া যায়। কাজটা একই।)"
+    },
+    {
+      "type": "heading",
+      "id": "sec-10-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "git add দিয়ে ফাইলে আরো বদল করে ভাবা সব commit-এ যাবে ৫.৪-এর MM অবস্থা। Commit-এর আগে একবার git status -s দেখার অভ্যাস করুন, দুই কলামে M থাকলে আবার git add ।",
+        "চোখ বুজে git add . .env , node_modules বা একটা বিশাল ভিডিও ফাইলও উঠে যেতে পারে। git add . এর পরে git status দেখে নিন। আর অধ্যায় ৮-এর .gitignore দিয়ে এগুলো আগে থেকেই আটকান।",
+        "git restore --staged আর git restore গুলিয়ে ফেলা --staged সহ: শুধু টেবিল থেকে নামায়, কাজ নিরাপদ। --staged ছাড়া: ফাইলের পরিবর্তন মুছে দেয়। পরেরটা অধ্যায় ৯-এর বিষয়, এখন শুধু মনে রাখুন দুটো এক না।",
+        "খালি ফোল্ডার add করতে না পারা Git শুধু ফাইল রাখে, ফোল্ডার না। খালি ফোল্ডার git status -এ দেখাবেই না। ফোল্ডারটা রাখা জরুরি হলে ভেতরে একটা ফাঁকা ফাইল রাখুন, প্রচলিত নাম .gitkeep ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-11-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "তিনটা নতুন ফাইল বানান: about.html , contact.html , notes.txt",
+        "শুধু about.html আর contact.html stage করুন। git status -s চালিয়ে মিলিয়ে নিন: দুটো A , একটা -?",
+        "contact.html -এ একটা লাইন যোগ করুন, stage না করেই git status -s দেখুন। কোন চিহ্ন আসছে আর কেন?",
+        "about.html টেবিল থেকে নামান। তারপর ফাইলটা খুলে দেখুন লেখা আছে কিনা",
+        "একটু কঠিন: index.html -এ দুটো আলাদা জায়গায় (শুরুতে আর শেষে) দুটো লাইন যোগ করুন। git add -p দিয়ে শুধু শেষের লাইনটা stage করুন। git diff --staged দিয়ে (পরের দুই অধ্যায়ে বিস্তারিত) মিলিয়ে দেখুন শুধু ঐ লাইনটাই staged কিনা"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে notes.txt মুছে দিন। পরের অধ্যায়ে commit করার জন্য বাকিগুলো রেখে দিন।"
+    }
+  ]
+}

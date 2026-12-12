@@ -1,0 +1,391 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "Stash: অর্ধেক কাজ সরিয়ে রাখা",
+  "pageStart": 87,
+  "pageEnd": 95,
+  "codeCount": 18,
+  "partTitle": "ভুল শোধরানো",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অধ্যায় ১১ — Stash: অর্ধেক কাজ সরিয়ে রাখা ঈদের অফারের ব্যানার বানাচ্ছেন। index.html -এ ব্যানারের অর্ধেক কোড, style.css -এ রং ঠিক করছেন, নতুন একটা offer.js ফাইলে countdown timer অর্ধেক লেখা। কিছুই এখনো চলার মতো অবস্থায় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এমন সময় রহিম ভাইয়ের ফোন: \"ভাই, যোগাযোগ পেজে ফোন নম্বর ভুল! কাস্টমার ফোন দিয়ে পাচ্ছে না। এখনই ঠিক করেন।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "এখন কী করবেন?"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "অর্ধেক কাজ commit করবেন? History-তে একটা ভাঙা, অর্থহীন commit ঢুকবে",
+        "git restore . দিয়ে সব বাদ দেবেন? দুই ঘণ্টার কাজ শেষ",
+        "অর্ধেক কাজ রেখেই নম্বর ঠিক করে commit? তাহলে ব্যানারের অর্ধেক কোডও সাথে চলে যাওয়ার ঝঁুকি"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এর জন্যই আছে stash: অর্ধেক কাজ একটা আলাদা তাকে তুলে রাখুন, ফোল্ডার পরিষ্কার করুন, জরুরি কাজ সারুন, তারপর অর্ধেক কাজ ফেরত এনে যেখানে ছিলেন সেখান থেকে শুরু।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-1-১১-১-প্রথম-stash",
+      "level": 3,
+      "text": "১১.১ প্রথম stash"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখনকার অবস্থা:"
+    },
+    {
+      "type": "code",
+      "code": "git status -s\n\n M index.html\n M style.css\n-? offer.js",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সরিয়ে রাখুন:"
+    },
+    {
+      "type": "code",
+      "code": "git stash\n\nSaved working directory and index state WIP on main: 621eabf শুরু\n\ngit status -s\n\n-? offer.js",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "index.html আর style.css -এর পরিবর্তন উধাও, ফাইল দুটো শেষ commit-এর মতো। কিন্তু offer.js রয়ে গেছে! কারণ git stash default ভাবে শুধু Git-এর চেনা ফাইল সরায়, untracked ফাইল না। এটা নিয়ে একটু পরে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WIP মানে \"work in progress\", আর 621eabf শুরু বলছে কোন commit-এর উপর এই অর্ধেক কাজ হচ্ছিল।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-১১-২-জরুরি-কাজ-সেরে-ফেরত-আসা",
+      "level": 3,
+      "text": "১১.২ জরুরি কাজ সেরে ফেরত আসা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার নিশ্চিন্তে ফোন নম্বর ঠিক করুন:"
+    },
+    {
+      "type": "code",
+      "code": "# contact.html-এ নম্বর ঠিক করলেন\ngit commit -am \"যোগাযোগ পেজে ফোন নম্বর ঠিক করা\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই commit-এ শুধু ফোন নম্বর গেছে, ব্যানারের কোনো চিহ্ন নেই। এবার অর্ধেক কাজ ফেরত আনুন:"
+    },
+    {
+      "type": "code",
+      "code": "git stash pop\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>--.\" to update what will be committed)\n  (use \"git restore <file>--.\" to discard changes in working\ndirectory)\n    modified: index.html\n    modified: style.css\n\nUntracked files:\n  (use \"git add <file>--.\" to include in what will be committed)\n    offer.js\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (46e12fe9167f2178ae0d9968c26601c3a73b9d52)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব ফিরে এসেছে, ঠিক যেমন রেখে গিয়েছিলেন। শেষ লাইন Dropped বলছে stash-এর তাক থেকে এটা সরিয়ে ফেলা হয়েছে, কারণ কাজ ফেরত এসে গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো কাজটা তিন ধাপ:"
+    },
+    {
+      "type": "code",
+      "code": "git stash # সরিয়ে রাখো\n# --.জরুরি কাজ, commit--.\ngit stash pop # ফেরত আনো",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "sec-3-১১-৩-নতুন-ফাইলসহ-সরানো-সাথে-একটা-নাম",
+      "level": 3,
+      "text": "১১.৩ নতুন ফাইলসহ সরানো, সাথে একটা নাম"
+    },
+    {
+      "type": "paragraph",
+      "text": "১১.১-এ offer.js থেকে গিয়েছিল। এবার এমনভাবে stash করি যাতে নতুন ফাইলও যায়, আর পরে চেনা যায় এমন একটা নাম থাকে:"
+    },
+    {
+      "type": "code",
+      "code": "git stash push -u -m \"ঈদ অফার, অর্ধেক\"\n\nSaved working directory and index state On main: ঈদ অফার, অর্ধেক\n\ngit status -s",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এবার কিছুই দেখায় না, offer.js -ও গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Option মানে"
+    },
+    {
+      "type": "code",
+      "code": "-u Untracked (নতুন) ফাইলও সরাও\n\n-m \"--.\" একটা নাম দাও\n\n-a .gitignore -এ থাকা ফাইলও। প্রায় কখনো লাগে না",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরামর্শ: সবসময় git stash push -u -m \"নাম\" ব্যবহার করার অভ্যাস করুন। নতুন ফাইল পেছনে পড়ে থাকবে না, আর তিন দিন পরে \"WIP on main\" দেখে মাথা চুলকাতে হবে না।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-4-১১-৪-একাধিক-stash",
+      "level": 3,
+      "text": "১১.৪ একাধিক stash"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stash একটা তাক, যেখানে একটার উপর আরেকটা রাখা যায়। ঈদ অফার রেখে দেওয়ার পরে আরেকটা আইডিয়ায় কাজ শুরু করলেন, সেটাও রেখে দিলেন:"
+    },
+    {
+      "type": "code",
+      "code": "git stash -m \"ফুটার আইডিয়া\"\ngit stash list\n\nstash@{0}: On main: ফুটার আইডিয়া\nstash@{1}: On main: ঈদ অফার, অর্ধেক",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে নতুনটা সবসময় stash@{0} , তার আগেরটা stash@{1} , এভাবে। নতুন stash যোগ হলে বাকিগুলোর নম্বর এক করে বাড়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে কী আছে দেখা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফেরত আনার আগে দেখে নিন:"
+    },
+    {
+      "type": "code",
+      "code": "git stash show stash@{1}\n\n index.html | 1 +\n style.css | 1 +\n 2 files changed, 2 insertions(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "offer.js দেখাচ্ছে না, যদিও -u দিয়ে সেটাও রাখা হয়েছিল। নতুন ফাইলসহ দেখতে:"
+    },
+    {
+      "type": "code",
+      "code": "git stash show --include-untracked stash@{1}\n\n index.html | 1 +\n offer.js | 1 +\n style.css | 1 +\n 3 files changed, 3 insertions(+)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো diff দেখতে -p যোগ করুন: git stash show -p stash@{1} ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নির্দিষ্ট একটা ফেরত আনা"
+    },
+    {
+      "type": "code",
+      "code": "git stash pop stash@{1} # এটা ফেরত আনো, তাক থেকে মুছে দাও\ngit stash apply stash@{1} # এটা ফেরত আনো, কিন্তু তাকেও রেখে দাও",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "pop বনাম apply"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলে ফেরত আসে Stash তালিকায় থাকে"
+    },
+    {
+      "type": "code",
+      "code": "pop ✔ ✘ মুছে যায়\n\napply ✔ ✔ থেকে যায়",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "apply কাজে লাগে যখন একই অর্ধেক কাজ একাধিক জায়গায় লাগাতে চান (পার্ট ৪-এ একাধিক branch-এ), বা ফেরত আনার পরে কিছু গোলমাল হলে আবার শুরু থেকে চেষ্টা করার সুযোগ রাখতে চান। তবে apply -এর পরে কাজ ঠিকঠাক থাকলে নিজে হাতে মুছে দিন, নইলে তাক জঞ্জালে ভরবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মুছে ফেলা"
+    },
+    {
+      "type": "code",
+      "code": "git stash drop stash@{1} # একটা নির্দিষ্ট stash মোছা\ngit stash clear # সব stash মোছা\nDropped stash@{1} (d5e22bbeedadba487dfdda3e91db1f0b797fa699)",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "clear কোনো প্রশ্ন না করেই সব মুছে দেয়। চালানোর আগে git stash list দেখে নিন।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-5-১১-৫-যখন-pop-গোলমাল-বাধায়",
+      "level": 3,
+      "text": "১১.৫ যখন pop গোলমাল বাধায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "ধরুন stash করার পরে জরুরি কাজটা একই ফাইলের একই জায়গায় করতে হলো। যেমন ব্যানার রাখছিলেন index.html -এর ফোন নম্বরের ঠিক নিচে, আর জরুরি কাজ ছিল সেই ফোন নম্বরই বদলানো। এবার pop দিলে:"
+    },
+    {
+      "type": "code",
+      "code": "git stash pop\n\nAuto-merging index.html\nCONFLICT (content): Merge conflict in index.html\n--.\nThe stash entry is kept in case you need it again.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git দুই দিকের পরিবর্তন মেলাতে পারেনি, কারণ দুটোই একই লাইনের আশেপাশে। ফাইল খুললে দেখবেন:"
+    },
+    {
+      "type": "code",
+      "code": "<h1>রহিমের দোকান-/h1>\n<<<<<<< Updated upstream\n<p>ফোন: ০১৮১১-১১১১১১-/p>\n=======\n<p>ফোন: ০১৭০০-০০০০০০-/p>\n<div class=\"offer\">ঈদ অফার-/div>\n>>>>>>> Stashed changes",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Updated upstream এর নিচে: এখনকার commit-এ যা আছে (নতুন নম্বর)",
+        "Stashed changes এর উপরে: stash-এ যা ছিল (পুরনো নম্বর আর ব্যানার)"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "আপনাকে হাতে ঠিক করতে হবে কোনটা রাখবেন। এখানে চাই নতুন নম্বর আর ব্যানার। তাই চিহ্নগুলো ( <<<<<<< , ======= , >>>>>>> ) মুছে ফাইলটা এভাবে রাখুন:"
+    },
+    {
+      "type": "code",
+      "code": "<h1>রহিমের দোকান-/h1>\n<p>ফোন: ০১৮১১-১১১১১১-/p>\n<div class=\"offer\">ঈদ অফার-/div>",
+      "language": "html",
+      "runtime": "both"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর:"
+    },
+    {
+      "type": "code",
+      "code": "git restore --staged index.html # Git-কে জানানো যে conflict মিটেছে, কিন্তু\nএখনো commit না\ngit stash drop # stash আর লাগবে না",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো জিনিস খেয়াল করুন:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Conflict হলে pop stash মোছে না (\"The stash entry is kept\")। এটা Git-এর সুরক্ষা: কিছু গোলমাল হলে আপনার অর্ধেক কাজ এখনো তাকে আছে। তাই সমাধানের পরে নিজে drop দিতে হয়",
+        "Conflict সমাধানের পুরো পদ্ধতি, VS Code-এর সাহায্যসহ, বিস্তারিত আছে অধ্যায় ১৫- এ। এখানে শুধু জানুন যে এটা হতে পারে, আর হলে কাজ হারায় না"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-6-১১-৬-stash-থেকে-সরাসরি-branch",
+      "level": 3,
+      "text": "১১.৬ Stash থেকে সরাসরি branch"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা stash অনেকদিন পড়ে আছে, এর মধ্যে main -এ অনেক কিছু বদলে গেছে, pop দিলে conflict হবে নিশ্চিত। তখন stash থেকে সোজা একটা নতুন branch বানান:"
+    },
+    {
+      "type": "code",
+      "code": "git stash branch footer-idea\n\nSwitched to a new branch 'footer-idea'\n--.",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Git যে commit-এর উপর stash টা বানানো হয়েছিল, ঠিক সেখান থেকে নতুন branch খোলে আর stash টা সেখানে বসিয়ে দেয়। কোনো conflict হয় না, কারণ সবকিছু ঠিক সেই অবস্থায় যেমন ছিল। Branch কী আর কেন, পার্ট ৪-এ পুরোটা দেখবো।"
+    },
+    {
+      "type": "heading",
+      "id": "sec-7-১১-৭-stash-কখন-আর-কখন-না",
+      "level": 3,
+      "text": "১১.৭ Stash কখন, আর কখন না"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stash ভালো:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "জরুরি কাজের জন্য কয়েক মিনিট বা কয়েক ঘণ্টার জন্য কাজ সরিয়ে রাখা",
+        "git pull বা branch বদলানোর আগে ফোল্ডার পরিষ্কার করা",
+        "\"এই পরিবর্তনগুলো বাদ দিলে কি বাগ চলে যায়?\" যাচাই করা: stash, পরীক্ষা, pop"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Stash ভালো না:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "কয়েক দিন বা সপ্তাহের জন্য কাজ রাখা। Stash সহজে ভুলে যাওয়া যায়, আর পুরনো stash-এর সাথে নতুন কোড মেলানো কঠিন হয়ে যায়। দীর্ঘ কাজের জন্য branch বানিয়ে সেখানে commit করুন (পার্ট ৪)",
+        "Backup হিসেবে। Stash শুধু আপনার কম্পিউটারে থাকে, GitHub-এ push হয় না"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-8-সাধারণ-ভুল",
+      "level": 3,
+      "text": "সাধারণ ভুল"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "নতুন ফাইল পেছনে পড়ে থাকা git stash এর পরেও -? ফাইল দেখাচ্ছে। -u দিতে ভুলেছেন। git stash push -u অভ্যাস করুন।",
+        "Stash ভুলে যাওয়া কয়েক সপ্তাহ পরে git stash list -এ দশটা WIP on main দেখে বোঝা যায় না কোনটা কী। প্রতিটা stash-এ -m দিয়ে নাম দিন, আর কাজ শেষ হলে মুছুন।",
+        "Conflict-এর পরে stash না মুছে আবার pop Conflict হলে stash থেকে যায়। সমাধানের পরে drop না দিয়ে আবার pop দিলে একই পরিবর্তন দুইবার আসার চেষ্টা করবে।",
+        "git stash clear দিয়ে দরকারি stash মুছে ফেলা এটাও সাধারণত অধ্যায় ১২-এর পদ্ধতিতে খুঁজে পাওয়া যায়, কিন্তু সহজ না। clear এর আগে list ।",
+        "stash@{1} লেখার সময় কিছু terminal-এ সমস্যা PowerShell-এ {} এর বিশেষ মানে আছে। উদ্ধৃতিচিহ্নে রাখুন: git stash pop \"stash@{1}\" , অথবা শুধু নম্বর দিন: git stash pop 1 ।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-9-অনুশীলন",
+      "level": 3,
+      "text": "অনুশীলন"
+    },
+    {
+      "type": "paragraph",
+      "text": "dokan repo-তে:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "index.html আর style.css -এ কিছু পরিবর্তন করুন , আর একটা নতুন ফাইল banner.js বানান। -u ছাড়া stash করুন, git status -s দেখুন। তারপর pop দিয়ে ফেরত এনে এবার -u আর একটা নাম দিয়ে stash করুন 2.১১.২-এর পুরো ঘটনাটা নিজে করুন: stash, অন্য একটা ফাইলে জরুরি কাজ, commit, pop",
+        "তিনটা আলাদা নামের stash বানান। মাঝেরটা apply দিয়ে আনুন, তারপর git stash list দেখুন: কয়টা আছে? এবার ফোল্ডার পরিষ্কার করে মাঝেরটা drop করুন",
+        "একটু কঠিন: ১১.৫-এর মতো ইচ্ছা করে একটা conflict বানান: একটা লাইন বদলে stash করুন, ঐ একই লাইন অন্যভাবে বদলে commit করুন, তারপর pop । Conflict সমাধান করুন, আর শেষে git stash list দিয়ে নিশ্চিত হোন যে তাক খালি"
+      ]
+    }
+  ]
+}

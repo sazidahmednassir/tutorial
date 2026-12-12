@@ -6,6 +6,34 @@ const PRE_I = '\uE002';         // visually BEFORE consonant cluster -> logical 
 const PRE_E = '\uE003';         // visually BEFORE consonant cluster -> logical ে AFTER cluster
 const PRE_AI = '\uE004';        // visually BEFORE consonant cluster -> logical ৈ AFTER cluster
 const CARRY_PREFIX = '\uE005';  // non-final combining GID (গু/শু/দ্রু) stranded at line end -> carry to next line
+const PUA_GID_BASE = 0xE100;    // PUA range for raw GIDs emitted via patched identity ToUnicode CMap
+const PUA_GID_LIMIT = 0xF0FF;
+
+// Compact compressed CMap mapping CIDs 0x0000..0x0FFF -> PUA U+E100..U+F0FF
+const PUA_IDENTITY_CMAP_ZLIB = zlib.deflateSync(Buffer.from(
+  `/CIDInit /ProcSet findresource begin 12 dict begin begincmap ` +
+  `/CMapName /AgyPUA def /CMapType 2 def ` +
+  `1 begincodespacerange <0000><ffff> endcodespacerange ` +
+  `1 beginbfrange <0000><0fff><e100> endbfrange ` +
+  `endcmap CMapName currentdict /CMap defineresource pop end end`,
+  'ascii'
+));
+
+// Empty-ToUnicode visual pre-base matra GIDs in Google Fonts Bengali subsets (HSB / BDB)
+const KNOWN_SUBSET_EMPTY_GIDS = {
+  HSB: new Map([
+    [0x1e8, PRE_E],
+    [0x1e9, PRE_AI],
+    [0x1e4, PRE_I],
+    [0x1e5, PRE_I],
+  ]),
+  BDB: new Map([
+    [0x1cc, PRE_E],
+    [0x1cd, PRE_AI],
+    [0x1be, PRE_I],
+    [0x1ba, PRE_I],
+  ]),
+};
 
 const HIND_TOKENS = {
   A: 'অ', AA: 'আ', I: 'ই', II: 'ঈ', U: 'উ', UU: 'ঊ',
@@ -326,6 +354,214 @@ function parseTtfPostTable(ttf) {
   return map;
 }
 
+function extractPdfObjectStream(pdfBuffer, latin, objId) {
+  const om = new RegExp(`(?:^|[\\r\\n])${objId} 0 obj\\b`).exec(latin);
+  if (!om) return null;
+  const streamStart = latin.indexOf('stream', om.index);
+  const endStream = latin.indexOf('endstream', streamStart);
+  if (streamStart === -1 || endStream === -1) return null;
+  let dataStart = streamStart + 6;
+  if (pdfBuffer[dataStart] === 0x0d && pdfBuffer[dataStart + 1] === 0x0a) dataStart += 2;
+  else if (pdfBuffer[dataStart] === 0x0a) dataStart += 1;
+  let dataEnd = endStream;
+  if (pdfBuffer[dataEnd - 1] === 0x0a) dataEnd--;
+  if (pdfBuffer[dataEnd - 1] === 0x0d) dataEnd--;
+  try {
+    return zlib.inflateSync(pdfBuffer.subarray(dataStart, dataEnd));
+  } catch {
+    return null;
+  }
+}
+
+function patchToUnicodeStreamToPua(pdfBuffer, latin, objId) {
+  const om = new RegExp(`(?:^|[\\r\\n])${objId} 0 obj\\b`).exec(latin);
+  if (!om) return false;
+  const streamStart = latin.indexOf('stream', om.index);
+  const endStream = latin.indexOf('endstream', streamStart);
+  if (streamStart === -1 || endStream === -1) return false;
+  let dataStart = streamStart + 6;
+  if (pdfBuffer[dataStart] === 0x0d && pdfBuffer[dataStart + 1] === 0x0a) dataStart += 2;
+  else if (pdfBuffer[dataStart] === 0x0a) dataStart += 1;
+  let dataEnd = endStream;
+  if (pdfBuffer[dataEnd - 1] === 0x0a) dataEnd--;
+  if (pdfBuffer[dataEnd - 1] === 0x0d) dataEnd--;
+  if (PUA_IDENTITY_CMAP_ZLIB.length > dataEnd - dataStart) return false;
+
+  const header = latin.slice(om.index, streamStart);
+  const lenMatch = /\/Length\s+(\d+)/.exec(header);
+  if (lenMatch) {
+    const oldStr = lenMatch[1];
+    const newStr = String(PUA_IDENTITY_CMAP_ZLIB.length);
+    if (newStr.length <= oldStr.length) {
+      const lenPos = om.index + lenMatch.index + lenMatch[0].indexOf(oldStr);
+      pdfBuffer.write(newStr.padEnd(oldStr.length, ' '), lenPos, 'ascii');
+    }
+  }
+  PUA_IDENTITY_CMAP_ZLIB.copy(pdfBuffer, dataStart);
+  pdfBuffer.fill(0x20, dataStart + PUA_IDENTITY_CMAP_ZLIB.length, dataEnd);
+  return true;
+}
+
+function parseTtfCmapGidToUnicode(ttf) {
+  if (!ttf || ttf.length < 12) return new Map();
+  const numTables = ttf.readUInt16BE(4);
+  let cmapOff = 0;
+  for (let i = 0; i < numTables; i++) {
+    const off = 12 + i * 16;
+    if (off + 16 > ttf.length) break;
+    if (ttf.subarray(off, off + 4).toString('ascii') === 'cmap') {
+      cmapOff = ttf.readUInt32BE(off + 8);
+      break;
+    }
+  }
+  if (!cmapOff || cmapOff + 4 > ttf.length) return new Map();
+  const numSub = ttf.readUInt16BE(cmapOff + 2);
+  let subOff = 0;
+  for (let i = 0; i < numSub; i++) {
+    const pid = ttf.readUInt16BE(cmapOff + 4 + i * 8);
+    const eid = ttf.readUInt16BE(cmapOff + 4 + i * 8 + 2);
+    const off = ttf.readUInt32BE(cmapOff + 4 + i * 8 + 4);
+    if ((pid === 3 && eid === 1) || (pid === 0 && eid === 3)) {
+      subOff = cmapOff + off;
+      break;
+    }
+  }
+  if (!subOff || subOff + 14 > ttf.length || ttf.readUInt16BE(subOff) !== 4) return new Map();
+  const segCount = ttf.readUInt16BE(subOff + 6) / 2;
+  const endCodes = subOff + 14;
+  const startCodes = endCodes + segCount * 2 + 2;
+  const idDeltas = startCodes + segCount * 2;
+  const idRangeOffsets = idDeltas + segCount * 2;
+  const gidToUni = new Map();
+  for (let s = 0; s < segCount; s++) {
+    const endC = ttf.readUInt16BE(endCodes + s * 2);
+    const startC = ttf.readUInt16BE(startCodes + s * 2);
+    const delta = ttf.readInt16BE(idDeltas + s * 2);
+    const rangeOff = ttf.readUInt16BE(idRangeOffsets + s * 2);
+    if (startC === 0xffff) break;
+    for (let c = startC; c <= endC; c++) {
+      let gid;
+      if (rangeOff === 0) {
+        gid = (c + delta) & 0xffff;
+      } else {
+        const roPos = idRangeOffsets + s * 2 + rangeOff + (c - startC) * 2;
+        if (roPos + 2 > ttf.length) continue;
+        gid = ttf.readUInt16BE(roPos);
+        if (gid !== 0) gid = (gid + delta) & 0xffff;
+      }
+      if (gid !== 0 && !gidToUni.has(gid)) {
+        gidToUni.set(gid, c);
+      }
+    }
+  }
+  return gidToUni;
+}
+
+function parsePdfToUnicodeStream(cmapStr) {
+  const map = new Map();
+  for (const bm of cmapStr.matchAll(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]*)>/g)) {
+    const cid = Number.parseInt(bm[1], 16);
+    const hex = bm[2];
+    let str = '';
+    for (let i = 0; i < hex.length; i += 4) {
+      str += String.fromCharCode(Number.parseInt(hex.slice(i, i + 4), 16));
+    }
+    map.set(cid, str);
+  }
+  return map;
+}
+
+/**
+ * Prepare a PDF buffer and font decoder map for pdfjs-dist extraction.
+ * - For PDFs whose embedded Bengali TTFs include post v2.0 glyph names (e.g. jadur-shohor-js.pdf),
+ *   returns the original buffer and post-table decoders untouched.
+ * - For WeasyPrint subsetted PDFs whose Bengali TTFs use post v3.0 (e.g. dakghore-algorithm.pdf,
+ *   git-o-github.pdf, git-github-cheat-sheet.pdf), builds exact GID decoders from TTF cmap +
+ *   reference Hind-Siliguri map / cleaned ToUnicode, and patches Bengali /ToUnicode streams in-place
+ *   to emit raw GIDs in the PUA range U+E100..U+F0FF so pdfjs-dist never corrupts reused GIDs.
+ */
+export function preparePdfFontExtraction(pdfBuffer, { referenceHindMap = null } = {}) {
+  const decoders = buildPdfFontDecoders(pdfBuffer);
+  const latin = pdfBuffer.toString('latin1');
+
+  const fdMap = new Map();
+  const fdRegex = /\/FontName\/([A-Z]+\+[^\s/<>]+)(?:(?!endobj)[\s\S])*?\/FontFile2\s+(\d+)\s+0\s+R/g;
+  let fm;
+  while ((fm = fdRegex.exec(latin)) !== null) {
+    fdMap.set(fm[1], Number(fm[2]));
+  }
+
+  // Find Bengali subset fonts that were NOT decoded by post v2.0
+  const subsetFontRe = /\/BaseFont\/([A-Z]+\+(?:Hind-Siliguri|HSB|BDB)[^\s/<>]*)[\s\S]{0,600}?\/ToUnicode\s+(\d+)\s+0\s+R/g;
+  const targets = [];
+  let m;
+  while ((m = subsetFontRe.exec(latin)) !== null) {
+    const fontName = m[1];
+    if (decoders.has(fontName)) continue;
+    targets.push({ fontName, tuId: Number(m[2]) });
+  }
+
+  if (targets.length === 0) {
+    return { pdfBuffer, decoders };
+  }
+
+  const patchedBuffer = Buffer.from(pdfBuffer);
+  for (const { fontName, tuId } of targets) {
+    const tuBuf = extractPdfObjectStream(pdfBuffer, latin, tuId);
+    const ffId = fdMap.get(fontName);
+    const ttf = ffId ? extractPdfObjectStream(pdfBuffer, latin, ffId) : null;
+    const gidMap = new Map();
+
+    // 1. Exact base character mappings from embedded TTF cmap
+    if (ttf) {
+      for (const [gid, cp] of parseTtfCmapGidToUnicode(ttf).entries()) {
+        if (cp === 0x09bf) gidMap.set(gid, PRE_I);
+        else if (cp === 0x09c7) gidMap.set(gid, PRE_E);
+        else if (cp === 0x09c8) gidMap.set(gid, PRE_AI);
+        else gidMap.set(gid, String.fromCodePoint(cp));
+      }
+    }
+
+    const isFullHind = fontName.includes('Hind-Siliguri');
+    if (isFullHind && referenceHindMap) {
+      // Full Hind-Siliguri GID space matches jadur-shohor-js.pdf 1:1
+      for (const [gid, val] of referenceHindMap.entries()) {
+        gidMap.set(gid, val);
+      }
+    } else if (tuBuf) {
+      const family = fontName.includes('+HSB') ? 'HSB' : fontName.includes('+BDB') ? 'BDB' : null;
+      const knownEmpty = family ? KNOWN_SUBSET_EMPTY_GIDS[family] : null;
+      const tu = parsePdfToUnicodeStream(tuBuf.toString('utf8'));
+      for (const [cid, val] of tu.entries()) {
+        if (gidMap.has(cid)) continue;
+        if (val === '') {
+          const known = knownEmpty?.get(cid);
+          if (known) gidMap.set(cid, known);
+        } else if (/^\u09b0\u09cd[\u0995-\u09b9\u09dc-\u09df][\u09bf\u09c7\u09c8]?$/.test(val)) {
+          // Standalone visual Reph glyph whose ToUnicode glued the preceding consonant onto it
+          gidMap.set(cid, REPH_SENTINEL);
+        } else if (/^[\u0995-\u09b9]\u09bf$/.test(val)) {
+          // Pre-composed single-consonant + ি ligature (e.g. টি, ঠি)
+          gidMap.set(cid, val);
+        } else {
+          // Strip spurious trailing pre-base matras glued onto conjuncts by WeasyPrint ToUnicode
+          let cleaned = val
+            .replace(/\u09cb$/g, '\u09be')
+            .replace(/\u09cc$/g, '\u09d7')
+            .replace(/[\u09bf\u09c7\u09c8]+$/g, '');
+          gidMap.set(cid, cleaned || val);
+        }
+      }
+    }
+
+    if (gidMap.size > 0 && patchToUnicodeStreamToPua(patchedBuffer, latin, tuId)) {
+      decoders.set(fontName, gidMap);
+    }
+  }
+
+  return { pdfBuffer: patchedBuffer, decoders };
+}
+
 export function buildPdfFontDecoders(pdfBuffer) {
   const latin = pdfBuffer.toString('latin1');
   const fontToFfId = new Map();
@@ -440,6 +676,13 @@ export function decodePdfFontString(str, fontName, decoders) {
   let out = '';
   for (let i = 0; i < str.length; i++) {
     const code = str.charCodeAt(i);
+    // Raw GID emitted via patched PUA identity ToUnicode CMap
+    if (code >= PUA_GID_BASE && code <= PUA_GID_LIMIT) {
+      const gid = code - PUA_GID_BASE;
+      const rep = map.get(gid);
+      if (rep !== undefined) out += rep;
+      continue;
+    }
     if (code === 0x09bf) { out += PRE_I; continue; }
     if (code === 0x09c7) { out += PRE_E; continue; }
     if (code === 0x09c8) { out += PRE_AI; continue; }
