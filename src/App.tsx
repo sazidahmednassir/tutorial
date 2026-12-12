@@ -1,22 +1,55 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Link, Route, Routes, useMatch } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useMatch,
+  useParams,
+} from 'react-router-dom';
 import type { TryItPayload } from './components/CodeExampleCard';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
+import { SubjectBar } from './components/SubjectBar';
 import { TryItRunner } from './components/TryItRunner';
+import { useCourseToc } from './hooks/useCourseToc';
 import { useProgress } from './hooks/useProgress';
 import { useTheme } from './hooks/useTheme';
 import { ChapterPage } from './pages/ChapterPage';
+import { CoursePage } from './pages/CoursePage';
 import { HomePage } from './pages/HomePage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
-import { getAllChapters, type SearchEntry, type TocData } from './types/content';
+import type {
+  CourseId,
+  CourseMeta,
+  CoursesManifest,
+  SearchEntry,
+} from './types/content';
+
+const VALID_COURSE_IDS: readonly CourseId[] = [
+  'js',
+  'algorithm',
+  'git-github',
+  'git-cheat-sheet',
+];
+
+function isValidCourseId(value: string | undefined): value is CourseId {
+  return value !== undefined && (VALID_COURSE_IDS as readonly string[]).includes(value);
+}
+
+const LegacyChapterRedirect: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={`/course/js/${slug ?? ''}`} replace />;
+};
 
 /**
- * Router-agnostic application shell containing Navbar, Sidebar, page routes,
- * and the global TryItRunner modal. Exported separately for testing with MemoryRouter.
+ * Router-agnostic multi-course application shell containing Navbar, SubjectBar,
+ * Sidebar, page routes, and the global TryItRunner modal. Exported separately
+ * for testing with MemoryRouter.
  */
 export const AppContent: React.FC = () => {
-  const [toc, setToc] = useState<TocData | null>(null);
+  const [courses, setCourses] = useState<CourseMeta[]>([]);
   const [searchEntries, setSearchEntries] = useState<SearchEntry[]>([]);
   const [dataLoading, setDataLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -26,11 +59,38 @@ export const AppContent: React.FC = () => {
   const [tryItPayload, setTryItPayload] = useState<TryItPayload | null>(null);
 
   const { theme, toggleTheme } = useTheme();
-  const { completedSlugs, lastVisitedSlug, isCompleted, toggleComplete, markVisited } =
-    useProgress();
+  const {
+    completedSlugs,
+    lastVisited,
+    isCompleted,
+    toggleComplete,
+    markVisited,
+    getCourseCompletedCount,
+  } = useProgress();
 
-  const chapterMatch = useMatch('/chapter/:slug');
-  const currentSlug = chapterMatch?.params.slug;
+  const courseMatch = useMatch('/course/:courseId');
+  const courseChapterMatch = useMatch('/course/:courseId/:slug');
+  const legacyChapterMatch = useMatch('/chapter/:slug');
+  const playgroundMatch = useMatch('/try');
+
+  const rawRouteCourseId =
+    courseChapterMatch?.params.courseId ?? courseMatch?.params.courseId;
+  const routeCourseId: CourseId | null = isValidCourseId(rawRouteCourseId)
+    ? rawRouteCourseId
+    : null;
+  const isPlayground = Boolean(playgroundMatch);
+  const routeSlug =
+    courseChapterMatch?.params.slug ?? legacyChapterMatch?.params.slug;
+
+  const sidebarCourseId: CourseId =
+    routeCourseId ?? (legacyChapterMatch ? 'js' : lastVisited?.courseId ?? 'js');
+
+  const {
+    toc,
+    loading: tocLoading,
+    error: tocError,
+    retry: retryToc,
+  } = useCourseToc(sidebarCourseId);
 
   const handleRetryData = useCallback(() => {
     setRetryCount((c) => c + 1);
@@ -45,20 +105,22 @@ export const AppContent: React.FC = () => {
       setDataError(null);
 
       try {
-        const [tocRes, searchRes] = await Promise.all([
-          fetch('/data/toc.json', { signal: controller.signal }),
+        const [coursesRes, searchRes] = await Promise.all([
+          fetch('/data/courses.json', { signal: controller.signal }),
           fetch('/data/search-index.json', { signal: controller.signal }),
         ]);
 
-        if (!tocRes.ok) {
-          throw new Error(`Failed to load table of contents (${tocRes.status})`);
+        if (!coursesRes.ok) {
+          throw new Error(`Failed to load courses manifest (${coursesRes.status})`);
         }
 
-        const tocData = (await tocRes.json()) as TocData;
-        const searchData = searchRes.ok ? ((await searchRes.json()) as SearchEntry[]) : [];
+        const manifest = (await coursesRes.json()) as CoursesManifest;
+        const searchData = searchRes.ok
+          ? ((await searchRes.json()) as SearchEntry[])
+          : [];
 
         if (!cancelled && !controller.signal.aborted) {
-          setToc(tocData);
+          setCourses(manifest.courses ?? []);
           setSearchEntries(searchData);
           setDataLoading(false);
         }
@@ -92,15 +154,15 @@ export const AppContent: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [tryItPayload]);
 
-  const allChapters = toc ? getAllChapters(toc) : [];
-  const firstChapterSlug = allChapters[0]?.slug ?? 'intro';
-  const totalChapters = toc?.totalChapters ?? allChapters.length;
+  const totalChapters = courses.reduce((sum, course) => sum + course.totalChapters, 0);
+  const totalCompleted = completedSlugs.length;
+  const activeCourseMeta = courses.find((course) => course.id === sidebarCourseId);
 
   return (
     <div className="app-shell">
       <Navbar
         searchEntries={searchEntries}
-        completedCount={completedSlugs.length}
+        completedCount={totalCompleted}
         totalChapters={totalChapters}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -108,11 +170,20 @@ export const AppContent: React.FC = () => {
         sidebarOpen={sidebarOpen}
       />
 
+      <SubjectBar
+        courses={courses}
+        activeCourseId={routeCourseId}
+        isPlayground={isPlayground}
+      />
+
       <div className="app-body">
         <Sidebar
+          key={sidebarCourseId}
+          courseId={sidebarCourseId}
+          courseTitle={activeCourseMeta?.title}
           toc={toc}
-          currentSlug={currentSlug}
-          isCompleted={isCompleted}
+          currentSlug={routeSlug}
+          isCompleted={(slug) => isCompleted(sidebarCourseId, slug)}
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
@@ -123,28 +194,45 @@ export const AppContent: React.FC = () => {
               path="/"
               element={
                 <HomePage
-                  toc={toc}
+                  courses={courses}
                   loading={dataLoading}
                   error={dataError}
                   onRetry={handleRetryData}
-                  completedSlugs={completedSlugs}
-                  lastVisitedSlug={lastVisitedSlug}
-                  isCompleted={isCompleted}
+                  lastVisited={lastVisited}
+                  getCourseCompletedCount={getCourseCompletedCount}
+                  totalCompleted={totalCompleted}
+                  totalChapters={totalChapters}
                 />
               }
             />
             <Route
-              path="/chapter/:slug"
+              path="/course/:courseId"
+              element={
+                <CoursePage
+                  courses={courses}
+                  coursesLoading={dataLoading}
+                  toc={toc}
+                  tocLoading={tocLoading}
+                  tocError={tocError}
+                  onRetryToc={retryToc}
+                  isCompleted={isCompleted}
+                  getCourseCompletedCount={getCourseCompletedCount}
+                />
+              }
+            />
+            <Route
+              path="/course/:courseId/:slug"
               element={
                 <ChapterPage
+                  courses={courses}
                   isCompleted={isCompleted}
                   toggleComplete={toggleComplete}
                   markVisited={markVisited}
                   onTryIt={setTryItPayload}
-                  firstChapterSlug={firstChapterSlug}
                 />
               }
             />
+            <Route path="/chapter/:slug" element={<LegacyChapterRedirect />} />
             <Route path="/try" element={<PlaygroundPage />} />
             <Route
               path="*"

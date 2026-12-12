@@ -3,40 +3,71 @@ import { Link, useParams } from 'react-router-dom';
 import { BlockRenderer } from '../components/BlockRenderer';
 import type { TryItPayload } from '../components/CodeExampleCard';
 import { useChapterData } from '../hooks/useChapterData';
+import type { CourseId, CourseMeta } from '../types/content';
+
+const VALID_COURSE_IDS: readonly CourseId[] = [
+  'js',
+  'algorithm',
+  'git-github',
+  'git-cheat-sheet',
+];
+
+function isValidCourseId(value: string | undefined): value is CourseId {
+  return value !== undefined && (VALID_COURSE_IDS as readonly string[]).includes(value);
+}
 
 export interface ChapterPageProps {
-  isCompleted: (slug: string) => boolean;
-  toggleComplete: (slug: string) => void;
-  markVisited: (slug: string) => void;
+  courses: CourseMeta[];
+  isCompleted: (courseId: CourseId, slug: string) => boolean;
+  toggleComplete: (courseId: CourseId, slug: string) => void;
+  markVisited: (courseId: CourseId, slug: string) => void;
   onTryIt: (payload: TryItPayload) => void;
-  firstChapterSlug?: string;
 }
 
 /**
- * Tutorial chapter reader with breadcrumb, completion toggle, top & bottom
- * W3Schools Prev/Next navigation, and interactive BlockRenderer content.
+ * Multi-course tutorial chapter reader (`/course/:courseId/:slug`) with
+ * breadcrumb, completion toggle, top & bottom Prev/Next navigation, and BlockRenderer.
  */
 export const ChapterPage: React.FC<ChapterPageProps> = ({
+  courses,
   isCompleted,
   toggleComplete,
   markVisited,
   onTryIt,
-  firstChapterSlug = 'intro',
 }) => {
-  const { slug } = useParams<{ slug: string }>();
-  const { chapter, loading, error, retry } = useChapterData('js', slug);
+  const { courseId, slug } = useParams<{ courseId: string; slug: string }>();
+  const validCourseId = isValidCourseId(courseId) ? courseId : undefined;
+  const { chapter, loading, error, retry } = useChapterData(validCourseId, slug);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
     }
-  }, [slug]);
+  }, [validCourseId, slug]);
 
   useEffect(() => {
-    if (chapter?.slug) {
-      markVisited(chapter.slug);
+    if (validCourseId && chapter?.slug) {
+      markVisited(validCourseId, chapter.slug);
     }
-  }, [chapter?.slug, markVisited]);
+  }, [validCourseId, chapter?.slug, markVisited]);
+
+  if (!validCourseId) {
+    return (
+      <div className="content-container">
+        <div className="status-banner status-not-found">
+          <h1>৪০৪ — কোর্সটি পাওয়া যায়নি</h1>
+          <p>তুমি যে কোর্সটি খুঁজছো তা আমাদের তালিকায় নেই।</p>
+          <div className="status-actions">
+            <Link to="/" className="w3-btn">
+              হোম পেজে যাও
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const courseMeta = courses.find((c) => c.id === validCourseId) ?? null;
 
   if (loading) {
     return (
@@ -64,8 +95,8 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
             <button type="button" className="w3-btn" onClick={retry}>
               আবার চেষ্টা করো (Retry)
             </button>
-            <Link to="/" className="w3-btn-outline">
-              হোমে ফিরে যাও
+            <Link to={`/course/${validCourseId}`} className="w3-btn-outline">
+              কোর্স ম্যাপে ফিরে যাও
             </Link>
           </div>
         </div>
@@ -78,13 +109,13 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
       <div className="content-container">
         <div className="status-banner status-not-found">
           <h1>৪০৪ — অধ্যায়টি পাওয়া যায়নি</h1>
-          <p>তুমি যে অধ্যায়টি খুঁজছো তা জাদুর শহরের মানচিত্রে নেই।</p>
+          <p>তুমি যে অধ্যায়টি খুঁজছো তা এই কোর্সের মানচিত্রে নেই।</p>
           <div className="status-actions">
-            <Link to="/" className="w3-btn">
-              হোম পেজে যাও
+            <Link to={`/course/${validCourseId}`} className="w3-btn">
+              কোর্স ম্যাপে যাও
             </Link>
-            <Link to={`/chapter/${firstChapterSlug}`} className="w3-btn-outline">
-              প্রথম অধ্যায় থেকে শুরু করো
+            <Link to="/" className="w3-btn-outline">
+              হোম পেজে যাও
             </Link>
           </div>
         </div>
@@ -92,24 +123,22 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
     );
   }
 
-  const completed = isCompleted(chapter.slug);
-  const prevTo = chapter.prevSlug ? `/chapter/${chapter.prevSlug}` : '/';
-  const nextTo = chapter.nextSlug ? `/chapter/${chapter.nextSlug}` : '/';
+  const completed = isCompleted(validCourseId, chapter.slug);
+  const prevTo = chapter.prevSlug
+    ? `/course/${validCourseId}/${chapter.prevSlug}`
+    : `/course/${validCourseId}`;
+  const nextTo = chapter.nextSlug
+    ? `/course/${validCourseId}/${chapter.nextSlug}`
+    : `/course/${validCourseId}`;
 
   const navButtons = (
     <nav className="chapter-nav" aria-label="অধ্যায় নেভিগেশন">
       <Link to={prevTo} className="w3-btn">
-        ❮ পূর্ববর্তী (Prev)
+        {chapter.prevSlug ? '❮ পূর্ববর্তী (Prev)' : '❮ কোর্স ম্যাপ (Overview)'}
       </Link>
-      {chapter.nextSlug ? (
-        <Link to={nextTo} className="w3-btn">
-          পরবর্তী (Next) ❯
-        </Link>
-      ) : (
-        <Link to="/" className="w3-btn">
-          হোম (Home) ❯
-        </Link>
-      )}
+      <Link to={nextTo} className="w3-btn">
+        {chapter.nextSlug ? 'পরবর্তী (Next) ❯' : 'কোর্স ম্যাপ ❯'}
+      </Link>
     </nav>
   );
 
@@ -118,7 +147,11 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
       <header className="chapter-header">
         <div className="chapter-meta">
           <Link to="/" className="chapter-breadcrumb-link">
-            জাদুর শহর JS
+            হোম
+          </Link>
+          {' › '}
+          <Link to={`/course/${validCourseId}`} className="chapter-breadcrumb-link">
+            {courseMeta?.title ?? validCourseId}
           </Link>
           {' › '}
           <span>{chapter.partTitle}</span>
@@ -136,7 +169,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
           type="button"
           className={`${completed ? 'w3-btn' : 'w3-btn-outline'} chapter-complete-btn`}
           aria-pressed={completed}
-          onClick={() => toggleComplete(chapter.slug)}
+          onClick={() => toggleComplete(validCourseId, chapter.slug)}
         >
           {completed ? 'সম্পন্ন ✓' : 'সম্পন্ন হিসেবে চিহ্নিত করো'}
         </button>
@@ -144,7 +177,11 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
 
       {navButtons}
 
-      <BlockRenderer key={chapter.slug} blocks={chapter.blocks} onTryIt={onTryIt} />
+      <BlockRenderer
+        key={`${validCourseId}/${chapter.slug}`}
+        blocks={chapter.blocks}
+        onTryIt={onTryIt}
+      />
 
       {navButtons}
     </article>
