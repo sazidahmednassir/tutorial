@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২২ — Fork ও Pull Request অধ্যায় ১৯-এ করিম সরাসরি main -এ push করছিল। দুজনের দল, ছোট সাইট, তাতে চলে যায়। কিন্তু একদিন করিম একটা ভুল দাম দিয়ে push করে দিলো, পাঞ্জাবি ৳১২০০-এর জায়গায় ৳১২০। কেউ দেখার আগেই সাইটে চলে গেলো, আর সন্ধ্যার মধ্যে চল্লিশটা অর্ডার।"
+      "text": "যায়। কিন্তু একদিন করিম একটা ভুল দাম দিয়ে push করে দিলো, পাঞ্জাবি ৳১২০০-এর জায়গায় ৳১২০। কেউ দেখার আগেই সাইটে চলে গেলো, আর সন্ধ্যার মধ্যে চল্লিশটা অর্ডার।"
     },
     {
       "type": "paragraph",
@@ -45,7 +45,7 @@
     },
     {
       "type": "code",
-      "code": "করিমের branch PR পাতা                      main\n  ────────────── ─────────────────────\n─────────\n  fix-panjabi-price ─────→ \"দাম ঠিক করলাম\" ─merge─→\n                           ├ পরিবর্তন দেখা\n                           ├ রহিমা: \"১২০০ ঠিক?\"\n                           ├ করিম: হঁ্যা, নতুন commit\n                           └ রহিমা: ✔ Approve",
+      "code": "করিমের branch PR পাতা                      main\n  ────────────── ─────────────────────\n─────────\n  fix-panjabi-price ─────→ \"দাম ঠিক করলাম\" ─merge─→\n                           ├ পরিবর্তন দেখা\n                           ├ রহিমা: \"১২০০ ঠিক?\"\n                           ├ করিম: হ্যাঁ, নতুন commit\n                           └ রহিমা: ✔ Approve",
       "language": "text",
       "runtime": "terminal"
     },
@@ -111,7 +111,7 @@
       "type": "code",
       "code": "base: main ← compare: fix-panjabi-price",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "paragraph",
@@ -403,7 +403,7 @@
       "type": "code",
       "code": "base repository: owner/bangla-date base: main\n   ← head repository: rahima-akter/bangla-date compare: fix-\nzero-digit",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "paragraph",

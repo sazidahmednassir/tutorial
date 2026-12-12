@@ -71,8 +71,8 @@
     {
       "type": "code",
       "code": " FUNCTION hash(naam, size)\n     jog ← 0\n     FOR প্রতিটা অক্ষর c IN naam\n         jog ← jog + position(c) ./ a = 1, b = 2, ... z =\n\n     RETURN jog MOD size ./ MOD মানে ভাগশেষ",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -127,8 +127,8 @@
     {
       "type": "code",
       "code": " বক্স ০: —\n বক্স ১: [rafiq]\n বক্স ২: [karim, harun]\n বক্স ৩: [mitu]\n ...\n বক্স ৭: [jamal]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -137,8 +137,8 @@
     {
       "type": "code",
       "code": " FUNCTION rakho(table, naam, box_no)\n     i ← hash(naam, length(table))\n     FOR প্রতিটা entry IN table[i]\n         IF entry.naam .= naam\n            entry.box ← box_no ./ আগে থেকেই আছে, শুধু",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -147,8 +147,8 @@
     {
       "type": "code",
       "code": "            RETURN\n     add(table[i], (naam, box_no)) ./ নতুন হলে তালিকায় যোগ\n\n FUNCTION khojo(table, naam)\n     i ← hash(naam, length(table))\n     FOR প্রতিটা entry IN table[i]\n         IF entry.naam .= naam\n            RETURN entry.box\n     RETURN −1 ./ এই নামে কেউ নেই",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -282,9 +282,9 @@
     },
     {
       "type": "code",
-      "code": " FUNCTION ek_thikana_ache(chithi)\n     dekha ← নতুন খালি set\n     FOR প্রতিটা c IN chithi\n         IF contains(dekha, c)\n            RETURN \"হঁ্যা, মিল আছে\"\n         add(dekha, c)\n     RETURN \"না, সব আলাদা\"",
-      "language": "javascript",
-      "runtime": "both"
+      "code": " FUNCTION ek_thikana_ache(chithi)\n     dekha ← নতুন খালি set\n     FOR প্রতিটা c IN chithi\n         IF contains(dekha, c)\n            RETURN \"হ্যাঁ, মিল আছে\"\n         add(dekha, c)\n     RETURN \"না, সব আলাদা\"",
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -301,8 +301,8 @@
     {
       "type": "code",
       "code": " FUNCTION gono_thikana(chithi)\n     hishab ← নতুন খালি map\n     FOR প্রতিটা c IN chithi\n         IF contains(hishab, c)\n            hishab[c] ← hishab[c] + 1\n         ELSE\n            hishab[c] ← 1\n     RETURN hishab",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "heading",

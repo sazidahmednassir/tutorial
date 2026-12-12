@@ -75,7 +75,7 @@
     {
       "type": "code",
       "code": "jadur-khata/\n├── index.html ← কাঠামো আর ছাঁচ\n├── style.css ←  চেহারা\n└── src/\n    ├── storage.js ← নিরাপদ স্মৃতিঘর (অধ্যায় ২৭)\n    └── app.js ← state, নিয়ম, render, ঘটনা",
-      "language": "javascript",
+      "language": "text",
       "runtime": "both"
     },
     {

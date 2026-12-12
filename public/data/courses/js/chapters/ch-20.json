@@ -181,7 +181,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Function এর নিজেরও কিছু method আছে (হঁ্যা, function ও একটা object)। এগুলো দিয়ে this কে জোর করে ঠিক করে দেওয়া যায়।"
+      "text": "Function এর নিজেরও কিছু method আছে (হ্যাঁ, function ও একটা object)। এগুলো দিয়ে this কে জোর করে ঠিক করে দেওয়া যায়।"
     },
     {
       "type": "heading",

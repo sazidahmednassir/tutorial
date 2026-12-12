@@ -355,7 +355,7 @@
       "ordered": false,
       "items": [
         "নাম দেখে বোঝা যাবে ভেতরে কী আছে। data , info , temp , x প্রায় কিছুই বলে না।",
-        "হঁ্যা/না ধরনের বাক্সের নাম প্রশ্নের মতো। isLoggedIn , hasStock , isPaid দেখলেই বোঝা যায় উত্তর হবে সত্য অথবা মিথ্যা।",
+        "হ্যাঁ/না ধরনের বাক্সের নাম প্রশ্নের মতো। isLoggedIn , hasStock , isPaid দেখলেই বোঝা যায় উত্তর হবে সত্য অথবা মিথ্যা।",
         "একক (unit) নামে রাখো, যদি বিভ্রান্তি হতে পারে। delay এর চেয়ে delayInSeconds ভালো। weight এর চেয়ে weightKg ।",
         "এক ধারা মেনে চলো। একই প্রজেক্টে একবার dam আরেকবার price লিখলে পড়তে ধাঁধা লাগে। হয় সব বাংলা শব্দ ইংরেজি হরফে, নয়তো সব ইংরেজি।",
         "খুব লম্বাও না। theTotalPriceOfAllProductsInTheCartIncludingDelivery এর চেয়ে cartTotal যথেষ্ট।"

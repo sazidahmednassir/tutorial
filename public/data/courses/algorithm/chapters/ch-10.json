@@ -69,8 +69,8 @@
     {
       "type": "code",
       "code": " FUNCTION stamp_dao(taka, stamps) ./ stamps বড় থেকে ছোট ক্রমে",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -79,8 +79,8 @@
     {
       "type": "code",
       "code": "     result ← []\n     FOR প্রতিটা s IN stamps\n         WHILE taka .= s\n            add(result, s)\n            taka ← taka − s\n     RETURN result",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -93,8 +93,8 @@
     {
       "type": "code",
       "code": "10 ১ 8 [10]\n5 ১ 3 [10, 5]\n2 ১ 1 [10, 5, 2]\n1 ১ 0 [10, 5, 2, 1]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -178,8 +178,8 @@
     {
       "type": "code",
       "code": " FUNCTION van_booking(abedon)\n     abedon-কে শেষ হওয়ার সময় অনুযায়ী ছোট থেকে বড় সাজাও\n     monjur ← []\n     van_faka ← 0 ./ ভ্যান কখন থেকে ফাঁকা\n\n     FOR প্রতিটা a IN abedon\n         IF a.shuru .= van_faka\n            add(monjur, a)\n            van_faka ← a.shesh\n\n     RETURN monjur",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

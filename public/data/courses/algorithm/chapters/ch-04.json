@@ -89,8 +89,8 @@
     {
       "type": "code",
       "code": "low খোঁজার জায়গার শুরু বাম হাতের আঙুল\nhigh খোঁজার জায়গার শেষ ডান হাতের আঙুল\nmid ঠিক মাঝখান চোখ যেখানে পড়ছে",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -105,8 +105,8 @@
     {
       "type": "code",
       "code": " FUNCTION binary_search(khata, target)\n     low ← 0\n     high ← length(khata) − 1\n\n     WHILE low .= high\n         mid ← (low + high) ÷ 2 ./ ভাগফলের শুধু পূর্ণ অংশ নেবে\n\n         IF khata[mid] .= target\n            RETURN mid ./ পাওয়া গেছে, কোন লাইনে সেটা",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -115,8 +115,8 @@
     {
       "type": "code",
       "code": "         ELSE IF khata[mid] < target\n            low ← mid + 1 ./ বাম অর্ধেক বাদ\n\n         ELSE\n            high ← mid − 1 ./ ডান অর্ধেক বাদ\n\n     RETURN −1 ./ আঙুল পার হয়ে গেছে, নম্বরটা নেই",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -314,8 +314,8 @@
     {
       "type": "code",
       "code": " [5, 9, 14, 14, 14, 14, 20, 27]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

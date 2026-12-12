@@ -537,8 +537,11 @@ export function preparePdfFontExtraction(pdfBuffer, { referenceHindMap = null } 
         if (val === '') {
           const known = knownEmpty?.get(cid);
           if (known) gidMap.set(cid, known);
-        } else if (/^\u09b0\u09cd[\u0995-\u09b9\u09dc-\u09df][\u09bf\u09c7\u09c8]?$/.test(val)) {
-          // Standalone visual Reph glyph whose ToUnicode glued the preceding consonant onto it
+        } else if (
+          val === '\u09c0' ||
+          /^\u09b0\u09cd[\u0995-\u09b9\u09dc-\u09df][\u09bf\u09c7\u09c8]?$/.test(val)
+        ) {
+          // Standalone visual Reph glyph (or Reph-over-ী variant like HSB 0x1eb)
           gidMap.set(cid, REPH_SENTINEL);
         } else if (/^[\u0995-\u09b9]\u09bf$/.test(val)) {
           // Pre-composed single-consonant + ি ligature (e.g. টি, ঠি)
@@ -762,17 +765,23 @@ export function finalizeVisualBengali(input) {
     text = text.replaceAll(REPH_SENTINEL, '\u09B0\u09CD');
   }
 
-  // 3. Reorder candrabindu before aa-kar (দঁা -> দাঁ) and vowel matra before yaphala (দু্য -> দ্যু)
-  text = text.replace(/\u0981\u09BE/g, '\u09BE\u0981');
-  text = text.replace(/([\u09BE-\u09CC])(\u09CD\u09AF)/g, '$2$1');
+  // 3. Collapse spurious spaces right before combining vowel signs/virama/candrabindu and strip carry sentinel
+  //    (must run BEFORE candrabindu/matra reordering so "দঁ া" -> "দঁা" -> "দাঁ")
+  text = text.replaceAll(CARRY_PREFIX, '');
+  text = text.replace(/[ \t]+([\u09BE-\u09CD\u09D7\u0981-\u0983])/g, '$1');
 
-  // 4. Merge split two-part vowel signs: ে + া -> ো, ে + ৗ -> ৌ
+  // 4. Reorder vowel matra before yaphala (দু্য -> দ্যু) and split candrabindu across two-part vowels (ছেঁায় -> ছোঁয়)
+  text = text.replace(/([\u09BE-\u09CC])(\u09CD\u09AF)/g, '$2$1');
+  text = text.replace(/\u09C7\u0981\u09BE/g, '\u09CB\u0981');
+  text = text.replace(/\u09C7\u0981\u09D7/g, '\u09CC\u0981');
+
+  // 5. Merge split two-part vowel signs: ে + া -> ো, ে + ৗ -> ৌ
   text = text.replace(/\u09C7\u09BE/g, '\u09CB');
   text = text.replace(/\u09C7\u09D7/g, '\u09CC');
 
-  // 5. Collapse spurious spaces right before combining vowel signs/virama/candrabindu and strip carry sentinel
-  text = text.replaceAll(CARRY_PREFIX, '');
-  text = text.replace(/[ \t]+([\u09BE-\u09CD\u09D7\u0981-\u0983])/g, '$1');
+  // 6. Reorder candrabindu before aa-kar/o-kar/au-kar/yaphala (দঁা -> দাঁ, হঁ্যা -> হ্যাঁ)
+  text = text.replace(/\u0981(\u09CD\u09AF[\u09BE-\u09CC]?)/g, '$1\u0981');
+  text = text.replace(/\u0981([\u09BE\u09CB\u09CC])/g, '$1\u0981');
 
   return text.normalize('NFC');
 }

@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১৬ — Rebase: history নতুন করে সাজানো দুই সপ্তাহ ধরে reviews branch-এ কাস্টমার রিভিউ পেজ বানাচ্ছেন। এর মধ্যে main এগিয়েছে: স্টাইল যোগ হয়েছে, ফুটার যোগ হয়েছে। এখন অবস্থা:"
+      "text": "দুই সপ্তাহ ধরে reviews branch-এ কাস্টমার রিভিউ পেজ বানাচ্ছেন। এর মধ্যে main এগিয়েছে: স্টাইল যোগ হয়েছে, ফুটার যোগ হয়েছে। এখন অবস্থা:"
     },
     {
       "type": "code",
@@ -207,7 +207,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কেন? ১৬.১-এ দেখেছি rebase পুরনো commit ফেলে নতুন hash-ওয়ালা commit বানায়। আপনার সহকমীীর কম্পিউটারে তখনো পুরনো commit-গুলো আছে, আর তার কাজ ঐগুলোর উপর দঁাড়িয়ে। আপনি rebase করে push করলে (যেটার জন্য force push লাগবে, অধ্যায় ১০.৫-এর মতো) তার পরের pull-এ একই কাজের দুই সেট commit, duplicate, conflict, বিভ্রান্তি।"
+      "text": "কেন? ১৬.১-এ দেখেছি rebase পুরনো commit ফেলে নতুন hash-ওয়ালা commit বানায়। আপনার সহকর্মীর কম্পিউটারে তখনো পুরনো commit-গুলো আছে, আর তার কাজ ঐগুলোর উপর দাঁড়িয়ে। আপনি rebase করে push করলে (যেটার জন্য force push লাগবে, অধ্যায় ১০.৫-এর মতো) তার পরের pull-এ একই কাজের দুই সেট commit, duplicate, conflict, বিভ্রান্তি।"
     },
     {
       "type": "paragraph",
@@ -405,7 +405,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "main rebase করা main -এ দঁাড়িয়ে git rebase feature । এতে শেয়ার করা history বদলায়। Rebase করুন নিজের branch-এ দঁাড়িয়ে, main -এর উপর: git switch feature , তারপর git rebase main ।",
+        "main rebase করা main -এ দাঁড়িয়ে git rebase feature । এতে শেয়ার করা history বদলায়। Rebase করুন নিজের branch-এ দাঁড়িয়ে, main -এর উপর: git switch feature , তারপর git rebase main ।",
         "Conflict মিটিয়ে git commit দেওয়া Rebase-এ git add তারপর git rebase --continue । ভুলে commit দিয়ে ফেললে সাধারণত এক বাড়তি commit তৈরি হয়, --continue তবুও দিন, পরে interactive rebase দিয়ে গোছান।",
         "Interactive rebase-এ সবার উপরের লাইনে squash বা fixup এগুলো \"উপরের commit-এর সাথে মেলাও\" বলে, কিন্তু সবার উপরের লাইনের উপরে কিছু নেই:"
       ]

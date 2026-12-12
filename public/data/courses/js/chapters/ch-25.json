@@ -138,7 +138,7 @@
     {
       "type": "code",
       "code": "talika.append(li); //  ভেতরে, সবার শেষে\ntalika.prepend(li); //  ভেতরে, সবার আগে\nsomeLi.before(li); // someLi এর ঠিক আগে (ভাই হিসেবে)\nsomeLi.after(li); // someLi এর ঠিক পরে\n          prepend\n             ↓\n<ul> ← before (ul এর আগে)\n  <li>শার্ট</li>\n  <li>টুপি</li>\n             ↑\n          append\n</ul> ← after (ul এর পরে)",
-      "language": "javascript",
+      "language": "text",
       "runtime": "both"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
       "type": "paragraph",
-      "text": "disabled আর hidden এর মতো হঁ্যা/না attribute সরাসরি boolean হিসেবে বদলানো যায়, সবচেয়ে সহজ।"
+      "text": "disabled আর hidden এর মতো হ্যাঁ/না attribute সরাসরি boolean হিসেবে বদলানো যায়, সবচেয়ে সহজ।"
     },
     {
       "type": "paragraph",

@@ -13,10 +13,6 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২৬ — GitHub Actions পরিচিতি অধ্যায় ২৩-এ review-এর চেকলিস্টের প্রথম লাইন ছিল: \"কাজটা কি আসলেই হচ্ছে?\" আর অধ্যায় ১৫-এর শেষ সাধারণ ভুল: \"Merge-এর পরে কোড চালিয়ে না দেখা।\""
-    },
-    {
-      "type": "paragraph",
       "text": "সমস্যা হলো, মানুষ ভুলে যায়। করিম তাড়াহুড়োয় test না চালিয়ে PR খোলে। আপনি review-এর সময় শুধু diff পড়েন, চালান না। আর একদিন কার্টের মোট দামের হিসাব ভেঙে যায়, কেউ টের পায় না যতক্ষণ না কাস্টমার অভিযোগ করে।"
     },
     {
@@ -25,7 +21,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এই অধ্যায়ে প্রতিটা push আর PR-এ স্বয়ংক্রিয় test চালানো শিখবো। পরের অধ্যায়ে এর উপর দঁাড়িয়ে স্বয়ংক্রিয় deploy।"
+      "text": "এই অধ্যায়ে প্রতিটা push আর PR-এ স্বয়ংক্রিয় test চালানো শিখবো। পরের অধ্যায়ে এর উপর দাঁড়িয়ে স্বয়ংক্রিয় deploy।"
     },
     {
       "type": "heading",
@@ -106,7 +102,7 @@
     {
       "type": "code",
       "code": "# shop/tests.py\nfrom django.test import TestCase\n\ndef cart_total(prices):\n    return sum(prices)\n\nclass CartTest(TestCase):\n    def test_two_items(self):\n       self.assertEqual(cart_total([1500, 1200]), 2700)",
-      "language": "javascript",
+      "language": "text",
       "runtime": "both"
     },
     {

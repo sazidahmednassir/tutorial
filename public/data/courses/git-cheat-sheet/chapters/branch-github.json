@@ -34,11 +34,11 @@
       "rows": [
         [
           "git branch -v",
-          "সব branch,শেষ commitসহ"
+          "সব branch,শেষ commit সহ"
         ],
         [
           "git switch -c fix/cart-total",
-          "নতুন branchবানিয়ে যাও"
+          "নতুন branch বানিয়ে যাও"
         ],
         [
           "git switch নাম",
@@ -58,15 +58,15 @@
         ],
         [
           "git branch -d নাম",
-          "মেলানো branchমোছা"
+          "মেলানো branch মোছা"
         ],
         [
           "git branch -D নাম",
-          "না মেলানো branchজোর করে মোছা ⚠"
+          "না মেলানো branch জোর করে মোছা ⚠"
         ],
         [
           "নাম:feature/… fix/… hotfix/… docs/…",
-          "— spaceচলে না,শুধু feature"
+          "— space চলে না,শুধু feature"
         ]
       ]
     },
@@ -101,11 +101,11 @@
         ],
         [
           "git merge --abort",
-          "Conflictদেখে পিছিয়ে আসা"
+          "Conflict দেখে পিছিয়ে আসা"
         ],
         [
           "git add ফাইল → git commit",
-          "Conflictমিটিয়ে mergeশেষ"
+          "Conflict মিটিয়ে merge শেষ"
         ],
         [
           "git restore --ours ফাইল",
@@ -118,12 +118,12 @@
         [
           "git config --global merge.conflictStyle diff3",
           "Conflict-এ মূল লেখাও দেখাও"
-        ],
-        [
-          "<<<<<<< HEAD আমার দিক·======= দেয়াল",
-          "·>>>>>>> feature যেটা"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "<<<<<<< HEAD আমার দিক·======= দেয়াল·>>>>>>> feature যেটা"
     },
     {
       "type": "paragraph",
@@ -148,7 +148,7 @@
         ],
         [
           "git rebase --continue",
-          "Conflictমিটিয়ে git add-এর পরে"
+          "Conflict মিটিয়ে git add-এর পরে"
         ],
         [
           "git rebase --abort",
@@ -156,37 +156,37 @@
         ],
         [
           "git rebase -i HEAD~4",
-          "শেষ ৪টা commitগোছানো(pick / reword / squash / fixup / drop)"
+          "শেষ ৪টা commit গোছানো (pick / reword / squash / fixup / drop)"
         ],
         [
           "git tag -a v1.0.0 -m \"--.\"",
-          "Releaseচিহ্ন"
+          "Release চিহ্ন"
         ],
         [
           "git tag -n",
-          "সব tag, messageসহ"
+          "সব tag, message সহ"
         ],
         [
           "git describe",
-          "সবচেয়ে কাছের versionথেকে কত দূরে"
+          "সবচেয়ে কাছের version থেকে কত দূরে"
         ],
         [
           "git cherry-pick <hash>",
-          "একটা commitএখানে কপি"
+          "একটা commit এখানে কপি"
         ],
         [
-          "শেয়ার করা branch-এ কখনো rebaseনা। SemVer:",
+          "শেয়ার করা branch-এ কখনো rebase না। SemVer:",
           "MAJOR.MINOR.PATCH—বাগ"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "ঠিক → PATCH, নতুন ফিচার → MINOR।"
+      "text": "ঠিক → PATCH,নতুন ফিচার → MINOR।"
     },
     {
       "type": "heading",
-      "id": "cs-1",
+      "id": "cs-4",
       "level": 3,
       "text": "Remote: push, pull, fetch অধ্যায় ১৯"
     },
@@ -203,7 +203,7 @@
         ],
         [
           "git remote add origin",
-          "GitHub repoযোগ"
+          "GitHub repo যোগ"
         ]
       ]
     },
@@ -220,7 +220,7 @@
       "rows": [
         [
           "git remote set-url origin",
-          "ঠিকানা বদল(HTTPS↔SSH)"
+          "ঠিকানা বদল (HTTPS↔SSH)"
         ]
       ]
     },
@@ -237,11 +237,11 @@
       "rows": [
         [
           "git push -u origin main",
-          "প্রথম push, upstreamসহ"
+          "প্রথম push, upstream সহ"
         ],
         [
           "git push",
-          "নিজের commitপাঠাও"
+          "নিজের commit পাঠাও"
         ],
         [
           "git fetch",
@@ -249,7 +249,7 @@
         ],
         [
           "git log main-.origin/main",
-          "Pullকরলে কোন commitআসবে"
+          "Pull করলে কোন commit আসবে"
         ],
         [
           "git pull",
@@ -261,7 +261,7 @@
         ],
         [
           "git push origin --delete",
-          "GitHub-এর branchমোছা"
+          "GitHub-এর branch মোছা"
         ]
       ]
     },
@@ -278,11 +278,11 @@
       "rows": [
         [
           "git fetch --prune",
-          "মুছে যাওয়া remote branchপরিষ্কার"
+          "মুছে যাওয়া remote branch পরিষ্কার"
         ],
         [
           "git push origin --tags",
-          "Tagপাঠানো(সাধারণ push-এ যায় না)"
+          "Tag পাঠানো (সাধারণ push-এ যায় না)"
         ],
         [
           "git push --force-with-lease",
@@ -292,7 +292,7 @@
     },
     {
       "type": "heading",
-      "id": "cs-2",
+      "id": "cs-5",
       "level": 3,
       "text": "Fork ও Pull Request অধ্যায় ২২"
     },
@@ -305,7 +305,7 @@
       "rows": [
         [
           "git remote add upstream",
-          "Fork-এ মূল repoযোগ"
+          "Fork-এ মূল repo যোগ"
         ]
       ]
     },
@@ -330,7 +330,7 @@
         ],
         [
           "git fetch origin",
-          "PR #42নিজের কম্পিউটারে চালিয়ে"
+          "PR #42 নিজের কম্পিউটারে চালিয়ে"
         ],
         [
           "pull/42/head:pr-42",
@@ -338,17 +338,17 @@
         ],
         [
           "gh pr create",
-          "Terminalথেকে PR"
+          "Terminal থেকে PR"
         ],
         [
           "gh pr checkout 42",
-          "PRনামানো,এক লাইনে"
-        ],
-        [
-          "PRবিবরণে Closes #7 লিখলে merge",
-          "হলেই issueবন্ধ। pushorigin-এ, fetch"
+          "PR নামানো,এক লাইনে"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "PR বিবরণে Closes #7 লিখলে merge হলেই issue বন্ধ। pushorigin-এ, fetch"
     },
     {
       "type": "paragraph",
@@ -356,7 +356,7 @@
     },
     {
       "type": "heading",
-      "id": "cs-3",
+      "id": "cs-6",
       "level": 3,
       "text": "প্রতিদিনের ছন্দ (GitHub Flow) অধ্যায় ২৪"
     },
@@ -374,12 +374,12 @@
         [
           "PR → review → merge",
           "→ deploy"
-        ],
-        [
-          "main সবসময় চালু অবস্থায়। Branch-এর আয়ু ১",
-          "–৩ দিন। একটা PR =একটা কাজ।"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "main সবসময় চালু অবস্থায়। Branch-এর আয়ু ১–৩ দিন। একটা PR =একটা কাজ।"
     }
   ]
 }

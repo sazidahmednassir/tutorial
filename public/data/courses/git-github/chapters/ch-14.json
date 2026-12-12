@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১৪ — Merge: দুই ধারা মেলানো ঈদের অফারের ব্যানার তৈরি, রহিম ভাই দেখে খুশি। এখন এটা লাইভ সাইটে নিতে হবে, মানে eid-offer branch-এর কাজ main -এ আনতে হবে। এই কাজের নাম merge।"
+      "text": "ঈদের অফারের ব্যানার তৈরি, রহিম ভাই দেখে খুশি। এখন এটা লাইভ সাইটে নিতে হবে, মানে eid-offer branch-এর কাজ main -এ আনতে হবে। এই কাজের নাম merge।"
     },
     {
       "type": "paragraph",
@@ -31,7 +31,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Three-way merge দুই branch-এই নতুন commit আছে হঁ্যা, একটা \"merge commit\""
+      "text": "Three-way merge দুই branch-এই নতুন commit আছে হ্যাঁ, একটা \"merge commit\""
     },
     {
       "type": "paragraph",
@@ -306,7 +306,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "উল্টো branch-এ থেকে merge main -এ আনতে চেয়ে feature -এ দঁাড়িয়ে git merge main । আগে git branch দিয়ে দেখুন * কোথায়। ভুল হয়ে গেলে, push করার আগে: git reset --hard HEAD@{1} (অধ্যায় ১২-এর reflog কৌশল)।",
+        "উল্টো branch-এ থেকে merge main -এ আনতে চেয়ে feature -এ দাঁড়িয়ে git merge main । আগে git branch দিয়ে দেখুন * কোথায়। ভুল হয়ে গেলে, push করার আগে: git reset --hard HEAD@{1} (অধ্যায় ১২-এর reflog কৌশল)।",
         "Commit না করা কাজ থাকা অবস্থায় merge Git সাধারণত থামিয়ে দেয়, অধ্যায় ১৩- এর মতো \"would be overwritten\" বার্তা দিয়ে। Merge-এর আগে git status পরিষ্কার রাখুন।",
         "Merge commit-এর editor থেকে বের হতে না পারা অধ্যায় ৩-এর editor সেটিং। Vim খুললে: Esc , তারপর :wq । অথবা -m দিয়ে message দিয়ে দিন।",
         "মেলানোর পরে branch না মোছা মাসখানেক পরে git branch দিলে বিশটা পুরনো branch। প্রতিটা merge-এর পরে git branch -d । কোনগুলো মোছা যায়, git branch --merged দেখায়।",

@@ -25,7 +25,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১২ — Reflog: \"সব হারিয়ে ফেলেছি\" থেকে উদ্ধার রাত দুইটা। রহিম ভাইয়ের সাইটে সারা সপ্তাহ ধরে পণ্যের তালিকা, অর্ডার ফর্ম আর বিকাশ পেমেন্ট যোগ করেছেন, তিনটা সুন্দর commit। ঘুম চোখে একটা পুরনো জিনিস দেখতে গিয়ে টাইপ করলেন:"
+      "text": "রাত দুইটা। রহিম ভাইয়ের সাইটে সারা সপ্তাহ ধরে পণ্যের তালিকা, অর্ডার ফর্ম আর বিকাশ পেমেন্ট যোগ করেছেন, তিনটা সুন্দর commit। ঘুম চোখে একটা পুরনো জিনিস দেখতে গিয়ে টাইপ করলেন:"
     },
     {
       "type": "code",
@@ -322,7 +322,7 @@
     },
     {
       "type": "code",
-      "code": "│\n├── কাজটা কি কখনো commit হয়েছিল?\n│ │\n│ ├── হঁ্যা\n│ │ ├── reset / amend / branch মোছা → git reflog → hash খুঁজে\nreset বা branch\n│ │ └── stash মোছা → git fsck --unreachable\n--no-reflogs\n│ │\n│ └── না\n│ ├── git add করা হয়েছিল → git fsck --lost-found (শেষ\nআশা)\n│ └── add-ও না → ফেরানো যাবে না\n│\n└── এবং ভবিষ্যতের জন্য: ছোট ছোট commit (অধ্যায় ৬), সন্দেহ হলে stash (অধ্যায় ১১)",
+      "code": "│\n├── কাজটা কি কখনো commit হয়েছিল?\n│ │\n│ ├── হ্যাঁ\n│ │ ├── reset / amend / branch মোছা → git reflog → hash খুঁজে\nreset বা branch\n│ │ └── stash মোছা → git fsck --unreachable\n--no-reflogs\n│ │\n│ └── না\n│ ├── git add করা হয়েছিল → git fsck --lost-found (শেষ\nআশা)\n│ └── add-ও না → ফেরানো যাবে না\n│\n└── এবং ভবিষ্যতের জন্য: ছোট ছোট commit (অধ্যায় ৬), সন্দেহ হলে stash (অধ্যায় ১১)",
       "language": "text",
       "runtime": "terminal"
     },

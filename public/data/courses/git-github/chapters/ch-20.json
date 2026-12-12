@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২০ — README, License আর Markdown GitHub-এ কারো repo খুললেন। প্রথমে দেখলেন ত্রিশটা ফাইলের একটা তালিকা: manage.py , settings.py , requirements.txt , static/ ... আর কিছু না। প্রজেক্টটা কী করে? চালাবো কীভাবে? কোনো ধারণা নেই। পাঁচ সেকেন্ড পরে tab বন্ধ।"
+      "text": "GitHub-এ কারো repo খুললেন। প্রথমে দেখলেন ত্রিশটা ফাইলের একটা তালিকা: manage.py , settings.py , requirements.txt , static/ ... আর কিছু না। প্রজেক্টটা কী করে? চালাবো কীভাবে? কোনো ধারণা নেই। পাঁচ সেকেন্ড পরে tab বন্ধ।"
     },
     {
       "type": "paragraph",

@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২ — Git আর GitHub এক জিনিস না চাকরির বিজ্ঞাপনে লেখা থাকে \"Git/GitHub জানতে হবে\"। ইউটিউবে টিউটোরিয়ালের নাম \"GitHub শিখুন\", কিন্তু ভিডিওতে শেখানো হচ্ছে terminal-এ Git command। এত গুলিয়ে যাওয়ার কারণ একটাই: অনেকে মনে করেন Git আর GitHub একই জিনিসের দুই নাম।"
+      "text": "চাকরির বিজ্ঞাপনে লেখা থাকে \"Git/GitHub জানতে হবে\"। ইউটিউবে টিউটোরিয়ালের নাম \"GitHub শিখুন\", কিন্তু ভিডিওতে শেখানো হচ্ছে terminal-এ Git command। এত গুলিয়ে যাওয়ার কারণ একটাই: অনেকে মনে করেন Git আর GitHub একই জিনিসের দুই নাম।"
     },
     {
       "type": "paragraph",
@@ -43,7 +43,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Internet না হঁ্যা লাগে?"
+      "text": "Internet না হ্যাঁ লাগে?"
     },
     {
       "type": "paragraph",
@@ -113,7 +113,7 @@
     },
     {
       "type": "code",
-      "code": "git add, git commit ← সব offline\ngit log দিয়ে history দেখলেন\ngit branch, git merge\n\ngit push ───────────────────────────→ কোড online-এ গেল\nসহকমীী দেখলো, comment করলো\n                                      Pull Request খুললো\ngit pull ←─────────────────────────── সহকমীীর কাজ নিজের কাছে আনলেন",
+      "code": "git add, git commit ← সব offline\ngit log দিয়ে history দেখলেন\ngit branch, git merge\n\ngit push ───────────────────────────→ কোড online-এ গেল\nসহকর্মী দেখলো, comment করলো\n                                      Pull Request খুললো\ngit pull ←─────────────────────────── সহকর্মীর কাজ নিজের কাছে আনলেন",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -170,7 +170,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ভালো খবর হলো, সবগুলোর নিচে চলছে একই Git। তাই এই বইয়ে শেখা প্রতিটা Git command সব জায়গায় একইভাবে কাজ করবে। শুধু ওয়েবসাইটের button-গুলোর নাম আর জায়গা একটু আলাদা হবে। এই বইয়ে আমরা GitHub ব্যবহার করবো, কারণ শিক্ষাথীী আর freelancer-দের মধ্যে এটাই সবচেয়ে প্রচলিত।"
+      "text": "ভালো খবর হলো, সবগুলোর নিচে চলছে একই Git। তাই এই বইয়ে শেখা প্রতিটা Git command সব জায়গায় একইভাবে কাজ করবে। শুধু ওয়েবসাইটের button-গুলোর নাম আর জায়গা একটু আলাদা হবে। এই বইয়ে আমরা GitHub ব্যবহার করবো, কারণ শিক্ষার্থী আর freelancer-দের মধ্যে এটাই সবচেয়ে প্রচলিত।"
     },
     {
       "type": "heading",
@@ -233,16 +233,16 @@
       "ordered": true,
       "items": [
         "গত সপ্তাহের কোড কেমন ছিল সেটা দেখা",
-        "সহকমীীর কোডে comment করা",
+        "সহকর্মীর কোডে comment করা",
         "দুটো branch মেলানো",
         "Portfolio হিসেবে কাউকে নিজের প্রজেক্টের লিংক পাঠানো",
         "বাসে বসে, Internet ছাড়া, নতুন feature-এর commit করা",
-        "নিজের কম্পিউটারের কাজ সহকমীীর কম্পিউটারে পৌঁছানো"
+        "নিজের কম্পিউটারের কাজ সহকর্মীর কম্পিউটারে পৌঁছানো"
       ]
     },
     {
       "type": "paragraph",
-      "text": "উত্তর: 1. Git — 2. GitHub — 3. Git — 4. GitHub — 5. Git — 6. দুটো মিলে ( git push দিয়ে GitHub-এ, সহকমীী git pull দিয়ে নিজের কাছে)"
+      "text": "উত্তর: 1. Git — 2. GitHub — 3. Git — 4. GitHub — 5. Git — 6. দুটো মিলে ( git push দিয়ে GitHub-এ, সহকর্মী git pull দিয়ে নিজের কাছে)"
     }
   ]
 }

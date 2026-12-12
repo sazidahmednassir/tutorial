@@ -28,8 +28,8 @@
     {
       "type": "code",
       "code": " ক ───── গ ───── চ\n         │ │ │\n ডাকঘর │ │\n         │ │ │\n খ ──────┘ │\n         │ │\n ঙ ──────────────┘",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -97,8 +97,8 @@
     {
       "type": "code",
       "code": " ড : [ক, খ]\n ক : [ড, গ]\n খ : [ড, গ, ঙ]\n গ : [ক, খ, চ]\n ঙ : [খ, চ]\n চ : [গ, ঙ]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -121,8 +121,8 @@
     {
       "type": "code",
       "code": " FUNCTION bfs(graph, shuru)\n     dur ← নতুন খালি map ./ কে কয় রাস্তা দূরে\n     dur[shuru] ← 0\n     q ← নতুন খালি queue\n     enqueue(q, shuru)\n\n     WHILE NOT is_empty(q)\n         u ← dequeue(q)\n         FOR প্রতিটা v IN graph[u]\n            IF NOT contains(dur, v) ./ এখনো দেখা হয়নি\n                dur[v] ← dur[u] + 1\n                enqueue(q, v)\n\n     RETURN dur",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -135,8 +135,8 @@
     {
       "type": "code",
       "code": "শুরু — — [ড] ড = 0\n১ ড ক, খ [ক, খ] ক = 1, খ = 1\n২ ক গ (ড আগেই দেখা) [খ, গ] গ = 2\n৩ খ ঙ (ড, গ আগেই দেখা) [গ, ঙ] ঙ = 2\n৪ গ চ [ঙ, চ] চ = 3\n৫ ঙ কেউ নতুন না [চ] —\n৬ চ কেউ নতুন না [] —",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -159,8 +159,8 @@
     {
       "type": "code",
       "code": " FUNCTION dfs(graph, u, dekha)\n     add(dekha, u) ./ এই বাড়িতে এসে গেছি\n     FOR প্রতিটা v IN graph[u]\n         IF NOT contains(dekha, v)\n            dfs(graph, v, dekha) ./ নতুন রাস্তা ধরে যতদূর যাওয়া যায়",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -204,7 +204,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শেষে dekha -তে সব ৬টা জায়গা আছে। তাই হঁ্যা, ডাকঘর থেকে সব বাড়িতে পৌঁছানো যায়।"
+      "text": "শেষে dekha -তে সব ৬টা জায়গা আছে। তাই হ্যাঁ, ডাকঘর থেকে সব বাড়িতে পৌঁছানো যায়।"
     },
     {
       "type": "paragraph",
@@ -228,7 +228,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সবচেয়ে কম রাস্তা বের করে? হঁ্যা না"
+      "text": "সবচেয়ে কম রাস্তা বের করে? হ্যাঁ না"
     },
     {
       "type": "paragraph",
@@ -255,8 +255,8 @@
     {
       "type": "code",
       "code": " ড ── ক : 5 মিনিট\n ড ── খ : 1\n ক ── গ : 1\n খ ── গ : 2\n খ ── ঙ : 5\n গ ── চ : 3\n ঙ ── চ : 1",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -273,8 +273,8 @@
     {
       "type": "code",
       "code": " FUNCTION dijkstra(graph, shuru)\n     somoy ← প্রতিটা জায়গার জন্য ∞ ./ এখনো জানা নেই\n     somoy[shuru] ← 0\n     pq ← নতুন খালি priority queue\n     insert(pq, (0, shuru))\n\n     WHILE NOT is_empty(pq)\n         (t, u) ← remove_min(pq) ./ সবচেয়ে কম সময়েরটা বের",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -283,8 +283,8 @@
     {
       "type": "code",
       "code": "         IF t > somoy[u]\n            CONTINUE ./ পুরনো হিসাব, বাদ দাও\n\n         FOR প্রতিটা (v, w) IN graph[u] ./ w = রাস্তার সময়\n            IF somoy[u] + w < somoy[v]\n                somoy[v] ← somoy[u] + w ./ নতুন, ছোট পথ পাওয়া\n গেছে!\n                insert(pq, (somoy[v], v))\n\n     RETURN somoy",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

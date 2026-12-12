@@ -66,8 +66,8 @@
     {
       "type": "code",
       "code": "push(s, x) ওপরে x রাখো স্তূপের ওপর নতুন চিঠি\npop(s) ওপরেরটা তুলে নাও, ফেরত দাও ওপরের চিঠি তোলা\npeek(s) ওপরেরটা শুধু দেখো, তুলো না উঁকি দিয়ে দেখা\nis_empty(s) স্তূপ খালি কিনা টেবিল ফাঁকা?",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -84,8 +84,8 @@
     {
       "type": "code",
       "code": "push(A) [A] —\npush(B) [A, B] —\npush(C) [A, B, C] —\npop() [A, B] C\npeek() [A, B] B\npush(D) [A, B, D] —\npop() [A, B] D",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -124,8 +124,8 @@
     {
       "type": "code",
       "code": " FUNCTION bondhoni_thik(text)\n     s ← নতুন খালি stack\n\n     FOR প্রতিটা c IN text\n         IF c হলো \"(\" অথবা \"[\" অথবা \"{\"\n            push(s, c) ./ খোলা বন্ধনী স্তূপে রাখো\n\n         ELSE IF c হলো \")\" অথবা \"]\" অথবা \"}\"\n            IF is_empty(s)\n                RETURN false ./ বন্ধ করার কিছুই খোলা",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -134,8 +134,8 @@
     {
       "type": "code",
       "code": "            upore ← pop(s)\n            IF upore আর c জোড়া না ./ যেমন \"(\" আর \"]\"\n                RETURN false\n\n     RETURN is_empty(s) ./ কোনো খোলা বন্ধনী",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -148,8 +148,8 @@
     {
       "type": "code",
       "code": "{ push {\n[ push { [\n( push { [ (\n) pop করে  (  পেলাম, জোড়া ঠিক { [\n] pop করে  [  পেলাম, জোড়া ঠিক {\n} pop করে  {  পেলাম, জোড়া ঠিক খালি",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -166,8 +166,8 @@
     {
       "type": "code",
       "code": "( push (\n[ push ( [\n) pop করে  [  পেলাম, কিন্তু  ) -এর জোড়া তো  ( ভুল!",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -190,8 +190,8 @@
     {
       "type": "code",
       "code": "enqueue(q, x) লাইনের পেছনে x দাঁড়াল নতুন গ্রাহক এলেন\ndequeue(q) সামনের জনকে বের করো, ফেরত দাও সেবা দেওয়া হলো\nfront(q) সামনে কে, শুধু দেখো \"পরের জন কে?\"\nis_empty(q) লাইন খালি কিনা কাউন্টার ফাঁকা?",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -204,8 +204,8 @@
     {
       "type": "code",
       "code": " FUNCTION counter_chalao(q)\n     WHILE NOT is_empty(q)\n         manush ← dequeue(q)\n         seba_dao(manush)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -214,8 +214,8 @@
     {
       "type": "code",
       "code": "A এলেন [A] —\nB এলেন [A, B] —\nC এলেন [A, B, C] —\nসেবা [B, C] A\nD এলেন [B, C, D] —\nসেবা [C, D] B\nসেবা [D] C",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -230,7 +230,7 @@
       "ordered": false,
       "items": [
         "প্রিন্টারের কাজের তালিকা: যে ফাইল আগে পাঠানো হয়েছে, সেটা আগে প্রিন্ট হয়।",
-        "সার্ভারে আসা অনুরোধ: একসাথে হাজার ইউজার এলে লাইনে দঁাড় করিয়ে একে একে কাজ।",
+        "সার্ভারে আসা অনুরোধ: একসাথে হাজার ইউজার এলে লাইনে দাঁড় করিয়ে একে একে কাজ।",
         "Background কাজ: ইমেইল পাঠানো, ছবি ছোট করা, এগুলো একটা queue-তে জমা হয়, আর worker একে একে করে।",
         "অধ্যায় ১১-এর BFS: পিয়ন রুট খোঁজার সময় কাছের বাড়িগুলো আগে দেখে, সেখানেও queue।"
       ]
@@ -292,12 +292,12 @@
         "খালি stack থেকে pop করা। টেবিলে চিঠিই নেই, তবু তুলতে গেলে কিছু পাওয়া যাবে না, প্রোগ্রাম ভেঙে পড়বে। এর নাম underflow। pop বা dequeue-এর আগে সবসময় is_empty দিয়ে দেখে নাও।",
         "বন্ধনী মেলানোর শেষে স্তূপ খালি কিনা না দেখা। (( দিলে loop-এ কোনো ভুল ধরা পড়ে না, কারণ কোনো বন্ধ বন্ধনীই আসেনি। শেষে RETURN is_empty(s) না থাকলে এটাকেও ঠিক বলে দেবে।",
         "Queue বানাতে প্রতিবার সবাইকে এক ঘর সামনে সরানো। সামনের জন বের হলে বাকি সবাইকে এক ঘর এগিয়ে আনলে প্রতিটা dequeue হয়ে যায় O(n)। তার বদলে \"সামনে কে আছে\" সেটা একটা নম্বর দিয়ে মনে রাখো, আর বের হলে শুধু নম্বরটা এক বাড়াও।",
-        "কাজ অনুযায়ী ভুল কাঠামো বেছে নেওয়া। গ্রাহকদের stack-এ রাখলে শেষে আসা লোক আগে সেবা পাবে, আর প্রথমজন সারাদিন দঁাড়িয়ে থাকবেন। কাজের নিয়ম আগে ঠিক করো: ন্যায্য ক্রম দরকার হলে queue, উল্টো ক্রম দরকার হলে stack।"
+        "কাজ অনুযায়ী ভুল কাঠামো বেছে নেওয়া। গ্রাহকদের stack-এ রাখলে শেষে আসা লোক আগে সেবা পাবে, আর প্রথমজন সারাদিন দাঁড়িয়ে থাকবেন। কাজের নিয়ম আগে ঠিক করো: ন্যায্য ক্রম দরকার হলে queue, উল্টো ক্রম দরকার হলে stack।"
       ]
     },
     {
       "type": "paragraph",
-      "text": "✉ পিয়নের টিপস: আসল কোডে কোনটা ব্যবহার করবে বেশিরভাগ ভাষার সাধারণ list বা array-এর শেষ মাথায় যোগ করা আর সরানো দ্রুত (O(1))। তাই stack বানাতে ওটাই যথেষ্ট। কিন্তু queue-এর জন্য সামনের মাথা থেকে সরাতে হয়, আর সেখানেই ফাঁদ। Python-এ list-এর সামনে থেকে সরানো আর JavaScript-এ array-এর shift দুইটাই পেছনের সবাইকে এক ঘর সরায়, মানে O(n)। Python-এ এর জন্য আলাদা deque আছে। C-তে সাধারণত একটা array আর দুইটা নম্বর (সামনে আর পেছন) দিয়ে নিজেই বানাতে হয়, আর array-এর শেষে পৌঁছালে আবার শুরু থেকে ব্যবহার করা হয় (circular queue)। আর ওয়েব প্রজেক্টে যখন Celery, RabbitMQ বা Redis-এর মতো \"task queue\" ব্যবহার করবে, সেটাও আসলে বিশাল একটা queue: কাজগুলো লাইনে দঁাড়ায়, worker একে একে তোলে।"
+      "text": "✉ পিয়নের টিপস: আসল কোডে কোনটা ব্যবহার করবে বেশিরভাগ ভাষার সাধারণ list বা array-এর শেষ মাথায় যোগ করা আর সরানো দ্রুত (O(1))। তাই stack বানাতে ওটাই যথেষ্ট। কিন্তু queue-এর জন্য সামনের মাথা থেকে সরাতে হয়, আর সেখানেই ফাঁদ। Python-এ list-এর সামনে থেকে সরানো আর JavaScript-এ array-এর shift দুইটাই পেছনের সবাইকে এক ঘর সরায়, মানে O(n)। Python-এ এর জন্য আলাদা deque আছে। C-তে সাধারণত একটা array আর দুইটা নম্বর (সামনে আর পেছন) দিয়ে নিজেই বানাতে হয়, আর array-এর শেষে পৌঁছালে আবার শুরু থেকে ব্যবহার করা হয় (circular queue)। আর ওয়েব প্রজেক্টে যখন Celery, RabbitMQ বা Redis-এর মতো \"task queue\" ব্যবহার করবে, সেটাও আসলে বিশাল একটা queue: কাজগুলো লাইনে দাঁড়ায়, worker একে একে তোলে।"
     },
     {
       "type": "heading",

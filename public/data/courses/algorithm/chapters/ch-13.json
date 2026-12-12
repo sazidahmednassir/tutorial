@@ -119,7 +119,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"কোন মান থেকে উত্তর হঁ্যা হওয়া শুরু হয়?\" Binary search (উত্তরের ওপর) ৪"
+      "text": "\"কোন মান থেকে উত্তর হ্যাঁ হওয়া শুরু হয়?\" Binary search (উত্তরের ওপর) ৪"
     },
     {
       "type": "paragraph",
@@ -226,8 +226,8 @@
     {
       "type": "code",
       "code": "সাজিয়ে নাও     সাজানোর পর যেখানে  তালিকা[i] ≠ i + 1 , সেখানেই ফাঁক O(n log  কম",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -236,8 +236,8 @@
     {
       "type": "code",
       "code": "Set (অধ্যায় ৯) সবাইকে set-এ রাখো, তারপর ১ থেকে n কার  contains     O(n) O(n)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -254,8 +254,8 @@
     {
       "type": "code",
       "code": " FUNCTION harano_chithi(bosta, n)\n     thakar_kotha ← n × (n + 1) ÷ 2\n     ache ← 0\n     FOR প্রতিটা x IN bosta\n         ache ← ache + x\n     RETURN thakar_kotha − ache",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -397,7 +397,7 @@
     },
     {
       "type": "paragraph",
-      "text": "বড় বাবু উঠে দঁাড়ালেন। দরজার কাছে গিয়ে একবার পেছন ফিরে তাকালেন।"
+      "text": "বড় বাবু উঠে দাঁড়ালেন। দরজার কাছে গিয়ে একবার পেছন ফিরে তাকালেন।"
     },
     {
       "type": "paragraph",

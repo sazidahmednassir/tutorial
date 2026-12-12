@@ -71,8 +71,8 @@
     {
       "type": "code",
       "code": " FUNCTION linear_search(khata, target)\n     FOR i ← 0 TO length(khata) − 1\n         IF khata[i] .= target\n            RETURN i ./ পাওয়া গেছে, আর দেখার দরকার নেই\n\n     RETURN −1 ./ পুরো খাতা দেখা শেষ, নেই",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -110,7 +110,7 @@
     },
     {
       "type": "paragraph",
-      "text": "৪ 3 5 হঁ্যা, RETURN 3"
+      "text": "৪ 3 5 হ্যাঁ, RETURN 3"
     },
     {
       "type": "paragraph",
@@ -205,8 +205,8 @@
     {
       "type": "code",
       "code": " FUNCTION koto_bar(khata, target)\n     count ← 0\n     FOR প্রতিটা x IN khata\n         IF x .= target\n            count ← count + 1\n     RETURN count",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -215,8 +215,8 @@
     {
       "type": "code",
       "code": " FUNCTION prothom_bhari(parcels)\n     FOR i ← 0 TO length(parcels) − 1\n         IF parcels[i] > 10\n            RETURN i\n     RETURN −1",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -238,8 +238,8 @@
     {
       "type": "code",
       "code": " FOR i ← 0 TO length(khata) − 1\n     IF khata[i] .= target\n         RETURN i\n     ELSE\n         RETURN −1 ./ ✗ ভুল!",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

@@ -80,8 +80,8 @@
     {
       "type": "code",
       "code": " FUNCTION kham(mash, khata)\n     IF mash .= 2\n         RETURN 1\n     IF contains(khata, mash)\n         RETURN khata[mash] ./ আগেই হিসাব করা আছে!\n\n     khata[mash] ← kham(mash − 1, khata) + kham(mash − 2, khata)\n     RETURN khata[mash]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -104,8 +104,8 @@
     {
       "type": "code",
       "code": " FUNCTION kham_table(mash)\n     IF mash .= 2\n         RETURN 1\n     t ← mash + 1 ঘরের একটা তালিকা\n     t[1] ← 1\n     t[2] ← 1\n     FOR m ← 3 TO mash\n         t[m] ← t[m − 1] + t[m − 2]\n     RETURN t[mash]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -202,8 +202,8 @@
     {
       "type": "code",
       "code": " FUNCTION kom_stamp(taka, stamps)\n     kom ← taka + 1 ঘরের তালিকা, সব ঘরে ∞\n     kom[0] ← 0\n\n     FOR t ← 1 TO taka\n         FOR প্রতিটা s IN stamps\n            IF s .= t AND kom[t − s] + 1 < kom[t]\n                kom[t] ← kom[t − s] + 1\n\n     RETURN kom[taka]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -302,8 +302,8 @@
     {
       "type": "code",
       "code": " FUNCTION van_bhora(ojon, charge, dhoron)\n     n ← length(ojon)\n     dp ← (n + 1) সারি × (dhoron + 1) কলামের টেবিল, সব ঘরে 0\n\n     FOR i ← 1 TO n\n         FOR c ← 0 TO dhoron\n            dp[i][c] ← dp[i − 1][c] ./",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -312,8 +312,8 @@
     {
       "type": "code",
       "code": "            IF ojon[i − 1] .= c\n                nile ← dp[i − 1][c − ojon[i − 1]] + charge[i − 1]\n                IF nile > dp[i][c]\n                    dp[i][c] ← nile ./",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -322,8 +322,8 @@
     {
       "type": "code",
       "code": "     RETURN dp[n][dhoron]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -385,7 +385,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সেরা উত্তরের শুধু বিশেষ সমস্যায় হঁ্যা হঁ্যা নিশ্চয়তা"
+      "text": "সেরা উত্তরের শুধু বিশেষ সমস্যায় হ্যাঁ হ্যাঁ নিশ্চয়তা"
     },
     {
       "type": "paragraph",

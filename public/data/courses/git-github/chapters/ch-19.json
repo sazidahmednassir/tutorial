@@ -25,13 +25,13 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১৯ — Remote নিয়ে কাজ: push, pull, fetch, clone এখন দুজন মানুষ, দুটো কম্পিউটার, একটা GitHub repo:"
+      "text": "এখন দুজন মানুষ, দুটো কম্পিউটার, একটা GitHub repo:"
     },
     {
       "type": "code",
       "code": "আপনার ল্যাপটপ                GitHub করিমের কম্পিউটার\n  ┌──────────────┐ ┌──────────────┐\n┌──────────────┐\n  │ dokan repo │ ─push─→ │ dokan repo │ ←─push── │ dokan repo\n│\n  │ (পুরো │ ←─pull─ │ (পুরো │ ──pull─→ │ (পুরো │\n  │ history) │ │ history) │ │ history)\n│\n  └──────────────┘ └──────────────┘\n└──────────────┘",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "paragraph",

@@ -53,11 +53,11 @@
           "একটা ফাইলের history"
         ],
         [
-          "git log --grep=\"শব্দ\"",
+          "git log --grep=\" শব্দ \"",
           "Message-এ খোঁজা"
         ],
         [
-          "git log --author=\"নাম\"",
+          "git log --author=\" নাম \"",
           "কারো commit"
         ],
         [
@@ -78,7 +78,7 @@
         ],
         [
           "git show HEAD~3:ফাইল",
-          "ফাইলটা ৩ commitআগে কেমন ছিল"
+          "ফাইলটা ৩ commit আগে কেমন ছিল"
         ],
         [
           "git switch --detach <hash>",
@@ -87,12 +87,12 @@
         [
           "git switch main",
           "আবার আজকের অবস্থায়"
-        ],
-        [
-          "HEAD=এখন যেখানে·HEAD~1=এক commit",
-          "আগে·HEAD~2=দুই"
         ]
       ]
+    },
+    {
+      "type": "paragraph",
+      "text": "HEAD=এখন যেখানে·HEAD~1=এক commit আগে·HEAD~2=দুই"
     },
     {
       "type": "paragraph",
@@ -125,7 +125,7 @@
         ],
         [
           "git restore --staged",
-          "Stagingথেকে নামানো,কাজ"
+          "Staging থেকে নামানো,কাজ"
         ],
         [
           "ফাইল",
@@ -133,7 +133,7 @@
         ],
         [
           "git restore",
-          "পুরনো commitথেকে ফাইল"
+          "পুরনো commit থেকে ফাইল"
         ],
         [
           "--source=HEAD~2 ফাইল",
@@ -141,13 +141,13 @@
         ],
         [
           "git clean -nd",
-          "কোন untrackedফাইল মুছবে— শুধু দেখায়"
+          "কোন untracked ফাইল মুছবে— শুধু দেখায়"
         ]
       ]
     },
     {
       "type": "heading",
-      "id": "cs-1",
+      "id": "cs-3",
       "level": 3,
       "text": "Commit-এর পরের ভুল অধ্যায় ১০"
     },
@@ -160,37 +160,37 @@
       "rows": [
         [
           "git reset --soft HEAD~1",
-          "শেষ commitভাঙো,কাজ stagedথাকুক"
+          "শেষ commit ভাঙো,কাজ staged থাকুক"
         ],
         [
           "git reset HEAD~1",
-          "শেষ commitভাঙো,কাজ unstagedথাকুক"
+          "শেষ commit ভাঙো,কাজ unstaged থাকুক"
         ],
         [
           "git reset --hard HEAD~1",
-          "শেষ commitআর কাজ দুটোই ফেলো ⚠"
+          "শেষ commit আর কাজ দুটোই ফেলো ⚠"
         ],
         [
           "git revert <hash>",
-          "উল্টো commit — pushকরা commit-এর জন্য"
+          "উল্টো commit — push করা commit-এর জন্য"
         ],
         [
           "git revert HEAD~2-.HEAD",
-          "শেষ দুটো commitউল্টানো"
+          "শেষ দুটো commit উল্টানো"
         ],
         [
           "git revert -m 1 <merge-hash>",
-          "একটা mergeবাতিল"
-        ],
-        [
-          "সোনালি নিয়ম:pushকরা commit-",
-          "এ reset/amend না,revert।"
+          "একটা merge বাতিল"
         ]
       ]
     },
     {
+      "type": "paragraph",
+      "text": "সোনালি নিয়ম:push করা commit-এ reset/amend না,revert।"
+    },
+    {
       "type": "heading",
-      "id": "cs-2",
+      "id": "cs-4",
       "level": 3,
       "text": "Stash: কাজ সরিয়ে রাখা অধ্যায় ১১"
     },
@@ -209,7 +209,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"নাম\""
+      "text": "\" নাম \""
     },
     {
       "type": "table",
@@ -240,13 +240,13 @@
         ],
         [
           "git stash branch নাম",
-          "Stashথেকে নতুন branch"
+          "Stash থেকে নতুন branch"
         ]
       ]
     },
     {
       "type": "heading",
-      "id": "cs-3",
+      "id": "cs-5",
       "level": 3,
       "text": "সব হারিয়ে ফেলেছি? অধ্যায় ১২"
     },
@@ -267,7 +267,7 @@
         ],
         [
           "git branch উদ্ধার <hash>",
-          "মুছে যাওয়া branchফেরত"
+          "মুছে যাওয়া branch ফেরত"
         ],
         [
           "git reset --hard",
@@ -279,7 +279,7 @@
         ],
         [
           "git fsck --lost-found",
-          "শুধু addকরা কাজের শেষ আশা"
+          "শুধু add করা কাজের শেষ আশা"
         ]
       ]
     },

@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২৪ — Team workflow: দলের নিয়ম এখন পর্যন্ত আপনি সব হাতিয়ার শিখেছেন: branch, merge, rebase, push, Pull Request, review। কিন্তু হাতিয়ার জানা আর দলে কাজ করা এক না।"
+      "text": "এখন পর্যন্ত আপনি সব হাতিয়ার শিখেছেন: branch, merge, rebase, push, Pull Request, review। কিন্তু হাতিয়ার জানা আর দলে কাজ করা এক না।"
     },
     {
       "type": "paragraph",
@@ -75,7 +75,7 @@
       "type": "code",
       "code": "১. হালনাগাদ  main        git switch main -& git pull -& git switch -  ১৩,\nথেকে branch           c fix/cart-total                ১৯\n\n২. কাজ আর commit git commit  যত খুশি, ছোট ছোট ৬\n\n৩. Push আর PR git push -u origin fix/cart-total , তারপর PR ১৯, ২২",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "list",
@@ -89,7 +89,7 @@
       "type": "code",
       "code": "৬. Deploy main  আপডেট হলেই লাইভ (পার্ট ৭-এ স্বয়ংক্রিয়) ২৭",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "paragraph",

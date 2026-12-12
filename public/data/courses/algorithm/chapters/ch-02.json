@@ -176,8 +176,8 @@
     {
       "type": "code",
       "code": " FUNCTION gono(chithi)\n     mot ← 0\n     FOR প্রতিটা c IN chithi ./ n বার চলে\n         mot ← mot + 1\n     RETURN mot",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -189,9 +189,9 @@
     },
     {
       "type": "code",
-      "code": " FUNCTION ek_thikana_ache(chithi)\n     n ← length(chithi)\n     FOR i ← 0 TO n − 1\n         FOR j ← i + 1 TO n − 1 ./ i-এর পরের সবগুলো\n            IF chithi[i] .= chithi[j]\n                RETURN \"হঁ্যা, মিল আছে\"\n     RETURN \"না, সব আলাদা\"",
-      "language": "javascript",
-      "runtime": "both"
+      "code": " FUNCTION ek_thikana_ache(chithi)\n     n ← length(chithi)\n     FOR i ← 0 TO n − 1\n         FOR j ← i + 1 TO n − 1 ./ i-এর পরের সবগুলো\n            IF chithi[i] .= chithi[j]\n                RETURN \"হ্যাঁ, মিল আছে\"\n     RETURN \"না, সব আলাদা\"",
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -212,8 +212,8 @@
     {
       "type": "code",
       "code": " WHILE n > 1\n     n ← n ÷ 2",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -351,8 +351,8 @@
     {
       "type": "code",
       "code": " FOR i ← 0 TO n − 1\n     print(i)\n FOR j ← 0 TO n − 1\n     print(j)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -368,8 +368,8 @@
     {
       "type": "code",
       "code": " i ← n\n WHILE i > 1\n     FOR j ← 0 TO n − 1\n         kaj_koro()\n     i ← i ÷ 2",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

@@ -32,8 +32,8 @@
     {
       "type": "code",
       "code": " [5, 2, 8, 1, 4]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -64,8 +64,8 @@
     {
       "type": "code",
       "code": " FUNCTION bubble_sort(a)\n     n ← length(a)\n     FOR round ← 0 TO n − 2\n         swapped ← false\n         FOR j ← 0 TO n − 2 − round\n            IF a[j] > a[j + 1]\n                swap(a[j], a[j + 1]) ./ দুইটার জায়গা বদলাও\n                swapped ← true\n         IF swapped .= false\n            BREAK ./ কোনো অদলবদল হয়নি,",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -74,8 +74,8 @@
     {
       "type": "code",
       "code": "     RETURN a",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -92,8 +92,8 @@
     {
       "type": "code",
       "code": "শুরু [5, 2, 8, 1, 4] —\n১ [2, 5, 1, 4, 8] 5↔2, 8↔1, 8↔4। সবচেয়ে বড় 8 পৌঁছে গেল ডানে\n২ [2, 1, 4, 5, 8] 5↔1, 5↔4। 5 বসল নিজের জায়গায়\n৩ [1, 2, 4, 5, 8] 2↔1\n৪ [1, 2, 4, 5, 8] কোনো অদলবদল নেই, BREAK",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "heading",
@@ -112,8 +112,8 @@
     {
       "type": "code",
       "code": " FUNCTION selection_sort(a)\n     n ← length(a)\n     FOR i ← 0 TO n − 2\n         min_index ← i\n         FOR j ← i + 1 TO n − 1 ./ বাকিদের মধ্যে সবচেয়ে ছোটটা",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -122,8 +122,8 @@
     {
       "type": "code",
       "code": "            IF a[j] < a[min_index]\n                min_index ← j\n         swap(a[i], a[min_index]) ./ তাকে তার জায়গায় বসাও\n     RETURN a",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -136,8 +136,8 @@
     {
       "type": "code",
       "code": "শুরু — — [5, 2, 8, 1, 4]\n0 1 (লাইন 3) 5↔1 [1, 2, 8, 5, 4]\n1 2 (লাইন 1) নিজের জায়গাতেই আছে [1, 2, 8, 5, 4]\n2 4 (লাইন 4) 8↔4 [1, 2, 4, 5, 8]\n3 5 (লাইন 3) নিজের জায়গাতেই আছে [1, 2, 4, 5, 8]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -156,8 +156,8 @@
     {
       "type": "code",
       "code": " FUNCTION insertion_sort(a)\n     n ← length(a)\n     FOR i ← 1 TO n − 1\n         key ← a[i] ./ টেবিল থেকে নতুন চিঠি",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -166,8 +166,8 @@
     {
       "type": "code",
       "code": "         j ← i − 1\n         WHILE j .= 0 AND a[j] > key ./ বড়গুলোকে এক ঘর ডানে",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -176,8 +176,8 @@
     {
       "type": "code",
       "code": "            a[j + 1] ← a[j]\n            j ← j − 1\n         a[j + 1] ← key ./ ফাঁকা জায়গায় গুঁজে দাও\n     RETURN a",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -190,8 +190,8 @@
     {
       "type": "code",
       "code": "শুরু — — [5, 2, 8, 1, 4]\n1 2 5 [2, 5, 8, 1, 4]\n2 8 কিছু না [2, 5, 8, 1, 4]\n3 1 8, 5, 2 [1, 2, 5, 8, 4]\n4 4 8, 5 [1, 2, 4, 5, 8]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -221,7 +221,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Stable? হঁ্যা না হঁ্যা"
+      "text": "Stable? হ্যাঁ না হ্যাঁ"
     },
     {
       "type": "paragraph",
@@ -303,8 +303,8 @@
     {
       "type": "code",
       "code": " [(4, সকাল), (2, সকাল), (4, দুপুর), (1, দুপুর), (2, বিকেল)]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

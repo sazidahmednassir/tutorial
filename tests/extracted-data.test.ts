@@ -77,6 +77,11 @@ describe('extracted multi-course JSON integrity', () => {
     let uKarSplits = 0;
     let htmlCommentMisclassified = 0;
     let leftoverCodeBadges = 0;
+    let duplicateHeadingIds = 0;
+    let doubledIiArtifacts = 0;
+    let candrabinduBeforeAa = 0;
+    let mergedGitBanners = 0;
+    let misclassifiedAlgoPseudo = 0;
 
     for (const course of manifest.courses) {
       const toc: TocData = JSON.parse(
@@ -95,8 +100,23 @@ describe('extracted multi-course JSON integrity', () => {
         if (/[\u2800-\u29FF\u2C00-\u2DFF]/.test(raw)) undecodedGlyphs++;
         if (/[\uE000-\uF0FF]/.test(raw)) puaLeaks++;
         if (/(?:গু\s+লো|গু\s+রুত্ব|দ্রু\s+ত|শু\s+ধু)/.test(raw)) uKarSplits++;
+        if (/\u09C0\u09C0/.test(raw)) doubledIiArtifacts++;
+        if (/\u0981\u09BE/.test(raw)) candrabinduBeforeAa++;
 
+        if (
+          course.id === 'git-github' &&
+          parsed.blocks[0]?.type === 'paragraph' &&
+          /^অধ্যায়\s+[০-৯]+\s*[—–:-]/.test(parsed.blocks[0].text)
+        ) {
+          mergedGitBanners++;
+        }
+
+        const seenHeadingIds = new Set<string>();
         for (const b of parsed.blocks) {
+          if (b.type === 'heading') {
+            if (seenHeadingIds.has(b.id)) duplicateHeadingIds++;
+            seenHeadingIds.add(b.id);
+          }
           if (b.type === 'callout' && b.content.length === 1 && b.content[0].trim() === b.title.trim()) {
             titleOnlyCallouts++;
           }
@@ -105,6 +125,14 @@ describe('extracted multi-course JSON integrity', () => {
           }
           if (b.type === 'code' && /^\s*(?:js|ts|jsx|html|bash|sh|shell)\s+/i.test(b.code)) {
             leftoverCodeBadges++;
+          }
+          if (
+            course.id === 'algorithm' &&
+            b.type === 'code' &&
+            b.language === 'javascript' &&
+            (/←|\b(?:FUNCTION|RETURN)\b|^\s*(?:def\s+|#include|[০-৯]+\.)/m.test(b.code))
+          ) {
+            misclassifiedAlgoPseudo++;
           }
         }
       }
@@ -117,6 +145,11 @@ describe('extracted multi-course JSON integrity', () => {
     expect(uKarSplits).toBe(0);
     expect(htmlCommentMisclassified).toBe(0);
     expect(leftoverCodeBadges).toBe(0);
+    expect(duplicateHeadingIds).toBe(0);
+    expect(doubledIiArtifacts).toBe(0);
+    expect(candrabinduBeforeAa).toBe(0);
+    expect(mergedGitBanners).toBe(0);
+    expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
   it('generates unified search-index.json covering all 4 courses with courseId and courseShortLabel', () => {

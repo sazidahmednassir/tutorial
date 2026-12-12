@@ -66,8 +66,8 @@
     {
       "type": "code",
       "code": "১ 1 3 1 [1]\n২ 2 3 2 [1, 2]\n৩ 5 3 3 [1, 2, 3]\n৪ 5 4 4 [1, 2, 3, 4]\n৫ 5 6 5 [1, 2, 3, 4, 5]\n৬ 8 6 6 [1, 2, 3, 4, 5, 6]\n৭ 8 7 7 [1, 2, 3, 4, 5, 6, 7]\n৮ 8 শেষ 8 [1, 2, 3, 4, 5, 6, 7, 8]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -80,8 +80,8 @@
     {
       "type": "code",
       "code": " FUNCTION merge_sort(a)\n     IF length(a) .= 1 ./ base case: একটা চিঠি",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -90,8 +90,8 @@
     {
       "type": "code",
       "code": "         RETURN a\n\n     mid ← length(a) ÷ 2\n     bam ← merge_sort(a[0 .. mid − 1]) ./ বাম অর্ধেক ছোট বাবুকে\n     dan ← merge_sort(a[mid .. length(a) − 1]) ./ ডান অর্ধেক আরেক ছোট",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -100,8 +100,8 @@
     {
       "type": "code",
       "code": "     RETURN merge(bam, dan) ./ দুইটা সাজানো গোছা জোড়া",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -110,8 +110,8 @@
     {
       "type": "code",
       "code": " FUNCTION merge(bam, dan)\n     result ← []\n     i ← 0\n     j ← 0\n\n     WHILE i < length(bam) AND j < length(dan)\n         IF bam[i] .= dan[j]\n            add(result, bam[i])\n            i ← i + 1\n         ELSE\n            add(result, dan[j])\n            j ← j + 1\n\n     ./ যেকোনো এক গোছা শেষ হলে অন্যটার বাকি সব চিঠি পরপর বসিয়ে দাও\n     WHILE i < length(bam)\n         add(result, bam[i])\n         i ← i + 1\n     WHILE j < length(dan)\n         add(result, dan[j])\n         j ← j + 1\n\n     RETURN result",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -124,8 +124,8 @@
     {
       "type": "code",
       "code": " ভাগ করা (নিচে নামা):\n            [5, 2, 8, 1, 4, 7, 3, 6]\n           / \\\n      [5, 2, 8, 1] [4, 7, 3, 6]\n       / \\ / \\\n    [5, 2] [8, 1] [4, 7] [3, 6]\n    / \\ / \\ / \\ / \\\n   [5] [2] [8] [1] [4] [7] [3] [6]\n\n জোড়া লাগানো (ওপরে ওঠা):\n   [2, 5] [1, 8] [4, 7] [3, 6]\n       \\ / \\ /\n     [1, 2, 5, 8] [3, 4, 6, 7]\n            \\ /\n         [1, 2, 3, 4, 5, 6, 7, 8]",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -180,8 +180,8 @@
     {
       "type": "code",
       "code": " FUNCTION quick_sort(a)\n     IF length(a) .= 1 ./ base case\n         RETURN a\n\n     pivot ← a[length(a) − 1] ./ শেষ চিঠিটাকে pivot ধরো\n     choto ← []\n     boro ← []\n\n     FOR i ← 0 TO length(a) − 2 ./ pivot বাদে সবাই\n         IF a[i] < pivot\n            add(choto, a[i])\n         ELSE\n            add(boro, a[i])\n\n     RETURN join(quick_sort(choto), [pivot], quick_sort(boro))",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -198,8 +198,8 @@
     {
       "type": "code",
       "code": "১ [5, 2, 8, 1, 4] 4 [2, 1] [5, 8]\n২ [2, 1] 1 [] [2]\n৩ [5, 8] 8 [5] []",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -245,7 +245,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Stable? হঁ্যা সাধারণত না"
+      "text": "Stable? হ্যাঁ সাধারণত না"
     },
     {
       "type": "paragraph",

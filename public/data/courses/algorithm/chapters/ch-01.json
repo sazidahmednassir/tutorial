@@ -27,7 +27,7 @@
     },
     {
       "type": "paragraph",
-      "text": "বাবু এর বেশি কিছু বললেন না। রফিক বস্তার সামনে দঁাড়িয়ে ভাবতে লাগল:"
+      "text": "বাবু এর বেশি কিছু বললেন না। রফিক বস্তার সামনে দাঁড়িয়ে ভাবতে লাগল:"
     },
     {
       "type": "list",
@@ -46,8 +46,8 @@
     {
       "type": "code",
       "code": " ১. বস্তা থেকে একটা চিঠি তোলো।\n ২. ঠিকানায় এলাকার নাম দেখো।\n ৩. ঠিকানা না থাকলে \"ফেরত\" বাক্সে রাখো।\n ৪. না হলে সেই এলাকার পিয়নের তাকে রাখো।\n ৫. বস্তায় আর চিঠি থাকলে ১ নম্বরে ফিরে যাও।\n ৬. বস্তা খালি হলে কাজ শেষ।",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -161,8 +161,8 @@
     {
       "type": "code",
       "code": "x ← 5 x-এর মধ্যে 5 রাখো\nIF ... ELSE IF ... ELSE শর্ত মিললে এটা, না মিললে ওটা\nWHILE শর্ত শর্ত সত্য থাকা পর্যন্ত বারবার করো\nFOR প্রতিটা x IN তালিকা তালিকার প্রতিটা জিনিসের জন্য একবার করো\nFOR i ← 0 TO n − 1 i-কে 0 থেকে n − 1 পর্যন্ত নিয়ে যাও\nFUNCTION নাম(ইনপুট) একটা কাজের নাম দিয়ে আলাদা করে রাখো\nRETURN x কাজ শেষ, x ফেরত দাও\nkhata[i] তালিকার i নম্বর লাইন (গোনা শুরু 0 থেকে)\nlength(khata) তালিকায় কয়টা জিনিস আছে\n./ ... ব্যাখ্যা, এটা নির্দেশের অংশ না",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -185,8 +185,8 @@
     {
       "type": "code",
       "code": " FUNCTION shobcheye_bhari(parcels)\n     boro ← parcels[0] ./ প্রথমটাকেই আপাতত সবচেয়ে ভারী",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -195,8 +195,8 @@
     {
       "type": "code",
       "code": "     FOR i ← 1 TO length(parcels) − 1\n         IF parcels[i] > boro\n            boro ← parcels[i] ./ নতুন রেকর্ড!\n\n     RETURN boro",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -212,7 +212,7 @@
     },
     {
       "type": "paragraph",
-      "text": "১ 1 11 হঁ্যা 11"
+      "text": "১ 1 11 হ্যাঁ 11"
     },
     {
       "type": "paragraph",
@@ -220,7 +220,7 @@
     },
     {
       "type": "paragraph",
-      "text": "৩ 3 15 হঁ্যা 15"
+      "text": "৩ 3 15 হ্যাঁ 15"
     },
     {
       "type": "paragraph",
@@ -261,8 +261,8 @@
     {
       "type": "code",
       "code": "   def shobcheye_bhari(parcels):\n       boro = parcels[0]\n       for i in range(1, len(parcels)):\n          if parcels[i] > boro:\n              boro = parcels[i]\n       return boro",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -271,8 +271,8 @@
     {
       "type": "code",
       "code": "   int shobcheye_bhari(int parcels[], int n) {\n       int boro = parcels[0];\n       for (int i = 1; i < n; i.+)\n          if (parcels[i] > boro)\n              boro = parcels[i];\n       return boro;\n   }",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

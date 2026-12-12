@@ -311,6 +311,22 @@ function mergePageLines(allLines, pageLines) {
 }
 
 function finalizeCourseBlocks(blocks, courseId) {
+  if (courseId === 'algorithm') {
+    return blocks.map((b) => {
+      if (b.type !== 'code') return b;
+      const isRealJs =
+        /\b(const|let|var|console\.log)\b|\bfunction\s+[a-z_$]/i.test(b.code) &&
+        !/←|\b(?:FUNCTION|RETURN|WHILE|FOR\s+.+\s+IN)\b|^\s*(?:def\s+|#include|[০-৯]+\.)/m.test(b.code);
+      if (!isRealJs) {
+        return {
+          ...b,
+          language: 'text',
+          runtime: 'terminal',
+        };
+      }
+      return b;
+    });
+  }
   if (courseId !== 'git-github' && courseId !== 'git-cheat-sheet') return blocks;
   return blocks.map((b) => {
     if (b.type !== 'code') return b;
@@ -744,11 +760,9 @@ async function extractAlgorithmCourse(pdfPath, referenceHindMap) {
         mergePageLines(allLines, pageLines);
       }
       const filtered = allLines.filter((line, idx) => {
-        if (idx <= 3) {
-          if (/^অধ্যায়\s+[০-৯]+$/.test(line.text)) return false;
-          if ((line.isHeading || line.fontSize >= 14) && (/^অধ্যায়\s+[০-৯]+/.test(line.text) || line.text === ch.title)) {
-            return false;
-          }
+        if (idx <= 4) {
+          if (/^অধ্যায়\s+[০-৯]+(?:\s|$)/.test(line.text)) return false;
+          if (line.text === ch.title) return false;
         }
         return true;
       });
@@ -764,7 +778,7 @@ async function extractAlgorithmCourse(pdfPath, referenceHindMap) {
       subtitle: 'গল্পে গল্পে ডেটা স্ট্রাকচার ও অ্যালগরিদম',
       author: 'Ifte Samul Ohy',
       icon: '📮',
-      hasRunnableJs: true,
+      hasRunnableJs: false,
     },
     parts,
     chapterBlocksMap
@@ -920,11 +934,9 @@ async function extractGitGithubCourse(pdfPath) {
         mergePageLines(allLines, pageLines);
       }
       const filtered = allLines.filter((line, idx) => {
-        if (idx <= 3) {
-          if (/^অধ্যায়\s+[০-৯]+$/.test(line.text)) return false;
-          if ((line.isHeading || line.fontSize >= 14) && (/^অধ্যায়\s+[০-৯]+/.test(line.text) || line.text === ch.title)) {
-            return false;
-          }
+        if (idx <= 4) {
+          if (/^অধ্যায়\s+[০-৯]+(?:\s|[—–:-]|$)/.test(line.text)) return false;
+          if (line.text === ch.title) return false;
         }
         return true;
       });
@@ -954,10 +966,16 @@ function joinItemsWithGaps(items) {
   let out = '';
   for (let k = 0; k < items.length; k++) {
     const it = items[k];
-    if (k > 0) {
+    if (k > 0 && !out.endsWith(' ') && !it.str.startsWith(' ')) {
       const prev = items[k - 1];
       const gap = it.x - (prev.x + prev.width);
-      if (gap > it.fontSize * 0.25 && !out.endsWith(' ') && !it.str.startsWith(' ')) {
+      const prevTail = out.slice(-1);
+      const nextHead = it.str[0] || '';
+      const isBnToAscii =
+        /[\u0980-\u09FF\uE001-\uE005]/.test(prevTail) && /[A-Za-z0-9("']/.test(nextHead);
+      const isAsciiToBn =
+        /[A-Za-z0-9)"']/.test(prevTail) && /[\u0980-\u09FF\uE001-\uE005]/.test(nextHead);
+      if (gap > it.fontSize * 0.25 || ((isBnToAscii || isAsciiToBn) && gap > -0.5)) {
         out += ' ';
       }
     }
@@ -966,9 +984,8 @@ function joinItemsWithGaps(items) {
   return out;
 }
 
-function extractCheatSheetColumnBlocks(lines, colMidX) {
+function extractCheatSheetColumnBlocks(lines, colMidX, headingCounter) {
   const blocks = [];
-  let headingIdx = 0;
   let tableRows = [];
 
   const flushTable = () => {
@@ -990,10 +1007,10 @@ function extractCheatSheetColumnBlocks(lines, colMidX) {
 
     if (line.isHeading && line.fontSize >= 10) {
       flushTable();
-      headingIdx++;
+      const idx = headingCounter.next++;
       blocks.push({
         type: 'heading',
-        id: `cs-${headingIdx}`,
+        id: `cs-${idx}`,
         level: line.fontSize >= 14 ? 2 : 3,
         text,
       });
@@ -1008,7 +1025,22 @@ function extractCheatSheetColumnBlocks(lines, colMidX) {
       const rightText = normalizeBengaliText(finalizeVisualBengali(joinItemsWithGaps(rightItems)));
 
       if (leftText && rightText) {
-        tableRows.push([leftText, rightText]);
+        const lastLeft = leftItems[leftItems.length - 1];
+        const firstRight = rightItems[0];
+        const colGap = firstRight.x - (lastLeft.x + lastLeft.width);
+        const fontBoundary =
+          isMonospaceFont(lastLeft.shortFont) !== isMonospaceFont(firstRight.shortFont);
+        // Only treat as a 2-cell table row when there is an actual column gap or mono/prose boundary
+        if (colGap >= 3.5 || fontBoundary) {
+          tableRows.push([leftText, rightText]);
+          continue;
+        }
+        // Full-width prose line crossing colMidX without a column gap -> do NOT split mid-word
+        flushTable();
+        blocks.push({
+          type: 'paragraph',
+          text: normalizeBengaliText(finalizeVisualBengali(joinItemsWithGaps(line.items))),
+        });
         continue;
       }
       if (!leftText && rightText && tableRows.length > 0) {
@@ -1024,7 +1056,12 @@ function extractCheatSheetColumnBlocks(lines, colMidX) {
     }
 
     flushTable();
-    blocks.push({ type: 'paragraph', text });
+    blocks.push({
+      type: 'paragraph',
+      text: line.items
+        ? normalizeBengaliText(finalizeVisualBengali(joinItemsWithGaps(line.items)))
+        : text,
+    });
   }
 
   flushTable();
@@ -1154,8 +1191,9 @@ async function extractGitCheatSheetCourse(pdfPath) {
           });
         }
       }
-      blocks.push(...extractCheatSheetColumnBlocks(leftLines, 165));
-      blocks.push(...extractCheatSheetColumnBlocks(rightLines, 422));
+      const headingCounter = { next: 1 };
+      blocks.push(...extractCheatSheetColumnBlocks(leftLines, 165, headingCounter));
+      blocks.push(...extractCheatSheetColumnBlocks(rightLines, 422, headingCounter));
       chapterBlocksMap.set(ch.slug, blocks);
     }
   }

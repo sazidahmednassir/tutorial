@@ -13,7 +13,7 @@
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২৮ — AI coding agent-এর সাথে Git রাত দশটা। রহিম ভাইয়ের সাইটে বিকাশ পেমেন্ট যোগ করতে হবে। নিজে লিখলে দুই দিন, তাই একটা AI coding agent-কে (Claude Code, Codex, Cursor বা যেটা আপনি ব্যবহার করেন) বললেন: \"বিকাশ পেমেন্ট যোগ করো।\""
+      "text": "রাত দশটা। রহিম ভাইয়ের সাইটে বিকাশ পেমেন্ট যোগ করতে হবে। নিজে লিখলে দুই দিন, তাই একটা AI coding agent-কে (Claude Code, Codex, Cursor বা যেটা আপনি ব্যবহার করেন) বললেন: \"বিকাশ পেমেন্ট যোগ করো।\""
     },
     {
       "type": "paragraph",
@@ -165,7 +165,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২৬-এর test এখানে সোনার মতো দামি। Agent কোড \"দেখতে ঠিক\" বানাতে খুব পারদশীী। Test বলে দেয় সত্যিই ঠিক কিনা।"
+      "text": "অধ্যায় ২৬-এর test এখানে সোনার মতো দামি। Agent কোড \"দেখতে ঠিক\" বানাতে খুব পারদর্শী। Test বলে দেয় সত্যিই ঠিক কিনা।"
     },
     {
       "type": "heading",
@@ -243,7 +243,7 @@
       "type": "code",
       "code": "১. \"বিকাশের জন্য Payment model বানাও\" → দেখা → test → commit\n২. \"পেমেন্ট পাতার form বানাও\" → দেখা → test → commit\n৩. \"বিকাশ API-এর সাথে সংযোগ করো\" → দেখা → test → commit",
       "language": "text",
-      "runtime": "terminal"
+      "runtime": "both"
     },
     {
       "type": "paragraph",

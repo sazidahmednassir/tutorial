@@ -57,7 +57,7 @@
     },
     {
       "type": "paragraph",
-      "text": "boolean true , false হঁ্যা বা না"
+      "text": "boolean true , false হ্যাঁ বা না"
     },
     {
       "type": "paragraph",
@@ -125,9 +125,9 @@
     },
     {
       "type": "heading",
-      "id": "sec-4-boolean-হঁ্যা-অথবা-না",
+      "id": "sec-4-boolean-হ্যাঁ-অথবা-না",
       "level": 3,
-      "text": "boolean: হঁ্যা অথবা না"
+      "text": "boolean: হ্যাঁ অথবা না"
     },
     {
       "type": "paragraph",

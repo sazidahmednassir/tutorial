@@ -36,8 +36,8 @@
     {
       "type": "code",
       "code": " খাম খোলার নিয়ম:",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -46,8 +46,8 @@
     {
       "type": "code",
       "code": " ভেতরে চিঠি পেলে → কাজ শেষ।\n ভেতরে আরেকটা খাম পেলে → সেই খামের জন্য \"খাম খোলার নিয়ম\" মানো।",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -104,8 +104,8 @@
     {
       "type": "code",
       "code": " FUNCTION mot_ojon(parcels, i)\n     IF i .= length(parcels) ./ base case: আর কোনো",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -114,8 +114,8 @@
     {
       "type": "code",
       "code": "         RETURN 0\n\n     RETURN parcels[i] + mot_ojon(parcels, i + 1) ./ নিজেরটা +",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -242,8 +242,8 @@
     {
       "type": "code",
       "code": " FUNCTION kham(mash)\n     IF mash .= 2\n         RETURN 1\n     RETURN kham(mash − 1) + kham(mash − 2)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -252,8 +252,8 @@
     {
       "type": "code",
       "code": " kham(5)\n ├── kham(4)\n │ ├── kham(3)\n │ │ ├── kham(2)\n │ │ └── kham(1)\n │ └── kham(2)\n └── kham(3) ← আবার!\n     ├── kham(2)\n     └── kham(1)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",
@@ -292,8 +292,8 @@
     {
       "type": "code",
       "code": "mot_ojon n + 1 O(1) O(n)\nkham প্রায় 2ⁿ O(1) O(2ⁿ)",
-      "language": "javascript",
-      "runtime": "both"
+      "language": "text",
+      "runtime": "terminal"
     },
     {
       "type": "paragraph",

@@ -67,7 +67,7 @@
     {
       "type": "code",
       "code": "abohawar-jadu/\n├── index.html\n├── style.css\n└── src/\n    ├── api.js ← server এর সাথে কথা (অধ্যায় ৩৩)\n    ├── storage.js ←  মেয়াদ সহ স্মৃতিঘর (অধ্যায় ২৭)\n    ├── weather.js ← আবহাওয়ার তথ্য আর নিয়ম, DOM জানে না\n    └── app.js ← DOM, ঘটনা, সব জোড়া লাগানো",
-      "language": "javascript",
+      "language": "text",
       "runtime": "both"
     },
     {

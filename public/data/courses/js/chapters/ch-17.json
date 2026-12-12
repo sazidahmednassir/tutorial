@@ -576,7 +576,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সাজানো sort একই array হঁ্যা"
+      "text": "সাজানো sort একই array হ্যাঁ"
     },
     {
       "type": "paragraph",
@@ -635,7 +635,7 @@
         "Array এর higher-order method গুলো loop এর বেশিরভাগ কাজ এক লাইনে করে।",
         "forEach প্রতিটায় কিছু করে। map প্রতিটা রূপান্তর করে নতুন array দেয়। filter শর্তে বেছে নতুন array দেয়।",
         "reduce পুরো array কে একটা মানে নামায়। সবসময় শুরুর মান দাও।",
-        "find প্রথম মিলটা, findIndex তার index, some আর every হঁ্যা/না দেয়।",
+        "find প্রথম মিলটা, findIndex তার index, some আর every হ্যাঁ/না দেয়।",
         "sort কিছু না বললে string হিসেবে সাজায়। সংখ্যায় (a, b) => a - b । মূল বদলায়, toSorted বদলায় না।",
         "Method গুলো শিকলের মতো জোড়া যায়: .filter().map() ।",
         "Callback তিনটা জিনিস পায়: element, index, array।"

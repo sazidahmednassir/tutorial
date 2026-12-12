@@ -24,6 +24,9 @@ export function detectRuntime(code, language = null) {
   return 'both';
 }
 
+const NON_JS_PSEUDO_RE =
+  /←|\b(?:FUNCTION|RETURN|ELSE\s+IF|ENDIF|ENDFOR|ENDWHILE)\b|^\s*(?:def\s+\w+\s*\(|#include\s*<|int\s+main\s*\(|[০-৯]+\.\s)/m;
+
 export function detectCodeLanguage(code) {
   const trimmed = code.trim();
   if (BASH_BADGE_RE.test(trimmed)) {
@@ -44,6 +47,12 @@ export function detectCodeLanguage(code) {
     BASH_COMMAND_RE.test(trimmed)
   ) {
     return 'bash';
+  }
+  if (
+    NON_JS_PSEUDO_RE.test(trimmed) &&
+    !/\b(const|let|var|console\.log)\b|function\s+[a-z_$]/i.test(trimmed)
+  ) {
+    return 'text';
   }
   return 'javascript';
 }

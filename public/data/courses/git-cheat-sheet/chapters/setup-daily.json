@@ -34,19 +34,19 @@
       "rows": [
         [
           "git --version",
-          "Gitআছে কিনা,কোন version"
+          "Git আছে কিনা,কোন version"
         ],
         [
           "git config --global user.name",
-          "নিজের নাম(spaceথাকলে"
+          "নিজের নাম (space থাকলে"
         ],
         [
-          "\"নাম\"",
-          "\"...\"জরুরি)"
+          "\" নাম \"",
+          "\"...\" জরুরি)"
         ],
         [
           "git config --global",
-          "GitHub-এর emailবা"
+          "GitHub-এর email বা"
         ],
         [
           "user.email \"email\"",
@@ -58,7 +58,7 @@
         ],
         [
           "git config --global core.editor \"code --wait\"",
-          "Editorহিসেবে VS Code"
+          "Editor হিসেবে VS Code"
         ],
         [
           "git config --global",
@@ -74,11 +74,11 @@
         ],
         [
           "push.autoSetupRemote true",
-          "pushসহজ"
+          "push সহজ"
         ],
         [
           "git config --global --list",
-          "সব settingদেখা"
+          "সব setting দেখা"
         ]
       ]
     },
@@ -97,11 +97,11 @@
       "rows": [
         [
           "git init",
-          "এই ফোল্ডারকে repoবানাও"
+          "এই ফোল্ডারকে repo বানাও"
         ],
         [
           "git clone <ঠিকানা>",
-          "GitHubথেকে পুরো repo, historyসহ"
+          "GitHub থেকে পুরো repo, history সহ"
         ],
         [
           "git clone <ঠিকানা> নতুন-নাম",
@@ -113,7 +113,7 @@
         ],
         [
           "git status -s",
-          "ছোট রূপে(-? A M D)"
+          "ছোট রূপে (-? A M D)"
         ],
         [
           "git status -sb",
@@ -141,16 +141,20 @@
         [
           "dir git add পরের",
           "git commit Repository"
-        ],
-        [
-          "আপনার → commit-",
-          "এ → সব history"
         ]
       ]
     },
     {
       "type": "paragraph",
+      "text": "আপনার → commit-এ → সব history"
+    },
+    {
+      "type": "paragraph",
       "text": "ফাইল যা যাবে"
+    },
+    {
+      "type": "paragraph",
+      "text": "status -s-এর বাম কলাম= staging,ডান কলাম=আপনার ফাইল। MM"
     },
     {
       "type": "table",
@@ -159,10 +163,6 @@
         "ব্যাখ্যা / সমাধান"
       ],
       "rows": [
-        [
-          "status -s-এর বাম কলাম= staging,",
-          "ডান কলাম=আপনার ফাইল। MM"
-        ],
         [
           "মানে add-এর পরে আবার বদলেছেন—আবার",
           "git add দিন।"
@@ -185,16 +185,16 @@
         [
           "git status → git diff --staged",
           "→ git commit -m \"...\""
-        ],
-        [
-          "ধরা পড়ে ভুলে রয়ে যাওয়া পাসওয়াড",
-          "র্,.env,console.log আর অর্ধেক লেখা কোড।"
         ]
       ]
     },
     {
+      "type": "paragraph",
+      "text": "ধরা পড়ে ভুলে রয়ে যাওয়া পাসওয়ার্ড,.env,console.log আর অর্ধেক লেখা কোড।"
+    },
+    {
       "type": "heading",
-      "id": "cs-1",
+      "id": "cs-5",
       "level": 3,
       "text": "Stage আর commit অধ্যায় ৫, ৬"
     },
@@ -219,21 +219,21 @@
         ],
         [
           "git add -p",
-          "ফাইলের অংশ বেছে বেছে(y / n / s / q)"
+          "ফাইলের অংশ বেছে বেছে (y / n / s / q)"
         ],
         [
           "git commit -m \"message\"",
           "Commit"
         ],
         [
-          "git commit -m \"শিরোনাম\"",
+          "git commit -m \" শিরোনাম \"",
           "শিরোনাম+বিস্তারিত"
         ]
       ]
     },
     {
       "type": "paragraph",
-      "text": "-m \"কেন\""
+      "text": "-m \" কেন \""
     },
     {
       "type": "table",
@@ -248,7 +248,7 @@
         ],
         [
           "git commit --amend",
-          "শেষ commitঠিক করা(push- এর আগে)"
+          "শেষ commit ঠিক করা (push- এর আগে)"
         ],
         [
           "git commit --amend",
@@ -262,7 +262,7 @@
     },
     {
       "type": "heading",
-      "id": "cs-2",
+      "id": "cs-6",
       "level": 3,
       "text": "পরিবর্তন দেখা অধ্যায় ৭"
     },
@@ -275,7 +275,7 @@
       "rows": [
         [
           "git diff",
-          "যা বদলেছেন, stageকরেননি"
+          "যা বদলেছেন, stage করেননি"
         ],
         [
           "git diff --staged",
@@ -296,16 +296,16 @@
         [
           "--check",
           "খোঁজা"
-        ],
-        [
-          "Diffপড়া:- লাইন মুছেছে,+ লাইন এসেছে",
-          ",বাকিটা প্রসঙ্গ।"
         ]
       ]
     },
     {
+      "type": "paragraph",
+      "text": "Diff পড়া:- লাইন মুছেছে,+ লাইন এসেছে,বাকিটা প্রসঙ্গ।"
+    },
+    {
       "type": "heading",
-      "id": "cs-3",
+      "id": "cs-7",
       "level": 3,
       "text": "ভালো commit message অধ্যায় ৬, ২৪"
     },
