@@ -55,6 +55,25 @@ describe('buildSandboxSrcDoc', () => {
     expect(html).toContain('WeakSet');
     expect(html).toContain('[Circular]');
   });
+
+  it('transpiles valid TypeScript code by stripping types into executable JS inside srcDoc', () => {
+    const tsCode = 'interface User { name: string }\nconst u: User = { name: "Dhaka" };\nconsole.log(u.name);';
+    const html = buildSandboxSrcDoc(tsCode, 'typescript', 'run-ts-1');
+    expect(html).not.toContain('interface User');
+    expect(html).not.toContain(': User');
+    expect(html).toContain('const u = { name: "Dhaka" };');
+    expect(html).toContain('console.log(u.name);');
+    expect(html).toContain('window.parent.postMessage');
+    expect(html).toContain('run-ts-1');
+  });
+
+  it('emits a safe console.error in srcDoc when TypeScript syntax is invalid instead of throwing', () => {
+    const badTs = 'const broken: string = ;';
+    const html = buildSandboxSrcDoc(badTs, 'typescript', 'run-ts-err');
+    expect(html).toContain('console.error("TypeScript Error: " +');
+    expect(html).toContain('window.parent.postMessage');
+    expect(html).toContain('run-ts-err');
+  });
 });
 
 describe('TryItRunner', () => {

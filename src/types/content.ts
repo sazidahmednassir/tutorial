@@ -1,7 +1,19 @@
-export type CourseId = 'js' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
+export type CourseId = 'js' | 'typescript' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
 export type RuntimeKind = 'browser' | 'node' | 'both' | 'terminal';
 export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
-export type CodeLanguage = 'javascript' | 'html' | 'css' | 'bash' | 'text';
+export type CodeLanguage = 'javascript' | 'typescript' | 'html' | 'css' | 'bash' | 'text';
+
+export const VALID_COURSE_IDS: readonly CourseId[] = [
+  'js',
+  'typescript',
+  'algorithm',
+  'git-github',
+  'git-cheat-sheet',
+];
+
+export function isValidCourseId(value: string | undefined): value is CourseId {
+  return value !== undefined && (VALID_COURSE_IDS as readonly string[]).includes(value);
+}
 
 export interface CourseMeta {
   id: CourseId;

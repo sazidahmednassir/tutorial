@@ -20,23 +20,13 @@ import { ChapterPage } from './pages/ChapterPage';
 import { CoursePage } from './pages/CoursePage';
 import { HomePage } from './pages/HomePage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
-import type {
-  CourseId,
-  CourseMeta,
-  CoursesManifest,
-  SearchEntry,
+import {
+  isValidCourseId,
+  type CourseId,
+  type CourseMeta,
+  type CoursesManifest,
+  type SearchEntry,
 } from './types/content';
-
-const VALID_COURSE_IDS: readonly CourseId[] = [
-  'js',
-  'algorithm',
-  'git-github',
-  'git-cheat-sheet',
-];
-
-function isValidCourseId(value: string | undefined): value is CourseId {
-  return value !== undefined && (VALID_COURSE_IDS as readonly string[]).includes(value);
-}
 
 const LegacyChapterRedirect: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();

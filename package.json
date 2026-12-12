@@ -15,7 +15,8 @@
     "prismjs": "^1.29.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^7.1.0"
+    "react-router-dom": "^7.1.0",
+    "sucrase": "^3.35.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
