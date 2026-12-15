@@ -6,7 +6,7 @@
   "title": "Capabilities iOS",
   "pageStart": 34,
   "pageEnd": 34,
-  "codeCount": 2,
+  "codeCount": 1,
   "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
   "prevSlug": "ch-17",
   "nextSlug": "ch-19",
@@ -24,13 +24,13 @@
     {
       "type": "code",
       "code": "{\n  platformName: \"ios\",\n  \"appium:automationName\": \"XCUITest\",\n  \"appium:platformVersion\": deviceConfig.platformVersion,\n  \"appium:udid\": deviceConfig.udid,\n  \"appium:bundleId\": getIosAppBundleId(),\n  \"appium:autoAcceptAlerts\": true,\n  \"appium:noReset\": process.env.NO_RESET === \"true\",\n  \"appium:forceAppLaunch\": true,\n}",
-      "language": "text",
+      "language": "typescript",
       "runtime": "terminal"
     },
     {
       "type": "table",
       "headers": [
-        "",
+        "Capability",
         "Android",
         "iOS"
       ],
@@ -51,12 +51,6 @@
           "udid"
         ]
       ]
-    },
-    {
-      "type": "code",
-      "code": "Capability",
-      "language": "text",
-      "runtime": "terminal"
     },
     {
       "type": "paragraph",

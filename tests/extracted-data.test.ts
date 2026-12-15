@@ -443,6 +443,9 @@ describe('extracted multi-course JSON integrity', () => {
         if (block.type === 'table') {
           tableCount++;
           expect(block.headers.length).toBeGreaterThanOrEqual(2);
+          for (const h of block.headers) {
+            expect(h.trim().length, `Empty table header in mobile-automation/${ch.slug}`).toBeGreaterThan(0);
+          }
           expect(block.rows.length).toBeGreaterThan(0);
         }
         if (block.type === 'callout') {

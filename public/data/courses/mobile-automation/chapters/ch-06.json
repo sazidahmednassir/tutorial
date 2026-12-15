@@ -6,7 +6,7 @@
   "title": "Element Actions",
   "pageStart": 10,
   "pageEnd": 11,
-  "codeCount": 6,
+  "codeCount": 5,
   "partTitle": "শুরু করা ও বেসিকস",
   "prevSlug": "ch-05",
   "nextSlug": "ch-07",
@@ -126,15 +126,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "Method",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "Method",
         "কাজ",
         "ফলাফল"
       ],

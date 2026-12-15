@@ -6,7 +6,7 @@
   "title": "env.conf.ts",
   "pageStart": 44,
   "pageEnd": 45,
-  "codeCount": 4,
+  "codeCount": 3,
   "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
   "prevSlug": "ch-21",
   "nextSlug": "ch-23",
@@ -72,15 +72,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "TEST_ENV",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "`TEST_ENV`",
         "কোন ঠিকানা"
       ],
       "rows": [

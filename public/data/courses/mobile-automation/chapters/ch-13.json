@@ -6,7 +6,7 @@
   "title": "Scroll and Swipe",
   "pageStart": 25,
   "pageEnd": 26,
-  "codeCount": 4,
+  "codeCount": 3,
   "partTitle": "লোকেটর, ওয়েট ও জেসচার",
   "prevSlug": "ch-12",
   "nextSlug": "ch-14",
@@ -38,15 +38,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "অংশ",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "অংশ",
         "কাজ"
       ],
       "rows": [

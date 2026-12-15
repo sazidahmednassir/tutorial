@@ -102,17 +102,7 @@
           "কমান্ড লাইন",
           "`--env staging`",
           "runner, `env.conf.ts`"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": [
-        "উৎস",
-        "Example",
-        "কোথায় ব্যবহার হয়"
-      ],
-      "rows": [
+        ],
         [
           "Environment variable",
           "`TEST_DEVICE`, `TEST_PLATFORM`",
@@ -204,16 +194,7 @@
         [
           "`PARENT_ACCESS_TOKEN`",
           "parent ব্যবহারকারীর token"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": [
-        "Variable",
-        "মানে"
-      ],
-      "rows": [
+        ],
         [
           "`API_USER_AGENT_ANDROID`",
           "Android API user agent"

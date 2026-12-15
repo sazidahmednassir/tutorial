@@ -6,7 +6,7 @@
   "title": "Custom Locator Function",
   "pageStart": 18,
   "pageEnd": 22,
-  "codeCount": 12,
+  "codeCount": 10,
   "partTitle": "লোকেটর, ওয়েট ও জেসচার",
   "prevSlug": "ch-10",
   "nextSlug": "ch-12",
@@ -119,15 +119,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "অংশ",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "অংশ",
         "মানে"
       ],
       "rows": [
@@ -180,17 +174,7 @@
           "Accessibility label",
           "`@content-desc`",
           "`@name`, `@label`"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": [
-        "তথ্য",
-        "Android",
-        "iOS"
-      ],
-      "rows": [
+        ],
         [
           "Test id",
           "`@resource-id`",
@@ -327,15 +311,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "ফলাফল",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "ফলাফল",
         "ব্যবহার করো",
         "Return type"
       ],

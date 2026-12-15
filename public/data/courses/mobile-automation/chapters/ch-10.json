@@ -6,7 +6,7 @@
   "title": "getBy Locators",
   "pageStart": 16,
   "pageEnd": 17,
-  "codeCount": 6,
+  "codeCount": 5,
   "partTitle": "লোকেটর, ওয়েট ও জেসচার",
   "prevSlug": "ch-09",
   "nextSlug": "ch-11",
@@ -126,15 +126,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "Function",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "Function",
         "কী দিয়ে খোঁজে"
       ],
       "rows": [

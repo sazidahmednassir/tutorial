@@ -6,7 +6,7 @@
   "title": "Wait",
   "pageStart": 23,
   "pageEnd": 24,
-  "codeCount": 5,
+  "codeCount": 4,
   "partTitle": "লোকেটর, ওয়েট ও জেসচার",
   "prevSlug": "ch-11",
   "nextSlug": "ch-13",
@@ -82,15 +82,9 @@
       "text": "isDisplayed() আর waitForDisplayed()-এর পার্থক্য"
     },
     {
-      "type": "code",
-      "code": "Method",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "Method",
         "অপেক্ষা করে?",
         "ফলাফল"
       ],

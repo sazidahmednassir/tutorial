@@ -6,7 +6,7 @@
   "title": "wdio.conf",
   "pageStart": 35,
   "pageEnd": 36,
-  "codeCount": 2,
+  "codeCount": 1,
   "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
   "prevSlug": "ch-18",
   "nextSlug": "ch-20",
@@ -48,15 +48,9 @@
       "text": "অন্য নিয়ম"
     },
     {
-      "type": "code",
-      "code": "নিয়ম",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "নিয়ম",
         "মানে"
       ],
       "rows": [
@@ -75,16 +69,7 @@
         [
           "`connectionRetryCount: 3`",
           "সংযোগ ব্যর্থ হলে ৩ বার চেষ্টা"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": [
-        "নিয়ম",
-        "মানে"
-      ],
-      "rows": [
+        ],
         [
           "`reporters`",
           "টার্মিনালে spec রিপোর্ট, Allure-এর জন্য ফাইল"

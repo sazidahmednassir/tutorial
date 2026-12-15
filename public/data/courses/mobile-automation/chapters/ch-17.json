@@ -6,7 +6,7 @@
   "title": "Capabilities Android",
   "pageStart": 32,
   "pageEnd": 33,
-  "codeCount": 3,
+  "codeCount": 2,
   "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
   "prevSlug": "ch-16",
   "nextSlug": "ch-18",
@@ -28,19 +28,13 @@
     {
       "type": "code",
       "code": "{\n  platformName: \"android\",\n  \"appium:automationName\": \"UIAutomator2\",\n  \"appium:platformVersion\": deviceConfig.platformVersion,\n  \"appium:app\": getAndroidAppFilePath(),\n  \"appium:autoGrantPermissions\": true,\n  \"appium:noReset\": process.env.NO_RESET === \"true\",\n  \"appium:forceAppLaunch\": true,\n  \"appium:newCommandTimeout\": 300,\n}",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
-      "type": "code",
-      "code": "Capability",
-      "language": "text",
+      "language": "typescript",
       "runtime": "terminal"
     },
     {
       "type": "table",
       "headers": [
-        "",
+        "Capability",
         "মানে"
       ],
       "rows": [

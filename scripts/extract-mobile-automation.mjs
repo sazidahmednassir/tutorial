@@ -175,7 +175,7 @@ function detectCodeLanguage(code) {
 
   // Explicit bash / shell script or CLI commands
   const hasTsKeywords = /\b(?:describe|it|const|let|async|await|import|export\s+(?:default|const|function|type|interface|class)|interface|function|class|expect|return|try\s*\{|catch\s*\()\b/.test(trimmed) ||
-    /\$\(|=>|el\(|elAll\(|driver\.|browser\./.test(trimmed);
+    /\$\(|=>|el\(|elAll\(|driver\.|browser\.|process\.env\./.test(trimmed);
 
   const looksLikeShell =
     trimmed.startsWith('#!/') ||
@@ -194,7 +194,14 @@ function detectCodeLanguage(code) {
   }
 
   // TypeScript property / method snippets (e.g. `minuteTxt: () => ...`, `platformName: "Android"`)
-  if (/^[a-zA-Z_$][\w$]*\s*\??:\s*/m.test(trimmed) && (trimmed.includes('=>') || trimmed.includes('(') || trimmed.includes(';') || trimmed.includes('{'))) {
+  if (
+    /^\s*(?:platformName|[a-zA-Z_$][\w$]*)\s*\??:\s*/m.test(trimmed) &&
+    (trimmed.includes('=>') ||
+      trimmed.includes('(') ||
+      trimmed.includes(';') ||
+      trimmed.includes('{') ||
+      /^\s*platformName\s*:/m.test(trimmed))
+  ) {
     return 'typescript';
   }
 
@@ -245,8 +252,12 @@ function extractPageGeometry(ops, pageHeight) {
       strokeRGB = [args[0], args[1], args[2]];
     } else if (fn === OPS.constructPath) {
       const [subOps, coords] = args;
-      // Code block dark background (#282C34 = 40,44,52)
+      const nextOp = ops.fnArray[i + 1];
+      const isFilled = nextOp === OPS.fill || nextOp === OPS.eoFill;
+
+      // Code block dark background (#282C34 = 40,44,52) — must be an actual fill, not a clip/endPath
       if (
+        isFilled &&
         subOps.length === 1 &&
         subOps[0] === OPS.rectangle &&
         fillRGB[0] === 40 &&
@@ -269,6 +280,7 @@ function extractPageGeometry(ops, pageHeight) {
 
       // Table green header cells (#04AA6D = 4,170,109)
       if (
+        isFilled &&
         subOps.length === 1 &&
         subOps[0] === OPS.rectangle &&
         fillRGB[0] === 4 &&
@@ -773,9 +785,34 @@ function buildBlocksFromElements(elements) {
 
     if (el.kind === 'table') {
       flushAll();
-      // Merge headerless continuation table onto previous table if same column count
+      const sameHeaders = (a, b) =>
+        a.length > 0 && a.length === b.length && a.every((h, idx) => h === b[idx]);
       const prev = blocks[blocks.length - 1];
+      const prevPrev = blocks[blocks.length - 2];
+
+      // Merge repeated-header table split across a page break (even if a 1-token first cell spilled between them)
       if (
+        el.hasHeader &&
+        prev &&
+        prev.type === 'paragraph' &&
+        !/\s/.test(prev.text) &&
+        prevPrev &&
+        prevPrev.type === 'table' &&
+        sameHeaders(prevPrev.headers, el.headers) &&
+        el.rows.length > 0 &&
+        el.rows[0][0] === ''
+      ) {
+        blocks.pop();
+        el.rows[0][0] = prev.text;
+        prevPrev.rows.push(...el.rows);
+      } else if (
+        el.hasHeader &&
+        prev &&
+        prev.type === 'table' &&
+        sameHeaders(prev.headers, el.headers)
+      ) {
+        prev.rows.push(...el.rows);
+      } else if (
         !el.hasHeader &&
         prev &&
         prev.type === 'table' &&

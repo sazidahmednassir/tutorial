@@ -86,17 +86,7 @@
           "`--runspec`",
           "কোন ফোনে কোন spec",
           "`--runspec=\"device:balanceCard\"`"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "headers": [
-        "Option",
-        "মানে",
-        "Example"
-      ],
-      "rows": [
+        ],
         [
           "`--runsuite`",
           "কোন ফোনে কোন suite",

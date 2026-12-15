@@ -6,7 +6,7 @@
   "title": "package.json",
   "pageStart": 57,
   "pageEnd": 59,
-  "codeCount": 3,
+  "codeCount": 2,
   "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
   "prevSlug": "ch-27",
   "nextSlug": "ch-29",
@@ -101,31 +101,16 @@
       "text": "Dependencies"
     },
     {
-      "type": "code",
-      "code": "ধরন",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
-      "type": "table",
-      "headers": [
-        "",
-        "মানে"
-      ],
-      "rows": [
-        [
-          "`dependencies`",
-          "টেস্ট চলার সময় লাগে"
-        ]
-      ]
-    },
-    {
       "type": "table",
       "headers": [
         "ধরন",
         "মানে"
       ],
       "rows": [
+        [
+          "`dependencies`",
+          "টেস্ট চলার সময় লাগে"
+        ],
         [
           "`devDependencies`",
           "কোড লেখা আর টেস্ট চালানোর সময় লাগে"

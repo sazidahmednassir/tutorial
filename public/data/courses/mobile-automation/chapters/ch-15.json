@@ -6,7 +6,7 @@
   "title": "Spec File",
   "pageStart": 29,
   "pageEnd": 30,
-  "codeCount": 6,
+  "codeCount": 5,
   "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
   "prevSlug": "ch-14",
   "nextSlug": "ch-16",
@@ -146,15 +146,9 @@
       ]
     },
     {
-      "type": "code",
-      "code": "শব্দ",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "শব্দ",
         "মানে"
       ],
       "rows": [

@@ -68,7 +68,7 @@
           "title": "Element Actions",
           "pageStart": 10,
           "pageEnd": 11,
-          "codeCount": 6
+          "codeCount": 5
         },
         {
           "id": "ch-07",
@@ -116,7 +116,7 @@
           "title": "getBy Locators",
           "pageStart": 16,
           "pageEnd": 17,
-          "codeCount": 6
+          "codeCount": 5
         },
         {
           "id": "ch-11",
@@ -126,7 +126,7 @@
           "title": "Custom Locator Function",
           "pageStart": 18,
           "pageEnd": 22,
-          "codeCount": 12
+          "codeCount": 10
         },
         {
           "id": "ch-12",
@@ -136,7 +136,7 @@
           "title": "Wait",
           "pageStart": 23,
           "pageEnd": 24,
-          "codeCount": 5
+          "codeCount": 4
         },
         {
           "id": "ch-13",
@@ -146,7 +146,7 @@
           "title": "Scroll and Swipe",
           "pageStart": 25,
           "pageEnd": 26,
-          "codeCount": 4
+          "codeCount": 3
         }
       ]
     },
@@ -174,7 +174,7 @@
           "title": "Spec File",
           "pageStart": 29,
           "pageEnd": 30,
-          "codeCount": 6
+          "codeCount": 5
         },
         {
           "id": "ch-16",
@@ -184,7 +184,7 @@
           "title": "Assertions",
           "pageStart": 31,
           "pageEnd": 31,
-          "codeCount": 4
+          "codeCount": 3
         },
         {
           "id": "ch-17",
@@ -194,7 +194,7 @@
           "title": "Capabilities Android",
           "pageStart": 32,
           "pageEnd": 33,
-          "codeCount": 3
+          "codeCount": 2
         },
         {
           "id": "ch-18",
@@ -204,7 +204,7 @@
           "title": "Capabilities iOS",
           "pageStart": 34,
           "pageEnd": 34,
-          "codeCount": 2
+          "codeCount": 1
         },
         {
           "id": "ch-19",
@@ -214,7 +214,7 @@
           "title": "wdio.conf",
           "pageStart": 35,
           "pageEnd": 36,
-          "codeCount": 2
+          "codeCount": 1
         }
       ]
     },
@@ -252,7 +252,7 @@
           "title": "env.conf.ts",
           "pageStart": 44,
           "pageEnd": 45,
-          "codeCount": 4
+          "codeCount": 3
         },
         {
           "id": "ch-23",
@@ -262,7 +262,7 @@
           "title": "Device Registry",
           "pageStart": 46,
           "pageEnd": 48,
-          "codeCount": 5
+          "codeCount": 4
         },
         {
           "id": "ch-24",
@@ -320,7 +320,7 @@
           "title": "package.json",
           "pageStart": 57,
           "pageEnd": 59,
-          "codeCount": 3
+          "codeCount": 2
         },
         {
           "id": "ch-29",

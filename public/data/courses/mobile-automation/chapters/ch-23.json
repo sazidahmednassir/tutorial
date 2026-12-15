@@ -6,7 +6,7 @@
   "title": "Device Registry",
   "pageStart": 46,
   "pageEnd": 48,
-  "codeCount": 5,
+  "codeCount": 4,
   "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
   "prevSlug": "ch-22",
   "nextSlug": "ch-24",
@@ -42,15 +42,9 @@
       "runtime": "terminal"
     },
     {
-      "type": "code",
-      "code": "তথ্য",
-      "language": "text",
-      "runtime": "terminal"
-    },
-    {
       "type": "table",
       "headers": [
-        "",
+        "তথ্য",
         "মানে",
         "কার জন্য"
       ],
