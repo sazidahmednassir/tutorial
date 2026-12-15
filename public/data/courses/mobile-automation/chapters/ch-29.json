@@ -1,0 +1,192 @@
+{
+  "id": "ch-29",
+  "slug": "ch-29",
+  "partId": "part-5",
+  "label": "অধ্যায় ২৯",
+  "title": "Formatter and Linter",
+  "pageStart": 60,
+  "pageEnd": 61,
+  "codeCount": 2,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-28",
+  "nextSlug": "ch-30",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Formatter কোড সাজায়। Linter কোডের নিয়ম যাচাই করে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "টুল",
+        "কাজ",
+        "নির্দেশ"
+      ],
+      "rows": [
+        [
+          "Prettier",
+          "কোড সাজানো",
+          "`npm run format`"
+        ],
+        [
+          "ESLint",
+          "নিয়ম যাচাই",
+          "`npm run lint`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "prettier",
+      "level": 2,
+      "text": "Prettier"
+    },
+    {
+      "type": "paragraph",
+      "text": "Prettier ঠিক করে quote কোনটা হবে, indent কত হবে, লাইন কত লম্বা হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের সাজানোর নিয়ম:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নিয়ম",
+        "মান",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`singleQuote`",
+          "`false`",
+          "double quote ব্যবহার হবে"
+        ],
+        [
+          "`tabWidth`",
+          "`2`",
+          "indent হবে ২ space"
+        ],
+        [
+          "`trailingComma`",
+          "`\"all\"`",
+          "শেষ item-এর পরেও comma থাকবে"
+        ],
+        [
+          "`printWidth`",
+          "`120`",
+          "এক লাইন সর্বোচ্চ ১২০ অক্ষর"
+        ],
+        [
+          "`quoteProps`",
+          "`\"preserve\"`",
+          "object key-এর quote যেমন আছে তেমন থাকবে"
+        ],
+        [
+          "`semi`",
+          "`true`",
+          "প্রতিটা লাইনের শেষে semicolon থাকবে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"singleQuote\": false,\n  \"tabWidth\": 2,\n  \"trailingComma\": \"all\",\n  \"printWidth\": 120,\n  \"quoteProps\": \"preserve\",\n  \"semi\": true\n}",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "এই নিয়মগুলো সাধারণত `.prettierrc.json` ফাইলে থাকে। আমাদের কাছে থাকা প্রজেক্টের কপিতে এই ফাইলটা পাওয়া যায়নি, নিয়মগুলো প্রজেক্টের `CONFIG_EXPLAINED.md` ফাইল থেকে নেওয়া। নিজের প্রজেক্টে ফাইলটা আছে কিনা দেখে নাও।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "eslint",
+      "level": 2,
+      "text": "ESLint"
+    },
+    {
+      "type": "paragraph",
+      "text": "ESLint-এর নিয়ম থাকে `eslint.config.ts` ফাইলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের কয়েকটা গুরুত্বপূর্ণ নিয়ম:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নিয়ম",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`prefer-const`",
+          "বদলানো না হলে `let`-এর বদলে `const`"
+        ],
+        [
+          "`no-var`",
+          "`var` ব্যবহার করা যাবে না"
+        ],
+        [
+          "`@typescript-eslint/no-unused-vars`",
+          "ব্যবহার না করা variable রাখা যাবে না"
+        ],
+        [
+          "`import-x/order`",
+          "import নির্দিষ্ট ক্রমে সাজাতে হবে"
+        ],
+        [
+          "`@typescript-eslint/no-floating-promises`",
+          "Promise-এর `await` বাদ দেওয়া যাবে না"
+        ],
+        [
+          "`mocha/no-identical-title`",
+          "দুটো টেস্টের একই নাম রাখা যাবে না"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটো নিয়ম টেস্টের গঠন ঠিক রাখে:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. Chai-এর `assert` বা `should` ব্যবহার করা যাবে না, শুধু `expect` ব্যবহার করতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "2. Spec ফাইলে সরাসরি `$` বা `$$` ব্যবহার করা যাবে না। Element খোঁজা locator ফাইলের কাজ।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run lint\nnpm run lint:fix\nnpm run format\nnpm run format:check",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "কোড জমা দেওয়ার আগে `npm run lint` আর `npm run format:check` চালিয়ে নাও।"
+      ]
+    }
+  ]
+}

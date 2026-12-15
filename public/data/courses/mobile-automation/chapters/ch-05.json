@@ -1,0 +1,116 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-1",
+  "label": "অধ্যায় ৫",
+  "title": "First Test",
+  "pageStart": 8,
+  "pageEnd": 9,
+  "codeCount": 4,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "element-খোঁজা",
+      "level": 2,
+      "text": "Element খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্ক্রিনের বাটন, লেখা, কার্ড — প্রতিটা একটা element।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WebdriverIO-তে element খুঁজতে `$` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "const element = await $(\"selector\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const card = await $(\"~balance_card_card\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`~` মানে accessibility id দিয়ে খোঁজা হচ্ছে।"
+    },
+    {
+      "type": "heading",
+      "id": "অনেকগুলো-element-খোঁজা",
+      "level": 2,
+      "text": "অনেকগুলো Element খোঁজা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেকগুলো element চাইলে `$$` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "syntax-2",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "const elements = await $$(\"selector\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const cards = await $$(\"~balance_subscription_card\");\nconsole.log(cards.length);",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "চিহ্ন",
+        "ফলাফল"
+      ],
+      "rows": [
+        [
+          "`$`",
+          "একটা element"
+        ],
+        [
+          "`$$`",
+          "element-এর তালিকা"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`$` দিয়ে খুঁজলেই element স্ক্রিনে আছে এমন না। ব্যবহারের আগে `isDisplayed()` বা `waitForDisplayed()` দিয়ে যাচাই করা ভালো।"
+      ]
+    }
+  ]
+}

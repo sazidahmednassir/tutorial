@@ -1,0 +1,96 @@
+{
+  "id": "ch-37",
+  "slug": "ch-37",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩৭",
+  "title": "types/index.ts",
+  "pageStart": 73,
+  "pageEnd": 74,
+  "codeCount": 1,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-36",
+  "nextSlug": "ch-38",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`types/index.ts` ফাইলে প্রজেক্টের সাধারণ typeগুলো এক জায়গায় রাখা আছে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`Platform`",
+          "`\"android\"` অথবা `\"ios\"`"
+        ],
+        [
+          "`Environment`",
+          "`\"dev\"`, `\"staging\"` অথবা `\"production\"`"
+        ],
+        [
+          "`PlatformLocator`",
+          "একটা element-এর Android / iOS আলাদা ঠিকানা"
+        ],
+        [
+          "`EnvironmentConfig`",
+          "API-র ঠিকানা আর অ্যাপের নাম"
+        ],
+        [
+          "`AndroidCapabilities`",
+          "Android ফোনের নাম, version, অ্যাপের পথ"
+        ],
+        [
+          "`IosCapabilities`",
+          "iOS ফোনের নাম, version, অ্যাপের পথ"
+        ],
+        [
+          "`GetByRoleOptions`",
+          "`getByRole`-এ নাম দেওয়ার নিয়ম"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export type Platform = \"android\" | \"ios\";\nexport type Environment = \"dev\" | \"staging\" | \"production\";\n\nexport interface PlatformLocator {\n  accessibilityId?: string;\n  xpath?: string;\n  android?: string;\n  ios?: string;\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`?` চিহ্ন মানে ওই অংশটা না থাকলেও চলবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "সত্যি কথা হলো, এই ফাইলের typeগুলো এখন প্রজেক্টের অন্য ফাইলে import করে ব্যবহার করা হয় না। যেমন `config/elements.conf.ts` নিজের ভেতরেই আলাদা করে `PlatformLocator` type বানিয়ে নিয়েছে। তাই এই ফাইলটা এখন মূলত type-এর তালিকা হিসেবে আছে — নতুন কোডে দরকার হলে এখান থেকে import করে ব্যবহার করাই ঠিক পথ, আবার নতুন করে বানানো নয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "`Platform` type ব্যবহার করলে `\"andriod\"`-এর মতো বানান ভুল TypeScript আগেই ধরে ফেলে। শুধু `string` লিখলে সেই সুরক্ষা থাকে না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "`const p: Platform = \"windows\";` লিখে দেখো TypeScript কী বলে।"
+      ]
+    }
+  ]
+}

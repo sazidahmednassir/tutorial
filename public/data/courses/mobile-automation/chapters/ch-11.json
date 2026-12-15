@@ -1,0 +1,381 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-2",
+  "label": "অধ্যায় ১১",
+  "title": "Custom Locator Function",
+  "pageStart": 18,
+  "pageEnd": 22,
+  "codeCount": 12,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন locator function যোগ করা যায় `config/elements.conf.ts` ফাইলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে ঠিক করো কোনটা দরকার:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "দরকার",
+        "সমাধান"
+      ],
+      "rows": [
+        [
+          "একটা element-এর ঠিকানা Android আর iOS-এ আলাদা",
+          "locator ফাইলে `el({ android, ios })` ব্যবহার করো"
+        ],
+        [
+          "একই ধরনের খোঁজ বারবার লাগবে",
+          "`config/elements.conf.ts` ফাইলে নতুন function বানাও"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "উপায়-১-একটা-element-এর-আলাদা-ঠিকানা",
+      "level": 2,
+      "text": "উপায় ১: একটা element-এর আলাদা ঠিকানা"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন function লাগবে না। Locator ফাইলেই Android আর iOS-এর ঠিকানা আলাদা করে দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "minuteTxt: () =>\n  el({\n    android: \"~recharge_home_v2_card_minute_txt\",\n    ios: \"~recharge_home_v2_card_minute_volume_txt\",\n  }),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "XPath দিয়েও লেখা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "okButton: () =>\n  el({\n    android: \"//android.widget.Button[@text='OK']\",\n    ios: \"//XCUIElementTypeButton[@name='OK']\",\n  }),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`el()` নিজে বর্তমান প্ল্যাটফর্ম দেখে ঠিক ঠিকানাটা বেছে নেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "উপায়-২-নতুন-locator-function-বানানো",
+      "level": 2,
+      "text": "উপায় ২: নতুন locator function বানানো"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-১-ফাইল-খোলো",
+      "level": 3,
+      "text": "ধাপ ১: ফাইল খোলো"
+    },
+    {
+      "type": "code",
+      "code": "config/elements.conf.ts",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ফাইলে আগে থেকেই `platform()` নামে একটা সাহায্যকারী function আছে। এটা বলে দেয় বর্তমান ফোন `android` নাকি `ios`।"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-২-function-এর-কাঠামো-লেখো",
+      "level": 3,
+      "text": "ধাপ ২: Function-এর কাঠামো লেখো"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "export function getByX(value: string): ReturnType<typeof $> {\n  if (platform() === \"android\") {\n    return $(`//android-এর-selector`);\n  }\n  return $(`//ios-এর-selector`);\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "অংশ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`export`",
+          "অন্য ফাইল থেকে ব্যবহার করা যাবে"
+        ],
+        [
+          "`value: string`",
+          "function-এ দেওয়া মান"
+        ],
+        [
+          "`ReturnType<typeof $>`",
+          "ফলাফল একটা element"
+        ],
+        [
+          "`platform()`",
+          "`android` নাকি `ios`"
+        ],
+        [
+          "`$(...)`",
+          "element খোঁজা"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-৩-android-আর-ios-এর-selector-লেখো",
+      "level": 3,
+      "text": "ধাপ ৩: Android আর iOS-এর selector লেখো"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুই প্ল্যাটফর্মে element-এর তথ্যের নাম আলাদা।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "তথ্য",
+        "Android",
+        "iOS"
+      ],
+      "rows": [
+        [
+          "দেখা যাওয়া লেখা",
+          "`@text`",
+          "`@name`, `@label`, `@value`"
+        ],
+        [
+          "Accessibility label",
+          "`@content-desc`",
+          "`@name`, `@label`"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "তথ্য",
+        "Android",
+        "iOS"
+      ],
+      "rows": [
+        [
+          "Test id",
+          "`@resource-id`",
+          "`~id`"
+        ],
+        [
+          "Placeholder / hint",
+          "`@hint`",
+          "`@placeholderValue`"
+        ],
+        [
+          "বাটনের ধরন",
+          "`android.widget.Button`",
+          "`XCUIElementTypeButton`"
+        ],
+        [
+          "লেখার ঘরের ধরন",
+          "`android.widget.EditText`",
+          "`XCUIElementTypeTextField`"
+        ],
+        [
+          "ছবির ধরন",
+          "`android.widget.ImageView`",
+          "`XCUIElementTypeImage`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example-getbyimagelabel",
+      "level": 3,
+      "text": "Example: getByImageLabel()"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছবির label দিয়ে ছবি খোঁজার নতুন function:"
+    },
+    {
+      "type": "code",
+      "code": "export function getByImageLabel(label: string): ReturnType<typeof $> {\n  if (platform() === \"android\") {\n    return $(`//android.widget.ImageView[@content-desc='${label}']`);\n  }\n  return $(`//XCUIElementTypeImage[@name='${label}' or @label='${label}']`);\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-৪-locator-ফাইলে-ব্যবহার-করো",
+      "level": 3,
+      "text": "ধাপ ৪: Locator ফাইলে ব্যবহার করো"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "import { getByImageLabel } from \"../../config/elements.conf\";\n\nexport const ExampleLocators = {\n  profileImage: () => getByImageLabel(\"profile_picture\"),\n} as const;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Action ফাইলে আগের মতোই ব্যবহার হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const image = ExampleLocators.profileImage();\nawait image.waitForDisplayed({ timeout: 5000 });",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "exact-আর-partial-মিল",
+      "level": 2,
+      "text": "Exact আর Partial মিল"
+    },
+    {
+      "type": "paragraph",
+      "text": "পুরো লেখা মেলাতে চাইলে `=`, অংশ মেলাতে চাইলে `contains()` ব্যবহার হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইলে আগে থেকেই `textMatch()` সাহায্যকারী function আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "type TextOptions = {\n  exact?: boolean;\n};\n\nexport function getByDescription(\n  text: string,\n  { exact = true }: TextOptions = {}\n): ReturnType<typeof $> {\n  if (platform() === \"android\") {\n    return $(`//*[${textMatch(\"content-desc\", text, exact)}]`);\n  }\n  return $(`//*[${textMatch(\"label\", text, exact)}]`);\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যবহার:"
+    },
+    {
+      "type": "code",
+      "code": "getByDescription(\"profile\") // পুরো মিল\ngetByDescription(\"prof\", { exact: false }) // অংশ মিল",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "অনেকগুলো-element-এর-function",
+      "level": 2,
+      "text": "অনেকগুলো element-এর function"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেকগুলো element চাইলে `$`-এর বদলে `$$` ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "id": "example-6",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export function getAllByImageLabel(label: string): ReturnType<typeof $$> {\n  if (platform() === \"android\") {\n    return $$(`//android.widget.ImageView[@content-desc='${label}']`);\n  }\n  return $$(`//XCUIElementTypeImage[@name='${label}' or @label='${label}']`);\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "ফলাফল",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "ব্যবহার করো",
+        "Return type"
+      ],
+      "rows": [
+        [
+          "একটা element",
+          "`$`",
+          "`ReturnType<typeof $>`"
+        ],
+        [
+          "element-এর তালিকা",
+          "`$$`",
+          "`ReturnType<typeof $$>`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "নিয়ম",
+      "level": 2,
+      "text": "নিয়ম"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Function-এর ভেতরে `await` দিও না। Element ফেরত দাও, `await` action ফাইলে হবে।",
+        "Android আর iOS দুটো শাখাই লেখো। একটা বাদ গেলে অন্য প্ল্যাটফর্মে টেস্ট ভাঙবে।",
+        "লেখার ভেতরে `'` চিহ্ন থাকলে XPath ভাঙতে পারে। এমন লেখা এড়িয়ে চলো বা আগে যাচাই করো।",
+        "আগে accessibility id দিয়ে `el()` চেষ্টা করো। নতুন function তখনই বানাও, যখন একই ধরনের খোঁজ বারবার লাগছে।",
+        "নতুন function যোগ করার পর Android আর iOS দুটোতেই টেস্ট চালিয়ে দেখো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "বাটনের label দিয়ে বাটন খোঁজার `getByButtonLabel()` function নিজে লেখো। Android-এ `android.widget.Button` আর `@content-desc`, iOS-এ `XCUIElementTypeButton` আর `@name` ব্যবহার করো।"
+      ]
+    }
+  ]
+}

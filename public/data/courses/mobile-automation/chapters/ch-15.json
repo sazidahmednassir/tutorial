@@ -1,0 +1,184 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৫",
+  "title": "Spec File",
+  "pageStart": 29,
+  "pageEnd": 30,
+  "codeCount": 6,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spec ফাইলে টেস্ট লেখা হয়। Mocha এই ফাইল পড়ে টেস্ট চালায়।"
+    },
+    {
+      "type": "heading",
+      "id": "describe",
+      "level": 2,
+      "text": "describe"
+    },
+    {
+      "type": "paragraph",
+      "text": "বড় ভাগের নাম।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "describe(\"Home Main Balance Card\", () => {\n  // টেস্টগুলো এখানে\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "context",
+      "level": 2,
+      "text": "context"
+    },
+    {
+      "type": "paragraph",
+      "text": "`describe`-এর ভেতরের ছোট ভাগ। সাধারণত একটা অবস্থা বোঝায়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "context(\"[TS_HOM_BLC_01] Balance, Minute, Internet is low\", () => {\n  // এই অবস্থার টেস্টগুলো\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "it",
+      "level": 2,
+      "text": "it"
+    },
+    {
+      "type": "paragraph",
+      "text": "একটা টেস্ট।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "it(\"[C883203] Verify balance visibility when balance is low\", async function () {\n  await balanceCardActions.openBalanceCard();\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামের শুরুতে `[C883203]` হলো টেস্ট কেসের নম্বর।"
+    },
+    {
+      "type": "heading",
+      "id": "before",
+      "level": 2,
+      "text": "before"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব টেস্টের আগে একবার চলে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "before(async () => {\n  await balanceCardActions.init();\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে `init()` সার্ভার থেকে উত্তর এনে জমিয়ে রাখে।"
+    },
+    {
+      "type": "heading",
+      "id": "this-skip",
+      "level": 2,
+      "text": "this.skip()"
+    },
+    {
+      "type": "paragraph",
+      "text": "অবস্থা না মিললে টেস্ট বাদ দেওয়া হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "if (!balanceCardActions.isLowBalanceFromApi()) this.skip();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যালান্স কম না থাকলে এই টেস্ট চলবে না। এটা fail না, skip।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`this.skip()` ব্যবহার করতে `async function ()` লিখতে হয়। `async () => {}` লিখলে `this` ঠিকমতো কাজ করবে না।"
+      ]
+    },
+    {
+      "type": "code",
+      "code": "শব্দ",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`describe`",
+          "বড় ভাগ"
+        ],
+        [
+          "`context`",
+          "ছোট ভাগ / অবস্থা"
+        ],
+        [
+          "`it`",
+          "একটা টেস্ট"
+        ],
+        [
+          "`before`",
+          "সব টেস্টের আগে একবার"
+        ],
+        [
+          "`this.skip()`",
+          "এই টেস্ট আজ বাদ"
+        ]
+      ]
+    }
+  ]
+}

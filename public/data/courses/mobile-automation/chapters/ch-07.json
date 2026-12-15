@@ -1,0 +1,83 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-1",
+  "label": "অধ্যায় ৭",
+  "title": "Async / Await",
+  "pageStart": 12,
+  "pageEnd": 12,
+  "codeCount": 2,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "async",
+      "level": 2,
+      "text": "async"
+    },
+    {
+      "type": "paragraph",
+      "text": "`async` মানে function-এর ভেতরে অপেক্ষা করা হবে।"
+    },
+    {
+      "type": "heading",
+      "id": "await",
+      "level": 2,
+      "text": "await"
+    },
+    {
+      "type": "paragraph",
+      "text": "`await` মানে উত্তর না আসা পর্যন্ত এখানে অপেক্ষা করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোনের প্রতিটা কাজে সময় লাগে। তাই প্রায় প্রতিটা লাইনে `await` লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "async function getBalance(): Promise<string> {\n  const text = await balanceTxt.getText();\n  return text;\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`Promise<string>` মানে পরে একটা `string` ফেরত আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "async function panch() {\n  return 5;\n}\n\nconsole.log(panch()); // → Promise { 5 }\nconsole.log(await panch()); // → 5",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`async` function সবসময় Promise ফেরত দেয়। আসল মান পেতে `await` লাগে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "কোডে `await` দেখলে বুঝবে এখানে ফোন বা সার্ভারের উত্তরের অপেক্ষা হচ্ছে।"
+      ]
+    }
+  ]
+}

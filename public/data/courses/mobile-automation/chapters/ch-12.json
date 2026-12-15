@@ -1,0 +1,153 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-2",
+  "label": "অধ্যায় ১২",
+  "title": "Wait",
+  "pageStart": 23,
+  "pageEnd": 24,
+  "codeCount": 5,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "স্ক্রিন আসতে সময় লাগতে পারে। তখন অপেক্ষা করতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "waitfordisplayed",
+      "level": 2,
+      "text": "waitForDisplayed()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element দেখা যাওয়া পর্যন্ত অপেক্ষা করে।"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "await element.waitForDisplayed({ timeout: 5000 });",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`timeout: 5000` মানে পাঁচ সেকেন্ড পর্যন্ত অপেক্ষা করবে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await card.waitForDisplayed({ timeout: 5000 });\nawait card.click();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "waitforexist",
+      "level": 2,
+      "text": "waitForExist()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element স্ক্রিনে থাকা পর্যন্ত অপেক্ষা করে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await card.waitForExist({ timeout: 5000 });",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "isdisplayed-আর-waitfordisplayed-এর-পার্থক্য",
+      "level": 2,
+      "text": "isDisplayed() আর waitForDisplayed()-এর পার্থক্য"
+    },
+    {
+      "type": "code",
+      "code": "Method",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "অপেক্ষা করে?",
+        "ফলাফল"
+      ],
+      "rows": [
+        [
+          "`isDisplayed()`",
+          "না",
+          "এখনই `true` / `false`"
+        ],
+        [
+          "`waitForDisplayed()`",
+          "হ্যাঁ",
+          "দেখা গেলে এগোয়, না গেলে error"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "try-catch-দিয়ে-wait",
+      "level": 2,
+      "text": "try / catch দিয়ে wait"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে `pageObjects/base/base.page.ts` ফাইলে অপেক্ষার সাহায্যকারী function আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "async waitForElementIsDisplayed(\n  element: WebdriverIO.Element,\n  timeoutMilliseconds = 5000\n) {\n  try {\n    await element.waitForDisplayed({ timeout: timeoutMilliseconds });\n    return true;\n  } catch (e) {\n    console.log((e as Error).message);\n    return false;\n  }\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element এলে `true`, না এলে `false` ফেরত আসে। টেস্ট সঙ্গে সঙ্গে ভাঙে না।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "নির্দিষ্ট সময় ঘুমিয়ে থাকার বদলে `waitForDisplayed()` ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "পুরো প্রজেক্টের সাধারণ অপেক্ষার সীমা `config/wdio.conf.ts` ফাইলে `waitforTimeout: 30000` দেওয়া আছে।"
+      ]
+    }
+  ]
+}

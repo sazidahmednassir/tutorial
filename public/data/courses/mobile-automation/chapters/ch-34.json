@@ -1,0 +1,69 @@
+{
+  "id": "ch-34",
+  "slug": "ch-34",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩৪",
+  "title": "API Registry",
+  "pageStart": 68,
+  "pageEnd": 68,
+  "codeCount": 2,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-33",
+  "nextSlug": "ch-35",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "API টেস্টের ছোট নাম থাকে `config/test-api.registry.ts` ফাইলে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export const apiSpecs = {\n  \"business-drawer\": \"./test/specs/integration/card/business-drawer.spec.ts\",\n  \"offers-list\": \"./test/specs/integration/offers/offers-list.spec.ts\",\n  \"balance-card\": \"./test/specs/integration/card/balance-card.spec.ts\",\n  \"mega-banner\": \"./test/specs/integration/card/mega-banner.spec.ts\",\n};\n\nexport const apiSuites = {\n  card: [apiSpecs[\"business-drawer\"], apiSpecs[\"balance-card\"], apiSpecs[\"mega-\nbanner\"]],\n  offers: [apiSpecs[\"offers-list\"]],\n  regression: Object.values(apiSpecs),\n};",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "চালানোর নির্দেশ:"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:api -- --runspec=\"device-name:balance-card\"\nnpm run test:api -- --runsuite=\"device-name:card\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Registry",
+        "ফাইল",
+        "টেস্টের ধরন"
+      ],
+      "rows": [
+        [
+          "UI registry",
+          "`config/test-ui.registry.ts`",
+          "ফোন লাগে"
+        ],
+        [
+          "API registry",
+          "`config/test-api.registry.ts`",
+          "ফোন লাগে না"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "`card` suite চালালে কোন কোন spec চলবে, তালিকা লেখো।"
+      ]
+    }
+  ]
+}

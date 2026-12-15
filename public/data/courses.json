@@ -56,6 +56,17 @@
       "totalParts": 5
     },
     {
+      "id": "mobile-automation",
+      "shortLabel": "Mobile Automation",
+      "title": "Appium + WebdriverIO (Mobile Automation)",
+      "subtitle": "প্রজেক্টের আসল কোড ব্যবহার করে Android ও iOS অটোমেশন — বাংলায়",
+      "author": "Appium + WebdriverIO Tutorial (v6)",
+      "icon": "📱",
+      "hasRunnableJs": false,
+      "totalChapters": 40,
+      "totalParts": 6
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

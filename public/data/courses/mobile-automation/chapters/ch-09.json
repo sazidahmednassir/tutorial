@@ -1,0 +1,179 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-2",
+  "label": "অধ্যায় ৯",
+  "title": "el() and elAll()",
+  "pageStart": 14,
+  "pageEnd": 15,
+  "codeCount": 8,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে element খোঁজার নিজস্ব function আছে। নাম `el()`।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা থাকে `config/elements.conf.ts` ফাইলে।"
+    },
+    {
+      "type": "heading",
+      "id": "el",
+      "level": 2,
+      "text": "el()"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "el(locator)",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "balanceCard: () => el(\"balance_card_card\"),\nbalanceVolumeTxt: () => el(\"recharge_home_v2_card_balance_volume_txt\"),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "সাধারণ লেখা দিলে `el()` সামনে `~` বসিয়ে দেয়।"
+    },
+    {
+      "type": "code",
+      "code": "el(\"balance_card_card\")\n// ভেতরে হয়: $(\"~balance_card_card\")",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঠিকানা `//` বা `~` দিয়ে শুরু হলে `el()` সেটা বদলায় না।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "el(\"//android.widget.Button[@text='OK']\")\nel(\"~balance_card_card\")",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "android-আর-ios-এর-আলাদা-ঠিকানা",
+      "level": 2,
+      "text": "Android আর iOS-এর আলাদা ঠিকানা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই element-এর ঠিকানা Android আর iOS-এ আলাদা হলে object আকারে লেখা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "minuteTxt: () =>\n  el({\n    android: \"~recharge_home_v2_card_minute_txt\",\n    ios: \"~recharge_home_v2_card_minute_volume_txt\",\n  }),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`el()` নিজে বুঝে বর্তমান ফোনের ঠিকানাটা বেছে নেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "elall",
+      "level": 2,
+      "text": "elAll()"
+    },
+    {
+      "type": "paragraph",
+      "text": "অনেকগুলো element চাইলে `elAll()` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "subscriptionCards: () => elAll(\"balance_subscription_card\"),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Function",
+        "ভেতরে ব্যবহার করে",
+        "ফলাফল"
+      ],
+      "rows": [
+        [
+          "`el()`",
+          "`$`",
+          "একটা element"
+        ],
+        [
+          "`elAll()`",
+          "`$$`",
+          "element-এর তালিকা"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "নাম-জুড়ে-ঠিকানা-বানানো",
+      "level": 2,
+      "text": "নাম জুড়ে ঠিকানা বানানো"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "rechargeCtaTxt: (ctaName: string) =>\n  el(`recharge_home_v2_card_${ctaName}_txt`),",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "rechargeCtaTxt(\"balance\")\n// ঠিকানা: recharge_home_v2_card_balance_txt",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "`el(\"example_card\")` লিখলে ভেতরে কোন selector হবে, খাতায় লেখো।"
+      ]
+    }
+  ]
+}

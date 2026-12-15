@@ -1,0 +1,74 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৮",
+  "title": "Capabilities iOS",
+  "pageStart": 34,
+  "pageEnd": 34,
+  "codeCount": 2,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "iOS-এর capabilities-ও `config/capabilities.ts` ফাইলে থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "{\n  platformName: \"ios\",\n  \"appium:automationName\": \"XCUITest\",\n  \"appium:platformVersion\": deviceConfig.platformVersion,\n  \"appium:udid\": deviceConfig.udid,\n  \"appium:bundleId\": getIosAppBundleId(),\n  \"appium:autoAcceptAlerts\": true,\n  \"appium:noReset\": process.env.NO_RESET === \"true\",\n  \"appium:forceAppLaunch\": true,\n}",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "Android",
+        "iOS"
+      ],
+      "rows": [
+        [
+          "`automationName`",
+          "UIAutomator2",
+          "XCUITest"
+        ],
+        [
+          "অ্যাপ চেনার উপায়",
+          "অ্যাপের ফাইলের পথ",
+          "bundle id"
+        ],
+        [
+          "ফোন চেনার উপায়",
+          "device registry",
+          "udid"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "code": "Capability",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোনের তথ্য থাকে `resources/device.registry.json` ফাইলে। গোপন বা মেশিন-নির্ভর তথ্য environment variable থেকে আসে, কোডে লেখা থাকে না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "Session তৈরি না হলে প্রথমে capabilities যাচাই করো।"
+      ]
+    }
+  ]
+}

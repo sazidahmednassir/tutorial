@@ -1,0 +1,178 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-1",
+  "label": "অধ্যায় ৬",
+  "title": "Element Actions",
+  "pageStart": 10,
+  "pageEnd": 11,
+  "codeCount": 6,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Element পাওয়ার পর তার উপর কাজ করা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "click",
+      "level": 2,
+      "text": "click()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element-এ ট্যাপ করে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await card.click();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "gettext",
+      "level": 2,
+      "text": "getText()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element-এর ভেতরের লেখা পড়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const text = await balanceTxt.getText();\nconsole.log(text); // → \"৳ 500\"",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "setvalue",
+      "level": 2,
+      "text": "setValue()"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখার ঘরে মান বসায়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await phoneBox.setValue(\"01711111111\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "isdisplayed",
+      "level": 2,
+      "text": "isDisplayed()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element দেখা যাচ্ছে কিনা বলে। ফলাফল `true` বা `false`।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const visible = await card.isDisplayed();\nconsole.log(visible); // → true",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "isexisting",
+      "level": 2,
+      "text": "isExisting()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Element স্ক্রিনে আছে কিনা বলে। দেখা যাওয়া আর থাকা এক কথা না।"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const exists = await card.isExisting();\nconsole.log(exists); // → true",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "Method",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "কাজ",
+        "ফলাফল"
+      ],
+      "rows": [
+        [
+          "`click()`",
+          "ট্যাপ করা",
+          "কিছু ফেরত দেয় না"
+        ],
+        [
+          "`getText()`",
+          "লেখা পড়া",
+          "`string`"
+        ],
+        [
+          "`setValue(value)`",
+          "মান বসানো",
+          "কিছু ফেরত দেয় না"
+        ],
+        [
+          "`isDisplayed()`",
+          "দেখা যাচ্ছে কিনা",
+          "`boolean`"
+        ],
+        [
+          "`isExisting()`",
+          "আছে কিনা",
+          "`boolean`"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "উপরের প্রতিটা method দিয়ে এক লাইন করে কোড লেখো।"
+      ]
+    }
+  ]
+}

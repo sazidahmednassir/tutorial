@@ -1,0 +1,140 @@
+{
+  "id": "ch-31",
+  "slug": "ch-31",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩১",
+  "title": ".env File",
+  "pageStart": 63,
+  "pageEnd": 64,
+  "codeCount": 2,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-30",
+  "nextSlug": "ch-32",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`.env` ফাইলে গোপন আর মেশিন-নির্ভর মান থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ফাইল কোডের সাথে সবার কাছে পাঠানো হয় না। প্রত্যেকে নিজের মেশিনে নিজের `.env` বানায়।"
+    },
+    {
+      "type": "heading",
+      "id": "env-এ-যা-থাকে",
+      "level": 2,
+      "text": ".env-এ যা থাকে"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Variable",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`ANDROID_APP_FILE_PATH`",
+          "Android অ্যাপের ফাইলের পথ"
+        ],
+        [
+          "`IOS_APP_BUNDLE_ID`",
+          "iOS অ্যাপের bundle id"
+        ],
+        [
+          "`NO_RESET`",
+          "অ্যাপের পুরনো তথ্য রাখা হবে কিনা"
+        ],
+        [
+          "`MSISDN`",
+          "লগইনের ফোন নম্বর"
+        ],
+        [
+          "`FIXED_OTP`",
+          "লগইনের OTP"
+        ],
+        [
+          "`IMSI`",
+          "SIM-এর পরিচয় নম্বর"
+        ],
+        [
+          "`USER_TYPE`",
+          "`child` নাকি `parent`"
+        ],
+        [
+          "`ACCESS_TOKEN`",
+          "সাধারণ token"
+        ],
+        [
+          "`CHILD_ACCESS_TOKEN`",
+          "child ব্যবহারকারীর token"
+        ],
+        [
+          "`PARENT_ACCESS_TOKEN`",
+          "parent ব্যবহারকারীর token"
+        ],
+        [
+          "`API_USER_AGENT_ANDROID`",
+          "Android API user agent"
+        ],
+        [
+          "`API_USER_AGENT_IOS`",
+          "iOS API user agent"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "NO_RESET=true\nUSER_TYPE=parent\nANDROID_APP_FILE_PATH=apps/app.apk",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "উপরেরটা শুধু গঠনের উদাহরণ। আসল token, নম্বর বা OTP কখনো কোডে বা টিউটোরিয়ালে লিখো না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "env-কীভাবে-পড়া-হয়",
+      "level": 2,
+      "text": ".env কীভাবে পড়া হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "টেস্ট শুরুর সময় `dotenv` প্যাকেজ `.env` ফাইল পড়ে মানগুলো `process.env`-এ বসিয়ে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const msisdn = process.env.MSISDN;\nconst noReset = process.env.NO_RESET === \"true\";",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`process.env` থেকে সব মান লেখা আকারে আসে। তাই `NO_RESET` যাচাই করতে হয় `\"true\"` লেখার সাথে মিলিয়ে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "`.env`-এ নতুন variable যোগ করলে দলের বাকিদের জানাও, নাহলে তাদের মেশিনে টেস্ট চলবে না।"
+      ]
+    }
+  ]
+}

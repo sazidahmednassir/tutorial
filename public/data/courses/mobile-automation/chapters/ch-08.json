@@ -1,0 +1,89 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": "Locators",
+  "pageStart": 13,
+  "pageEnd": 13,
+  "codeCount": 1,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Locator হলো element-এর ঠিকানা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভালো locator হলে টেস্ট স্থির থাকে। খারাপ locator হলে স্ক্রিন বদলালেই টেস্ট ভাঙে।"
+    },
+    {
+      "type": "heading",
+      "id": "locator-এর-ধরন",
+      "level": 2,
+      "text": "Locator-এর ধরন"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ধরন",
+        "Example",
+        "ব্যবহার"
+      ],
+      "rows": [
+        [
+          "Accessibility id",
+          "`~balance_card_card`",
+          "সবচেয়ে ভালো, আগে এটা খোঁজো"
+        ],
+        [
+          "লেখা দিয়ে",
+          "`getByText(\"Sign In\")`",
+          "লেখা স্থির থাকলে"
+        ],
+        [
+          "Role দিয়ে",
+          "`getByRole(\"button\", { name: \"Continue\" })`",
+          "বাটন, textbox ইত্যাদি"
+        ],
+        [
+          "Label দিয়ে",
+          "`getByLabel(\"back_button\")`",
+          "label থাকলে"
+        ],
+        [
+          "Test id দিয়ে",
+          "`getByTestId(\"btn_continue\")`",
+          "test id থাকলে"
+        ],
+        [
+          "XPath",
+          "`//android.widget.Button[@text='OK']`",
+          "শেষ উপায়"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const card = await $(\"~balance_card_card\");\nconst button = await $(\"//android.widget.Button[@text='OK']\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "XPath শক্তিশালী, কিন্তু স্ক্রিনের গঠন বদলালে সহজে ভাঙে। আগে accessibility id ব্যবহার করো।"
+      ]
+    }
+  ]
+}

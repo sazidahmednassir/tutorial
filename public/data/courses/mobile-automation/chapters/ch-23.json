@@ -1,0 +1,193 @@
+{
+  "id": "ch-23",
+  "slug": "ch-23",
+  "partId": "part-4",
+  "label": "অধ্যায় ২৩",
+  "title": "Device Registry",
+  "pageStart": 46,
+  "pageEnd": 48,
+  "codeCount": 5,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-22",
+  "nextSlug": "ch-24",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Device registry হলো ফোনের খাতা। কোন ফোনে টেস্ট চলবে, তার তথ্য এখানে থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল: `resources/device.registry.json`"
+    },
+    {
+      "type": "heading",
+      "id": "ফাইলের-গঠন",
+      "level": 2,
+      "text": "ফাইলের গঠন"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ফোনের একটা নাম থাকে। সেই নামের ভেতরে ফোনের তথ্য থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "{\n  \"my-android\": {\n    \"platformName\": \"android\",\n    \"platformVersion\": \"14\"\n  },\n  \"my-iphone\": {\n    \"platformName\": \"ios\",\n    \"platformVersion\": \"17\",\n    \"udid\": \"ফোনের-udid-এখানে\"\n  }\n}",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "তথ্য",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "মানে",
+        "কার জন্য"
+      ],
+      "rows": [
+        [
+          "ফোনের নাম",
+          "খাতার চাবি, কমান্ডে এই নাম ব্যবহার হয়",
+          "সব ফোন"
+        ],
+        [
+          "`platformName`",
+          "`android` নাকি `ios`",
+          "সব ফোন"
+        ],
+        [
+          "`platformVersion`",
+          "Android / iOS-এর সংস্করণ",
+          "সব ফোন"
+        ],
+        [
+          "`udid`",
+          "iOS ফোনের পরিচয় নম্বর",
+          "iOS ফোন"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "উপরেরটা উদাহরণ। আসল ফোনের নাম আর udid প্রজেক্টের ফাইলে থাকে, এই টিউটোরিয়ালে লেখা হয়নি।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "কমান্ডে-ফোনের-নাম-ব্যবহার",
+      "level": 2,
+      "text": "কমান্ডে ফোনের নাম ব্যবহার"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"my-android:balanceCard\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোলনের আগের অংশ ফোনের নাম, পরের অংশ টেস্টের ছোট নাম।"
+    },
+    {
+      "type": "code",
+      "code": "my-android : balanceCard\nফোনের নাম     টেস্টের নাম",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "registry-থেকে-capabilities-তৈরি",
+      "level": 2,
+      "text": "Registry থেকে Capabilities তৈরি"
+    },
+    {
+      "type": "paragraph",
+      "text": "`config/capabilities.ts` ফোনের নাম ধরে registry থেকে তথ্য পড়ে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "তারপর `platformName` দেখে ঠিক করে Android-এর capabilities বানাবে নাকি iOS-এর।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "`platformName`",
+        "automationName",
+        "অ্যাপ চেনার উপায়"
+      ],
+      "rows": [
+        [
+          "`android`",
+          "UIAutomator2",
+          "`ANDROID_APP_FILE_PATH` থেকে ফাইলের পথ"
+        ],
+        [
+          "`ios`",
+          "XCUITest",
+          "`IOS_APP_BUNDLE_ID` থেকে bundle id"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ফোনের নাম registry-তে না থাকলে error আসবে। `platformName` android / ios ছাড়া অন্য কিছু হলেও error আসবে।"
+    },
+    {
+      "type": "heading",
+      "id": "নতুন-ফোন-যোগ-করা",
+      "level": 2,
+      "text": "নতুন ফোন যোগ করা"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. `resources/device.registry.json` ফাইল খোলো। 2. নতুন ফোনের নাম দিয়ে তথ্য যোগ করো। 3. Android হলে `platformName` আর `platformVersion` দাও। 4. iOS হলে তার সাথে `udid` -ও দাও। 5. কমান্ডে নতুন ফোনের নাম ব্যবহার করে টেস্ট চালাও।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"new-device-name:balanceCard\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "Session তৈরি না হলে প্রথমে দেখো কমান্ডের ফোনের নামটা registry-তে হুবহু একই বানানে আছে কিনা।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "একটা নতুন Android ফোনের জন্য registry-তে কী লিখতে হবে, উদাহরণ দেখে নিজে লেখো।"
+      ]
+    }
+  ]
+}

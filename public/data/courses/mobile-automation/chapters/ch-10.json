@@ -1,0 +1,172 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-2",
+  "label": "অধ্যায় ১০",
+  "title": "getBy Locators",
+  "pageStart": 16,
+  "pageEnd": 17,
+  "codeCount": 6,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে `el()` ছাড়াও আরো কয়েকটা locator function আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "getbyrole",
+      "level": 2,
+      "text": "getByRole()"
+    },
+    {
+      "type": "paragraph",
+      "text": "কাজের ধরন দিয়ে খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "getByRole(\"button\", { name: \"Continue\" })\ngetByRole(\"textbox\", { name: \"phone\", exact: false })",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "getbytext",
+      "level": 2,
+      "text": "getByText()"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখা দিয়ে খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "getByText(\"Sign In\")\ngetByText(\"sign\", { exact: false })",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "getbyplaceholder",
+      "level": 2,
+      "text": "getByPlaceholder()"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেখার ঘরের placeholder লেখা দিয়ে খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "getByPlaceholder(\"Enter mobile number\")",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "getbylabel",
+      "level": 2,
+      "text": "getByLabel()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Label দিয়ে খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "getByLabel(\"back_button\")",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "getbytestid",
+      "level": 2,
+      "text": "getByTestId()"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test id দিয়ে খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "getByTestId(\"btn_continue\")",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "code",
+      "code": "Function",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "কী দিয়ে খোঁজে"
+      ],
+      "rows": [
+        [
+          "`getByRole()`",
+          "element-এর ধরন আর নাম"
+        ],
+        [
+          "`getByText()`",
+          "দেখা যাওয়া লেখা"
+        ],
+        [
+          "`getByPlaceholder()`",
+          "placeholder লেখা"
+        ],
+        [
+          "`getByLabel()`",
+          "label"
+        ],
+        [
+          "`getByTestId()`",
+          "test id"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "এই নামগুলো অন্য টুলের মতো দেখালেও ভেতরে WebdriverIO-র `$` দিয়েই কাজ করে। প্রজেক্টটা WebdriverIO আর Appium দিয়েই চলে।"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-4",
+  "label": "অধ্যায় ২০",
+  "title": "Appium Session Cleanup",
+  "pageStart": 37,
+  "pageEnd": 39,
+  "codeCount": 1,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-19",
+  "nextSlug": "ch-21",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "টেস্ট শেষ হওয়ার পর Appium-এর প্রক্রিয়া বন্ধ করার কাজটা থাকে `config/wdio.conf.ts` ফাইলের `onComplete` hook-এ।"
+    },
+    {
+      "type": "heading",
+      "id": "oncomplete",
+      "level": 2,
+      "text": "onComplete"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব টেস্ট শেষ হলে `onComplete` একবার চলে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "onComplete: async function (_exitCode: number, _config: unknown, caps: unknown[])\n{\n  console.log(\"\\n🧹 Cleaning up Appium processes after test run...\");\n  for (const cap of caps as Record<string, unknown>[]) {\n    try {\n      const port = cap[\"appium:systemPort\"] || cap[\"appium:wdaLocalPort\"];\n      if (port) {\n        execSync(`kill -9 $(lsof -t -i:${port})`, { stdio: \"ignore\" });\n        console.log(`✅ Cleaned Appium process on port ${port}`);\n      }\n    } catch (_e) {\n      // Ignore: the Appium process may already be terminated.\n    }\n  }\n},",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপে-ধাপে-কী-হয়",
+      "level": 2,
+      "text": "ধাপে ধাপে কী হয়"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. সব টেস্ট শেষ হলে `onComplete` চলে। 2. প্রতিটা capabilities থেকে port নেওয়া হয়। Android হলে `appium:systemPort`, iOS হলে `appium:wdaLocalPort`। 3. `lsof -t -i:port` দিয়ে ওই port ব্যবহার করা প্রক্রিয়ার নম্বর খোঁজা হয়। 4. `kill -9` দিয়ে সেই প্রক্রিয়া জোর করে বন্ধ করা হয়। 5. প্রক্রিয়া আগেই বন্ধ থাকলে error ধরে চুপ করে এগিয়ে যাওয়া হয়।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অংশ",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`onComplete`",
+          "সব টেস্ট শেষে একবার চলে"
+        ],
+        [
+          "`caps`",
+          "চলমান capabilities-এর তালিকা"
+        ],
+        [
+          "`appium:systemPort`",
+          "Android-এর যোগাযোগের port"
+        ],
+        [
+          "`appium:wdaLocalPort`",
+          "iOS-এর যোগাযোগের port"
+        ],
+        [
+          "`lsof -t -i:port`",
+          "port ব্যবহার করা প্রক্রিয়ার নম্বর"
+        ],
+        [
+          "`kill -9`",
+          "প্রক্রিয়া জোর করে বন্ধ করা"
+        ],
+        [
+          "`try / catch`",
+          "আগেই বন্ধ থাকলে error উপেক্ষা করা"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "session-বন্ধ-করা-আর-প্রক্রিয়া-বন্ধ-করা-এক-না",
+      "level": 2,
+      "text": "Session বন্ধ করা আর প্রক্রিয়া বন্ধ করা এক না"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "কাজ",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "Session বন্ধ করা",
+          "Appium-কে বলা, এই ফোনের সংযোগ শেষ করো"
+        ],
+        [
+          "প্রক্রিয়া বন্ধ করা",
+          "কম্পিউটারে চলা প্রোগ্রামটাই বন্ধ করে দেওয়া"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "এই প্রজেক্টে `onComplete`-এ session আলাদা করে বন্ধ করা হয় না। Port ধরে প্রক্রিয়া বন্ধ করে পরিষ্কার করা হয়, যাতে পরের টেস্টে port আটকে না থাকে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`kill -9` আর `lsof` macOS / Linux-এর নির্দেশ। Windows-এ এই কোড চলবে না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`kill -9` জোর করে বন্ধ করে। প্রক্রিয়া নিজে থেকে পরিষ্কার করে বন্ধ হওয়ার সুযোগ পায় না। তাই এটা শেষ ধাপের পরিষ্কার হিসেবে ব্যবহার করা হয়, টেস্টের মাঝখানে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "wdio-conf-এর-অন্য-hook",
+      "level": 2,
+      "text": "wdio.conf-এর অন্য hook"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Hook",
+        "কখন চলে",
+        "প্রজেক্টে কী করে"
+      ],
+      "rows": [
+        [
+          "`before`",
+          "সব টেস্টের আগে একবার",
+          "SIM-এর তথ্য দেখায়। লগইনের লাইন এখন comment করা আছে"
+        ],
+        [
+          "`beforeTest`",
+          "প্রতিটা টেস্টের আগে",
+          "টেস্টের নাম ছাপে"
+        ],
+        [
+          "`afterTest`",
+          "প্রতিটা টেস্টের পরে",
+          "PASSED / FAILED / SKIPPED আর সময় ছাপে"
+        ],
+        [
+          "`after`",
+          "সব টেস্টের পরে একবার",
+          "sign-out-এর জায়গা রাখা আছে, এখন খালি"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "`onComplete`"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Hook",
+        "কখন চলে",
+        "প্রজেক্টে কী করে"
+      ],
+      "rows": [
+        [
+          "",
+          "পুরো run শেষে",
+          "Appium প্রক্রিয়া বন্ধ করে পরিষ্কার করে"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "টেস্টের পর port আটকে থাকলে বা পরের run-এ session তৈরি না হলে, আগে দেখো আগের Appium প্রক্রিয়া এখনো চলছে কিনা।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "Android আর iOS-এর জন্য `onComplete` কোন port ব্যবহার করবে, খাতায় লেখো।"
+      ]
+    }
+  ]
+}

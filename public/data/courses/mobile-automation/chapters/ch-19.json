@@ -1,0 +1,117 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৯",
+  "title": "wdio.conf",
+  "pageStart": 35,
+  "pageEnd": 36,
+  "codeCount": 2,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`config/wdio.conf.ts` ফাইলে টেস্ট চলার নিয়ম থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "appium-service",
+      "level": 2,
+      "text": "Appium Service"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "services: [\n  [\n    \"appium\",\n    {\n      args: {\n        address: \"127.0.0.1\",\n        port: getFreePort(4725),\n        relaxedSecurity: true,\n      },\n      command: \"appium\",\n      startupTimeout: 120000,\n    },\n  ],\n],",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "টেস্ট শুরুর আগে WebdriverIO নিজেই Appium চালু করে। আলাদা করে Appium চালু করতে হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`127.0.0.1` মানে এই কম্পিউটারটাই। Port হলো যোগাযোগের দরজার নম্বর।"
+    },
+    {
+      "type": "heading",
+      "id": "অন্য-নিয়ম",
+      "level": 2,
+      "text": "অন্য নিয়ম"
+    },
+    {
+      "type": "code",
+      "code": "নিয়ম",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`framework: \"mocha\"`",
+          "Mocha টেস্ট চালাবে"
+        ],
+        [
+          "`maxInstances: 1`",
+          "এক ফোনে একবারে একটা টেস্ট"
+        ],
+        [
+          "`waitforTimeout: 30000`",
+          "সাধারণ অপেক্ষার সীমা ৩০ সেকেন্ড"
+        ],
+        [
+          "`connectionRetryCount: 3`",
+          "সংযোগ ব্যর্থ হলে ৩ বার চেষ্টা"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নিয়ম",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`reporters`",
+          "টার্মিনালে spec রিপোর্ট, Allure-এর জন্য ফাইল"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "beforetest-আর-aftertest",
+      "level": 2,
+      "text": "beforeTest আর afterTest"
+    },
+    {
+      "type": "paragraph",
+      "text": "`beforeTest` প্রতিটা টেস্টের আগে চলে। `afterTest` প্রতিটা টেস্টের পরে চলে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে প্রতিটা টেস্ট শেষে pass, fail বা skip আর সময় ছাপা হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "টেস্ট চলার আচরণ নিয়ে প্রশ্ন উঠলে `config/wdio.conf.ts` ফাইলটা দেখো।"
+      ]
+    }
+  ]
+}

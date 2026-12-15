@@ -1,0 +1,243 @@
+{
+  "id": "ch-28",
+  "slug": "ch-28",
+  "partId": "part-5",
+  "label": "অধ্যায় ২৮",
+  "title": "package.json",
+  "pageStart": 57,
+  "pageEnd": 59,
+  "codeCount": 3,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-27",
+  "nextSlug": "ch-29",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`package.json` হলো প্রজেক্টের পরিচয় আর নির্দেশের খাতা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এখানে থাকে কোন কোন প্যাকেজ লাগবে, আর কোন নির্দেশে কী চলবে।"
+    },
+    {
+      "type": "heading",
+      "id": "scripts",
+      "level": 2,
+      "text": "Scripts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Script মানে ছোট নামে বড় নির্দেশ চালানো।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Script",
+        "ভেতরে যা চলে",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`npm run test:app`",
+          "`tsx config/runner.ts --type=app`",
+          "UI টেস্ট"
+        ],
+        [
+          "`npm run test:api`",
+          "`tsx config/runner.ts --type=api`",
+          "API টেস্ট"
+        ],
+        [
+          "`npm run appium:setup`",
+          "UIAutomator2 আর XCUITest driver install",
+          "প্রথমবার সেটআপ"
+        ],
+        [
+          "`npm run lint`",
+          "`eslint .`",
+          "কোডের নিয়ম যাচাই"
+        ],
+        [
+          "`npm run lint:fix`",
+          "`eslint . --fix`",
+          "নিয়মের ভুল নিজে নিজে ঠিক করা"
+        ],
+        [
+          "`npm run format`",
+          "`prettier --write .`",
+          "কোড সাজানো"
+        ],
+        [
+          "`npm run format:check`",
+          "`prettier --check .`",
+          "সাজানো ঠিক আছে কিনা যাচাই"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "`tsx` দিয়ে TypeScript ফাইল সরাসরি চালানো যায়, আলাদা করে JavaScript বানাতে হয় না।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"device-name:balanceCard\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`--` এর পরের অংশ script-এর ভেতরের নির্দেশে পাঠিয়ে দেওয়া হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "dependencies",
+      "level": 2,
+      "text": "Dependencies"
+    },
+    {
+      "type": "code",
+      "code": "ধরন",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`dependencies`",
+          "টেস্ট চলার সময় লাগে"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ধরন",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`devDependencies`",
+          "কোড লেখা আর টেস্ট চালানোর সময় লাগে"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের প্রধান প্যাকেজ:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "প্যাকেজ",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`appium`",
+          "মোবাইল অটোমেশন সার্ভার"
+        ],
+        [
+          "`appium-uiautomator2-driver`",
+          "Android driver"
+        ],
+        [
+          "`appium-xcuitest-driver`",
+          "iOS driver"
+        ],
+        [
+          "`@wdio/cli`",
+          "WebdriverIO চালানোর নির্দেশ"
+        ],
+        [
+          "`@wdio/mocha-framework`",
+          "Mocha দিয়ে টেস্ট চালানো"
+        ],
+        [
+          "`@wdio/appium-service`",
+          "Appium নিজে নিজে চালু করা"
+        ],
+        [
+          "`@wdio/allure-reporter`",
+          "Allure রিপোর্ট বানানো"
+        ],
+        [
+          "`@wdio/spec-reporter`",
+          "টার্মিনালে রিপোর্ট দেখানো"
+        ],
+        [
+          "`typescript`",
+          "TypeScript ভাষা"
+        ],
+        [
+          "`tsx`",
+          "TypeScript ফাইল সরাসরি চালানো"
+        ],
+        [
+          "`chai`",
+          "`expect` দিয়ে যাচাই"
+        ],
+        [
+          "`axios`",
+          "API অনুরোধ পাঠানো"
+        ],
+        [
+          "`yargs`",
+          "কমান্ড লাইনের option পড়া"
+        ],
+        [
+          "`eslint`",
+          "কোডের নিয়ম যাচাই"
+        ],
+        [
+          "`prettier`",
+          "কোড সাজানো"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "version-এর-চিহ্ন",
+      "level": 2,
+      "text": "Version-এর চিহ্ন"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "\"axios\": \"^1.7.0\"",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`^` মানে এই সংস্করণ বা এর পরের ছোট হালনাগাদ চলবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`package-lock.json` ফাইলে ঠিক কোন সংস্করণ বসানো হয়েছে সেটা লেখা থাকে। এই ফাইল হাতে বদলাতে হয় না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "নতুন প্যাকেজ যোগ করলে `package.json` আর `package-lock.json` দুটোই বদলায়। দুটোই একসাথে রাখতে হয়।"
+      ]
+    }
+  ]
+}
