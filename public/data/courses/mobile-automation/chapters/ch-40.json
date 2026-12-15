@@ -1,0 +1,124 @@
+{
+  "id": "ch-40",
+  "slug": "ch-40",
+  "partId": "part-6",
+  "label": "অধ্যায় ৪০",
+  "title": "Reference",
+  "pageStart": 79,
+  "pageEnd": 80,
+  "codeCount": 1,
+  "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+  "prevSlug": "ch-39",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "নির্দেশের-তালিকা",
+      "level": 2,
+      "text": "নির্দেশের তালিকা"
+    },
+    {
+      "type": "code",
+      "code": "# UI টেস্ট, একটা spec\nnpm run test:app -- --runspec=\"device-name:balanceCard\"\n\n# UI টেস্ট, পুরো suite\nnpm run test:app -- --runsuite=\"device-name:home\"\n\n# API টেস্ট\nnpm run test:api -- --runspec=\"device-name:balance-card\"\n\n# পরিবেশ বেছে দেওয়া\nnpm run test:app -- --env=staging --runspec=\"device-name:balanceCard\"\n\n# Appium driver install\nnpm run appium:setup\n\n# স্ক্রিনের AID খোঁজা (Android)\n./aid-dump.sh balance\nnode appium-dump.mjs home\n\n# কোডের নিয়ম যাচাই\nnpm run lint\nnpm run format:check",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "চালানোর-আগের-যাচাই",
+      "level": 2,
+      "text": "চালানোর আগের যাচাই"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "[ ] ফোন লাগানো আছে, অনুমতি দেওয়া আছে",
+        "[ ] ফোনের নাম `resources/device.registry.json` ফাইলে আছে",
+        "[ ] অ্যাপের ফাইল বা bundle id ঠিক আছে",
+        "[ ] `.env` ফাইলে দরকারি তথ্য আছে",
+        "[ ] Appium driver install করা আছে",
+        "[ ] টেস্টের ছোট নাম registry-তে আছে, পথটা সত্যিই আছে"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "শব্দের-তালিকা",
+      "level": 2,
+      "text": "শব্দের তালিকা"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "শব্দ",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "element",
+          "স্ক্রিনের একটা জিনিস"
+        ],
+        [
+          "locator",
+          "element-এর ঠিকানা"
+        ],
+        [
+          "accessibility id",
+          "element-এর গায়ে লাগানো নাম, `~` দিয়ে লেখা হয়"
+        ],
+        [
+          "XPath",
+          "লম্বা ঠিকানা লেখার ধরন"
+        ],
+        [
+          "session",
+          "ফোনের সাথে একবারের সংযোগ"
+        ],
+        [
+          "capabilities",
+          "ফোনের পরিচয়পত্র"
+        ],
+        [
+          "driver",
+          "ফোনে আসল কাজ করা অংশ"
+        ],
+        [
+          "spec",
+          "একটা টেস্ট ফাইল"
+        ],
+        [
+          "suite",
+          "কয়েকটা spec-এর দল"
+        ],
+        [
+          "registry",
+          "ছোট নামের খাতা"
+        ],
+        [
+          "runner",
+          "নির্দেশ পড়ে কাজ চালু করে"
+        ],
+        [
+          "POM",
+          "ঠিকানা, কাজ, যাচাই আলাদা ফাইলে রাখা"
+        ],
+        [
+          "flaky",
+          "মাঝে মাঝে pass, মাঝে মাঝে fail করা টেস্ট"
+        ],
+        [
+          "skip",
+          "অবস্থা না মিললে টেস্ট বাদ দেওয়া"
+        ],
+        [
+          "Promise",
+          "পরে মান পাওয়ার প্রতিশ্রুতি"
+        ],
+        [
+          "`await`",
+          "উত্তর না আসা পর্যন্ত অপেক্ষা করা"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "ch-02",
+  "slug": "ch-02",
+  "partId": "part-1",
+  "label": "অধ্যায় ২",
+  "title": "Appium Introduction",
+  "pageStart": 4,
+  "pageEnd": 4,
+  "codeCount": 1,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-01",
+  "nextSlug": "ch-03",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Appium মোবাইল অ্যাপ অটোমেশন করার একটি টুল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WebdriverIO দিয়ে টেস্ট লেখা হয়। Appium সেই নির্দেশ ফোনে পাঠায়।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অংশ",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "Mocha",
+          "টেস্ট চালায়, পাস / ফেল / skip ঠিক করে"
+        ],
+        [
+          "WebdriverIO",
+          "টেস্টের নির্দেশ পাঠায়"
+        ],
+        [
+          "Appium",
+          "নির্দেশ Android / iOS অনুযায়ী অনুবাদ করে"
+        ],
+        [
+          "UIAutomator2",
+          "Android ফোনে কাজ করে"
+        ],
+        [
+          "XCUITest",
+          "iOS ফোনে কাজ করে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "describe(\"Home Main Balance Card\", () => {\n  it(\"Verify balance card is visible\", async function () {\n    const card = await $(\"~balance_card_card\");\n    expect(await card.isDisplayed()).to.equal(true);\n  });\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "Appium টেস্ট চালায় না। Mocha টেস্ট চালায়। Appium নির্দেশ ফোনে পৌঁছে দেয়।"
+      ]
+    }
+  ]
+}

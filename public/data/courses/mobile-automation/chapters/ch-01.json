@@ -1,0 +1,63 @@
+{
+  "id": "ch-01",
+  "slug": "ch-01",
+  "partId": "part-1",
+  "label": "অধ্যায় ১",
+  "title": "Appium HOME",
+  "pageStart": 3,
+  "pageEnd": 3,
+  "codeCount": 1,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": null,
+  "nextSlug": "ch-02",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "learn-appium-and-webdriverio",
+      "level": 2,
+      "text": "Learn Appium and WebdriverIO"
+    },
+    {
+      "type": "paragraph",
+      "text": "Appium is a tool for automating mobile apps."
+    },
+    {
+      "type": "paragraph",
+      "text": "WebdriverIO is a JavaScript / TypeScript framework for writing automation tests."
+    },
+    {
+      "type": "paragraph",
+      "text": "এই টিউটোরিয়ালে প্রজেক্টের আসল কোড ব্যবহার করে Appium আর WebdriverIO শেখানো হয়েছে।"
+    },
+    {
+      "type": "heading",
+      "id": "examples-in-each-chapter",
+      "level": 3,
+      "text": "Examples in Each Chapter"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা অধ্যায়ে ছোট Example দেওয়া আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Example কোড নিজে টাইপ করে চালালে শেখা সহজ হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const card = await $(\"~balance_card_card\");\nawait card.click();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আমরা পরামর্শ দিই টিউটোরিয়ালটা মেনুর ক্রম অনুযায়ী পড়তে।"
+    }
+  ]
+}

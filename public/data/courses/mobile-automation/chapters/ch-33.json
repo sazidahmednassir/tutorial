@@ -1,0 +1,109 @@
+{
+  "id": "ch-33",
+  "slug": "ch-33",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩৩",
+  "title": "setup.ts and Global Types",
+  "pageStart": 66,
+  "pageEnd": 67,
+  "codeCount": 3,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-32",
+  "nextSlug": "ch-34",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "config-setup-ts",
+      "level": 2,
+      "text": "config/setup.ts"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই ছোট ফাইলটা Chai-এর `expect`-কে সবার জন্য তৈরি রাখে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "import { expect as chaiExpect } from \"chai\";\n\n(global as unknown as { expect: Chai.ExpectStatic }).expect = chaiExpect;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই spec ফাইলে আলাদা করে `expect` import না করলেও চলে, যদিও অনেক ফাইলে import করাই আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "টেস্ট শুরুর আগে এই ফাইলটা চালানো হয়। `wdio.conf.ts` আর runner দুটোই এটা বোঝাই করে।"
+    },
+    {
+      "type": "heading",
+      "id": "types-global-d-ts",
+      "level": 2,
+      "text": "types/global.d.ts"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু জিনিস import ছাড়াই ব্যবহার করা হয়, যেমন `driver`, `$`, `$$`, `expect`।"
+    },
+    {
+      "type": "paragraph",
+      "text": "TypeScript-কে এগুলো চেনাতে `types/global.d.ts` ফাইলে ঘোষণা দেওয়া আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "declare var expect: Chai.ExpectStatic;\ndeclare var driver: WebdriverIO.Browser;\ndeclare function $(...args: any[]): any;\ndeclare function $$(...args: any[]): any;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`declare` মানে জিনিসটা বাইরে থেকে আসবে, এখানে শুধু তার type জানানো হচ্ছে।"
+    },
+    {
+      "type": "heading",
+      "id": "mocharc-cjs",
+      "level": 2,
+      "text": ".mocharc.cjs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mocha-র নিজের config ফাইল।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "module.exports = {\n  \"node-option\": [\"import=tsx\", \"no-warnings\"],\n};",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`import=tsx` থাকায় Mocha TypeScript ফাইল পড়তে পারে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "আমাদের কাছে থাকা প্রজেক্টের কপিতে `.mocharc.cjs` ফাইলটা পাওয়া যায়নি, কিন্তু `eslint.config.ts` ফাইলে এটার নাম আছে আর `CONFIG_EXPLAINED.md` ফাইলে এর ব্যাখ্যা আছে। নিজের প্রজেক্টে ফাইলটা আছে কিনা দেখে নাও।"
+      ]
+    }
+  ]
+}

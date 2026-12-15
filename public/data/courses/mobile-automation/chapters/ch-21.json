@@ -1,0 +1,291 @@
+{
+  "id": "ch-21",
+  "slug": "ch-21",
+  "partId": "part-4",
+  "label": "অধ্যায় ২১",
+  "title": "Dynamic Config",
+  "pageStart": 40,
+  "pageEnd": 43,
+  "codeCount": 3,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-20",
+  "nextSlug": "ch-22",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Dynamic config মানে config-এর মান কোডে স্থির লেখা থাকে না। টেস্ট চালানোর সময় মান বদলে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই কোড দিয়ে আলাদা ফোন, আলাদা পরিবেশ আর আলাদা প্ল্যাটফর্মে টেস্ট চালাতে dynamic config লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "config-ফাইলগুলো",
+      "level": 2,
+      "text": "Config ফাইলগুলো"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব config ফাইল থাকে `config/` ফোল্ডারে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ফাইল",
+        "কাজ",
+        "Dynamic?"
+      ],
+      "rows": [
+        [
+          "`config/wdio.conf.ts`",
+          "টেস্ট চলার নিয়ম, Appium service",
+          "হ্যাঁ, port আর device বদলায়"
+        ],
+        [
+          "`config/capabilities.ts`",
+          "ফোনের পরিচয়পত্র",
+          "হ্যাঁ, ফোন অনুযায়ী বদলায়"
+        ],
+        [
+          "`config/elements.conf.ts`",
+          "locator function `el()`, `elAll()`, `getBy...()`",
+          "হ্যাঁ, প্ল্যাটফর্ম অনুযায়ী ঠিকানা বদলায়"
+        ],
+        [
+          "`config/env.conf.ts`",
+          "পরিবেশ, platform, token, user agent",
+          "হ্যাঁ, environment variable থেকে আসে"
+        ],
+        [
+          "`config/runner.ts`",
+          "নির্দেশ পড়ে টেস্ট চালু করে",
+          "হ্যাঁ, কমান্ড অনুযায়ী বদলায়"
+        ],
+        [
+          "`config/test-` `ui.registry.ts`",
+          "UI টেস্টের ছোট নাম",
+          "না, স্থির তালিকা"
+        ],
+        [
+          "`config/test-` `api.registry.ts`",
+          "API টেস্টের ছোট নাম",
+          "না, স্থির তালিকা"
+        ],
+        [
+          "`config/setup.ts`",
+          "সবার জন্য `expect` তৈরি রাখে",
+          "না"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "dynamic-মান-কোথা-থেকে-আসে",
+      "level": 2,
+      "text": "Dynamic মান কোথা থেকে আসে"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "উৎস",
+        "Example",
+        "কোথায় ব্যবহার হয়"
+      ],
+      "rows": [
+        [
+          "কমান্ড লাইন",
+          "`--runspec=\"device-` `name:balanceCard\"`",
+          "runner"
+        ],
+        [
+          "কমান্ড লাইন",
+          "`--env staging`",
+          "runner, `env.conf.ts`"
+        ],
+        [
+          "Environment variable",
+          "`TEST_DEVICE`, `TEST_PLATFORM`",
+          "`wdio.conf.ts`, `capabilities.ts`"
+        ],
+        [
+          "Environment variable",
+          "`NO_RESET`",
+          "`capabilities.ts`"
+        ],
+        [
+          "`.env` ফাইল",
+          "token, অ্যাপের পথ, bundle id",
+          "`env.conf.ts`, `capabilities.ts`"
+        ],
+        [
+          "Device registry",
+          "ফোনের নাম, platform, version, udid",
+          "`capabilities.ts`"
+        ],
+        [
+          "Random port",
+          "Appium port, systemPort, wdaLocalPort",
+          "`wdio.conf.ts`, `capabilities.ts`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "environment-variable-এর-তালিকা",
+      "level": 2,
+      "text": "Environment Variable-এর তালিকা"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Variable",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`TEST_DEVICE`",
+          "কোন ফোনে টেস্ট চলবে"
+        ],
+        [
+          "`TEST_PLATFORM`",
+          "`android` নাকি `ios`"
+        ],
+        [
+          "`TEST_ENV`",
+          "`dev`, `staging` নাকি `prod`"
+        ],
+        [
+          "`TEST_TYPE`",
+          "`app` নাকি `api`"
+        ],
+        [
+          "`SKIP_LOGIN`",
+          "লগইনের ধাপ বাদ দেওয়া হবে কিনা"
+        ],
+        [
+          "`MOCHA_GREP`",
+          "নামে চিহ্ন থাকা টেস্ট শুধু চালানো"
+        ],
+        [
+          "`NO_RESET`",
+          "অ্যাপের পুরনো তথ্য রাখা হবে কিনা"
+        ],
+        [
+          "`ANDROID_APP_FILE_PATH`",
+          "Android অ্যাপের ফাইলের পথ"
+        ],
+        [
+          "`IOS_APP_BUNDLE_ID`",
+          "iOS অ্যাপের bundle id"
+        ],
+        [
+          "`USER_TYPE`",
+          "`child` নাকি `parent` ব্যবহারকারী"
+        ],
+        [
+          "`ACCESS_TOKEN`",
+          "সাধারণ token"
+        ],
+        [
+          "`CHILD_ACCESS_TOKEN`",
+          "child ব্যবহারকারীর token"
+        ],
+        [
+          "`PARENT_ACCESS_TOKEN`",
+          "parent ব্যবহারকারীর token"
+        ],
+        [
+          "`API_USER_AGENT_ANDROID`",
+          "Android API user agent"
+        ],
+        [
+          "`API_USER_AGENT_IOS`",
+          "iOS API user agent"
+        ],
+        [
+          "`MSISDN`",
+          "লগইনের ফোন নম্বর"
+        ],
+        [
+          "`FIXED_OTP`",
+          "লগইনের OTP"
+        ],
+        [
+          "`IMSI`",
+          "SIM-এর পরিচয় নম্বর"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "Token-এর আসল মান কোডে লেখা থাকে না। মান থাকে `.env` ফাইলে। কোড শুধু variable-এর নাম ধরে মান পড়ে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "dynamic-port",
+      "level": 2,
+      "text": "Dynamic Port"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসাথে কয়েকটা ফোনে টেস্ট চললে port মিলে যেতে পারে। তাই port random নেওয়া হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "function getFreePort(base = 4723): number {\n  return base + Math.floor(Math.random() * 100);\n}\n\n// iOS হলে ভিত্তি 4723, না হলে 4725\nport: getFreePort(process.env.TEST_PLATFORM === \"ios\" ? 4723 : 4725)",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Android-এর `systemPort` আর iOS-এর `wdaLocalPort` -ও একইভাবে random নেওয়া হয়, যদি device registry-তে নির্দিষ্ট port দেওয়া না থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "\"appium:systemPort\": deviceConfig.systemPort ?? 8200 + Math.floor(Math.random() *\n100),\n\"appium:wdaLocalPort\": deviceConfig.wdaLocalPort ?? 8100 +\nMath.floor(Math.random() * 100),",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`??` মানে বাম দিকের মান না থাকলে ডান দিকের মান নাও।"
+    },
+    {
+      "type": "heading",
+      "id": "পুরো-dynamic-ধারা",
+      "level": 2,
+      "text": "পুরো Dynamic ধারা"
+    },
+    {
+      "type": "code",
+      "code": "তুমি কমান্ড দাও\n  → runner কমান্ড পড়ে\n    → runner TEST_DEVICE, TEST_PLATFORM, TEST_ENV বসিয়ে দেয়\n      → wdio.conf.ts সেই মান পড়ে, Appium port ঠিক করে\n        → capabilities.ts device registry থেকে ফোনের তথ্য নেয়\n          → Appium session তৈরি হয়\n            → টেস্ট চলে",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "`--env staging` দিলে কোন কোন ফাইলে সেই মান পৌঁছায়, ধারাটা খাতায় লেখো।"
+      ]
+    }
+  ]
+}

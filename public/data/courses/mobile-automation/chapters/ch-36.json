@@ -1,0 +1,132 @@
+{
+  "id": "ch-36",
+  "slug": "ch-36",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩৬",
+  "title": "utility/utilities.ts",
+  "pageStart": 71,
+  "pageEnd": 72,
+  "codeCount": 3,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-35",
+  "nextSlug": "ch-37",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`utility/utilities.ts` ফাইলে `CommonActions` নামে একটা class আছে। যেসব কাজ অনেক টেস্টে বারবার লাগে, সেগুলো এখানে রাখা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এটা `BasePage` থেকে তৈরি, আর ফাইলের শেষে একটাই তৈরি object বাইরে দেওয়া হয়:"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export default new CommonActions();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "তাই অন্য ফাইলে import করলেই সরাসরি ব্যবহার করা যায়, নতুন করে `new` করতে হয় না।"
+    },
+    {
+      "type": "heading",
+      "id": "navigatethroughdeeplink",
+      "level": 2,
+      "text": "navigateThroughDeeplink()"
+    },
+    {
+      "type": "paragraph",
+      "text": "`deepLink.json`-এ রাখা নাম ধরে অ্যাপের ভেতরের কোনো স্ক্রিন সরাসরি খোলে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await commonActions.navigateThroughDeeplink(\"pack\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে প্ল্যাটফর্ম অনুযায়ী ঠিকানা বাছাই হয় — Android হলে app package, iOS হলে bundle id ( `.env` - এর `IOS_APP_BUNDLE_ID` থেকে)। তারপর `driver.execute(\"mobile: deepLink\", ...)` দিয়ে লিংকটা খোলা হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "নামটা `deepLink.json`-এর `urls`-এ থাকতেই হবে। ভুল নাম লিখলে TypeScript আগেই ভুল ধরবে, কারণ parameter-এর type হলো `keyof typeof deepLinks.urls`।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "getmsisdninformation",
+      "level": 2,
+      "text": "getMsisdnInformation()"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোন SIM দিয়ে login করা আছে, সেটা ছেপে দেখায় আর SIM নম্বরটা ফেরত দেয়।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "যা ছাপে",
+        "কোথা থেকে আসে"
+      ],
+      "rows": [
+        [
+          "Login Method",
+          "`NO_RESET=true` হলে HE Login, না হলে OTP Login"
+        ],
+        [
+          "SIM Number",
+          "`/me` API থেকে, সামনের 88 বাদ দিয়ে"
+        ],
+        [
+          "SIM Type",
+          "Balance API-র `type` থেকে — Prepaid বা Postpaid"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const simNumber = await commonActions.getMsisdnInformation();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "API থেকে তথ্য না এলে টেস্ট থামে না। `try / catch` দিয়ে ধরে `UNKNOWN (N/A)` ছাপে আর সেটাই ফেরত দেয়। Report-এ কোন SIM-এ টেস্ট চলল, সেটা বোঝার জন্যই এই তথ্য।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "`navigateThroughDeeplink`-এ এমন একটা নাম দাও যেটা `deepLink.json`-এ নেই। TypeScript কী ভুল দেখায়, পড়ো।"
+      ]
+    }
+  ]
+}

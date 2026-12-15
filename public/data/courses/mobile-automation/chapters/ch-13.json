@@ -1,0 +1,130 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-2",
+  "label": "অধ্যায় ১৩",
+  "title": "Scroll and Swipe",
+  "pageStart": 25,
+  "pageEnd": 26,
+  "codeCount": 3,
+  "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সব element এক স্ক্রিনে থাকে না। তখন scroll বা swipe করতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "swipe-মানে-তিনটা-কাজ",
+      "level": 2,
+      "text": "Swipe মানে তিনটা কাজ"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. আঙুল রাখো 2. টেনে নাও 3. আঙুল তোলো"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await driver\n  .action(\"pointer\", { id: \"finger1\" })\n  .move({ duration: 0, x: startX, y: startY })\n  .down()\n  .move({ duration: 1000, x: endX, y: endY })\n  .up()\n  .perform();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "অংশ",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`move()`",
+          "আঙুল নির্দিষ্ট জায়গায় নেওয়া"
+        ],
+        [
+          "`down()`",
+          "আঙুল রাখা"
+        ],
+        [
+          "`move()`",
+          "টেনে নেওয়া"
+        ],
+        [
+          "`up()`",
+          "আঙুল তোলা"
+        ],
+        [
+          "`perform()`",
+          "কাজটা সত্যি করা"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`perform()` না ডাকলে swipe হবে না।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "স্ক্রিনের-মাপ-অনুযায়ী-হিসাব",
+      "level": 2,
+      "text": "স্ক্রিনের মাপ অনুযায়ী হিসাব"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ফোনের স্ক্রিনের মাপ আলাদা। তাই শতকরা হিসাবে scroll করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const { width, height } = await driver.getWindowSize();\nconst midX = Math.round(width / 2);\nconst startY = Math.round((height * 65) / 100);\nconst endY = Math.round((height * 90) / 100);",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "খুঁজতে-খুঁজতে-scroll",
+      "level": 2,
+      "text": "খুঁজতে খুঁজতে scroll"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "for (let i = 0; i < maxSwipes; i++) {\n  if ((await target.isExisting()) && (await target.isDisplayed())) {\n    return true;\n  }\n  await this.swipeHorizontally(parentElement, direction, duration);\n}\nreturn false;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে যাচাই, তারপর scroll। পেয়ে গেলে থামো।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "Element ধরে না রেখে locator ধরে রাখো। Scroll-এর পর locator দিয়ে নতুন করে খোঁজো।"
+      ]
+    }
+  ]
+}

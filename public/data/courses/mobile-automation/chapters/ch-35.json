@@ -1,0 +1,162 @@
+{
+  "id": "ch-35",
+  "slug": "ch-35",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩৫",
+  "title": "Helper Scripts",
+  "pageStart": 69,
+  "pageEnd": 70,
+  "codeCount": 2,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-34",
+  "nextSlug": "ch-36",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের মূল ফোল্ডারে কিছু ছোট script আছে। এগুলো টেস্ট নয়। স্ক্রিনে কোন element-এর কী নাম (accessibility id / AID) আছে, সেটা খুঁজে বের করার কাজে লাগে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Script",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`aid-dump.sh`",
+          "Android স্ক্রিনের সব resource-id আর লেখা ছাপে"
+        ],
+        [
+          "`appium-dump.mjs`",
+          "Android-এ Appium দিয়ে বর্তমান স্ক্রিনের AID তোলে"
+        ],
+        [
+          "`appium-ios-dump.mjs`",
+          "iOS-এ বর্তমান স্ক্রিনের accessibility id আর label ছাপে"
+        ],
+        [
+          "`appium-nav.mjs`",
+          "Android-এ Balance / Minute / Internet-এ tap করে প্রতিটা স্ক্রিনের AID তোলে"
+        ],
+        [
+          "`appium-ios-nav.mjs`",
+          "iOS-এ একই কাজ"
+        ],
+        [
+          "`android-locator-` `check.mts`",
+          "Android-এ নির্দিষ্ট locator সত্যিই আছে কিনা যাচাই করে"
+        ],
+        [
+          "`ios-locator-check.mts`",
+          "iOS-এ নির্দিষ্ট locator যাচাই করে"
+        ],
+        [
+          "`ios-caps-diag.mts`",
+          "টেস্টের আসল capabilities দিয়ে session খুলে দেখে"
+        ],
+        [
+          "`ios-tap-check.mts`",
+          "iOS-এ card scroll করে tap zone-এ এনে tap যাচাই করে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "aid-dump-sh",
+      "level": 2,
+      "text": "aid-dump.sh"
+    },
+    {
+      "type": "paragraph",
+      "text": "অ্যাপে যে স্ক্রিনের AID দরকার, সেই স্ক্রিনে যাও। তারপর চালাও:"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "# সব id\n./aid-dump.sh\n\n# শুধু যেসব id-তে balance আছে\n./aid-dump.sh balance",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফলাফল terminal-এ ছাপা হয়, আর পুরো তালিকা `aid-output/` ফোল্ডারে timestamp দেওয়া JSON ফাইলে থাকে। একই id বারবার থাকলে একবারই দেখায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "স্ক্রিনে auto-scrolling banner থাকলে `uiautomator dump` আটকে যেতে পারে, কারণ স্ক্রিন কখনো স্থির হয় না। Scriptটা ৮ বার চেষ্টা করে। তবু না হলে bannerটা স্ক্রিনের বাইরে scroll করে আবার চালাও, অথবা `appium-dump.mjs` ব্যবহার করো।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "appium-dump-mjs-আর-appium-ios-dump-mjs",
+      "level": 2,
+      "text": "appium-dump.mjs আর appium-ios-dump.mjs"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই দুটো Appium session দিয়ে বর্তমান স্ক্রিনের ছবি (page source) তোলে। অ্যাপ আবার চালু করে না — `autoLaunch: false` আর `noReset: true` দিয়ে এখন যে স্ক্রিনে আছো, সেখানেই লাগে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "# Android\nnode appium-dump.mjs home\n\n# iOS — চাইলে আগে একটা লেখায় tap করে তারপর dump\nnode appium-ios-dump.mjs home \"Get 520 Minutes\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "Android-এ `waitForIdleTimeout: 0` দেওয়া থাকে, তাই নড়াচড়া করা স্ক্রিনেও dump হয়। ফলাফল `aid-` `output/<label>-<timestamp>.json` ফাইলে থাকে।"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "নতুন locator লেখার আগে এই script দিয়ে আসল AIDটা দেখে নাও। অনুমান করে locator লিখলে টেস্ট flaky হয়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "locator-check-আর-diag-script",
+      "level": 2,
+      "text": "locator-check আর diag script"
+    },
+    {
+      "type": "paragraph",
+      "text": "`android-locator-check.mts` আর `ios-locator-check.mts` নির্দিষ্ট locatorগুলো একে একে যাচাই করে — element আছে কিনা ( `exists` ), দেখা যাচ্ছে কিনা ( `displayed` ), আর ভেতরের লেখা কী।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`ios-caps-diag.mts` টেস্ট যে capabilities বানায়, ঠিক সেটা দিয়েই session খোলে আর Xcode-এর log দেখায়। Session তৈরি না হলে আসল কারণ খুঁজতে এটা কাজে লাগে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "এই scriptগুলো টেস্ট suite-এর অংশ নয়, registry-তেও নেই। হাতে চালানোর জন্যই রাখা। ফোনের আসল udid বা ব্যক্তিগত তথ্য এখানে লেখা হয়নি — script-এর ভেতরে যা আছে, তা নিজের ফোন অনুযায়ী মিলিয়ে নিতে হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "Home স্ক্রিনে গিয়ে `./aid-dump.sh balance` চালাও। Balance card-এর idগুলো খুঁজে বের করো।"
+      ]
+    }
+  ]
+}

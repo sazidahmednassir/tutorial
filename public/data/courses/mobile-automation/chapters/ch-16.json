@@ -1,0 +1,94 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৬",
+  "title": "Assertions",
+  "pageStart": 31,
+  "pageEnd": 31,
+  "codeCount": 3,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Assertion মানে যাচাই করা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টে Chai-এর `expect` ব্যবহার করা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "expect-to-equal",
+      "level": 2,
+      "text": "expect().to.equal()"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "expect(actual).to.equal(expected);",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "expect(await balanceCardActions.getBalanceFromUi())\n  .to.equal(balanceCardActions.getExpectedBalanceFromApi());",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বামে স্ক্রিন থেকে পাওয়া মান। ডানে প্রত্যাশিত মান। মিললে pass, না মিললে fail।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "expect(await balanceCardActions.openBalanceDetails()).to.equal(true);\nexpect(title).to.not.equal(\"\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "লেখা",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`expect(a).to.equal(b)`",
+          "a আর b এক হতে হবে"
+        ],
+        [
+          "`expect(a).to.not.equal(b)`",
+          "a আর b এক হওয়া যাবে না"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "টেস্ট fail করলে প্রথমে টেস্টের নাম আর `expect` লাইনটা পড়ো।"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "ch-24",
+  "slug": "ch-24",
+  "partId": "part-4",
+  "label": "অধ্যায় ২৪",
+  "title": "Runner and Registry",
+  "pageStart": 49,
+  "pageEnd": 50,
+  "codeCount": 2,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-23",
+  "nextSlug": "ch-25",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "registry",
+      "level": 2,
+      "text": "Registry"
+    },
+    {
+      "type": "paragraph",
+      "text": "Registry হলো ছোট নামের খাতা। ছোট নামের সাথে আসল ফাইলের পথ লেখা থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ফাইল: `config/test-ui.registry.ts`"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export const specs = {\n  businessDrawer: \"./test/specs/UI/home/businessDrawerUI.spec.ts\",\n  balanceCard: \"./test/specs/UI/home/balanceCard.spec.ts\",\n  offerAtlInternet: \"./test/specs/UI/offers/offerATLInternet.spec.ts\",\n};\n\nexport const suites = {\n  regression: Object.values(specs),\n  home: [specs.businessDrawer, specs.balanceCard],\n};",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "শব্দ",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "spec",
+          "একটা টেস্ট ফাইল"
+        ],
+        [
+          "suite",
+          "কয়েকটা spec-এর দল"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "runner",
+      "level": 2,
+      "text": "Runner"
+    },
+    {
+      "type": "paragraph",
+      "text": "Runner নির্দেশ পড়ে ঠিক কাজ চালু করে। ফাইল: `config/runner.ts`"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Option",
+        "মানে",
+        "Example"
+      ],
+      "rows": [
+        [
+          "`--type`",
+          "UI নাকি API টেস্ট",
+          "`--type app`"
+        ],
+        [
+          "`--env`",
+          "কোন পরিবেশ",
+          "`--env staging`"
+        ],
+        [
+          "`--runspec`",
+          "কোন ফোনে কোন spec",
+          "`--runspec=\"device:balanceCard\"`"
+        ],
+        [
+          "`--runsuite`",
+          "কোন ফোনে কোন suite",
+          "`--runsuite=\"device:home\"`"
+        ],
+        [
+          "`--tags`",
+          "চিহ্ন দেওয়া টেস্ট শুধু",
+          "`--tags @smoke`"
+        ],
+        [
+          "`--skipLogin`",
+          "লগইনের ধাপ বাদ",
+          "`--skipLogin`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"device-name:balanceCard\"\nnpm run test:app -- --runsuite=\"device-name:home\"\nnpm run test:api -- --runspec=\"device-name:balance-card\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "UI টেস্ট হলে runner WebdriverIO চালু করে। API টেস্ট হলে সরাসরি Mocha চালু করে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "আগের বিশ্লেষণে দেখা গেছে registry-তে `home` আর `login` নামের দুটো পথ এমন ফাইলের দিকে যায় যেগুলো প্রজেক্টে নেই, আর `smoke` suite সেই দুটো দিয়েই বানানো। তাই `smoke` suite যেভাবে লেখা আছে সেভাবে চলবে না। Suite চালিয়ে file not found error এলে আগে registry-র পথ যাচাই করো।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "নতুন টেস্ট ফাইল বানালে registry-তে ছোট নাম যোগ করতে ভুলো না।"
+      ]
+    }
+  ]
+}

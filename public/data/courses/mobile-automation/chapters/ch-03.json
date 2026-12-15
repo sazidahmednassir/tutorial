@@ -1,0 +1,112 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "Appium Get Started",
+  "pageStart": 5,
+  "pageEnd": 6,
+  "codeCount": 4,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "প্রয়োজনীয়-জিনিস",
+      "level": 2,
+      "text": "প্রয়োজনীয় জিনিস"
+    },
+    {
+      "type": "paragraph",
+      "text": "UI টেস্ট চালাতে লাগবে:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Node.js",
+        "আসল Android বা iOS ফোন",
+        "অ্যাপের ফাইল বা bundle id",
+        "`.env` ফাইলে দরকারি তথ্য",
+        "Appium driver"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "appium-driver-install",
+      "level": 2,
+      "text": "Appium Driver Install"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run appium:setup",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই নির্দেশ Android-এর জন্য UIAutomator2 আর iOS-এর জন্য XCUITest driver install করে।"
+    },
+    {
+      "type": "heading",
+      "id": "টেস্ট-চালানো",
+      "level": 2,
+      "text": "টেস্ট চালানো"
+    },
+    {
+      "type": "heading",
+      "id": "syntax",
+      "level": 3,
+      "text": "Syntax"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"device-name:spec-name\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"device-name:balanceCard\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "API টেস্ট চালাতে ফোন লাগে না।"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:api -- --runspec=\"device-name:balance-card\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "এই কম্পিউটারে ফোন, অ্যাপের ফাইল আর `.env` না থাকলে UI টেস্ট চলবে না। নিজের মেশিনে ফোন লাগিয়ে চালাতে হবে।"
+      ]
+    }
+  ]
+}

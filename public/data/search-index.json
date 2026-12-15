@@ -2392,6 +2392,654 @@
     "excerpt": "অভিনন্দন! তুমি কন্টেইনারের একদম শূন্য থেকে শুরু করে Dockerfile, Multi-Stage Builds, Volumes, Networking, Docker Compose এবং প্রোডাকশন সিকিউরিটি—সবকিছুই শিখে ফেলেছো! এখন শুধু পড়লেই হবে না; চলো **৫টি বাস্তব চ্যালেঞ্জ** সম"
   },
   {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-01",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ১",
+    "title": "Appium HOME",
+    "headings": [
+      "Learn Appium and WebdriverIO",
+      "Examples in Each Chapter",
+      "Example"
+    ],
+    "excerpt": "Appium is a tool for automating mobile apps. WebdriverIO is a JavaScript / TypeScript framework for writing automation tests. এই টিউটোরিয়ালে প্রজেক্টের আসল কোড ব্যবহার করে Appium আর WebdriverIO শেখানো হয়েছে। প্রতিটা..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-02",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ২",
+    "title": "Appium Introduction",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "Appium মোবাইল অ্যাপ অটোমেশন করার একটি টুল। WebdriverIO দিয়ে টেস্ট লেখা হয়। Appium সেই নির্দেশ ফোনে পাঠায়। Appium টেস্ট চালায় না। Mocha টেস্ট চালায়। Appium নির্দেশ ফোনে পৌঁছে দেয়।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-03",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ৩",
+    "title": "Appium Get Started",
+    "headings": [
+      "প্রয়োজনীয় জিনিস",
+      "Appium Driver Install",
+      "Example",
+      "টেস্ট চালানো",
+      "Syntax",
+      "Example",
+      "Example"
+    ],
+    "excerpt": "UI টেস্ট চালাতে লাগবে: Node.js আসল Android বা iOS ফোন অ্যাপের ফাইল বা bundle id .env ফাইলে দরকারি তথ্য Appium driver এই নির্দেশ Android-এর জন্য UIAutomator2 আর iOS-এর জন্য XCUITest driver install করে। API টেস্ট চালাতে..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-04",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ৪",
+    "title": "Project Structure",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "প্রজেক্টের ফোল্ডারগুলো কাজ অনুযায়ী ভাগ করা। স্ক্রিন বদলালে সাধারণত locator ফাইল বদলাতে হয়। Spec ফাইল বদলাতে হয় না।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-05",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ৫",
+    "title": "First Test",
+    "headings": [
+      "Element খোঁজা",
+      "Syntax",
+      "Example",
+      "অনেকগুলো Element খোঁজা",
+      "Syntax",
+      "Example"
+    ],
+    "excerpt": "স্ক্রিনের বাটন, লেখা, কার্ড — প্রতিটা একটা element। WebdriverIO-তে element খুঁজতে $ ব্যবহার করা হয়। ~ মানে accessibility id দিয়ে খোঁজা হচ্ছে। অনেকগুলো element চাইলে $$ ব্যবহার করা হয়। $ দিয়ে খুঁজলেই element স্ক্রি..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-06",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ৬",
+    "title": "Element Actions",
+    "headings": [
+      "click()",
+      "Example",
+      "getText()",
+      "Example",
+      "setValue()",
+      "Example",
+      "isDisplayed()",
+      "Example",
+      "isExisting()",
+      "Example"
+    ],
+    "excerpt": "Element পাওয়ার পর তার উপর কাজ করা যায়। Element-এ ট্যাপ করে। Element-এর ভেতরের লেখা পড়ে। লেখার ঘরে মান বসায়। Element দেখা যাচ্ছে কিনা বলে। ফলাফল true বা false। Element স্ক্রিনে আছে কিনা বলে। দেখা যাওয়া আর থাকা এক..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-07",
+    "partTitle": "শুরু করা ও বেসিকস",
+    "label": "অধ্যায় ৭",
+    "title": "Async / Await",
+    "headings": [
+      "async",
+      "await",
+      "Example",
+      "Example"
+    ],
+    "excerpt": "async মানে function-এর ভেতরে অপেক্ষা করা হবে। await মানে উত্তর না আসা পর্যন্ত এখানে অপেক্ষা করো। ফোনের প্রতিটা কাজে সময় লাগে। তাই প্রায় প্রতিটা লাইনে await লাগে। Promise<string> মানে পরে একটা string ফেরত আসবে। async..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-08",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ৮",
+    "title": "Locators",
+    "headings": [
+      "Locator-এর ধরন",
+      "Example"
+    ],
+    "excerpt": "Locator হলো element-এর ঠিকানা। ভালো locator হলে টেস্ট স্থির থাকে। খারাপ locator হলে স্ক্রিন বদলালেই টেস্ট ভাঙে। XPath শক্তিশালী, কিন্তু স্ক্রিনের গঠন বদলালে সহজে ভাঙে। আগে accessibility id ব্যবহার করো।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-09",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ৯",
+    "title": "el() and elAll()",
+    "headings": [
+      "el()",
+      "Syntax",
+      "Example",
+      "Example",
+      "Android আর iOS-এর আলাদা ঠিকানা",
+      "Example",
+      "elAll()",
+      "Example",
+      "নাম জুড়ে ঠিকানা বানানো",
+      "Example"
+    ],
+    "excerpt": "প্রজেক্টে element খোঁজার নিজস্ব function আছে। নাম el()। এটা থাকে config/elements.conf.ts ফাইলে। সাধারণ লেখা দিলে el() সামনে ~ বসিয়ে দেয়। ঠিকানা // বা ~ দিয়ে শুরু হলে el() সেটা বদলায় না। একই element-এর ঠিকানা Andro..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-10",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ১০",
+    "title": "getBy Locators",
+    "headings": [
+      "getByRole()",
+      "Example",
+      "getByText()",
+      "Example",
+      "getByPlaceholder()",
+      "Example",
+      "getByLabel()",
+      "Example",
+      "getByTestId()",
+      "Example"
+    ],
+    "excerpt": "প্রজেক্টে el() ছাড়াও আরো কয়েকটা locator function আছে। কাজের ধরন দিয়ে খোঁজে। লেখা দিয়ে খোঁজে। লেখার ঘরের placeholder লেখা দিয়ে খোঁজে। Label দিয়ে খোঁজে। Test id দিয়ে খোঁজে। এই নামগুলো অন্য টুলের মতো দেখালেও ভেতরে..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-11",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ১১",
+    "title": "Custom Locator Function",
+    "headings": [
+      "উপায় ১: একটা element-এর আলাদা ঠিকানা",
+      "Example",
+      "Example",
+      "উপায় ২: নতুন locator function বানানো",
+      "ধাপ ১: ফাইল খোলো",
+      "ধাপ ২: Function-এর কাঠামো লেখো",
+      "Syntax",
+      "ধাপ ৩: Android আর iOS-এর selector লেখো",
+      "Example: getByImageLabel()",
+      "ধাপ ৪: Locator ফাইলে ব্যবহার করো",
+      "Example",
+      "Example",
+      "Exact আর Partial মিল",
+      "Example",
+      "অনেকগুলো element-এর function",
+      "Example",
+      "নিয়ম"
+    ],
+    "excerpt": "নতুন locator function যোগ করা যায় config/elements.conf.ts ফাইলে। আগে ঠিক করো কোনটা দরকার: নতুন function লাগবে না। Locator ফাইলেই Android আর iOS-এর ঠিকানা আলাদা করে দাও। XPath দিয়েও লেখা যায়। el() নিজে বর্তমান প্ল্য..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-12",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ১২",
+    "title": "Wait",
+    "headings": [
+      "waitForDisplayed()",
+      "Syntax",
+      "Example",
+      "waitForExist()",
+      "Example",
+      "isDisplayed() আর waitForDisplayed()-এর পার্থক্য",
+      "try / catch দিয়ে wait",
+      "Example"
+    ],
+    "excerpt": "স্ক্রিন আসতে সময় লাগতে পারে। তখন অপেক্ষা করতে হয়। Element দেখা যাওয়া পর্যন্ত অপেক্ষা করে। timeout: 5000 মানে পাঁচ সেকেন্ড পর্যন্ত অপেক্ষা করবে। Element স্ক্রিনে থাকা পর্যন্ত অপেক্ষা করে। প্রজেক্টে pageObjects/base/..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-13",
+    "partTitle": "লোকেটর, ওয়েট ও জেসচার",
+    "label": "অধ্যায় ১৩",
+    "title": "Scroll and Swipe",
+    "headings": [
+      "Swipe মানে তিনটা কাজ",
+      "Example",
+      "স্ক্রিনের মাপ অনুযায়ী হিসাব",
+      "Example",
+      "খুঁজতে খুঁজতে scroll",
+      "Example"
+    ],
+    "excerpt": "সব element এক স্ক্রিনে থাকে না। তখন scroll বা swipe করতে হয়। 1. আঙুল রাখো 2. টেনে নাও 3. আঙুল তোলো perform() না ডাকলে swipe হবে না। প্রতিটা ফোনের স্ক্রিনের মাপ আলাদা। তাই শতকরা হিসাবে scroll করা হয়। আগে যাচাই, তারপর..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-14",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৪",
+    "title": "Page Object Model",
+    "headings": [
+      "Locator ফাইল",
+      "Example",
+      "Action ফাইল",
+      "Example",
+      "Spec ফাইল",
+      "Example",
+      "BasePage",
+      "Example"
+    ],
+    "excerpt": "Page Object Model-এর সংক্ষিপ্ত নাম POM। নিয়ম: একটা স্ক্রিনের জন্য ঠিকানা, কাজ আর যাচাই আলাদা ফাইলে থাকবে। প্রতিটা ঠিকানা একটা ছোট function। ডাকলেই তখন খোঁজা হয়। Scroll, swipe, wait-এর মতো সাধারণ কাজ BasePage class-এ..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-15",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৫",
+    "title": "Spec File",
+    "headings": [
+      "describe",
+      "Example",
+      "context",
+      "Example",
+      "it",
+      "Example",
+      "before",
+      "Example",
+      "this.skip()",
+      "Example"
+    ],
+    "excerpt": "Spec ফাইলে টেস্ট লেখা হয়। Mocha এই ফাইল পড়ে টেস্ট চালায়। বড় ভাগের নাম। describe-এর ভেতরের ছোট ভাগ। সাধারণত একটা অবস্থা বোঝায়। একটা টেস্ট। নামের শুরুতে [C883203] হলো টেস্ট কেসের নম্বর। সব টেস্টের আগে একবার চলে। এখ..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-16",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৬",
+    "title": "Assertions",
+    "headings": [
+      "expect().to.equal()",
+      "Syntax",
+      "Example",
+      "Example"
+    ],
+    "excerpt": "Assertion মানে যাচাই করা। প্রজেক্টে Chai-এর expect ব্যবহার করা হয়। বামে স্ক্রিন থেকে পাওয়া মান। ডানে প্রত্যাশিত মান। মিললে pass, না মিললে fail। টেস্ট fail করলে প্রথমে টেস্টের নাম আর expect লাইনটা পড়ো।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-17",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৭",
+    "title": "Capabilities Android",
+    "headings": [
+      "Example",
+      "waitForIdleTimeout",
+      "Example"
+    ],
+    "excerpt": "Capabilities হলো ফোনের পরিচয়পত্র। Appium-কে বলা হয় কোন ফোনে, কোন অ্যাপে, কীভাবে কাজ করতে হবে। Android-এর capabilities থাকে config/capabilities.ts ফাইলে। মানে স্ক্রিন পুরোপুরি থামা পর্যন্ত অপেক্ষা করবে না। হোম স্ক্রি..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-18",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৮",
+    "title": "Capabilities iOS",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "iOS-এর capabilities-ও config/capabilities.ts ফাইলে থাকে। ফোনের তথ্য থাকে resources/device.registry.json ফাইলে। গোপন বা মেশিন-নির্ভর তথ্য environment variable থেকে আসে, কোডে লেখা থাকে না। Session তৈরি না হলে প্রথমে cap..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-19",
+    "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+    "label": "অধ্যায় ১৯",
+    "title": "wdio.conf",
+    "headings": [
+      "Appium Service",
+      "Example",
+      "অন্য নিয়ম",
+      "beforeTest আর afterTest"
+    ],
+    "excerpt": "config/wdio.conf.ts ফাইলে টেস্ট চলার নিয়ম থাকে। টেস্ট শুরুর আগে WebdriverIO নিজেই Appium চালু করে। আলাদা করে Appium চালু করতে হয় না। 127.0.0.1 মানে এই কম্পিউটারটাই। Port হলো যোগাযোগের দরজার নম্বর। beforeTest প্রতিটা..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-20",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২০",
+    "title": "Appium Session Cleanup",
+    "headings": [
+      "onComplete",
+      "Example",
+      "ধাপে ধাপে কী হয়",
+      "Session বন্ধ করা আর প্রক্রিয়া বন্ধ করা এক না",
+      "wdio.conf-এর অন্য hook"
+    ],
+    "excerpt": "টেস্ট শেষ হওয়ার পর Appium-এর প্রক্রিয়া বন্ধ করার কাজটা থাকে config/wdio.conf.ts ফাইলের onComplete hook-এ। সব টেস্ট শেষ হলে onComplete একবার চলে। 1. সব টেস্ট শেষ হলে onComplete চলে। 2. প্রতিটা capabilities থেকে port..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-21",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২১",
+    "title": "Dynamic Config",
+    "headings": [
+      "Config ফাইলগুলো",
+      "Dynamic মান কোথা থেকে আসে",
+      "Environment Variable-এর তালিকা",
+      "Dynamic Port",
+      "Example",
+      "Example",
+      "পুরো Dynamic ধারা"
+    ],
+    "excerpt": "Dynamic config মানে config-এর মান কোডে স্থির লেখা থাকে না। টেস্ট চালানোর সময় মান বদলে যায়। একই কোড দিয়ে আলাদা ফোন, আলাদা পরিবেশ আর আলাদা প্ল্যাটফর্মে টেস্ট চালাতে dynamic config লাগে। সব config ফাইল থাকে config/ ফো..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-22",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২২",
+    "title": "env.conf.ts",
+    "headings": [
+      "getCurrentPlatform()",
+      "Example",
+      "getApiServiceUrl()",
+      "Example",
+      "getAuthToken()",
+      "Example",
+      "getUserAgent()"
+    ],
+    "excerpt": "config/env.conf.ts ফাইলে পরিবেশ অনুযায়ী বদলে যাওয়া মান পড়ার function থাকে। বর্তমান প্ল্যাটফর্ম বলে দেয়। ফলাফল android বা ios। আগে TEST_PLATFORM variable দেখে। সেটা না থাকলে চলমান session-এর capabilities থেকে platf..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-23",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২৩",
+    "title": "Device Registry",
+    "headings": [
+      "ফাইলের গঠন",
+      "Example",
+      "কমান্ডে ফোনের নাম ব্যবহার",
+      "Example",
+      "Registry থেকে Capabilities তৈরি",
+      "নতুন ফোন যোগ করা",
+      "Example"
+    ],
+    "excerpt": "Device registry হলো ফোনের খাতা। কোন ফোনে টেস্ট চলবে, তার তথ্য এখানে থাকে। ফাইল: resources/device.registry.json প্রতিটা ফোনের একটা নাম থাকে। সেই নামের ভেতরে ফোনের তথ্য থাকে। উপরেরটা উদাহরণ। আসল ফোনের নাম আর udid প্রজেক..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-24",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২৪",
+    "title": "Runner and Registry",
+    "headings": [
+      "Registry",
+      "Example",
+      "Runner",
+      "Example"
+    ],
+    "excerpt": "Registry হলো ছোট নামের খাতা। ছোট নামের সাথে আসল ফাইলের পথ লেখা থাকে। ফাইল: config/test-ui.registry.ts Runner নির্দেশ পড়ে ঠিক কাজ চালু করে। ফাইল: config/runner.ts UI টেস্ট হলে runner WebdriverIO চালু করে। API টেস্ট হল..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-25",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২৫",
+    "title": "API + UI Test",
+    "headings": [
+      "তিনটা ফাইল",
+      "Example",
+      "মেলানো",
+      "Example",
+      "অবস্থা অনুযায়ী টেস্ট বাছাই",
+      "Example"
+    ],
+    "excerpt": "স্ক্রিনের মান ঠিক কিনা বুঝতে সার্ভারের মানের সাথে মেলানো হয়। প্রতিটা API-র জন্য http-clients/ ফোল্ডারে তিনটা ফাইল থাকে। init() একবার সার্ভার থেকে উত্তর এনে জমিয়ে রাখে। পরে getter-গুলো জমিয়ে রাখা উত্তর থেকে পড়ে, সা..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-26",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২৬",
+    "title": "Debugging",
+    "headings": [
+      "সাধারণ Error",
+      "ভুল খোঁজার ক্রম"
+    ],
+    "excerpt": "টেস্ট fail করলে error-এর লেখা পড়ো। Error বলে দেয় কোথায় আটকেছে। 1. টেস্টের নাম পড়ো। 2. Error-এর প্রথম লাইন পড়ো। 3. কোন লাইনে আটকেছে দেখো। 4. কোন ফাইলে আটকেছে দেখো — spec, action, নাকি locator। 5. একটা জিনিস বদলে আ..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-27",
+    "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+    "label": "অধ্যায় ২৭",
+    "title": "Create Your Own Test",
+    "headings": [
+      "ধাপ ১: Locator লেখো",
+      "Example",
+      "ধাপ ২: Action লেখো",
+      "Example",
+      "ধাপ ৩: Spec লেখো",
+      "Example",
+      "ধাপ ৪: Registry-তে ছোট নাম দাও",
+      "Example",
+      "ধাপ ৫: টেস্ট চালাও",
+      "Example"
+    ],
+    "excerpt": "নতুন টেস্ট বানানোর ধাপ পাঁচটা। উপরের উদাহরণটা নিজে টাইপ করে ফাইলগুলো সাজাও।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-28",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ২৮",
+    "title": "package.json",
+    "headings": [
+      "Scripts",
+      "Example",
+      "Dependencies",
+      "Version-এর চিহ্ন",
+      "Example"
+    ],
+    "excerpt": "package.json হলো প্রজেক্টের পরিচয় আর নির্দেশের খাতা। এখানে থাকে কোন কোন প্যাকেজ লাগবে, আর কোন নির্দেশে কী চলবে। Script মানে ছোট নামে বড় নির্দেশ চালানো। tsx দিয়ে TypeScript ফাইল সরাসরি চালানো যায়, আলাদা করে JavaScr..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-29",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ২৯",
+    "title": "Formatter and Linter",
+    "headings": [
+      "Prettier",
+      "Example",
+      "ESLint",
+      "Example"
+    ],
+    "excerpt": "Formatter কোড সাজায়। Linter কোডের নিয়ম যাচাই করে। Prettier ঠিক করে quote কোনটা হবে, indent কত হবে, লাইন কত লম্বা হবে। প্রজেক্টের সাজানোর নিয়ম: এই নিয়মগুলো সাধারণত .prettierrc.json ফাইলে থাকে। আমাদের কাছে থাকা প্রজ..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-30",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩০",
+    "title": "tsconfig.json",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "tsconfig.json হলো TypeScript-এর নিয়মের ফাইল। resolveJsonModule: true থাকায় device.registry.json আর deepLink.json সরাসরি import করা যায়। strict: true থাকলে type-এর ভুল আগেই ধরা পড়ে। যেমন string | null মান যাচাই না..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-31",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩১",
+    "title": ".env File",
+    "headings": [
+      ".env-এ যা থাকে",
+      "Example",
+      ".env কীভাবে পড়া হয়",
+      "Example"
+    ],
+    "excerpt": ".env ফাইলে গোপন আর মেশিন-নির্ভর মান থাকে। এই ফাইল কোডের সাথে সবার কাছে পাঠানো হয় না। প্রত্যেকে নিজের মেশিনে নিজের .env বানায়। উপরেরটা শুধু গঠনের উদাহরণ। আসল token, নম্বর বা OTP কখনো কোডে বা টিউটোরিয়ালে লিখো না। টেস..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-32",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩২",
+    "title": "deepLink.json",
+    "headings": [
+      "Deep link ব্যবহার",
+      "Example"
+    ],
+    "excerpt": "Deep link মানে অ্যাপের নির্দিষ্ট স্ক্রিন সরাসরি খোলার ঠিকানা। সব deep link থাকে utility/deepLink.json ফাইলে, দল অনুযায়ী ভাগ করা। utility/utilities.ts ফাইলে navigateThroughDeeplink() নামে সাহায্যকারী function আছে। ভেত..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-33",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩৩",
+    "title": "setup.ts and Global Types",
+    "headings": [
+      "config/setup.ts",
+      "Example",
+      "types/global.d.ts",
+      "Example",
+      ".mocharc.cjs",
+      "Example"
+    ],
+    "excerpt": "এই ছোট ফাইলটা Chai-এর expect-কে সবার জন্য তৈরি রাখে। তাই spec ফাইলে আলাদা করে expect import না করলেও চলে, যদিও অনেক ফাইলে import করাই আছে। টেস্ট শুরুর আগে এই ফাইলটা চালানো হয়। wdio.conf.ts আর runner দুটোই এটা বোঝাই ক..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-34",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩৪",
+    "title": "API Registry",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "API টেস্টের ছোট নাম থাকে config/test-api.registry.ts ফাইলে। চালানোর নির্দেশ: card suite চালালে কোন কোন spec চলবে, তালিকা লেখো।"
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-35",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩৫",
+    "title": "Helper Scripts",
+    "headings": [
+      "aid-dump.sh",
+      "Example",
+      "appium-dump.mjs আর appium-ios-dump.mjs",
+      "Example",
+      "locator-check আর diag script"
+    ],
+    "excerpt": "প্রজেক্টের মূল ফোল্ডারে কিছু ছোট script আছে। এগুলো টেস্ট নয়। স্ক্রিনে কোন element-এর কী নাম (accessibility id / AID) আছে, সেটা খুঁজে বের করার কাজে লাগে। অ্যাপে যে স্ক্রিনের AID দরকার, সেই স্ক্রিনে যাও। তারপর চালাও: ফ..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-36",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩৬",
+    "title": "utility/utilities.ts",
+    "headings": [
+      "Example",
+      "navigateThroughDeeplink()",
+      "Example",
+      "getMsisdnInformation()",
+      "Example"
+    ],
+    "excerpt": "utility/utilities.ts ফাইলে CommonActions নামে একটা class আছে। যেসব কাজ অনেক টেস্টে বারবার লাগে, সেগুলো এখানে রাখা। এটা BasePage থেকে তৈরি, আর ফাইলের শেষে একটাই তৈরি object বাইরে দেওয়া হয়: তাই অন্য ফাইলে import করলেই..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-37",
+    "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+    "label": "অধ্যায় ৩৭",
+    "title": "types/index.ts",
+    "headings": [
+      "Example"
+    ],
+    "excerpt": "types/index.ts ফাইলে প্রজেক্টের সাধারণ typeগুলো এক জায়গায় রাখা আছে। ? চিহ্ন মানে ওই অংশটা না থাকলেও চলবে। সত্যি কথা হলো, এই ফাইলের typeগুলো এখন প্রজেক্টের অন্য ফাইলে import করে ব্যবহার করা হয় না। যেমন config/elemen..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-38",
+    "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+    "label": "অধ্যায় ৩৮",
+    "title": "Exercises",
+    "headings": [
+      "Exercise 1",
+      "Exercise 2",
+      "Exercise 3",
+      "Exercise 4",
+      "Exercise 5",
+      "Exercise 6",
+      "Exercise 7",
+      "Exercise 8",
+      "Exercise 9"
+    ],
+    "excerpt": "el(\"balance_card_card\") লিখলে ভেতরে কোন selector হবে? নিচের কোডে ভুল কোথায়? Android আর iOS-এ আলাদা ঠিকানা থাকলে locator কীভাবে লিখবে? একটা উদাহরণ দাও। isDisplayed() আর waitForDisplayed()-এর পার্থক্য এক লাইনে লেখো। শু..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-39",
+    "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+    "label": "অধ্যায় ৩৯",
+    "title": "Quiz",
+    "headings": [],
+    "excerpt": "১. $ আর $$-এর পার্থক্য কী? ক) $ একটা element, $$ তালিকা খ) $ তালিকা, $$ একটা element গ) দুটোই এক ২. Android-এ কোন driver কাজ করে? ক) XCUITest খ) UIAutomator2 গ) Mocha ৩. Spec ফাইলে কী থাকবে? ক) element-এর ঠিকানা খ) যা..."
+  },
+  {
+    "courseId": "mobile-automation",
+    "courseShortLabel": "Mobile Automation",
+    "slug": "ch-40",
+    "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+    "label": "অধ্যায় ৪০",
+    "title": "Reference",
+    "headings": [
+      "নির্দেশের তালিকা",
+      "চালানোর আগের যাচাই",
+      "শব্দের তালিকা"
+    ],
+    "excerpt": "[ ] ফোন লাগানো আছে, অনুমতি দেওয়া আছে [ ] ফোনের নাম resources/device.registry.json ফাইলে আছে [ ] অ্যাপের ফাইল বা bundle id ঠিক আছে [ ] .env ফাইলে দরকারি তথ্য আছে [ ] Appium driver install করা আছে [ ] টেস্টের ছোট নাম r..."
+  },
+  {
     "courseId": "algorithm",
     "courseShortLabel": "Algorithm",
     "slug": "intro",

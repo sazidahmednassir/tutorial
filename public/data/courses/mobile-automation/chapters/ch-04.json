@@ -1,0 +1,84 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-1",
+  "label": "অধ্যায় ৪",
+  "title": "Project Structure",
+  "pageStart": 7,
+  "pageEnd": 7,
+  "codeCount": 1,
+  "partTitle": "শুরু করা ও বেসিকস",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রজেক্টের ফোল্ডারগুলো কাজ অনুযায়ী ভাগ করা।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ফোল্ডার",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "`config/`",
+          "নিয়ম, capabilities, runner, registry"
+        ],
+        [
+          "`pageObjects/locators/`",
+          "element-এর ঠিকানা"
+        ],
+        [
+          "`pageObjects/actions/`",
+          "স্ক্রিনে কাজ করার কোড"
+        ],
+        [
+          "`pageObjects/base/`",
+          "scroll, swipe, wait-এর মতো সাধারণ কাজ"
+        ],
+        [
+          "`test/specs/UI/`",
+          "UI টেস্ট, ফোন লাগে"
+        ],
+        [
+          "`test/specs/integration/`",
+          "API টেস্ট, ফোন লাগে না"
+        ],
+        [
+          "`http-clients/`",
+          "সার্ভারের সাথে API যোগাযোগ"
+        ],
+        [
+          "`resources/`",
+          "ফোনের তথ্যের registry"
+        ],
+        [
+          "`utility/`",
+          "ছোট সাহায্যকারী কাজ"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "config/\npageObjects/\n  locators/\n  actions/\n  base/\ntest/\n  specs/UI/\n  specs/integration/\nhttp-clients/\nresources/\nutility/",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "স্ক্রিন বদলালে সাধারণত locator ফাইল বদলাতে হয়। Spec ফাইল বদলাতে হয় না।"
+      ]
+    }
+  ]
+}

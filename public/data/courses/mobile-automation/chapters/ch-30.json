@@ -1,0 +1,97 @@
+{
+  "id": "ch-30",
+  "slug": "ch-30",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩০",
+  "title": "tsconfig.json",
+  "pageStart": 62,
+  "pageEnd": 62,
+  "codeCount": 1,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-29",
+  "nextSlug": "ch-31",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`tsconfig.json` হলো TypeScript-এর নিয়মের ফাইল।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "নিয়ম",
+        "মান",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`target`",
+          "`ES2022`",
+          "কোন JavaScript সংস্করণের জন্য কোড তৈরি হবে"
+        ],
+        [
+          "`module`",
+          "`ESNext`",
+          "import / export-এর ধরন"
+        ],
+        [
+          "`moduleResolution`",
+          "`Bundler`",
+          "ফাইল খোঁজার নিয়ম"
+        ],
+        [
+          "`strict`",
+          "`true`",
+          "কড়া type যাচাই"
+        ],
+        [
+          "`resolveJsonModule`",
+          "`true`",
+          "JSON ফাইল import করা যাবে"
+        ],
+        [
+          "`skipLibCheck`",
+          "`true`",
+          "প্যাকেজের type ফাইল যাচাই বাদ"
+        ],
+        [
+          "`sourceMap`",
+          "`true`",
+          "আসল TypeScript লাইনের সাথে মিল রাখা"
+        ],
+        [
+          "`types`",
+          "node, mocha, wdio, chai",
+          "কোন কোন তৈরি type ব্যবহার হবে"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "`resolveJsonModule: true` থাকায় `device.registry.json` আর `deepLink.json` সরাসরি import করা যায়।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "import deviceRegistry from \"../resources/device.registry.json\";",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`strict: true` থাকলে type-এর ভুল আগেই ধরা পড়ে। যেমন `string | null` মান যাচাই না করে ব্যবহার করা যাবে না।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`include` বলে দেয় কোন ফাইল যাচাই হবে, `exclude` বলে দেয় কোন ফাইল বাদ যাবে। `node_modules` আর `build` বাদ থাকে।"
+      ]
+    }
+  ]
+}

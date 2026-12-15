@@ -1,0 +1,456 @@
+{
+  "bookTitle": "Appium + WebdriverIO (Mobile Automation)",
+  "subtitle": "প্রজেক্টের আসল কোড ব্যবহার করে Android ও iOS অটোমেশন — বাংলায়",
+  "author": "Appium + WebdriverIO Tutorial (v6)",
+  "totalChapters": 40,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "শুরু করা ও বেসিকস",
+      "summary": "Appium ও WebdriverIO পরিচিতি, সেটআপ, প্রজেক্ট স্ট্রাকচার, প্রথম টেস্ট, এলিমেন্ট অ্যাকশন ও Async/Await",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "Appium HOME",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "Appium Introduction",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "Appium Get Started",
+          "pageStart": 5,
+          "pageEnd": 6,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-1",
+          "label": "অধ্যায় ৪",
+          "title": "Project Structure",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-1",
+          "label": "অধ্যায় ৫",
+          "title": "First Test",
+          "pageStart": 8,
+          "pageEnd": 9,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-1",
+          "label": "অধ্যায় ৬",
+          "title": "Element Actions",
+          "pageStart": 10,
+          "pageEnd": 11,
+          "codeCount": 5
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-1",
+          "label": "অধ্যায় ৭",
+          "title": "Async / Await",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "লোকেটর, ওয়েট ও জেসচার",
+      "summary": "Locators, el()/elAll(), getBy helpers, কাস্টম লোকেটর ফাংশন, Wait কৌশল এবং Scroll ও Swipe",
+      "chapters": [
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "Locators",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "অধ্যায় ৯",
+          "title": "el() and elAll()",
+          "pageStart": 14,
+          "pageEnd": 15,
+          "codeCount": 8
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-2",
+          "label": "অধ্যায় ১০",
+          "title": "getBy Locators",
+          "pageStart": 16,
+          "pageEnd": 17,
+          "codeCount": 5
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-2",
+          "label": "অধ্যায় ১১",
+          "title": "Custom Locator Function",
+          "pageStart": 18,
+          "pageEnd": 22,
+          "codeCount": 10
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-2",
+          "label": "অধ্যায় ১২",
+          "title": "Wait",
+          "pageStart": 23,
+          "pageEnd": 24,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-2",
+          "label": "অধ্যায় ১৩",
+          "title": "Scroll and Swipe",
+          "pageStart": 25,
+          "pageEnd": 26,
+          "codeCount": 3
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "আর্কিটেকচার ও টেস্ট লেখা",
+      "summary": "Page Object Model, Spec ফাইল, Assertions, Android ও iOS Capabilities এবং wdio.conf",
+      "chapters": [
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৪",
+          "title": "Page Object Model",
+          "pageStart": 27,
+          "pageEnd": 28,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৫",
+          "title": "Spec File",
+          "pageStart": 29,
+          "pageEnd": 30,
+          "codeCount": 5
+        },
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৬",
+          "title": "Assertions",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৭",
+          "title": "Capabilities Android",
+          "pageStart": 32,
+          "pageEnd": 33,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৮",
+          "title": "Capabilities iOS",
+          "pageStart": 34,
+          "pageEnd": 34,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৯",
+          "title": "wdio.conf",
+          "pageStart": 35,
+          "pageEnd": 36,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+      "summary": "Session Cleanup, Dynamic Config, env.conf.ts, Device Registry, Runner, API + UI টেস্ট ও ডিবাগিং",
+      "chapters": [
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-4",
+          "label": "অধ্যায় ২০",
+          "title": "Appium Session Cleanup",
+          "pageStart": 37,
+          "pageEnd": 39,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-21",
+          "slug": "ch-21",
+          "partId": "part-4",
+          "label": "অধ্যায় ২১",
+          "title": "Dynamic Config",
+          "pageStart": 40,
+          "pageEnd": 43,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-22",
+          "slug": "ch-22",
+          "partId": "part-4",
+          "label": "অধ্যায় ২২",
+          "title": "env.conf.ts",
+          "pageStart": 44,
+          "pageEnd": 45,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-23",
+          "slug": "ch-23",
+          "partId": "part-4",
+          "label": "অধ্যায় ২৩",
+          "title": "Device Registry",
+          "pageStart": 46,
+          "pageEnd": 48,
+          "codeCount": 4
+        },
+        {
+          "id": "ch-24",
+          "slug": "ch-24",
+          "partId": "part-4",
+          "label": "অধ্যায় ২৪",
+          "title": "Runner and Registry",
+          "pageStart": 49,
+          "pageEnd": 50,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-25",
+          "slug": "ch-25",
+          "partId": "part-4",
+          "label": "অধ্যায় ২৫",
+          "title": "API + UI Test",
+          "pageStart": 51,
+          "pageEnd": 52,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-26",
+          "slug": "ch-26",
+          "partId": "part-4",
+          "label": "অধ্যায় ২৬",
+          "title": "Debugging",
+          "pageStart": 53,
+          "pageEnd": 53,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-27",
+          "slug": "ch-27",
+          "partId": "part-4",
+          "label": "অধ্যায় ২৭",
+          "title": "Create Your Own Test",
+          "pageStart": 54,
+          "pageEnd": 56,
+          "codeCount": 5
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+      "summary": "package.json, Formatter/Linter, tsconfig.json, .env, deepLink.json, setup.ts, API Registry ও ইউটিলিটি ফাইল",
+      "chapters": [
+        {
+          "id": "ch-28",
+          "slug": "ch-28",
+          "partId": "part-5",
+          "label": "অধ্যায় ২৮",
+          "title": "package.json",
+          "pageStart": 57,
+          "pageEnd": 59,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-29",
+          "slug": "ch-29",
+          "partId": "part-5",
+          "label": "অধ্যায় ২৯",
+          "title": "Formatter and Linter",
+          "pageStart": 60,
+          "pageEnd": 61,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-30",
+          "slug": "ch-30",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩০",
+          "title": "tsconfig.json",
+          "pageStart": 62,
+          "pageEnd": 62,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-31",
+          "slug": "ch-31",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩১",
+          "title": ".env File",
+          "pageStart": 63,
+          "pageEnd": 64,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-32",
+          "slug": "ch-32",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩২",
+          "title": "deepLink.json",
+          "pageStart": 65,
+          "pageEnd": 65,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-33",
+          "slug": "ch-33",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩৩",
+          "title": "setup.ts and Global Types",
+          "pageStart": 66,
+          "pageEnd": 67,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-34",
+          "slug": "ch-34",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩৪",
+          "title": "API Registry",
+          "pageStart": 68,
+          "pageEnd": 68,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-35",
+          "slug": "ch-35",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩৫",
+          "title": "Helper Scripts",
+          "pageStart": 69,
+          "pageEnd": 70,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-36",
+          "slug": "ch-36",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩৬",
+          "title": "utility/utilities.ts",
+          "pageStart": 71,
+          "pageEnd": 72,
+          "codeCount": 3
+        },
+        {
+          "id": "ch-37",
+          "slug": "ch-37",
+          "partId": "part-5",
+          "label": "অধ্যায় ৩৭",
+          "title": "types/index.ts",
+          "pageStart": 73,
+          "pageEnd": 74,
+          "codeCount": 1
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "number": "৬",
+      "title": "অনুশীলন, কুইজ ও রেফারেন্স",
+      "summary": "হাতে-কলমে অনুশীলনী, কুইজ প্রশ্নোত্তর এবং সম্পূর্ণ শব্দের তালিকা ও রেফারেন্স",
+      "chapters": [
+        {
+          "id": "ch-38",
+          "slug": "ch-38",
+          "partId": "part-6",
+          "label": "অধ্যায় ৩৮",
+          "title": "Exercises",
+          "pageStart": 75,
+          "pageEnd": 76,
+          "codeCount": 1
+        },
+        {
+          "id": "ch-39",
+          "slug": "ch-39",
+          "partId": "part-6",
+          "label": "অধ্যায় ৩৯",
+          "title": "Quiz",
+          "pageStart": 77,
+          "pageEnd": 78,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-40",
+          "slug": "ch-40",
+          "partId": "part-6",
+          "label": "অধ্যায় ৪০",
+          "title": "Reference",
+          "pageStart": 79,
+          "pageEnd": 80,
+          "codeCount": 1
+        }
+      ]
+    }
+  ]
+}

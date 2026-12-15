@@ -1,0 +1,83 @@
+{
+  "id": "ch-26",
+  "slug": "ch-26",
+  "partId": "part-4",
+  "label": "অধ্যায় ২৬",
+  "title": "Debugging",
+  "pageStart": 53,
+  "pageEnd": 53,
+  "codeCount": 0,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-25",
+  "nextSlug": "ch-27",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "টেস্ট fail করলে error-এর লেখা পড়ো। Error বলে দেয় কোথায় আটকেছে।"
+    },
+    {
+      "type": "heading",
+      "id": "সাধারণ-error",
+      "level": 2,
+      "text": "সাধারণ Error"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Error",
+        "সম্ভাব্য কারণ",
+        "প্রথমে যা দেখবে"
+      ],
+      "rows": [
+        [
+          "element not found",
+          "ঠিকানা ভুল, element আসেনি, scroll লাগবে",
+          "locator, wait, scroll"
+        ],
+        [
+          "element not displayed",
+          "element আছে কিন্তু ঢাকা পড়েছে",
+          "scroll করে ঠিক জায়গায় আনো"
+        ],
+        [
+          "timeout",
+          "element সময়মতো আসেনি",
+          "কেন আসেনি, শুধু timeout বাড়িও না"
+        ],
+        [
+          "session not created",
+          "ফোন, অ্যাপের পথ বা capabilities ভুল",
+          "capabilities, device registry"
+        ],
+        [
+          "Service not initialized",
+          "`init()` ডাকা হয়নি",
+          "`before()`-এ `init()` আছে কিনা"
+        ],
+        [
+          "is not a function",
+          "`await` বাদ পড়েছে বা নাম ভুল",
+          "`await` আর বানান"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "ভুল-খোঁজার-ক্রম",
+      "level": 2,
+      "text": "ভুল খোঁজার ক্রম"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. টেস্টের নাম পড়ো। 2. Error-এর প্রথম লাইন পড়ো। 3. কোন লাইনে আটকেছে দেখো। 4. কোন ফাইলে আটকেছে দেখো — spec, action, নাকি locator। 5. একটা জিনিস বদলে আবার চালাও।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "কারণ না বুঝে timeout বাড়ানো বা ঘুম ( `pause` ) বসানো ঠিক না। এতে টেস্ট মাঝে মাঝে pass, মাঝে মাঝে fail করে। এমন টেস্টকে flaky টেস্ট বলে।"
+      ]
+    }
+  ]
+}

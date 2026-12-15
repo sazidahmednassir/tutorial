@@ -1,0 +1,126 @@
+{
+  "id": "ch-25",
+  "slug": "ch-25",
+  "partId": "part-4",
+  "label": "অধ্যায় ২৫",
+  "title": "API + UI Test",
+  "pageStart": 51,
+  "pageEnd": 52,
+  "codeCount": 3,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-24",
+  "nextSlug": "ch-26",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "স্ক্রিনের মান ঠিক কিনা বুঝতে সার্ভারের মানের সাথে মেলানো হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "তিনটা-ফাইল",
+      "level": 2,
+      "text": "তিনটা ফাইল"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা API-র জন্য `http-clients/` ফোল্ডারে তিনটা ফাইল থাকে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ফাইল",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "Type",
+          "উত্তরের আকৃতি / নকশা"
+        ],
+        [
+          "Client",
+          "সার্ভার থেকে উত্তর আনা"
+        ],
+        [
+          "Service",
+          "উত্তর জমিয়ে রাখা, পরে সেখান থেকে পড়া"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "async init(): Promise<void> {\n  this.cachedResponse = await this.client.getBalanceApiResponse();\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`init()` একবার সার্ভার থেকে উত্তর এনে জমিয়ে রাখে। পরে getter-গুলো জমিয়ে রাখা উত্তর থেকে পড়ে, সার্ভারে বারবার যায় না।"
+    },
+    {
+      "type": "heading",
+      "id": "মেলানো",
+      "level": 2,
+      "text": "মেলানো"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await balanceCardActions.openBalanceCard();\nexpect(await balanceCardActions.getBalanceFromUi())\n  .to.equal(balanceCardActions.getExpectedBalanceFromApi());",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "বামে স্ক্রিনের মান, ডানে সার্ভারের মান।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ডান দিকে `await` নেই, কারণ মানটা আগেই জমিয়ে রাখা আছে। বাম দিকে `await` আছে, কারণ স্ক্রিন থেকে পড়তে ফোন পর্যন্ত যেতে হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "অবস্থা-অনুযায়ী-টেস্ট-বাছাই",
+      "level": 2,
+      "text": "অবস্থা অনুযায়ী টেস্ট বাছাই"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "if (!balanceCardActions.isLowBalanceFromApi()) this.skip();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যালান্স কম না থাকলে এই টেস্ট চলবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কম ব্যালান্সের সীমা এখন settings API থেকে আসে, কোডে নির্দিষ্ট সংখ্যা লিখে রাখা নেই। সার্ভার নিয়ম বদলালে টেস্ট নিজে নিজেই ঠিক থাকে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "`init()` ডাকার আগে জমিয়ে রাখা উত্তর পড়তে গেলে error আসবে: `Service not initialized.` `Call init() first.`"
+      ]
+    }
+  ]
+}

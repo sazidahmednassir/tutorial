@@ -33,6 +33,12 @@ const KNOWN_SUBSET_EMPTY_GIDS = {
     [0x1be, PRE_I],
     [0x1ba, PRE_I],
   ]),
+  NSB: new Map([
+    [0x1c2, PRE_E],
+    [0x1c3, PRE_AI],
+    [0x1ec, PRE_I],
+    [0x1ee, PRE_I],
+  ]),
 };
 
 const HIND_TOKENS = {
@@ -471,33 +477,60 @@ function parsePdfToUnicodeStream(cmapStr) {
   return map;
 }
 
+function collectPdfDictionarySource(pdfBuffer, latin) {
+  let source = latin;
+  const objStmRe = /\/Type\s*\/ObjStm\b/g;
+  let om;
+  while ((om = objStmRe.exec(latin)) !== null) {
+    const streamStart = latin.indexOf('stream', om.index);
+    const endStream = latin.indexOf('endstream', streamStart);
+    if (streamStart === -1 || endStream === -1) continue;
+    let dataStart = streamStart + 6;
+    if (pdfBuffer[dataStart] === 0x0d && pdfBuffer[dataStart + 1] === 0x0a) dataStart += 2;
+    else if (pdfBuffer[dataStart] === 0x0a) dataStart += 1;
+    let dataEnd = endStream;
+    if (pdfBuffer[dataEnd - 1] === 0x0a) dataEnd--;
+    if (pdfBuffer[dataEnd - 1] === 0x0d) dataEnd--;
+    try {
+      source += '\n' + zlib.inflateSync(pdfBuffer.subarray(dataStart, dataEnd)).toString('latin1');
+    } catch {
+      // Ignore unreadable object streams
+    }
+  }
+  return source;
+}
+
 /**
  * Prepare a PDF buffer and font decoder map for pdfjs-dist extraction.
  * - For PDFs whose embedded Bengali TTFs include post v2.0 glyph names (e.g. jadur-shohor-js.pdf),
  *   returns the original buffer and post-table decoders untouched.
  * - For WeasyPrint subsetted PDFs whose Bengali TTFs use post v3.0 (e.g. dakghore-algorithm.pdf,
- *   git-o-github.pdf, git-github-cheat-sheet.pdf), builds exact GID decoders from TTF cmap +
- *   reference Hind-Siliguri map / cleaned ToUnicode, and patches Bengali /ToUnicode streams in-place
- *   to emit raw GIDs in the PUA range U+E100..U+F0FF so pdfjs-dist never corrupts reused GIDs.
+ *   git-o-github.pdf, git-github-cheat-sheet.pdf, Appium-WebdriverIO-Tutorial-v6.pdf), builds exact
+ *   GID decoders from TTF cmap + reference Hind-Siliguri map / cleaned ToUnicode, and patches Bengali
+ *   /ToUnicode streams in-place to emit raw GIDs in the PUA range U+E100..U+F0FF so pdfjs-dist never
+ *   corrupts reused GIDs.
  */
 export function preparePdfFontExtraction(pdfBuffer, { referenceHindMap = null } = {}) {
   const decoders = buildPdfFontDecoders(pdfBuffer);
   const latin = pdfBuffer.toString('latin1');
+  const dictSource = collectPdfDictionarySource(pdfBuffer, latin);
 
   const fdMap = new Map();
-  const fdRegex = /\/FontName\/([A-Z]+\+[^\s/<>]+)(?:(?!endobj)[\s\S])*?\/FontFile2\s+(\d+)\s+0\s+R/g;
+  const fdRegex = /\/FontName\s*\/([A-Z]+\+[^\s/<>]+)(?:(?!endobj)[\s\S])*?\/FontFile2\s+(\d+)\s+0\s+R/g;
   let fm;
-  while ((fm = fdRegex.exec(latin)) !== null) {
+  while ((fm = fdRegex.exec(dictSource)) !== null) {
     fdMap.set(fm[1], Number(fm[2]));
   }
 
   // Find Bengali subset fonts that were NOT decoded by post v2.0
-  const subsetFontRe = /\/BaseFont\/([A-Z]+\+(?:Hind-Siliguri|HSB|BDB)[^\s/<>]*)[\s\S]{0,600}?\/ToUnicode\s+(\d+)\s+0\s+R/g;
+  const subsetFontRe = /\/BaseFont\s*\/([A-Z]+\+(?:Hind-Siliguri|HSB|BDB|Noto-Sans-Bengali)[^\s/<>]*)[\s\S]{0,600}?\/ToUnicode\s+(\d+)\s+0\s+R/g;
   const targets = [];
+  const seenTargets = new Set();
   let m;
-  while ((m = subsetFontRe.exec(latin)) !== null) {
+  while ((m = subsetFontRe.exec(dictSource)) !== null) {
     const fontName = m[1];
-    if (decoders.has(fontName)) continue;
+    if (decoders.has(fontName) || seenTargets.has(fontName)) continue;
+    seenTargets.add(fontName);
     targets.push({ fontName, tuId: Number(m[2]) });
   }
 
@@ -529,10 +562,17 @@ export function preparePdfFontExtraction(pdfBuffer, { referenceHindMap = null } 
         gidMap.set(gid, val);
       }
     } else if (tuBuf) {
-      const family = fontName.includes('+HSB') ? 'HSB' : fontName.includes('+BDB') ? 'BDB' : null;
+      const family = fontName.includes('+HSB')
+        ? 'HSB'
+        : fontName.includes('+BDB')
+          ? 'BDB'
+          : fontName.includes('Noto-Sans-Bengali')
+            ? 'NSB'
+            : null;
       const knownEmpty = family ? KNOWN_SUBSET_EMPTY_GIDS[family] : null;
       const tu = parsePdfToUnicodeStream(tuBuf.toString('utf8'));
       for (const [cid, val] of tu.entries()) {
+        if (cid === 0 || val === '\uffff') continue;
         if (gidMap.has(cid)) continue;
         if (val === '') {
           const known = knownEmpty?.get(cid);

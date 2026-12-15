@@ -1,0 +1,178 @@
+{
+  "id": "ch-22",
+  "slug": "ch-22",
+  "partId": "part-4",
+  "label": "অধ্যায় ২২",
+  "title": "env.conf.ts",
+  "pageStart": 44,
+  "pageEnd": 45,
+  "codeCount": 3,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-21",
+  "nextSlug": "ch-23",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`config/env.conf.ts` ফাইলে পরিবেশ অনুযায়ী বদলে যাওয়া মান পড়ার function থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "getcurrentplatform",
+      "level": 2,
+      "text": "getCurrentPlatform()"
+    },
+    {
+      "type": "paragraph",
+      "text": "বর্তমান প্ল্যাটফর্ম বলে দেয়। ফলাফল `android` বা `ios`।"
+    },
+    {
+      "type": "paragraph",
+      "text": "আগে `TEST_PLATFORM` variable দেখে। সেটা না থাকলে চলমান session-এর capabilities থেকে platform পড়ে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const platform = getCurrentPlatform();\nconsole.log(platform); // → \"android\"",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "API টেস্টে ফোন থাকে না, তাই সেখানে runner `TEST_PLATFORM` বসিয়ে দেয়।"
+    },
+    {
+      "type": "heading",
+      "id": "getapiserviceurl",
+      "level": 2,
+      "text": "getApiServiceUrl()"
+    },
+    {
+      "type": "paragraph",
+      "text": "পরিবেশ অনুযায়ী API-র ঠিকানা বেছে নেয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`TEST_ENV` না দেওয়া থাকলে `prod` ধরা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const url = getApiServiceUrl();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "`TEST_ENV`",
+        "কোন ঠিকানা"
+      ],
+      "rows": [
+        [
+          "`dev`",
+          "dev পরিবেশের ঠিকানা"
+        ],
+        [
+          "`staging`",
+          "staging পরিবেশের ঠিকানা"
+        ],
+        [
+          "`prod`",
+          "prod পরিবেশের ঠিকানা"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "আসল ঠিকানা এই টিউটোরিয়ালে লেখা হয়নি। ঠিকানা থাকে `config/env.conf.ts` ফাইলের `ENV_URLS` তালিকায়।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "getauthtoken",
+      "level": 2,
+      "text": "getAuthToken()"
+    },
+    {
+      "type": "paragraph",
+      "text": "ব্যবহারকারীর ধরন অনুযায়ী token বেছে নেয়।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "`USER_TYPE`",
+        "কোন token আগে খুঁজবে"
+      ],
+      "rows": [
+        [
+          "`child`",
+          "`CHILD_ACCESS_TOKEN`, না থাকলে `ACCESS_TOKEN`"
+        ],
+        [
+          "অন্য কিছু",
+          "`PARENT_ACCESS_TOKEN`, না থাকলে `ACCESS_TOKEN`"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "const token = getAuthToken();",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "getuseragent",
+      "level": 2,
+      "text": "getUserAgent()"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্ল্যাটফর্ম অনুযায়ী API user agent বেছে নেয়।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "প্ল্যাটফর্ম",
+        "Variable"
+      ],
+      "rows": [
+        [
+          "`android`",
+          "`API_USER_AGENT_ANDROID`"
+        ],
+        [
+          "`ios`",
+          "`API_USER_AGENT_IOS`"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "নতুন environment variable যোগ করলে `.env` ফাইলেও সেটা বসাতে হয়। শুধু কোডে নাম লিখলেই মান আসবে না।"
+      ]
+    }
+  ]
+}

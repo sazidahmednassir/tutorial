@@ -1,0 +1,136 @@
+{
+  "id": "ch-14",
+  "slug": "ch-14",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৪",
+  "title": "Page Object Model",
+  "pageStart": 27,
+  "pageEnd": 28,
+  "codeCount": 4,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-13",
+  "nextSlug": "ch-15",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Page Object Model-এর সংক্ষিপ্ত নাম POM।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিয়ম: একটা স্ক্রিনের জন্য ঠিকানা, কাজ আর যাচাই আলাদা ফাইলে থাকবে।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ফাইল",
+        "কাজ"
+      ],
+      "rows": [
+        [
+          "Locator ফাইল",
+          "শুধু element-এর ঠিকানা"
+        ],
+        [
+          "Action ফাইল",
+          "স্ক্রিনে কাজ করা"
+        ],
+        [
+          "Spec ফাইল",
+          "কী যাচাই হবে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "locator-ফাইল",
+      "level": 2,
+      "text": "Locator ফাইল"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// pageObjects/locators/balanceCard.locators.ts\nexport const BalanceCardLocators = {\n  balanceCard: () => el(\"balance_card_card\"),\n  balanceVolumeTxt: () => el(\"recharge_home_v2_card_balance_volume_txt\"),\n} as const;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রতিটা ঠিকানা একটা ছোট function। ডাকলেই তখন খোঁজা হয়।"
+    },
+    {
+      "type": "heading",
+      "id": "action-ফাইল",
+      "level": 2,
+      "text": "Action ফাইল"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// pageObjects/actions/balanceCard.action.ts\nexport default class BalanceCard extends BasePage {\n  async openBalanceCard(): Promise<void> {\n    await this.ensureOnHome();\n    await this.scrollToBalanceCard();\n  }\n\n  async getBalanceFromUi(): Promise<string> {\n    return (await BalanceCardLocators.balanceVolumeTxt().getText()).trim();\n  }\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "spec-ফাইল",
+      "level": 2,
+      "text": "Spec ফাইল"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// test/specs/UI/home/balanceCard.spec.ts\nit(\"[C883203] Verify balance visibility when balance is low\", async function () {\n  if (!balanceCardActions.isLowBalanceFromApi()) this.skip();\n\n  await balanceCardActions.openBalanceCard();\n  expect(await balanceCardActions.getBalanceFromUi())\n    .to.equal(balanceCardActions.getExpectedBalanceFromApi());\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "basepage",
+      "level": 2,
+      "text": "BasePage"
+    },
+    {
+      "type": "paragraph",
+      "text": "Scroll, swipe, wait-এর মতো সাধারণ কাজ `BasePage` class-এ থাকে।"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export default class BalanceCard extends BasePage {\n  // ব্যালান্স কার্ডের নিজের কাজ এখানে\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "`extends` মানে BasePage-এর কাজগুলোও এই class ব্যবহার করতে পারবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "Spec ফাইলে সরাসরি `$` দিয়ে element খোঁজা যাবে না। Spec শুধু action ডাকবে।"
+      ]
+    }
+  ]
+}

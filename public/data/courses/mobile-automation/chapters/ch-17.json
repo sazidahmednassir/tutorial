@@ -1,0 +1,98 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৭",
+  "title": "Capabilities Android",
+  "pageStart": 32,
+  "pageEnd": 33,
+  "codeCount": 2,
+  "partTitle": "আর্কিটেকচার ও টেস্ট লেখা",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Capabilities হলো ফোনের পরিচয়পত্র। Appium-কে বলা হয় কোন ফোনে, কোন অ্যাপে, কীভাবে কাজ করতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Android-এর capabilities থাকে `config/capabilities.ts` ফাইলে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "{\n  platformName: \"android\",\n  \"appium:automationName\": \"UIAutomator2\",\n  \"appium:platformVersion\": deviceConfig.platformVersion,\n  \"appium:app\": getAndroidAppFilePath(),\n  \"appium:autoGrantPermissions\": true,\n  \"appium:noReset\": process.env.NO_RESET === \"true\",\n  \"appium:forceAppLaunch\": true,\n  \"appium:newCommandTimeout\": 300,\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Capability",
+        "মানে"
+      ],
+      "rows": [
+        [
+          "`platformName`",
+          "ফোনের ধরন"
+        ],
+        [
+          "`appium:automationName`",
+          "Android-এ UIAutomator2"
+        ],
+        [
+          "`appium:platformVersion`",
+          "Android-এর সংস্করণ"
+        ],
+        [
+          "`appium:app`",
+          "অ্যাপের ফাইলের পথ"
+        ],
+        [
+          "`appium:autoGrantPermissions`",
+          "অনুমতি নিজে নিজে দেওয়া"
+        ],
+        [
+          "`appium:noReset`",
+          "পুরনো তথ্য রাখা হবে কিনা"
+        ],
+        [
+          "`appium:forceAppLaunch`",
+          "অ্যাপ জোর করে চালু করা"
+        ],
+        [
+          "`appium:newCommandTimeout`",
+          "নির্দেশ না এলে কত সেকেন্ড পর session বন্ধ হবে"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "waitforidletimeout",
+      "level": 2,
+      "text": "waitForIdleTimeout"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "\"appium:settings\": { waitForIdleTimeout: 0 }",
+      "language": "text",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "মানে স্ক্রিন পুরোপুরি থামা পর্যন্ত অপেক্ষা করবে না। হোম স্ক্রিনে অ্যানিমেশন চলতে থাকে, তাই এই অপেক্ষা বন্ধ রাখা হয়েছে। দরকারি জায়গায় `waitForDisplayed()` দিয়ে অপেক্ষা করা হয়।"
+    }
+  ]
+}

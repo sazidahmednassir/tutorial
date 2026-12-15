@@ -1,0 +1,111 @@
+{
+  "id": "ch-38",
+  "slug": "ch-38",
+  "partId": "part-6",
+  "label": "অধ্যায় ৩৮",
+  "title": "Exercises",
+  "pageStart": 75,
+  "pageEnd": 76,
+  "codeCount": 1,
+  "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+  "prevSlug": "ch-37",
+  "nextSlug": "ch-39",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "exercise-1",
+      "level": 2,
+      "text": "Exercise 1"
+    },
+    {
+      "type": "paragraph",
+      "text": "`el(\"balance_card_card\")` লিখলে ভেতরে কোন selector হবে?"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-2",
+      "level": 2,
+      "text": "Exercise 2"
+    },
+    {
+      "type": "paragraph",
+      "text": "নিচের কোডে ভুল কোথায়?"
+    },
+    {
+      "type": "code",
+      "code": "const text = balanceTxt.getText();\nconsole.log(text);",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-3",
+      "level": 2,
+      "text": "Exercise 3"
+    },
+    {
+      "type": "paragraph",
+      "text": "Android আর iOS-এ আলাদা ঠিকানা থাকলে locator কীভাবে লিখবে? একটা উদাহরণ দাও।"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-4",
+      "level": 2,
+      "text": "Exercise 4"
+    },
+    {
+      "type": "paragraph",
+      "text": "`isDisplayed()` আর `waitForDisplayed()`-এর পার্থক্য এক লাইনে লেখো।"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-5",
+      "level": 2,
+      "text": "Exercise 5"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু ব্যালান্স কার্ডের টেস্ট চালানোর নির্দেশ লেখো।"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-6",
+      "level": 2,
+      "text": "Exercise 6"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন টেস্ট ফাইল বানানোর পর registry-তে নাম না দিলে কী হবে?"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-7",
+      "level": 2,
+      "text": "Exercise 7"
+    },
+    {
+      "type": "paragraph",
+      "text": "স্ক্রিনে auto-scrolling banner থাকলে `aid-dump.sh` আটকাতে পারে কেন? তখন কোন script ব্যবহার করবে?"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-8",
+      "level": 2,
+      "text": "Exercise 8"
+    },
+    {
+      "type": "paragraph",
+      "text": "`navigateThroughDeeplink(\"pack\")` Android আর iOS-এ আলাদা কী পাঠায়?"
+    },
+    {
+      "type": "heading",
+      "id": "exercise-9",
+      "level": 2,
+      "text": "Exercise 9"
+    },
+    {
+      "type": "paragraph",
+      "text": "`types/index.ts`-এর `Platform` type-এ `\"windows\"` দিলে কী হবে, আর কেন?"
+    }
+  ]
+}

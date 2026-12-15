@@ -1,0 +1,75 @@
+{
+  "id": "ch-39",
+  "slug": "ch-39",
+  "partId": "part-6",
+  "label": "অধ্যায় ৩৯",
+  "title": "Quiz",
+  "pageStart": 77,
+  "pageEnd": 78,
+  "codeCount": 0,
+  "partTitle": "অনুশীলন, কুইজ ও রেফারেন্স",
+  "prevSlug": "ch-38",
+  "nextSlug": "ch-40",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "১. `$` আর `$$`-এর পার্থক্য কী?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) `$` একটা element, `$$` তালিকা খ) `$` তালিকা, `$$` একটা element গ) দুটোই এক"
+    },
+    {
+      "type": "paragraph",
+      "text": "২. Android-এ কোন driver কাজ করে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) XCUITest খ) UIAutomator2 গ) Mocha"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩. Spec ফাইলে কী থাকবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) element-এর ঠিকানা খ) যাচাই গ) capabilities"
+    },
+    {
+      "type": "paragraph",
+      "text": "৪. `this.skip()` কখন ব্যবহার করা হয়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) টেস্ট fail হলে খ) অবস্থা না মিললে টেস্ট বাদ দিতে গ) টেস্ট শেষ হলে"
+    },
+    {
+      "type": "paragraph",
+      "text": "৫. Session তৈরি না হলে প্রথমে কী দেখবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) locator খ) capabilities গ) expect লাইন"
+    },
+    {
+      "type": "paragraph",
+      "text": "৬. নতুন locator লেখার আগে আসল AID দেখতে কোনটা চালাবে?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) `aid-dump.sh` খ) `npm run lint` গ) `tsconfig.json`"
+    },
+    {
+      "type": "paragraph",
+      "text": "৭. `CommonActions` import করলে `new` করতে হয় না কেন?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ক) classটা ছোট খ) ফাইল থেকেই তৈরি object বাইরে দেওয়া হয় গ) TypeScript নিজে বানায়"
+    },
+    {
+      "type": "paragraph",
+      "text": "উত্তর: ১-ক, ২-খ, ৩-খ, ৪-খ, ৫-খ, ৬-ক, ৭-খ"
+    }
+  ]
+}

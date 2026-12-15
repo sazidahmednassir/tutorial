@@ -1,0 +1,106 @@
+{
+  "id": "ch-32",
+  "slug": "ch-32",
+  "partId": "part-5",
+  "label": "অধ্যায় ৩২",
+  "title": "deepLink.json",
+  "pageStart": 65,
+  "pageEnd": 65,
+  "codeCount": 1,
+  "partTitle": "প্রজেক্ট ফাইল ও ইউটিলিটি",
+  "prevSlug": "ch-31",
+  "nextSlug": "ch-33",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Deep link মানে অ্যাপের নির্দিষ্ট স্ক্রিন সরাসরি খোলার ঠিকানা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব deep link থাকে `utility/deepLink.json` ফাইলে, দল অনুযায়ী ভাগ করা।"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "দল",
+        "কীসের link"
+      ],
+      "rows": [
+        [
+          "`urls`",
+          "সাধারণ স্ক্রিনের link"
+        ],
+        [
+          "`deepLinks_common`",
+          "সবার জন্য সাধারণ link"
+        ],
+        [
+          "`deepLinks_prepaid`",
+          "prepaid ব্যবহারকারীর link"
+        ],
+        [
+          "`deepLinks_postpaid`",
+          "postpaid ব্যবহারকারীর link"
+        ],
+        [
+          "`deepLinks_loginAndNavigation`",
+          "লগইন আর যাতায়াতের link"
+        ],
+        [
+          "`deepLinks_childMode`",
+          "child mode-এর link"
+        ],
+        [
+          "`deepLink_guestUser`",
+          "guest ব্যবহারকারীর link"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "deep-link-ব্যবহার",
+      "level": 2,
+      "text": "Deep link ব্যবহার"
+    },
+    {
+      "type": "paragraph",
+      "text": "`utility/utilities.ts` ফাইলে `navigateThroughDeeplink()` নামে সাহায্যকারী function আছে।"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "await commonActions.navigateThroughDeeplink(\"pack\");",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভেতরে যা হয়:"
+    },
+    {
+      "type": "paragraph",
+      "text": "1. নাম ধরে `deepLink.json` থেকে ঠিকানা নেওয়া হয়। 2. Android হলে অ্যাপের package, iOS হলে bundle id যোগ করা হয়। 3. `driver.execute(\"mobile: deepLink\", ...)` দিয়ে স্ক্রিন খোলা হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "নোট",
+      "content": [
+        "আসল deep link ঠিকানা এই টিউটোরিয়ালে লেখা হয়নি। ঠিকানা থাকে `utility/deepLink.json` ফাইলে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "টিপ",
+      "content": [
+        "হোম স্ক্রিন থেকে বাটন টিপে টিপে যাওয়ার বদলে deep link ব্যবহার করলে টেস্ট দ্রুত আর স্থির হয়।"
+      ]
+    }
+  ]
+}

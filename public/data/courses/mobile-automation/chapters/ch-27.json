@@ -1,0 +1,146 @@
+{
+  "id": "ch-27",
+  "slug": "ch-27",
+  "partId": "part-4",
+  "label": "অধ্যায় ২৭",
+  "title": "Create Your Own Test",
+  "pageStart": 54,
+  "pageEnd": 56,
+  "codeCount": 5,
+  "partTitle": "কনফিগ, রেজিস্ট্রি ও ডিবাগিং",
+  "prevSlug": "ch-26",
+  "nextSlug": "ch-28",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন টেস্ট বানানোর ধাপ পাঁচটা।"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-১-locator-লেখো",
+      "level": 2,
+      "text": "ধাপ ১: Locator লেখো"
+    },
+    {
+      "type": "heading",
+      "id": "example",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// pageObjects/locators/example.locators.ts\nimport { el } from \"../../config/elements.conf\";\n\nexport const ExampleLocators = {\n  card: () => el(\"example_card\"),\n  cardTitleTxt: () =>\n    el({\n      android: \"~example_card_title_txt\",\n      ios: \"~example_card_title_volume_txt\",\n    }),\n} as const;",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-২-action-লেখো",
+      "level": 2,
+      "text": "ধাপ ২: Action লেখো"
+    },
+    {
+      "type": "heading",
+      "id": "example-2",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// pageObjects/actions/example.action.ts\nimport BasePage from \"../base/base.page\";\nimport { ExampleLocators } from \"../locators/example.locators\";\n\nexport default class ExampleActions extends BasePage {\n  async openCard(): Promise<void> {\n    const card = ExampleLocators.card();\n    await card.waitForDisplayed({ timeout: 5000 });\n    await card.click();\n  }\n\n  async getTitleFromUi(): Promise<string> {\n    const title = ExampleLocators.cardTitleTxt();\n    await title.waitForDisplayed({ timeout: 5000 });\n    return (await title.getText()).trim();\n  }\n}",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-৩-spec-লেখো",
+      "level": 2,
+      "text": "ধাপ ৩: Spec লেখো"
+    },
+    {
+      "type": "heading",
+      "id": "example-3",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "// test/specs/UI/example/example.spec.ts\nimport { expect } from \"chai\";\nimport ExampleActions from \"../../../../pageObjects/actions/example.action\";\n\nconst exampleActions = new ExampleActions();\n\ndescribe(\"Example Card\", () => {\n  it(\"Verify card title is visible\", async function () {\n    await exampleActions.openCard();\n    const title = await exampleActions.getTitleFromUi();\n    expect(title).to.not.equal(\"\");\n  });\n});",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-৪-registry-তে-ছোট-নাম-দাও",
+      "level": 2,
+      "text": "ধাপ ৪: Registry-তে ছোট নাম দাও"
+    },
+    {
+      "type": "heading",
+      "id": "example-4",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "export const specs = {\n  example: \"./test/specs/UI/example/example.spec.ts\",\n};",
+      "language": "typescript",
+      "runtime": "terminal"
+    },
+    {
+      "type": "heading",
+      "id": "ধাপ-৫-টেস্ট-চালাও",
+      "level": 2,
+      "text": "ধাপ ৫: টেস্ট চালাও"
+    },
+    {
+      "type": "heading",
+      "id": "example-5",
+      "level": 3,
+      "text": "Example"
+    },
+    {
+      "type": "code",
+      "code": "npm run test:app -- --runspec=\"device-name:example\"",
+      "language": "bash",
+      "runtime": "terminal"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "ধাপ",
+        "ফাইল"
+      ],
+      "rows": [
+        [
+          "১. Locator",
+          "`pageObjects/locators/`"
+        ],
+        [
+          "২. Action",
+          "`pageObjects/actions/`"
+        ],
+        [
+          "৩. Spec",
+          "`test/specs/UI/`"
+        ],
+        [
+          "৪. Registry",
+          "`config/test-ui.registry.ts`"
+        ],
+        [
+          "৫. Run",
+          "টার্মিনাল"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "নিজে চেষ্টা করো",
+      "content": [
+        "উপরের উদাহরণটা নিজে টাইপ করে ফাইলগুলো সাজাও।"
+      ]
+    }
+  ]
+}

@@ -18,13 +18,14 @@ const EXPECTED_COURSES: CourseId[] = [
   'linux',
   'networking',
   'docker',
+  'mobile-automation',
   'algorithm',
   'git-github',
   'git-cheat-sheet',
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 8 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 9 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -163,7 +164,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 8 courses (175 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 9 courses (215 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -172,7 +173,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(175);
+    expect(expectedTotal).toBe(215);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -390,5 +391,73 @@ describe('extracted multi-course JSON integrity', () => {
 
     expect(bashBlockCount).toBeGreaterThanOrEqual(25);
     expect(bashSyntaxErrors).toEqual([]);
+  });
+
+  it('validates mobile-automation course structure (6 parts, 40 chapters, hasRunnableJs: false), unique heading IDs, and clean Bengali', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const mobileCourse = manifest.courses.find((c) => c.id === 'mobile-automation');
+    expect(mobileCourse).toBeDefined();
+    expect(mobileCourse?.hasRunnableJs).toBe(false);
+    expect(mobileCourse?.totalParts).toBe(6);
+    expect(mobileCourse?.totalChapters).toBe(40);
+
+    const mobileToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'mobile-automation', 'toc.json'), 'utf8')
+    );
+    expect(mobileToc.parts.length).toBe(6);
+    expect(mobileToc.totalChapters).toBe(40);
+
+    const allChapters = mobileToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(40);
+
+    let codeBlockCount = 0;
+    let tableCount = 0;
+    let calloutCount = 0;
+
+    for (const ch of allChapters) {
+      const raw = fs.readFileSync(
+        path.join(DATA_DIR, 'courses', 'mobile-automation', 'chapters', `${ch.slug}.json`),
+        'utf8'
+      );
+      expect(raw, `PUA leak in mobile-automation/${ch.slug}`).not.toMatch(/[\uE000-\uF0FF]/);
+      expect(raw, `Undecoded glyph in mobile-automation/${ch.slug}`).not.toMatch(/[\u2800-\u29FF\u2C00-\u2DFF\uFFFD]/);
+
+      const parsed: ChapterData = JSON.parse(raw);
+      expect(parsed.blocks.length).toBeGreaterThan(0);
+
+      const headingIds = new Set<string>();
+      let chCodeCount = 0;
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          expect(block.id.endsWith('-'), `Trailing hyphen in heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'code') {
+          codeBlockCount++;
+          chCodeCount++;
+          expect(block.runtime).toBe('terminal');
+        }
+        if (block.type === 'table') {
+          tableCount++;
+          expect(block.headers.length).toBeGreaterThanOrEqual(2);
+          for (const h of block.headers) {
+            expect(h.trim().length, `Empty table header in mobile-automation/${ch.slug}`).toBeGreaterThan(0);
+          }
+          expect(block.rows.length).toBeGreaterThan(0);
+        }
+        if (block.type === 'callout') {
+          calloutCount++;
+        }
+      }
+      expect(parsed.codeCount).toBe(chCodeCount);
+      expect(ch.codeCount).toBe(chCodeCount);
+    }
+
+    expect(codeBlockCount).toBeGreaterThanOrEqual(100);
+    expect(tableCount).toBeGreaterThanOrEqual(40);
+    expect(calloutCount).toBeGreaterThanOrEqual(40);
   });
 });
