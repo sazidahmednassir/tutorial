@@ -15,15 +15,15 @@
       "type": "heading",
       "id": "learn-appium-and-webdriverio",
       "level": 2,
-      "text": "Learn Appium and WebdriverIO"
+      "text": "Appium আর WebdriverIO কীভাবে একসঙ্গে কাজ করে?"
     },
     {
       "type": "paragraph",
-      "text": "Appium is a tool for automating mobile apps."
+      "text": "ধরো, প্রতিবার অ্যাপ খোলার পর ব্যালেন্স কার্ডে ট্যাপ করতে হয়। Appium দিয়ে ফোনে এই কাজটি করাতে পারো।"
     },
     {
       "type": "paragraph",
-      "text": "WebdriverIO is a JavaScript / TypeScript framework for writing automation tests."
+      "text": "WebdriverIO দিয়ে JavaScript বা TypeScript-এ পরীক্ষার ধাপ লেখো। নিচে প্রথম লাইনে কার্ডটি খুঁজি। দ্বিতীয় লাইনে সেটিতে ট্যাপ করি।"
     },
     {
       "type": "paragraph",
@@ -33,15 +33,15 @@
       "type": "heading",
       "id": "examples-in-each-chapter",
       "level": 3,
-      "text": "Examples in Each Chapter"
+      "text": "উদাহরণ কীভাবে অনুশীলন করবে?"
     },
     {
       "type": "paragraph",
-      "text": "প্রতিটা অধ্যায়ে ছোট Example দেওয়া আছে।"
+      "text": "আগে কোডটি পড়ে ফোনে কী ঘটবে অনুমান করো।"
     },
     {
       "type": "paragraph",
-      "text": "Example কোড নিজে টাইপ করে চালালে শেখা সহজ হয়।"
+      "text": "সেটআপ শেষ হলে প্রজেক্টের টেস্টে কোডটি চালিয়ে নিজের অনুমানের সঙ্গে মিলিয়ে নাও।"
     },
     {
       "type": "heading",

@@ -1,0 +1,103 @@
+{
+  "id": "ch-28",
+  "slug": "ch-28",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৮",
+  "title": "ALTER TABLE ও DROP TABLE",
+  "pageStart": 28,
+  "pageEnd": 28,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-27",
+  "nextSlug": "ch-29",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বই কোথায় রাখবে আগে জানা ছিল না। এখন প্রতিটি বইয়ের সঙ্গে তাকের নামও চাই। `ALTER TABLE` দিয়ে থাকা টেবিলের গঠন বদলাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "ALTER TABLE books ADD COLUMN shelf TEXT DEFAULT 'A';\nUPDATE books SET shelf = 'B' WHERE id = 3;\nSELECT title, shelf FROM books ORDER BY id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "shelf"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              "A"
+            ],
+            [
+              "রাতের তারা",
+              "A"
+            ],
+            [
+              "মেঘের ভেলা",
+              "B"
+            ],
+            [
+              "সহজ গণিত",
+              "A"
+            ],
+            [
+              "নদীর পাড়",
+              "A"
+            ],
+            [
+              "বনের খবর",
+              "A"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ADD COLUMN নতুন ঘর দিয়েছে। তারপর UPDATE দিয়ে শুধু মেঘের ভেলা B তাকে পাঠিয়েছি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "DELETE দিয়ে সারি সরালেও টেবিল থাকে। DROP TABLE দিলে তথ্যসহ টেবিলের গঠনও চলে যায়। নিচে শুধু নিজের বানানো অস্থায়ী টেবিলে পার্থক্যটি দেখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "scratch নামে একটি টেবিল তৈরি করে সেটি সরাও। শেষে sqlite_schema দেখে ওই নামের টেবিল কটি আছে গোনো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE TABLE scratch (id INTEGER);\nDROP TABLE scratch;\nSELECT COUNT(*) AS remaining FROM sqlite_schema WHERE type = 'table' AND name = 'scratch';",
+      "solutionResults": [
+        {
+          "columns": [
+            "remaining"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

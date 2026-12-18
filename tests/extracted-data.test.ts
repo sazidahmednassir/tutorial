@@ -15,6 +15,7 @@ const DATA_DIR = path.resolve(process.cwd(), 'public/data');
 const EXPECTED_COURSES: CourseId[] = [
   'js',
   'typescript',
+  'sql',
   'linux',
   'networking',
   'docker',
@@ -25,7 +26,7 @@ const EXPECTED_COURSES: CourseId[] = [
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 9 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 10 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -164,7 +165,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 9 courses (215 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 10 courses (247 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -173,7 +174,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(215);
+    expect(expectedTotal).toBe(247);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {

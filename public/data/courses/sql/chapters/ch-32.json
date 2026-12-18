@@ -1,0 +1,137 @@
+{
+  "id": "ch-32",
+  "slug": "ch-32",
+  "partId": "part-6",
+  "label": "অধ্যায় ৩২",
+  "title": "শেষ প্রজেক্ট ও কুইজ — মাসিক বিক্রির হিসাব",
+  "pageStart": 32,
+  "pageEnd": 32,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-31",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এবার দোকানের জন্য একটি প্রতিবেদন বানাও। মালিক জানতে চান মার্চে কোন ধরনের কত কপি বিক্রি হয়েছে আর তাতে কত টাকা এসেছে। আগে তারিখ বাছো, বইয়ের দাম খুঁজে নাও, তারপর দলের হিসাব করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT b.category, SUM(o.quantity) AS copies,\n       SUM(b.price * o.quantity) AS sales\nFROM orders o\nJOIN books b ON b.id = o.book_id\nWHERE o.ordered_on >= '2025-03-01'\n  AND o.ordered_on < '2025-04-01'\nGROUP BY b.category\nORDER BY sales DESC;",
+      "exampleResults": [
+        {
+          "columns": [
+            "category",
+            "copies",
+            "sales"
+          ],
+          "rows": [
+            [
+              "গল্প",
+              3,
+              550
+            ],
+            [
+              "শিক্ষা",
+              1,
+              300
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "গল্পের তিন কপির দাম ৫৫০ টাকা। শিক্ষার এক কপির দাম ৩০০। মোট চার কপি, অথচ অর্ডার তিনটি। COUNT(*) আর SUM(quantity) কেন আলাদা হলো এবার বোঝা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একবারে একটি লাইন বদলাও। মার্চের জায়গায় এপ্রিলের তারিখ বসালে কোন দল সবার আগে আসবে ভেবে নাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এপ্রিলের সব অর্ডার ধরো, ক্রেতার নাম না থাকলেও। প্রতি ধরনের মোট বিক্রি দেখাও। সর্বোচ্চ বিক্রি আগে রাখো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT b.category, SUM(b.price * o.quantity) AS sales\nFROM orders o JOIN books b ON b.id = o.book_id\nWHERE o.ordered_on >= '2025-04-01' AND o.ordered_on < '2025-05-01'\nGROUP BY b.category ORDER BY sales DESC;",
+      "solutionResults": [
+        {
+          "columns": [
+            "category",
+            "sales"
+          ],
+          "rows": [
+            [
+              "বিজ্ঞান",
+              700
+            ],
+            [
+              "গল্প",
+              200
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "review",
+      "text": "তিন প্রশ্নের কুইজ"
+    },
+    {
+      "type": "sql-quiz",
+      "questions": [
+        {
+          "question": "দল বানানোর আগেই কোন অংশটি এপ্রিলের অর্ডার বাদ দেয়?",
+          "choices": [
+            "WHERE",
+            "HAVING",
+            "ORDER BY"
+          ],
+          "correct": 0,
+          "why": "WHERE প্রতিটি সারির তারিখ দেখে। HAVING দল তৈরির পরে কাজ করে।"
+        },
+        {
+          "question": "মার্চে অর্ডার ৩টি, কিন্তু বিক্রি হয়েছে ৪ কপি। কোন হিসাবটি কপির সংখ্যা দেয়?",
+          "choices": [
+            "COUNT(*)",
+            "COUNT(o.id)",
+            "SUM(o.quantity)"
+          ],
+          "correct": 2,
+          "why": "প্রথম অর্ডারেই দুই কপি। তাই সারি গোনার বদলে প্রতিটি অর্ডারের পরিমাণ যোগ করতে হয়।"
+        },
+        {
+          "question": "সবচেয়ে কম বিক্রির দলটি আগে আনতে কী লিখবে?",
+          "choices": [
+            "ORDER BY sales DESC",
+            "ORDER BY sales ASC",
+            "GROUP BY sales"
+          ],
+          "correct": 1,
+          "why": "ASC ছোট থেকে বড় সাজায়। তাই ৩০০ টাকার দলটি ৫৫০ টাকার দলের আগে আসবে।"
+        }
+      ]
+    }
+  ]
+}

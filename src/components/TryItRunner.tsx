@@ -229,6 +229,12 @@ export const TryItRunner: React.FC<TryItRunnerProps> = ({
         </div>
       </div>
 
+      {language === 'typescript' && (
+        <div className="tryit-runtime-notice" role="note">
+          এখানে টাইপের ঘোষণা সরিয়ে কোড চলে। টাইপের ভুল খুঁজতে নিজের প্রজেক্টে <code>tsc --noEmit</code> চালাও।
+        </div>
+      )}
+
       {runtime === 'node' && (
         <div className="tryit-runtime-notice" role="note">
           নোট: এই উদাহরণটি Node.js পরিবেশের জন্য লেখা — ব্রাউজার স্যান্ডবক্সে Node-নির্দিষ্ট মডিউল

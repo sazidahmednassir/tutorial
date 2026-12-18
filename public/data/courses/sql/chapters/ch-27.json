@@ -1,0 +1,85 @@
+{
+  "id": "ch-27",
+  "slug": "ch-27",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৭",
+  "title": "FOREIGN KEY, CHECK ও DEFAULT",
+  "pageStart": 27,
+  "pageEnd": 27,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-26",
+  "nextSlug": "ch-28",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বুকিংয়ের জন্য তিনটি নিয়ম রাখি। বইটি তালিকায় থাকতে হবে। কপির সংখ্যা না দিলে এক ধরব। কেউ পরিমাণ দিলে সেটি শূন্যের বেশি হতে হবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "CREATE TABLE bookings (\n  book_id INTEGER NOT NULL REFERENCES books(id),\n  copies INTEGER NOT NULL DEFAULT 1 CHECK(copies > 0)\n);\nINSERT INTO bookings (book_id) VALUES (3);\nSELECT * FROM bookings;",
+      "exampleResults": [
+        {
+          "columns": [
+            "book_id",
+            "copies"
+          ],
+          "rows": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "`REFERENCES books(id)` দিয়ে দুই টেবিলের সম্পর্ক তৈরি হয়েছে। DEFAULT থেকে ১ এসেছে। CHECK শর্ত ভাঙলে নতুন সারি ঢুকবে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩-এর জায়গায় ৯৯ বসিয়ে দেখো। আগের কোডে ফিরে এসে এবার কপির সংখ্যা শূন্য দাও। দুটি ভুলের বার্তা আলাদা কেন ভাবো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "২ নম্বর বইয়ের জন্য ৪ কপির বুকিং রাখো। নিয়ম তিনটি রেখেই টেবিলটি বানাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE TABLE bookings (book_id INTEGER NOT NULL REFERENCES books(id), copies INTEGER NOT NULL DEFAULT 1 CHECK(copies > 0));\nINSERT INTO bookings VALUES (2, 4);\nSELECT * FROM bookings;",
+      "solutionResults": [
+        {
+          "columns": [
+            "book_id",
+            "copies"
+          ],
+          "rows": [
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

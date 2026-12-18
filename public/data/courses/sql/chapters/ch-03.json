@@ -1,0 +1,96 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "অধ্যায় ৩",
+  "title": "DISTINCT দিয়ে পুনরাবৃত্তি বাদ",
+  "pageStart": 3,
+  "pageEnd": 3,
+  "codeCount": 2,
+  "partTitle": "বইয়ের দোকানে প্রথম কুয়েরি",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "তাকের জন্য প্রতি ধরনে একটি করে লেবেল বানাবে। দুটি গল্পের বইয়ের জন্য একটি “গল্প” লেবেলই যথেষ্ট। প্রথমে DISTINCT ছাড়া কুয়েরিটি চালাও, তারপর শব্দটি ফিরিয়ে দাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT DISTINCT category FROM books;",
+      "exampleResults": [
+        {
+          "columns": [
+            "category"
+          ],
+          "rows": [
+            [
+              "গল্প"
+            ],
+            [
+              "বিজ্ঞান"
+            ],
+            [
+              "শিক্ষা"
+            ],
+            [
+              "কবিতা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "ছয় সারি থেকে চারটি নাম পাবে। এবার `SELECT DISTINCT category, price` চেষ্টা করো। গল্পের দুটি দাম আলাদা বলে দুটি সারিই থাকবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একাধিক কলাম নিলে পুরো সারির মান মেলানো হয়। ফল সাজাতে আলাদা করে `ORDER BY` লাগবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "চারজন ক্রেতা কোন কোন শহরে থাকে? একই শহর একবার দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT DISTINCT city FROM customers;",
+      "solutionResults": [
+        {
+          "columns": [
+            "city"
+          ],
+          "rows": [
+            [
+              "ঢাকা"
+            ],
+            [
+              "খুলনা"
+            ],
+            [
+              "সিলেট"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

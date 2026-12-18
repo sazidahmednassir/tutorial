@@ -1,0 +1,100 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-1",
+  "label": "অধ্যায় ৫",
+  "title": "ORDER BY, LIMIT ও SELECT TOP",
+  "pageStart": 5,
+  "pageEnd": 5,
+  "codeCount": 2,
+  "partTitle": "বইয়ের দোকানে প্রথম কুয়েরি",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সাজানোর জন্য `ORDER BY` লেখো। `ASC` ছোট থেকে বড়, `DESC` বড় থেকে ছোট। তারপর `LIMIT` দিয়ে সামনের কয়টি সারি চাও বলো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT id, title, price FROM books\nORDER BY price DESC, id ASC\nLIMIT 2;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              2,
+              "রাতের তারা",
+              350
+            ],
+            [
+              4,
+              "সহজ গণিত",
+              300
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে দাম দেখো। দাম মিললে দ্বিতীয় নিয়মটি কাজে লাগে। ৪ আর ৬ নম্বরের দাম সমান, তাই ৪ আগে। শুধু LIMIT দিলে কোন সারি আগে আসবে তার নিশ্চয়তা নেই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সাইটের SQLite ও MySQL-এ LIMIT চলে। SQL Server-এ একই ফল পেতে `SELECT TOP 2 id, title, price FROM books ORDER BY price DESC, id` লিখতে পারো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে কম দামের তিনটি বই দেখাও। একই দামে ছোট id আগে রাখো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title, price FROM books ORDER BY price ASC, id ASC LIMIT 3;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "মেঘের ভেলা",
+              150
+            ],
+            [
+              "নদীর ডাক",
+              200
+            ],
+            [
+              "নদীর পাড়",
+              200
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import React from 'react';
 import type { CalloutVariant, ContentBlock } from '../types/content';
 import { CodeExampleCard, type TryItPayload } from './CodeExampleCard';
 
+const SqlExercise = React.lazy(() => import('./SqlExercise'));
+
 export interface BlockRendererProps {
   blocks: ContentBlock[];
   onTryIt: (payload: TryItPayload) => void;
@@ -14,10 +16,13 @@ const CALLOUT_ICONS: Record<CalloutVariant, string> = {
   puzzle: '🧠',
 };
 
-/** Splits inline backtick code spans (`code`) into <code> elements. */
-function renderInlineText(text: string): React.ReactNode {
-  const parts = text.split(/(`[^`]+`)/g);
+/** Render the course authors’ emphasis and code without interpreting HTML. */
+export function renderInlineText(text: string): React.ReactNode {
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={idx}>{renderInlineText(part.slice(2, -2))}</strong>;
+    }
     if (part.length >= 2 && part.startsWith('`') && part.endsWith('`')) {
       return (
         <code key={idx} className="inline-code">
@@ -39,16 +44,18 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt })
       {blocks.map((block, index) => {
         switch (block.type) {
           case 'heading': {
+            // The example card already labels the snippet.
+            if (block.text === 'Example' && blocks[index + 1]?.type === 'code') return null;
             if (block.level === 2) {
               return (
                 <h2 key={`${block.id}-${index}`} id={block.id} className="content-h2">
-                  {block.text}
+                  {renderInlineText(block.text)}
                 </h2>
               );
             }
             return (
               <h3 key={`${block.id}-${index}`} id={block.id} className="content-h3">
-                {block.text}
+                {renderInlineText(block.text)}
               </h3>
             );
           }
@@ -58,6 +65,15 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt })
               <p key={index} className="content-p">
                 {renderInlineText(block.text)}
               </p>
+            );
+
+          case 'sql':
+          case 'sql-quiz':
+          case 'sql-answer':
+            return (
+              <React.Suspense key={index} fallback={<p role="status">SQL অনুশীলন খুলছে…</p>}>
+                <SqlExercise block={block} />
+              </React.Suspense>
             );
 
           case 'code':
@@ -78,7 +94,7 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt })
                   <span className="callout-icon" aria-hidden="true">
                     {CALLOUT_ICONS[block.variant]}
                   </span>
-                  <span>{block.title}</span>
+                  <span>{renderInlineText(block.title)}</span>
                 </div>
                 <div className="callout-body">
                   {block.content.map((line, lineIdx) => (

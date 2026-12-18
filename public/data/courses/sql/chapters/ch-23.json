@@ -1,0 +1,91 @@
+{
+  "id": "ch-23",
+  "slug": "ch-23",
+  "partId": "part-5",
+  "label": "অধ্যায় ২৩",
+  "title": "DELETE ও লেনদেন ফিরিয়ে নেওয়া",
+  "pageStart": 23,
+  "pageEnd": 23,
+  "codeCount": 2,
+  "partTitle": "তথ্য যোগ, পরিবর্তন ও কপি",
+  "prevSlug": "ch-22",
+  "nextSlug": "ch-24",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অনুশীলনে অর্ডার নেই এমন ৪ নম্বর ক্রেতাকে সরিয়ে আবার ফিরিয়ে আনবে। `DELETE FROM` সারি মুছে দেয়। আগে `SELECT * FROM customers WHERE id = 4` দিয়ে পরিচয় মিলিয়ে নাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "BEGIN;\nDELETE FROM customers WHERE id = 4;\nSELECT COUNT(*) AS after_delete FROM customers;\nROLLBACK;\nSELECT COUNT(*) AS after_rollback FROM customers;",
+      "exampleResults": [
+        {
+          "columns": [
+            "after_delete"
+          ],
+          "rows": [
+            [
+              3
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "after_rollback"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "BEGIN আর ROLLBACK-এর মাঝে সংখ্যা ৩। শেষে আবার ৪। পরিবর্তন গ্রহণ করতে লেনদেনের শেষে COMMIT ব্যবহার করা হয়। এই অনুশীলনের ডেটাবেস শুধু একবার চালানোর সময়টুকু থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE বাদ দিলে সব সারি মোছার চেষ্টা হবে। অন্য টেবিলে কোনো সারির উল্লেখ থাকলে foreign key মোছা আটকাতেও পারে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "লেনদেনের মধ্যে অর্ডার ১০৫ মুছে বাকি অর্ডার গোনো। শেষে আগের অবস্থা ফিরিয়ে আনো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "BEGIN;\nDELETE FROM orders WHERE id = 105;\nSELECT COUNT(*) AS remaining FROM orders;\nROLLBACK;",
+      "solutionResults": [
+        {
+          "columns": [
+            "remaining"
+          ],
+          "rows": [
+            [
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

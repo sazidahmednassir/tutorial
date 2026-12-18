@@ -1,0 +1,81 @@
+.sql-editor, .sql-answer details {
+  padding: clamp(12px, 2.5vw, 22px);
+  background: var(--lesson-tint);
+  border: 1px solid var(--lesson-line);
+  border-radius: 12px;
+}
+
+.sql-editor summary, .sql-answer summary, .sql-answer a, .home-hero-author a {
+  cursor: pointer;
+  color: var(--lesson-ink);
+  font-weight: 600;
+}
+
+.sql-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sql-tables button[aria-pressed="true"] {
+  color: white;
+  background: var(--lesson-button);
+}
+
+.sql-label {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.sql-label textarea, .sql-label input, .sql-answer pre {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-code);
+  color: var(--text-primary);
+  font: 1rem/1.65 var(--font-mono);
+  border-radius: 6px;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.sql-editor .content-table, .sql-answer .content-table {
+  background: var(--bg-page);
+  overflow-wrap: normal;
+  line-height: 1.5;
+}
+
+.sql-editor caption, .sql-answer caption {
+  text-align: left;
+  padding-bottom: 5px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.sql-editor [role="alert"] {
+  padding: 10px;
+  background: var(--callout-trap-bg);
+}
+
+.sql-note { color: var(--text-secondary); font-size: 0.95rem; }
+.sql-answer details { margin-top: 10px; }
+.sql-answer pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sql-editor button:disabled { opacity: 0.65; }
+
+.sql-question {
+  margin: 0;
+  padding: 10px 16px 14px;
+  border: 1px solid var(--lesson-line);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.sql-question legend { font-weight: 600; }
+.sql-question label { display: block; cursor: pointer; padding: 5px 0; }
+.sql-question input { margin-right: 10px; accent-color: var(--lesson-ink); }
+.sql-question p { padding: 10px; margin: 6px 0 0; background: var(--lesson-tint); }

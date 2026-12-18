@@ -1,0 +1,87 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-3",
+  "label": "অধ্যায় ১২",
+  "title": "MIN, MAX, SUM ও AVG দিয়ে হিসাব",
+  "pageStart": 12,
+  "pageEnd": 12,
+  "codeCount": 2,
+  "partTitle": "গণনা ও প্রতিবেদন",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "সবচেয়ে কম আর সবচেয়ে বেশি দাম পেতে MIN ও MAX লাগবে। SUM মানগুলো যোগ করে। AVG যোগফলকে জানা মানের সংখ্যা দিয়ে ভাগ করে গড় বের করে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT MIN(price) AS lowest, MAX(price) AS highest,\n       AVG(price) AS mean_price, SUM(stock) AS copies\nFROM books;",
+      "exampleResults": [
+        {
+          "columns": [
+            "lowest",
+            "highest",
+            "mean_price",
+            "copies"
+          ],
+          "rows": [
+            [
+              150,
+              350,
+              250,
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দামের যোগফল ১৫০০ টাকা। ছয় দিয়ে ভাগ করলে গড় ২৫০ টাকা। এখানে প্রতিটি শিরোনামের দাম একবার ধরেছি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজুতের মোট মূল্য চাইলে প্রতিটি সারিতে `price * stock` করে তারপর যোগ করো। শূন্য মজুতের বই মোট মূল্যে শূন্য যোগ করে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব মজুত বিক্রি হলে তালিকার দামে মোট কত টাকা আসবে?"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT SUM(price * stock) AS total_value FROM books;",
+      "solutionResults": [
+        {
+          "columns": [
+            "total_value"
+          ],
+          "rows": [
+            [
+              3800
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

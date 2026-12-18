@@ -1,0 +1,88 @@
+{
+  "id": "ch-31",
+  "slug": "ch-31",
+  "partId": "part-6",
+  "label": "অধ্যায় ৩১",
+  "title": "Stored Procedure ও একই কুয়েরির পুনর্ব্যবহার",
+  "pageStart": 31,
+  "pageEnd": 31,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-30",
+  "nextSlug": "ch-32",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ধরো প্রতিদিন একেকটি শহরের কতজন ক্রেতা ফোন দিয়েছেন তা দেখতে হবে। SQL Server-এ পদ্ধতির একটি ছোট উদাহরণ `CREATE PROCEDURE ListPeople AS SELECT name FROM customers;`। তৈরি হয়ে গেলে আলাদা করে `EXEC ListPeople;` চালালে নামের তালিকা আসবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT city, COUNT(*) AS people, COUNT(phone) AS contacts\nFROM customers\nWHERE city = :city\nGROUP BY city;",
+      "parameter": "ঢাকা",
+      "exampleResults": [
+        {
+          "columns": [
+            "city",
+            "people",
+            "contacts"
+          ],
+          "rows": [
+            [
+              "ঢাকা",
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সাইটে SQLite চলে। এখানে সার্ভারের মতো CREATE PROCEDURE নেই। তাই একই রিপোর্ট বারবার চালানোর ধারণাটি দেখতে প্যারামিটারসহ একটি কুয়েরি চালাচ্ছ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের ঘরে ঢাকা লিখলে দুই ক্রেতার একজনের ফোন পাবে। সিলেট লিখলে একজন ক্রেতা, কিন্তু ফোন শূন্য। এই কুয়েরি সার্ভারে কোনো পদ্ধতি জমা রাখে না।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের ঘরে ঢাকা রাখো। শহরের নামের পাশে কজনের ফোন নেই তা গুনে দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT city, COUNT(*) - COUNT(phone) AS missing FROM customers WHERE city = :city GROUP BY city;",
+      "solutionResults": [
+        {
+          "columns": [
+            "city",
+            "missing"
+          ],
+          "rows": [
+            [
+              "ঢাকা",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

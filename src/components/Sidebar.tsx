@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { examples } from '../lessons';
 import { Link } from 'react-router-dom';
 import type { CourseId, TocData } from '../types/content';
 
@@ -46,12 +47,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
               (ch) =>
                 ch.title.toLowerCase().includes(normalized) ||
                 ch.label.toLowerCase().includes(normalized) ||
-                ch.slug.toLowerCase().includes(normalized)
+                ch.slug.toLowerCase().includes(normalized) ||
+                examples[courseId][ch.slug]?.[0].toLowerCase().includes(normalized)
             );
         return { ...part, chapters };
       })
       .filter((part) => part.chapters.length > 0);
-  }, [toc, filter]);
+  }, [toc, courseId, filter]);
 
   return (
     <>
@@ -108,7 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           aria-current={isActive ? 'page' : undefined}
                           onClick={onClose}
                         >
-                          <span className="sidebar-link-text">{displayLabel}</span>
+                          <span className="sidebar-link-text">{displayLabel.replaceAll('`', '')}</span>
                           {completed && (
                             <span className="sidebar-check" aria-label="সম্পন্ন">
                               ✓

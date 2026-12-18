@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
-import { TryItRunner } from '../components/TryItRunner';
+import { CodeRunner } from '../components/CodeRunner';
 import type { CodeLanguage, RuntimeKind } from '../types/content';
 
 interface PlaygroundLocationState {
@@ -48,7 +48,7 @@ export const PlaygroundPage: React.FC = () => {
         </p>
       </header>
 
-      <TryItRunner
+      <CodeRunner
         standalone
         initialCode={initialCode}
         language={language}

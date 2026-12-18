@@ -1,0 +1,88 @@
+{
+  "id": "ch-30",
+  "slug": "ch-30",
+  "partId": "part-6",
+  "label": "অধ্যায় ৩০",
+  "title": "Parameters, Prepared Statements ও SQL Injection প্রতিরোধ",
+  "pageStart": 30,
+  "pageEnd": 30,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-29",
+  "nextSlug": "ch-31",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কোন শহরের ক্রেতা দেখতে চাও তা ব্যবহারকারী লিখবেন। সেই লেখা সরাসরি SQL-এর সঙ্গে জুড়ে দিলে নির্দেশের অর্থ বদলে যাওয়ার ঝুঁকি থাকে। একে SQL injection বলে। এখানে `:city` হলো একটি নাম দেওয়া প্যারামিটার।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT name, city FROM customers\nWHERE city = :city ORDER BY id;",
+      "parameter": "ঢাকা",
+      "exampleResults": [
+        {
+          "columns": [
+            "name",
+            "city"
+          ],
+          "rows": [
+            [
+              "মিতা",
+              "ঢাকা"
+            ],
+            [
+              "নীলা",
+              "ঢাকা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে SQL প্রস্তুত করা হয়। তারপর আলাদা ঘরের মানটি bind করে চালানো হয়। শহরের ঘরে খুলনা লিখে আবার চালাও। একই নির্দেশ থেকে এবার শুধু রাফি আসবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সার্ভারভিত্তিক কিছু ডেটাবেসে একাধিক নির্দেশের নাম দিয়ে stored procedure বানানো যায়। তখনও ইনপুট প্যারামিটার হিসেবে পাঠাও। এই SQLite অনুশীলনে সরাসরি prepared statement ব্যবহার করছি।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহরের ঘরে ঢাকা রাখো। শুধু ওই শহরের ক্রেতার সংখ্যা বের করো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT COUNT(*) AS people FROM customers WHERE city = :city;",
+      "solutionResults": [
+        {
+          "columns": [
+            "people"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

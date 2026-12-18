@@ -1,0 +1,84 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-2",
+  "label": "অধ্যায় ৭",
+  "title": "LIKE ও Wildcards দিয়ে আংশিক নাম খোঁজা",
+  "pageStart": 7,
+  "pageEnd": 7,
+  "codeCount": 2,
+  "partTitle": "শর্ত দিয়ে খোঁজা",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একজন ক্রেতা শুধু নামের শুরুর অংশ মনে করতে পারছেন। `LIKE` দিয়ে সেই অংশের সঙ্গে মিল খুঁজে দাও। শুরুর অংশ স্থির রেখে শেষে `%` দাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title FROM books WHERE title LIKE 'নদী%';",
+      "exampleResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক"
+            ],
+            [
+              "নদীর পাড়"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "শেষে “খবর” চাইলে `'%খবর'` লেখো। যেকোনো জায়গায় “তারা” পেতে `'%তারা%'` ব্যবহার করো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`_` ঠিক একটি অক্ষরের জায়গা নেয়। যেমন `'017__'` দিয়ে 017-এর পর ঠিক দুটি অঙ্ক আছে এমন নমুনা ফোনটি মিলবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "নামের একেবারে শেষে “তারা” আছে এমন বই খুঁজে বের করো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title FROM books WHERE title LIKE '%তারা';",
+      "solutionResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "রাতের তারা"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

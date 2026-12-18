@@ -1,0 +1,94 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৮",
+  "title": "Self Join দিয়ে একই টেবিলে জোড়া খোঁজা",
+  "pageStart": 18,
+  "pageEnd": 18,
+  "codeCount": 2,
+  "partTitle": "একাধিক টেবিল থেকে উত্তর",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রত্যেক ক্রেতার শহর অন্য ক্রেতাদের শহরের সঙ্গে তুলনা করতে হবে। একই টেবিলকে একবার `a` আর একবার `b` নামে নাও। এটিই self join।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT a.name AS first_name, b.name AS second_name, a.city\nFROM customers a\nJOIN customers b\n  ON a.city = b.city AND a.id < b.id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "first_name",
+            "second_name",
+            "city"
+          ],
+          "rows": [
+            [
+              "মিতা",
+              "নীলা",
+              "ঢাকা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "মিতা ও নীলার id যথাক্রমে ১ ও ৩। ১ ছোট বলে জোড়াটি ফেরত আসে। ৩ ছোট নয় বলে উল্টো জোড়া বাদ। একই id নিজের চেয়ে ছোটও হয় না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`a.id <> b.id` লিখে দেখো। নিজের সঙ্গে মিল বন্ধ হলেও দুই ক্রমেই জোড়া আসবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "একই দামের বইগুলোর জোড়া খুঁজে দেখাও। প্রতিটি জোড়া একবার রাখো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT a.title, b.title, a.price FROM books a\nJOIN books b ON a.price = b.price AND a.id < b.id;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title",
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              "নদীর পাড়",
+              200
+            ],
+            [
+              "সহজ গণিত",
+              "বনের খবর",
+              300
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

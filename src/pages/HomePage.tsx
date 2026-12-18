@@ -1,4 +1,6 @@
 import React from 'react';
+import { PriceDemo } from '../components/PriceDemo';
+import { courseGoals } from '../lessons';
 import { Link } from 'react-router-dom';
 import type { CourseId, CourseMeta } from '../types/content';
 
@@ -63,10 +65,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div className="content-container">
       <section className="home-hero">
         <h1 className="home-hero-title">বাংলায় প্রোগ্রামিং টিউটোরিয়াল</h1>
-        <p className="home-hero-subtitle">জাদুর শহর — W3Schools-স্টাইল লার্নিং হাব</p>
+        <p className="home-hero-subtitle">ছোট উদাহরণ দেখে ধাপে ধাপে শেখো।</p>
         <p className="home-hero-author">
-          JavaScript, Algorithm, Git &amp; GitHub এবং Git Cheat Sheet — সহজ বাংলায়, বাস্তব
-          উদাহরণসহ শেখো।
+          প্রথমে ফলটা অনুমান করো। তারপর উত্তর খুলে কারণটা মিলিয়ে নাও।
         </p>
 
         <div className="home-hero-actions">
@@ -109,6 +110,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      <PriceDemo />
+
       <section className="home-courses" aria-labelledby="courses-heading">
         <h2 id="courses-heading" className="content-h2">
           কোর্সসমূহ (All Courses)
@@ -135,7 +138,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Link to={`/course/${course.id}`}>{course.title}</Link>
                 </h3>
 
-                <p className="course-card-subtitle">{course.subtitle}</p>
+                <p className="course-card-subtitle">{courseGoals[course.id]}</p>
                 <p className="course-card-author">লেখক: {course.author}</p>
 
                 <div className="course-card-meta">

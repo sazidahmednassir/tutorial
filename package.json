@@ -14,13 +14,15 @@
     "build:docker-course": "node scripts/build-docker-course.mjs",
     "build:mobile-course": "node scripts/extract-mobile-automation.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:sql-course": "node scripts/build-sql-course.mjs"
   },
   "dependencies": {
     "prismjs": "^1.29.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.0",
+    "sql.js": "^1.17.0",
     "sucrase": "^3.35.1"
   },
   "devDependencies": {
@@ -30,6 +32,7 @@
     "@types/prismjs": "^1.26.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^4.3.4",
     "jsdom": "^26.0.0",
     "pdfjs-dist": "^4.10.38",

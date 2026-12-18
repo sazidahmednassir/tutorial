@@ -1,0 +1,93 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-2",
+  "label": "অধ্যায় ৯",
+  "title": "NULL, IS NULL ও COALESCE",
+  "pageStart": 9,
+  "pageEnd": 9,
+  "codeCount": 2,
+  "partTitle": "শর্ত দিয়ে খোঁজা",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নম্বর পাওয়া যায়নি এমন ক্রেতা খুঁজতে `IS NULL` দাও। `phone = NULL` দিলে তুলনার ফল অজানা থেকে যায়। WHERE শুধু সত্য শর্তের সারি নেয়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT name, COALESCE(phone, 'নম্বর নেই') AS contact\nFROM customers\nWHERE phone IS NULL;",
+      "exampleResults": [
+        {
+          "columns": [
+            "name",
+            "contact"
+          ],
+          "rows": [
+            [
+              "মিতা",
+              "নম্বর নেই"
+            ],
+            [
+              "রবি",
+              "নম্বর নেই"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "`COALESCE` বাঁ দিক থেকে প্রথম যে মান NULL নয় সেটি নেয়। এতে ফলের ছকে বিকল্প লেখা আসে। মূল ফোনের ঘর অপরিবর্তিত থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE লাইনটি সরিয়ে চালালে দেওয়া নম্বরগুলোও দেখবে। SQLite-এ দুটি মানের জন্য `IFNULL(phone, 'নেই')` লেখাও যায়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "যাঁদের নম্বর আছে শুধু তাঁদের নাম আর ফোন দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT name, phone FROM customers WHERE phone IS NOT NULL;",
+      "solutionResults": [
+        {
+          "columns": [
+            "name",
+            "phone"
+          ],
+          "rows": [
+            [
+              "রাফি",
+              "01700"
+            ],
+            [
+              "নীলা",
+              "01900"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

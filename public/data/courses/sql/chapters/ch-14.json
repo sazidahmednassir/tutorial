@@ -1,0 +1,89 @@
+{
+  "id": "ch-14",
+  "slug": "ch-14",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৪",
+  "title": "WHERE আর HAVING কখন ব্যবহার করবে",
+  "pageStart": 14,
+  "pageEnd": 14,
+  "codeCount": 2,
+  "partTitle": "গণনা ও প্রতিবেদন",
+  "prevSlug": "ch-13",
+  "nextSlug": "ch-15",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বিজ্ঞানের দুটি শিরোনাম আছে। কিন্তু দুটিরই মজুত শেষ। তাই প্রথমে মজুত আছে কি না দেখো, তারপর বাকি বইগুলো ধরন অনুযায়ী গোনো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT category, COUNT(*) AS titles\nFROM books\nWHERE stock > 0\nGROUP BY category\nHAVING COUNT(*) >= 2;",
+      "exampleResults": [
+        {
+          "columns": [
+            "category",
+            "titles"
+          ],
+          "rows": [
+            [
+              "গল্প",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE-এর পরে থাকে চারটি সারি। সেগুলো থেকে গল্প, শিক্ষা আর কবিতা এই তিনটি দল হয়। শুধু গল্পের দলে দুটি সারি আছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE লাইনটি সরালে বিজ্ঞানও দেখা যাবে। দলের সংখ্যা গোনার পরে শর্ত দিতে HAVING রেখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেসব ধরনের মোট মজুত অন্তত ৪ কপি, তাদের নাম ও মোট মজুত দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT category, SUM(stock) AS copies FROM books\nGROUP BY category HAVING SUM(stock) >= 4 ORDER BY copies DESC;",
+      "solutionResults": [
+        {
+          "columns": [
+            "category",
+            "copies"
+          ],
+          "rows": [
+            [
+              "গল্প",
+              13
+            ],
+            [
+              "শিক্ষা",
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

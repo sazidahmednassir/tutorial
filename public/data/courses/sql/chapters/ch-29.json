@@ -1,0 +1,90 @@
+{
+  "id": "ch-29",
+  "slug": "ch-29",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৯",
+  "title": "CREATE INDEX ও VIEW",
+  "pageStart": 29,
+  "pageEnd": 29,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-28",
+  "nextSlug": "ch-30",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "গল্পের বই বারবার দেখতে হয়। `VIEW` দিয়ে সেই প্রশ্নের নাম রাখো। বড় টেবিলে ধরন দিয়ে খোঁজ দ্রুত করতে ডেটাবেস `INDEX` ব্যবহার করতে পারে। বইয়ের শেষে শব্দসূচির মতো এটি খোঁজার আরেকটি পথ।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "CREATE INDEX by_category ON books(category);\nCREATE VIEW stories AS\n  SELECT title, price FROM books WHERE category = 'গল্প';\nUPDATE books SET price = 210 WHERE id = 1;\nSELECT * FROM stories ORDER BY price;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "মেঘের ভেলা",
+              150
+            ],
+            [
+              "নদীর ডাক",
+              210
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "নদীর ডাকের দাম VIEW-তে ২১০। আগের অধ্যায়ের কপি টেবিলে পুরোনো দামই থাকত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ইনডেক্স আলাদা জায়গা নেয়। নতুন সারি লেখার সময় সেটিও হালনাগাদ করতে হয়। ছোট টেবিলে ডেটাবেস পুরো টেবিল পড়াকেই সস্তা মনে করতে পারে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজুত শূন্য এমন বই নিয়ে empty_stock ভিউ বানাও। তার নামগুলো দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE VIEW empty_stock AS SELECT title FROM books WHERE stock = 0;\nSELECT * FROM empty_stock;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "রাতের তারা"
+            ],
+            [
+              "বনের খবর"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

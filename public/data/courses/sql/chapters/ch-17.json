@@ -1,0 +1,99 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৭",
+  "title": "LEFT JOIN, RIGHT JOIN ও FULL JOIN",
+  "pageStart": 17,
+  "pageEnd": 17,
+  "codeCount": 2,
+  "partTitle": "একাধিক টেবিল থেকে উত্তর",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "এক ক্রেতা একাধিকবার কিনতে পারেন। আবার ১০৫ নম্বর অর্ডারে ক্রেতার পরিচয় নেই। দুই দিকের অমিলগুলো দেখার জন্য একই কুয়েরিতে শুধু JOIN-এর ধরন বদলে দেখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT c.name, o.id AS order_id\nFROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nORDER BY c.id, o.id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "name",
+            "order_id"
+          ],
+          "rows": [
+            [
+              "মিতা",
+              101
+            ],
+            [
+              "মিতা",
+              103
+            ],
+            [
+              "রাফি",
+              102
+            ],
+            [
+              "নীলা",
+              104
+            ],
+            [
+              "রবি",
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "LEFT JOIN-এ রবি থাকে, ১০৫ থাকে না। `RIGHT JOIN` দিলে ডানের সব অর্ডার থাকে, তাই ১০৫ আসে আর রবি বাদ পড়ে। `FULL JOIN` দুদিকের অমিলও রাখে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মিতার দুটি অর্ডার বলে তাঁর নাম দুবার আছে। সব ক্রেতাকে রাখার মানে প্রত্যেককে ঠিক একবার দেখানো নয়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "অর্ডার নেই এমন ক্রেতার নামই শুধু দেখাও। ডান দিকের অর্ডার নম্বরটি পরীক্ষা করো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT c.name FROM customers c\nLEFT JOIN orders o ON c.id = o.customer_id\nWHERE o.id IS NULL;",
+      "solutionResults": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            [
+              "রবি"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

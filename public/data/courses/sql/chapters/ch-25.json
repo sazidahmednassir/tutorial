@@ -1,0 +1,87 @@
+{
+  "id": "ch-25",
+  "slug": "ch-25",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৫",
+  "title": "ডেটাবেস, হোস্টিং, ব্যাকআপ ও CREATE TABLE",
+  "pageStart": 25,
+  "pageEnd": 25,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-24",
+  "nextSlug": "ch-26",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ডেটাবেসে সম্পর্কিত টেবিল থাকে। সার্ভারভিত্তিক কিছু ব্যবস্থায় `CREATE DATABASE shop` দিয়ে ডেটাবেস বানাও। SQLite-এ ফাইল খুলে বা মেমোরিতে ডেটাবেস তৈরি করা যায়। অনুশীলনে ডেটাবেসটি আগে থেকেই খোলা।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "CREATE TABLE publishers (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  rating REAL\n);\nINSERT INTO publishers VALUES (1, 'ভোর', 4.5);\nSELECT * FROM publishers;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "name",
+            "rating"
+          ],
+          "rows": [
+            [
+              1,
+              "ভোর",
+              4.5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "INTEGER পূর্ণসংখ্যা, TEXT লেখা আর REAL দশমিক রাখার জন্য উপযোগী। SQLite-এর সাধারণ টেবিলে এগুলো মান রাখার পছন্দ নির্দেশ করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দলের অ্যাপের জন্য সার্ভারে ডেটাবেস চালানোর ব্যবস্থা করাকে হোস্টিং বলা হয়। আলাদা জায়গায় ব্যাকআপ রেখে পরীক্ষার কপিতে ফিরিয়ে দেখো। SQL Server-এ BACKUP DATABASE আছে। SQLite-এ অন্য পদ্ধতি লাগে। DROP DATABASE পুরো ডেটাবেস সরাতে পারে, তাই এটি এই অনুশীলনের অংশ নয়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "shelves টেবিলে id ও label কলাম বানাও। প্রথম তাকে “গল্প” রেখে পড়ে দেখো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE TABLE shelves (id INTEGER PRIMARY KEY, label TEXT);\nINSERT INTO shelves VALUES (1, 'গল্প');\nSELECT * FROM shelves;",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "label"
+          ],
+          "rows": [
+            [
+              1,
+              "গল্প"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

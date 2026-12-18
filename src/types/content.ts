@@ -1,4 +1,4 @@
-export type CourseId = 'js' | 'typescript' | 'linux' | 'networking' | 'docker' | 'mobile-automation' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
+export type CourseId = 'js' | 'typescript' | 'sql' | 'linux' | 'networking' | 'docker' | 'mobile-automation' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
 export type RuntimeKind = 'browser' | 'node' | 'both' | 'terminal';
 export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
 export type CodeLanguage = 'javascript' | 'typescript' | 'html' | 'css' | 'bash' | 'text';
@@ -6,6 +6,7 @@ export type CodeLanguage = 'javascript' | 'typescript' | 'html' | 'css' | 'bash'
 export const VALID_COURSE_IDS: readonly CourseId[] = [
   'js',
   'typescript',
+  'sql',
   'linux',
   'networking',
   'docker',
@@ -62,7 +63,25 @@ export interface TocData {
   parts: TocPart[];
 }
 
+export interface SqlResult {
+  columns: string[];
+  rows: (string | number | null)[][];
+}
+
+export interface SqlQuestion {
+  question: string;
+  choices: string[];
+  correct: number;
+  why: string;
+}
+
+export type SqlBlock =
+  | { type: 'sql-quiz'; questions: SqlQuestion[] }
+  | { type: 'sql'; query: string; parameter?: string; exampleResults: SqlResult[] }
+  | { type: 'sql-answer'; solution: string; solutionResults: SqlResult[] };
+
 export type ContentBlock =
+  | SqlBlock
   | { type: 'heading'; id: string; level: 2 | 3; text: string }
   | { type: 'paragraph'; text: string }
   | { type: 'code'; code: string; language: CodeLanguage; runtime: RuntimeKind }

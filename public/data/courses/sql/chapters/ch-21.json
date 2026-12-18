@@ -1,0 +1,95 @@
+{
+  "id": "ch-21",
+  "slug": "ch-21",
+  "partId": "part-5",
+  "label": "অধ্যায় ২১",
+  "title": "INSERT INTO দিয়ে নতুন বই যোগ",
+  "pageStart": 21,
+  "pageEnd": 21,
+  "codeCount": 2,
+  "partTitle": "তথ্য যোগ, পরিবর্তন ও কপি",
+  "prevSlug": "ch-20",
+  "nextSlug": "ch-22",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন বইয়ের নাম, ধরন ও দাম জানা আছে। `INSERT INTO` দিয়ে কোন টেবিল ও কোন কলামে লিখবে বলো। `VALUES` অংশে একই ক্রমে মান দাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "INSERT INTO books (title, category, price)\nVALUES ('সবুজ মাঠ', 'গল্প', 180);\n\nSELECT * FROM books WHERE id = 7;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "title",
+            "category",
+            "price",
+            "stock"
+          ],
+          "rows": [
+            [
+              7,
+              "সবুজ মাঠ",
+              "গল্প",
+              180,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "নাম প্রথমে, ধরন দ্বিতীয় স্থানে, শেষে দাম। id না দেওয়ায় এই নমুনায় পরের সংখ্যা ৭ এসেছে। নিচের SELECT দিয়ে নতুন সারিটি পড়েছি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "একসঙ্গে একাধিক নির্দেশ লিখলে তাদের মাঝে সেমিকোলন দাও। আবার চালালে প্রথমের ছয়টি বই নিয়ে শুরু হবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "নতুন ক্রেতা তুলি, শহর বরিশাল। নম্বর ছাড়াই যোগ করো। তারপর তাঁর সারি দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "INSERT INTO customers (name, city) VALUES ('তুলি', 'বরিশাল');\nSELECT * FROM customers WHERE name = 'তুলি';",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "name",
+            "city",
+            "phone"
+          ],
+          "rows": [
+            [
+              5,
+              "তুলি",
+              "বরিশাল",
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

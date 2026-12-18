@@ -1,0 +1,93 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-2",
+  "label": "অধ্যায় ৬",
+  "title": "AND, OR ও NOT দিয়ে শর্ত জোড়া",
+  "pageStart": 6,
+  "pageEnd": 6,
+  "codeCount": 2,
+  "partTitle": "শর্ত দিয়ে খোঁজা",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "`AND` মানে দুই শর্তই সত্য হতে হবে। `OR` মানে অন্তত একটি সত্য হলেই চলে। `NOT` সত্যকে মিথ্যা আর মিথ্যাকে সত্য করে। যেমন `NOT (stock = 0)` দিয়ে মজুত থাকা বই খুঁজতে পারো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title, category, stock FROM books\nWHERE (category = 'গল্প' OR category = 'বিজ্ঞান')\n  AND stock > 0;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "category",
+            "stock"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              "গল্প",
+              5
+            ],
+            [
+              "মেঘের ভেলা",
+              "গল্প",
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "বন্ধনীর ভেতর আগে ধরন বেছেছি। তারপর মজুত দেখেছি। বন্ধনী ছাড়া AND আগে কাজ করে। তখন গল্পের বইয়ের ওপর মজুতের শর্তটি পড়বে না।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দামের বাড়তি শর্ত চাইলে শেষে `AND price < 200` যোগ করো। এবার মেঘের ভেলা একাই থাকবে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "গল্প ছাড়া অন্য যে বইগুলো মজুত আছে তাদের নাম দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title FROM books WHERE NOT (category = 'গল্প') AND stock > 0;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "সহজ গণিত"
+            ],
+            [
+              "নদীর পাড়"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "অধ্যায় ৮",
+  "title": "IN ও BETWEEN দিয়ে তালিকা আর সীমা",
+  "pageStart": 8,
+  "pageEnd": 8,
+  "codeCount": 2,
+  "partTitle": "শর্ত দিয়ে খোঁজা",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "কয়েকটি নির্দিষ্ট মানের যেকোনোটি মিললে `IN` ব্যবহার করো। যেমন `category IN ('গল্প', 'কবিতা')`। একটি সীমার মধ্যে সব মান নিতে BETWEEN সুবিধাজনক।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title, price FROM books\nWHERE price BETWEEN 200 AND 300\nORDER BY price, id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              200
+            ],
+            [
+              "নদীর পাড়",
+              200
+            ],
+            [
+              "সহজ গণিত",
+              300
+            ],
+            [
+              "বনের খবর",
+              300
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই শর্তের আরেক রূপ `price >= 200 AND price <= 300`। মাঝখানে ২৫০ টাকার বই থাকলেও সেটি মিলত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "`price IN (200, 300)` লিখলে শুধু ওই দুটি দামই মিলবে। তালিকার বাইরের দাম পেতে `NOT IN` ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "ঢাকা ও সিলেটের ক্রেতাদের নাম আর শহর দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT name, city FROM customers WHERE city IN ('ঢাকা', 'সিলেট');",
+      "solutionResults": [
+        {
+          "columns": [
+            "name",
+            "city"
+          ],
+          "rows": [
+            [
+              "মিতা",
+              "ঢাকা"
+            ],
+            [
+              "নীলা",
+              "ঢাকা"
+            ],
+            [
+              "রবি",
+              "সিলেট"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

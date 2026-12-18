@@ -12,7 +12,7 @@ import type { TryItPayload } from './components/CodeExampleCard';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { SubjectBar } from './components/SubjectBar';
-import { TryItRunner } from './components/TryItRunner';
+import { CodeRunner } from './components/CodeRunner';
 import { useCourseToc } from './hooks/useCourseToc';
 import { useProgress } from './hooks/useProgress';
 import { useTheme } from './hooks/useTheme';
@@ -35,7 +35,7 @@ const LegacyChapterRedirect: React.FC = () => {
 
 /**
  * Router-agnostic multi-course application shell containing Navbar, SubjectBar,
- * Sidebar, page routes, and the global TryItRunner modal. Exported separately
+ * Sidebar, page routes, and the global CodeRunner modal. Exported separately
  * for testing with MemoryRouter.
  */
 export const AppContent: React.FC = () => {
@@ -271,7 +271,7 @@ export const AppContent: React.FC = () => {
           }}
         >
           <div className="tryit-modal-dialog">
-            <TryItRunner
+            <CodeRunner
               initialCode={tryItPayload.code}
               language={tryItPayload.language}
               runtime={tryItPayload.runtime}

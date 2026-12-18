@@ -1,0 +1,376 @@
+{
+  "bookTitle": "বাংলায় SQL — বইয়ের দোকানের ডেটাবেস",
+  "subtitle": "বই, ক্রেতা আর অর্ডারের তথ্য দিয়ে SQL শেখো। ব্রাউজারেই কুয়েরি চালিয়ে ফল দেখো।",
+  "author": "জাদুর শহর",
+  "totalChapters": 32,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "বইয়ের দোকানে প্রথম কুয়েরি",
+      "summary": "সারি আর কলাম চিনে দরকারি তথ্য বেছে নাও। তারপর দাম অনুযায়ী সাজাও।",
+      "chapters": [
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "অধ্যায় ১",
+          "title": "SQL পরিচিতি ও প্রথম কুয়েরি",
+          "pageStart": 1,
+          "pageEnd": 1,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "অধ্যায় ২",
+          "title": "SELECT, FROM, AS ও মন্তব্য",
+          "pageStart": 2,
+          "pageEnd": 2,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "অধ্যায় ৩",
+          "title": "DISTINCT দিয়ে পুনরাবৃত্তি বাদ",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-1",
+          "label": "অধ্যায় ৪",
+          "title": "WHERE ও তুলনার চিহ্ন",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-1",
+          "label": "অধ্যায় ৫",
+          "title": "ORDER BY, LIMIT ও SELECT TOP",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "শর্ত দিয়ে খোঁজা",
+      "summary": "একাধিক শর্ত, নামের অংশ, অজানা মান ও তারিখ দিয়ে সারি খুঁজে বের করো।",
+      "chapters": [
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-2",
+          "label": "অধ্যায় ৬",
+          "title": "AND, OR ও NOT দিয়ে শর্ত জোড়া",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-2",
+          "label": "অধ্যায় ৭",
+          "title": "LIKE ও Wildcards দিয়ে আংশিক নাম খোঁজা",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "অধ্যায় ৮",
+          "title": "IN ও BETWEEN দিয়ে তালিকা আর সীমা",
+          "pageStart": 8,
+          "pageEnd": 8,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "অধ্যায় ৯",
+          "title": "NULL, IS NULL ও COALESCE",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-2",
+          "label": "অধ্যায় ১০",
+          "title": "তারিখ ও সময় দিয়ে অর্ডার বাছাই",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "গণনা ও প্রতিবেদন",
+      "summary": "কত বই আছে, গড় দাম কত আর কোন ধরনের বই বেশি আছে তা হিসাব করো।",
+      "chapters": [
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-3",
+          "label": "অধ্যায় ১১",
+          "title": "COUNT দিয়ে সারি গোনা",
+          "pageStart": 11,
+          "pageEnd": 11,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-3",
+          "label": "অধ্যায় ১২",
+          "title": "MIN, MAX, SUM ও AVG দিয়ে হিসাব",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৩",
+          "title": "GROUP BY দিয়ে আলাদা দল",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৪",
+          "title": "WHERE আর HAVING কখন ব্যবহার করবে",
+          "pageStart": 14,
+          "pageEnd": 14,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-3",
+          "label": "অধ্যায় ১৫",
+          "title": "CASE দিয়ে ফলের ঘরে সিদ্ধান্ত",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "একাধিক টেবিল থেকে উত্তর",
+      "summary": "অর্ডারের নম্বর থেকে বই ও ক্রেতা খুঁজে নাও। কখন সারি পাশাপাশি আর কখন নিচে বসবে দেখো।",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৬",
+          "title": "INNER JOIN দিয়ে বই আর অর্ডার মেলানো",
+          "pageStart": 16,
+          "pageEnd": 16,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৭",
+          "title": "LEFT JOIN, RIGHT JOIN ও FULL JOIN",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৮",
+          "title": "Self Join দিয়ে একই টেবিলে জোড়া খোঁজা",
+          "pageStart": 18,
+          "pageEnd": 18,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-4",
+          "label": "অধ্যায় ১৯",
+          "title": "UNION ও UNION ALL দিয়ে তালিকা জোড়া",
+          "pageStart": 19,
+          "pageEnd": 19,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-4",
+          "label": "অধ্যায় ২০",
+          "title": "Subquery, EXISTS, ANY ও ALL",
+          "pageStart": 20,
+          "pageEnd": 20,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "তথ্য যোগ, পরিবর্তন ও কপি",
+      "summary": "নতুন সারি রাখো, ভুল বদলাও আর কোন সারি মুছবে তা আগে যাচাই করো।",
+      "chapters": [
+        {
+          "id": "ch-21",
+          "slug": "ch-21",
+          "partId": "part-5",
+          "label": "অধ্যায় ২১",
+          "title": "INSERT INTO দিয়ে নতুন বই যোগ",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-22",
+          "slug": "ch-22",
+          "partId": "part-5",
+          "label": "অধ্যায় ২২",
+          "title": "UPDATE ও SET দিয়ে মজুত বদল",
+          "pageStart": 22,
+          "pageEnd": 22,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-23",
+          "slug": "ch-23",
+          "partId": "part-5",
+          "label": "অধ্যায় ২৩",
+          "title": "DELETE ও লেনদেন ফিরিয়ে নেওয়া",
+          "pageStart": 23,
+          "pageEnd": 23,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-24",
+          "slug": "ch-24",
+          "partId": "part-5",
+          "label": "অধ্যায় ২৪",
+          "title": "SELECT INTO ও INSERT INTO SELECT দিয়ে কপি",
+          "pageStart": 24,
+          "pageEnd": 24,
+          "codeCount": 2
+        }
+      ]
+    },
+    {
+      "id": "part-6",
+      "number": "৬",
+      "title": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+      "summary": "নিজের টেবিল বানাও, তথ্যের নিয়ম ঠিক করো আর শেষে মাসের বিক্রির প্রতিবেদন তৈরি করো।",
+      "chapters": [
+        {
+          "id": "ch-25",
+          "slug": "ch-25",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৫",
+          "title": "ডেটাবেস, হোস্টিং, ব্যাকআপ ও CREATE TABLE",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-26",
+          "slug": "ch-26",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৬",
+          "title": "PRIMARY KEY, UNIQUE, NOT NULL ও স্বয়ংক্রিয় id",
+          "pageStart": 26,
+          "pageEnd": 26,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-27",
+          "slug": "ch-27",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৭",
+          "title": "FOREIGN KEY, CHECK ও DEFAULT",
+          "pageStart": 27,
+          "pageEnd": 27,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-28",
+          "slug": "ch-28",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৮",
+          "title": "ALTER TABLE ও DROP TABLE",
+          "pageStart": 28,
+          "pageEnd": 28,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-29",
+          "slug": "ch-29",
+          "partId": "part-6",
+          "label": "অধ্যায় ২৯",
+          "title": "CREATE INDEX ও VIEW",
+          "pageStart": 29,
+          "pageEnd": 29,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-30",
+          "slug": "ch-30",
+          "partId": "part-6",
+          "label": "অধ্যায় ৩০",
+          "title": "Parameters, Prepared Statements ও SQL Injection প্রতিরোধ",
+          "pageStart": 30,
+          "pageEnd": 30,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-31",
+          "slug": "ch-31",
+          "partId": "part-6",
+          "label": "অধ্যায় ৩১",
+          "title": "Stored Procedure ও একই কুয়েরির পুনর্ব্যবহার",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "codeCount": 2
+        },
+        {
+          "id": "ch-32",
+          "slug": "ch-32",
+          "partId": "part-6",
+          "label": "অধ্যায় ৩২",
+          "title": "শেষ প্রজেক্ট ও কুইজ — মাসিক বিক্রির হিসাব",
+          "pageStart": 32,
+          "pageEnd": 32,
+          "codeCount": 2
+        }
+      ]
+    }
+  ]
+}

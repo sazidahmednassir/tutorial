@@ -1,0 +1,85 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-3",
+  "label": "অধ্যায় ১১",
+  "title": "COUNT দিয়ে সারি গোনা",
+  "pageStart": 11,
+  "pageEnd": 11,
+  "codeCount": 2,
+  "partTitle": "গণনা ও প্রতিবেদন",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "একাধিক সারি থেকে একটি হিসাব বের করে যে ফাংশন, তাকে aggregate function বলে। কতজন ক্রেতা আছেন তা জানতে প্রত্যেকের নাম আলাদা করে পড়ার দরকার নেই।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT COUNT(*) AS people,\n       COUNT(phone) AS contacts,\n       COUNT(DISTINCT city) AS cities\nFROM customers;",
+      "exampleResults": [
+        {
+          "columns": [
+            "people",
+            "contacts",
+            "cities"
+          ],
+          "rows": [
+            [
+              4,
+              2,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম ঘর ৪। দ্বিতীয়টি ২, কারণ মিতা ও রবির নম্বর নেই। শেষটি ৩, কারণ ঢাকা দুবার এলেও গণনায় একবার যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো সারি না মিললে COUNT শূন্য দেয়। `WHERE city = 'রাজশাহী'` যোগ করে মিলিয়ে দেখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "মজুত শূন্য এমন বইয়ের সংখ্যা গোনো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT COUNT(*) AS sold_out FROM books WHERE stock = 0;",
+      "solutionResults": [
+        {
+          "columns": [
+            "sold_out"
+          ],
+          "rows": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

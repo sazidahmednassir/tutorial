@@ -1,0 +1,93 @@
+{
+  "id": "ch-26",
+  "slug": "ch-26",
+  "partId": "part-6",
+  "label": "অধ্যায় ২৬",
+  "title": "PRIMARY KEY, UNIQUE, NOT NULL ও স্বয়ংক্রিয় id",
+  "pageStart": 26,
+  "pageEnd": 26,
+  "codeCount": 2,
+  "partTitle": "ডেটাবেসের নকশা ও বাস্তব প্রজেক্ট",
+  "prevSlug": "ch-25",
+  "nextSlug": "ch-27",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রতিটি সদস্যকে আলাদাভাবে চেনার চাবি হলো PRIMARY KEY। সদস্য কার্ডের কোডটিও যেন একাধিক জন না পান সে জন্য আরেকটি নিয়ম বা constraint দাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY,\n  card TEXT NOT NULL UNIQUE\n);\nINSERT INTO members (card) VALUES ('B01'), ('B02');\nSELECT * FROM members;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "card"
+          ],
+          "rows": [
+            [
+              1,
+              "B01"
+            ],
+            [
+              2,
+              "B02"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "id লিখিনি। SQLite এই টেবিলে ১ ও ২ দিয়েছে। দ্বিতীয় B02 বদলে B01 লিখে আবার চালাও। UNIQUE-এর ত্রুটি দেখবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "SQLite-এ INTEGER PRIMARY KEY সাধারণত নিজেই id দেয়। AUTOINCREMENT আগের ব্যবহৃত ও চূড়ান্ত করা id আবার দেওয়া আটকায়। অন্য ব্যবস্থায় যেমন MySQL-এ AUTO_INCREMENT লেখা হয়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটি আলাদা কার্ড B03 আর B04 রাখো। id নিজে না লিখে ফল দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE TABLE members (id INTEGER PRIMARY KEY, card TEXT NOT NULL UNIQUE);\nINSERT INTO members (card) VALUES ('B03'), ('B04');\nSELECT * FROM members;",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "card"
+          ],
+          "rows": [
+            [
+              1,
+              "B03"
+            ],
+            [
+              2,
+              "B04"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

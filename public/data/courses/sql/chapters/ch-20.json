@@ -1,0 +1,97 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-4",
+  "label": "অধ্যায় ২০",
+  "title": "Subquery, EXISTS, ANY ও ALL",
+  "pageStart": 20,
+  "pageEnd": 20,
+  "codeCount": 2,
+  "partTitle": "একাধিক টেবিল থেকে উত্তর",
+  "prevSlug": "ch-19",
+  "nextSlug": "ch-21",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "বড় প্রশ্নের মধ্যে ছোট প্রশ্ন লিখলে ছোটটিকে subquery বলে। এখানে বাইরের কুয়েরি ক্রেতা পড়ে। ভেতরেরটি সেই ক্রেতার অন্তত একটি অর্ডার খোঁজে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT c.name FROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "name"
+          ],
+          "rows": [
+            [
+              "মিতা"
+            ],
+            [
+              "রাফি"
+            ],
+            [
+              "নীলা"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "`SELECT 1` শুধু মিল পাওয়ার সংকেত দেয়। `NOT EXISTS` দিলে পাবে রবিকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কিছু ডেটাবেসে `> ANY` মানে অন্তত একটি মানের চেয়ে বড়, `> ALL` মানে প্রতিটি মানের চেয়ে বড়। SQLite-এ ওই বানান চলে না। এই নমুনার খালি নয় এমন, NULL-বিহীন দামের দলে যথাক্রমে MIN ও MAX দিয়ে তুলনা করতে পারো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব গল্পের বইয়ের চেয়ে বেশি দাম এমন বই দেখাও। আগে গল্পের সর্বোচ্চ দাম বের করো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title, price FROM books\nWHERE price > (SELECT MAX(price) FROM books WHERE category = 'গল্প') ORDER BY id;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "রাতের তারা",
+              350
+            ],
+            [
+              "সহজ গণিত",
+              300
+            ],
+            [
+              "বনের খবর",
+              300
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

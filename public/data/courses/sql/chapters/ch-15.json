@@ -1,0 +1,132 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৫",
+  "title": "CASE দিয়ে ফলের ঘরে সিদ্ধান্ত",
+  "pageStart": 15,
+  "pageEnd": 15,
+  "codeCount": 2,
+  "partTitle": "গণনা ও প্রতিবেদন",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "শুধু একটি সংখ্যা দেখলে কর্মীরা বুঝতে পারেন না কোন বই আবার আনতে হবে। নতুন একটি কলামে মজুতের অবস্থা লিখে দাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title, stock,\n  CASE\n    WHEN stock = 0 THEN 'শেষ'\n    WHEN stock < 3 THEN 'কম'\n    ELSE 'আছে'\n  END AS status\nFROM books ORDER BY id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "stock",
+            "status"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              5,
+              "আছে"
+            ],
+            [
+              "রাতের তারা",
+              0,
+              "শেষ"
+            ],
+            [
+              "মেঘের ভেলা",
+              8,
+              "আছে"
+            ],
+            [
+              "সহজ গণিত",
+              4,
+              "আছে"
+            ],
+            [
+              "নদীর পাড়",
+              2,
+              "কম"
+            ],
+            [
+              "বনের খবর",
+              0,
+              "শেষ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "শূন্যও ৩-এর কম। তাই শূন্যের নিয়ম আগে রেখেছি। প্রথম দুটি WHEN অদলবদল করে দেখো কী হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো শর্ত না মিললে ELSE-এর মান আসে। ELSE না লিখলে সে ক্ষেত্রে NULL দেখাবে। END দিয়ে সিদ্ধান্তের অংশ শেষ করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "দাম ২০০ বা কম হলে “বাজেট”, বাকি বইয়ে “সাধারণ” দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title, CASE WHEN price <= 200 THEN 'বাজেট' ELSE 'সাধারণ' END AS label FROM books;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title",
+            "label"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              "বাজেট"
+            ],
+            [
+              "রাতের তারা",
+              "সাধারণ"
+            ],
+            [
+              "মেঘের ভেলা",
+              "বাজেট"
+            ],
+            [
+              "সহজ গণিত",
+              "সাধারণ"
+            ],
+            [
+              "নদীর পাড়",
+              "বাজেট"
+            ],
+            [
+              "বনের খবর",
+              "সাধারণ"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-3",
+  "label": "অধ্যায় ১৩",
+  "title": "GROUP BY দিয়ে আলাদা দল",
+  "pageStart": 13,
+  "pageEnd": 13,
+  "codeCount": 2,
+  "partTitle": "গণনা ও প্রতিবেদন",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "দোকানের মালিক এক নজরে প্রতি ধরনের বইয়ের সংখ্যা আর কপি দেখতে চান। ধরন ধরে আলাদা কুয়েরি লেখার বদলে একই কুয়েরিতে দল বানাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT category, COUNT(*) AS titles, SUM(stock) AS copies\nFROM books\nGROUP BY category\nORDER BY copies DESC, category;",
+      "exampleResults": [
+        {
+          "columns": [
+            "category",
+            "titles",
+            "copies"
+          ],
+          "rows": [
+            [
+              "গল্প",
+              2,
+              13
+            ],
+            [
+              "শিক্ষা",
+              1,
+              4
+            ],
+            [
+              "কবিতা",
+              1,
+              2
+            ],
+            [
+              "বিজ্ঞান",
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "গল্পের দলে বই দুটি। তাই titles-এ ২, copies-এ ১৩। বিজ্ঞানেরও দুটি বই, কিন্তু কপি শূন্য।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দলের জন্য একটি করে সারি দেখানো হচ্ছে। তাই কোন একটি নির্দিষ্ট বইয়ের নাম দেখানোর বদলে দলের চাবি আর হিসাবগুলো রাখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শহর ধরে ক্রেতা গোনো। সবচেয়ে বেশি ক্রেতার শহরটি আগে দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT city, COUNT(*) AS people FROM customers\nGROUP BY city ORDER BY people DESC, city;",
+      "solutionResults": [
+        {
+          "columns": [
+            "city",
+            "people"
+          ],
+          "rows": [
+            [
+              "ঢাকা",
+              2
+            ],
+            [
+              "খুলনা",
+              1
+            ],
+            [
+              "সিলেট",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

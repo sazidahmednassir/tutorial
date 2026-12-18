@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BlockRenderer } from '../components/BlockRenderer';
+import { BlockRenderer, renderInlineText } from '../components/BlockRenderer';
+import { LessonPreview } from '../components/LessonPreview';
+import { Practice } from '../components/Practice';
+import { examples } from '../lessons';
 import type { TryItPayload } from '../components/CodeExampleCard';
 import { useChapterData } from '../hooks/useChapterData';
 import { isValidCourseId, type CourseId, type CourseMeta } from '../types/content';
@@ -112,6 +115,17 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
     );
   }
 
+  const example = examples[validCourseId][chapter.slug];
+  // Some PDF titles were extracted as two headings above the actual text.
+  const [first, second] = chapter.blocks;
+  const splitTitle = first?.type === 'heading' && second?.type === 'heading'
+    && (first.text + second.text).replace(/\s/g, '') === chapter.title.replace(/\s/g, '');
+  const blocks = splitTitle ? chapter.blocks.slice(2) : chapter.blocks;
+  const headings = blocks.filter(block => block.type === 'heading');
+  const mainHeadings = headings.filter(heading => heading.level === 2);
+  const sections = (mainHeadings.length >= 2 ? mainHeadings : headings)
+    .filter(heading => !['Example', 'Syntax'].includes(heading.text));
+
   const completed = isCompleted(validCourseId, chapter.slug);
   const prevTo = chapter.prevSlug
     ? `/course/${validCourseId}/${chapter.prevSlug}`
@@ -132,7 +146,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
   );
 
   return (
-    <article className="content-container">
+    <article className="content-container" key={`${validCourseId}/${chapter.slug}`}>
       <header className="chapter-header">
         <div className="chapter-meta">
           <Link to="/" className="chapter-breadcrumb-link">
@@ -152,7 +166,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
           )}
         </div>
 
-        <h1 className="chapter-title">{chapter.title}</h1>
+        <h1 className="chapter-title">{renderInlineText(chapter.title)}</h1>
 
         <button
           type="button"
@@ -166,9 +180,24 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
 
       {navButtons}
 
+      {example && <LessonPreview example={example} />}
+      <Practice courseId={validCourseId} slug={chapter.slug} />
+
+      {sections.length >= 2 && (
+        <details className="lesson-index">
+          <summary>এই অধ্যায়ে কী কী আছে</summary>
+          <ol>
+            {sections.map(section => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{renderInlineText(section.text)}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
       <BlockRenderer
-        key={`${validCourseId}/${chapter.slug}`}
-        blocks={chapter.blocks}
+        blocks={blocks}
         onTryIt={onTryIt}
       />
 

@@ -83,7 +83,11 @@ export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
   }, [code, prismLang]);
 
   const isTerminal = runtime === 'terminal' || language === 'bash';
-  const badge = isTerminal ? RUNTIME_BADGES.terminal : RUNTIME_BADGES[runtime];
+  const badge = language === 'text'
+    ? { label: 'নমুনা', className: 'runtime-text' }
+    : isTerminal && language === 'typescript'
+      ? { label: 'TypeScript · প্রজেক্টে চালাও', className: 'runtime-terminal' }
+      : isTerminal ? RUNTIME_BADGES.terminal : RUNTIME_BADGES[runtime];
   const isRunnable = runtime !== 'terminal' && RUNNABLE_LANGUAGES.has(language);
 
   const handleCopy = async () => {

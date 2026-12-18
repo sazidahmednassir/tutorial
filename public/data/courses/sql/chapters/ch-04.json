@@ -1,0 +1,94 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-1",
+  "label": "অধ্যায় ৪",
+  "title": "WHERE ও তুলনার চিহ্ন",
+  "pageStart": 4,
+  "pageEnd": 4,
+  "codeCount": 2,
+  "partTitle": "বইয়ের দোকানে প্রথম কুয়েরি",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "প্রতিটি সারির জন্য `WHERE` একটি প্রশ্ন করে। শর্ত সত্য হলেই সারিটি ফলে যায়। সংখ্যার সঙ্গে তুলনায় `<` ছোট, `>` বড়, `=` সমান আর `<>` অসমান বোঝায়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title, price\nFROM books\nWHERE price <= 200;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              200
+            ],
+            [
+              "মেঘের ভেলা",
+              150
+            ],
+            [
+              "নদীর পাড়",
+              200
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথমে books টেবিল নাও। প্রতিটি দাম ২০০ বা কম কি না দেখো। যে সারিগুলো টিকল তাদের নাম আর দাম পড়ো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সংখ্যা সরাসরি লেখো। লেখা দিয়ে মিল খুঁজতে একক উদ্ধৃতি দাও, যেমন `WHERE category = 'গল্প'`।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "যেসব বইয়ের একটি কপিও নেই, তাদের নাম দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT title FROM books WHERE stock = 0;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "রাতের তারা"
+            ],
+            [
+              "বনের খবর"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

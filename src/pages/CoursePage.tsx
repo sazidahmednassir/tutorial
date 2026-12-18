@@ -1,4 +1,5 @@
 import React from 'react';
+import { courseGoals, examples } from '../lessons';
 import { Link, useParams } from 'react-router-dom';
 import { getAllChapters, type CourseId, type CourseMeta, type TocData } from '../types/content';
 
@@ -111,8 +112,12 @@ export const CoursePage: React.FC<CoursePageProps> = ({
         <h1 className="home-hero-title">
           <span aria-hidden="true">{course.icon}</span> {course.title}
         </h1>
-        <p className="home-hero-subtitle">{course.subtitle}</p>
-        <p className="home-hero-author">লেখক: {course.author}</p>
+        <p className="home-hero-subtitle">{courseGoals[course.id]}</p>
+        <p className="home-hero-author">
+          {course.id === 'sql' ? (
+            <>এই কোর্সের বিষয়গুলো <a href="https://www.w3schools.com/sql/">W3Schools SQL Tutorial</a> অনুসারে সাজানো। অনুশীলনে SQLite ব্যবহার করা হয়েছে।</>
+          ) : `লেখক: ${course.author}`}
+        </p>
 
         <div className="home-hero-actions">
           <Link to={`/course/${course.id}/${firstSlug}`} className="w3-btn">
@@ -176,13 +181,17 @@ export const CoursePage: React.FC<CoursePageProps> = ({
                 <ul className="part-card-chapters">
                   {part.chapters.map((ch) => {
                     const done = isCompleted(course.id, ch.slug);
+                    const question = examples[course.id][ch.slug]?.[0];
                     const displayLabel =
                       ch.label === ch.title ? ch.title : `${ch.label}: ${ch.title}`;
 
                     return (
                       <li key={ch.id} className="part-card-chapter-item">
                         <Link to={`/course/${course.id}/${ch.slug}`}>
-                          <span>{displayLabel}</span>
+                          <span>
+                            {displayLabel.replaceAll('`', '')}
+                            {question && <small className="chapter-question">{question}</small>}
+                          </span>
                           {done && (
                             <span className="sidebar-check" aria-label="সম্পন্ন">
                               ✓

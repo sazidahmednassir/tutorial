@@ -1046,6 +1046,19 @@ async function main() {
       const spec = flatChapterSpecs[flatIdx];
       const rawCh = rawChapters[flatIdx];
       const blocks = buildBlocksFromElements(rawCh.elements);
+      if (spec.slug === 'ch-01') {
+        const introduction = new Map([
+          ['Learn Appium and WebdriverIO', 'Appium আর WebdriverIO কীভাবে একসঙ্গে কাজ করে?'],
+          ['Appium is a tool for automating mobile apps.', 'ধরো, প্রতিবার অ্যাপ খোলার পর ব্যালেন্স কার্ডে ট্যাপ করতে হয়। Appium দিয়ে ফোনে এই কাজটি করাতে পারো।'],
+          ['WebdriverIO is a JavaScript / TypeScript framework for writing automation tests.', 'WebdriverIO দিয়ে JavaScript বা TypeScript-এ পরীক্ষার ধাপ লেখো। নিচে প্রথম লাইনে কার্ডটি খুঁজি। দ্বিতীয় লাইনে সেটিতে ট্যাপ করি।'],
+          ['Examples in Each Chapter', 'উদাহরণ কীভাবে অনুশীলন করবে?'],
+          ['প্রতিটা অধ্যায়ে ছোট Example দেওয়া আছে।', 'আগে কোডটি পড়ে ফোনে কী ঘটবে অনুমান করো।'],
+          ['Example কোড নিজে টাইপ করে চালালে শেখা সহজ হয়।', 'সেটআপ শেষ হলে প্রজেক্টের টেস্টে কোডটি চালিয়ে নিজের অনুমানের সঙ্গে মিলিয়ে নাও।'],
+        ]);
+        for (const block of blocks) {
+          if (introduction.has(block.text)) block.text = introduction.get(block.text);
+        }
+      }
 
       const codeCount = blocks.filter((b) => b.type === 'code').length;
       totalCodeBlocks += codeCount;

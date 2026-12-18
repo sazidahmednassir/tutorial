@@ -1,0 +1,100 @@
+{
+  "id": "ch-24",
+  "slug": "ch-24",
+  "partId": "part-5",
+  "label": "অধ্যায় ২৪",
+  "title": "SELECT INTO ও INSERT INTO SELECT দিয়ে কপি",
+  "pageStart": 24,
+  "pageEnd": 24,
+  "codeCount": 2,
+  "partTitle": "তথ্য যোগ, পরিবর্তন ও কপি",
+  "prevSlug": "ch-23",
+  "nextSlug": "ch-25",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "মেলার জন্য আলাদা দরতালিকা বানাও। SQL Server-এ নতুন টেবিল বানাতে `SELECT title, price INTO fair FROM books` লেখা যায়। SQLite-এ একই কাজের জন্য `CREATE TABLE … AS SELECT` ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "CREATE TABLE fair AS\nSELECT title, price FROM books WHERE category = 'গল্প';\n\nINSERT INTO fair (title, price)\nSELECT title, price FROM books WHERE category = 'কবিতা';\n\nSELECT * FROM fair ORDER BY price, title;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "মেঘের ভেলা",
+              150
+            ],
+            [
+              "নদীর ডাক",
+              200
+            ],
+            [
+              "নদীর পাড়",
+              200
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম নির্দেশ নতুন টেবিল তৈরি করে। দ্বিতীয়টি আগে থেকে থাকা টেবিলে আরও তথ্য দেয়। কলামের ক্রম আর সংখ্যা মিলিয়ে নাও।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কপি করার পর books-এ দাম পাল্টালে fair নিজে বদলাবে না। এইভাবে কপি করলে মূল টেবিলের সব নিয়মও কপি হয় না।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "শুধু মজুত আছে এমন বইয়ের নাম দিয়ে available নামে নতুন টেবিল বানাও। তার সব সারি পড়ো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "CREATE TABLE available AS SELECT title FROM books WHERE stock > 0;\nSELECT * FROM available;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক"
+            ],
+            [
+              "মেঘের ভেলা"
+            ],
+            [
+              "সহজ গণিত"
+            ],
+            [
+              "নদীর পাড়"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

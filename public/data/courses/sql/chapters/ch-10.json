@@ -1,0 +1,101 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-2",
+  "label": "অধ্যায় ১০",
+  "title": "তারিখ ও সময় দিয়ে অর্ডার বাছাই",
+  "pageStart": 10,
+  "pageEnd": 10,
+  "codeCount": 2,
+  "partTitle": "শর্ত দিয়ে খোঁজা",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নমুনায় তারিখ লেখা হয়েছে বছর-মাস-দিন ক্রমে। মাস ও দিন দুই অঙ্কে লেখা বলে এই একই বিন্যাসের তারিখগুলো লেখা হিসেবে তুলনা করলেও সময়ের ক্রম ঠিক থাকে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT id, ordered_on, date(ordered_on, '+3 days') AS delivery\nFROM orders\nWHERE ordered_on >= '2025-03-01'\n  AND ordered_on < '2025-04-01';",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "ordered_on",
+            "delivery"
+          ],
+          "rows": [
+            [
+              101,
+              "2025-03-01",
+              "2025-03-04"
+            ],
+            [
+              102,
+              "2025-03-03",
+              "2025-03-06"
+            ],
+            [
+              103,
+              "2025-03-07",
+              "2025-03-10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রথম অর্ডার ১ মার্চ। SQLite-এর `date` দিয়ে তিন দিন যোগ করে সম্ভাব্য ডেলিভারি ৪ মার্চ দেখিয়েছি।"
+    },
+    {
+      "type": "paragraph",
+      "text": "মাসের শেষ দিনের সময়ও ধরতে পরের মাসের শুরু পর্যন্ত খোলা সীমা কাজে দেয়। অন্য ডেটাবেসে তারিখ যোগ করার ফাংশন আলাদা হতে পারে।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "এপ্রিল মাসের অর্ডারগুলোর নম্বর আর তারিখ দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT id, ordered_on FROM orders WHERE ordered_on >= '2025-04-01' AND ordered_on < '2025-05-01';",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "ordered_on"
+          ],
+          "rows": [
+            [
+              104,
+              "2025-04-01"
+            ],
+            [
+              105,
+              "2025-04-02"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -332,7 +332,7 @@ describe('App multi-course integration', () => {
     fireEvent.click(tryItBtn);
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'কোড এডিটর' })).toHaveValue(
+    expect(await screen.findByRole('textbox', { name: 'কোড এডিটর' })).toHaveValue(
       'console.log("স্বাগতম জাদুর শহরে!");'
     );
 

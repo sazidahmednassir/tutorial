@@ -1,0 +1,131 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৬",
+  "title": "INNER JOIN দিয়ে বই আর অর্ডার মেলানো",
+  "pageStart": 16,
+  "pageEnd": 16,
+  "codeCount": 2,
+  "partTitle": "একাধিক টেবিল থেকে উত্তর",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "অর্ডারে শুধু বইয়ের নম্বর আছে। নাম আর দাম আছে books টেবিলে। `INNER JOIN` দুই দিকের মিলে যাওয়া সারি পাশাপাশি বসায়। `ON` দিয়ে কী দেখে মেলাবে বলো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT o.id, b.title, o.quantity, b.price,\n       o.quantity * b.price AS total\nFROM orders AS o\nINNER JOIN books AS b ON o.book_id = b.id\nORDER BY o.id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "title",
+            "quantity",
+            "price",
+            "total"
+          ],
+          "rows": [
+            [
+              101,
+              "নদীর ডাক",
+              2,
+              200,
+              400
+            ],
+            [
+              102,
+              "মেঘের ভেলা",
+              1,
+              150,
+              150
+            ],
+            [
+              103,
+              "সহজ গণিত",
+              1,
+              300,
+              300
+            ],
+            [
+              104,
+              "নদীর ডাক",
+              1,
+              200,
+              200
+            ],
+            [
+              105,
+              "রাতের তারা",
+              2,
+              350,
+              700
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "`o` মানে orders আর `b` মানে books। দুই টেবিলেই id আছে। তাই `o.id` অর্ডার বোঝায়, `b.id` বই বোঝায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "নদীর ডাক দুটি অর্ডারে আছে বলে দুবার আসে। এখানে তালিকার দাম ব্যবহার করছি। বাস্তব বিক্রির হিসাব রাখতে অর্ডারের সময়ের দামও সংরক্ষণ করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "orders আর customers মিলিয়ে নিবন্ধিত ক্রেতার নাম ও অর্ডার নম্বর দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT o.id, c.name FROM orders o\nINNER JOIN customers c ON c.id = o.customer_id ORDER BY o.id;",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              101,
+              "মিতা"
+            ],
+            [
+              102,
+              "রাফি"
+            ],
+            [
+              103,
+              "মিতা"
+            ],
+            [
+              104,
+              "নীলা"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

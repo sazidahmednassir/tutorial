@@ -1,0 +1,97 @@
+{
+  "id": "ch-22",
+  "slug": "ch-22",
+  "partId": "part-5",
+  "label": "অধ্যায় ২২",
+  "title": "UPDATE ও SET দিয়ে মজুত বদল",
+  "pageStart": 22,
+  "pageEnd": 22,
+  "codeCount": 2,
+  "partTitle": "তথ্য যোগ, পরিবর্তন ও কপি",
+  "prevSlug": "ch-21",
+  "nextSlug": "ch-23",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "নতুন কপি এসেছে বলে একই বইয়ের আরেকটি সারি বানানোর দরকার নেই। পরিবর্তনের আগে SELECT দিয়ে দেখো সঠিক বইটি পেয়েছ কি না। এরপর UPDATE চালাও।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT title, stock FROM books WHERE id = 1;\nUPDATE books SET stock = stock + 3 WHERE id = 1;\nSELECT title, stock FROM books WHERE id = 1;",
+      "exampleResults": [
+        {
+          "columns": [
+            "title",
+            "stock"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              5
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "title",
+            "stock"
+          ],
+          "rows": [
+            [
+              "নদীর ডাক",
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটি ফলের ছক তুলনা করো। প্রথমটিতে ৫, দ্বিতীয়টিতে ৮। `SET stock = 3` লিখলে আগের মজুত মুছে মাত্র ৩ থাকত।"
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE ছাড়া UPDATE চালালে সব সারি বদলাবে। একই নামের বই থাকতে পারে, তাই একটি বই বদলাতে তার অনন্য id ব্যবহার করো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "৩ নম্বর বইয়ের দাম ১৭০ টাকা করো। নাম ও নতুন দাম দেখাও।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "UPDATE books SET price = 170 WHERE id = 3;\nSELECT title, price FROM books WHERE id = 3;",
+      "solutionResults": [
+        {
+          "columns": [
+            "title",
+            "price"
+          ],
+          "rows": [
+            [
+              "মেঘের ভেলা",
+              170
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

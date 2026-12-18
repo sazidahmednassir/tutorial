@@ -23,6 +23,17 @@
       "totalParts": 4
     },
     {
+      "id": "sql",
+      "shortLabel": "SQL",
+      "title": "বাংলায় SQL — বইয়ের দোকানের ডেটাবেস",
+      "subtitle": "বই, ক্রেতা আর অর্ডারের তথ্য দিয়ে SQL শেখো। ব্রাউজারেই কুয়েরি চালিয়ে ফল দেখো।",
+      "author": "জাদুর শহর",
+      "icon": "🗃️",
+      "hasRunnableJs": false,
+      "totalChapters": 32,
+      "totalParts": 6
+    },
+    {
       "id": "linux",
       "shortLabel": "Linux & Bash",
       "title": "জাদুর শহর Linux & Bash",

@@ -1,3 +1,4 @@
+import { examples } from '../lessons';
 import { useMemo, useState } from 'react';
 import type { SearchEntry } from '../types/content';
 
@@ -20,6 +21,7 @@ export function useSearch(entries: SearchEntry[]): {
         entry.label,
         entry.partTitle,
         entry.excerpt,
+        ...(examples[entry.courseId][entry.slug] ?? []),
         ...entry.headings,
       ].some((text) => text.toLowerCase().includes(normalized))
     );

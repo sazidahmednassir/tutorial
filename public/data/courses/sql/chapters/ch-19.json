@@ -1,0 +1,105 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-4",
+  "label": "অধ্যায় ১৯",
+  "title": "UNION ও UNION ALL দিয়ে তালিকা জোড়া",
+  "pageStart": 19,
+  "pageEnd": 19,
+  "codeCount": 2,
+  "partTitle": "একাধিক টেবিল থেকে উত্তর",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "ঢাকার ক্রেতা আর ফোন না দেওয়া ক্রেতাদের এক তালিকায় আনবে। দুই SELECT-এ একই সংখ্যক কলাম দাও। একই অবস্থানে একই ধরনের তথ্য রাখো।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "practice",
+      "text": "নিজে SQL চালাও"
+    },
+    {
+      "type": "sql",
+      "query": "SELECT id, name FROM customers WHERE city = 'ঢাকা'\nUNION\nSELECT id, name FROM customers WHERE phone IS NULL\nORDER BY id;",
+      "exampleResults": [
+        {
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              1,
+              "মিতা"
+            ],
+            [
+              3,
+              "নীলা"
+            ],
+            [
+              4,
+              "রবি"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "explanation",
+      "text": "ফলটা কীভাবে এলো?"
+    },
+    {
+      "type": "paragraph",
+      "text": "উপরের অংশে মিতা ও নীলা। নিচে মিতা ও রবি। UNION-এ তিনজন, UNION ALL-এ চার সারি হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "JOIN এক সারিতে নতুন কলাম আনে। UNION প্রথম তালিকার নিচে আরেক তালিকার সারি যোগ করে। শেষে ORDER BY পুরো ফল সাজায়।"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "id": "exercise",
+      "text": "এবার তোমার পালা"
+    },
+    {
+      "type": "paragraph",
+      "text": "UNION ALL দিয়ে সব কপি রাখো। ১ নম্বর ক্রেতা কবার এল দেখো।"
+    },
+    {
+      "type": "sql-answer",
+      "solution": "SELECT id, name FROM customers WHERE city = 'ঢাকা'\nUNION ALL\nSELECT id, name FROM customers WHERE phone IS NULL ORDER BY id;",
+      "solutionResults": [
+        {
+          "columns": [
+            "id",
+            "name"
+          ],
+          "rows": [
+            [
+              1,
+              "মিতা"
+            ],
+            [
+              1,
+              "মিতা"
+            ],
+            [
+              3,
+              "নীলা"
+            ],
+            [
+              4,
+              "রবি"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
