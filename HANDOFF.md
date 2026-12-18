@@ -1,10 +1,18 @@
 # জাদুর শহর · Bengali tutorial project handoff
 
-Updated 18 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `09d461d`](https://github.com/sazidahmednassir/tutorial/commit/09d461d3f40026903a4ae2c9a05fbf63c46080c8)
+Updated 18 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `cde6d56`](https://github.com/sazidahmednassir/tutorial/commit/cde6d56085c9317d31bfa77365fad491ded34f8a)
 
 The live site has **10 courses, 55 parts and 247 chapters**. Each chapter starts with a Bengali question, a three-step example and an answer the reader can reveal. The original lessons follow the examples. The newest course is [SQL](https://resonant-flan-ae2ea0.netlify.app/course/sql), with 32 editable examples, 32 exercises with solutions and a final sales report and quiz.
 
-The release passed 120 tests in 10 files. All 48 changed data files and built assets checked against production matched. The homepage demo, live SQL query, mobile quiz and binary search exercise also passed browser checks. No release blocker remains.
+**All 247 chapters now have a checklist.** Readers can click the box beside a topic to mark it complete and click again to undo. The release passed 125 tests in 10 files and the production build. All eight built assets, the course manifest and the search index matched production byte for byte. Live Chrome checks passed at desktop width and with mobile touch emulation. They covered topic and chapter toggles, reloads, two tabs, navigation and the checklist for chapters without headings. The desktop check also verified keyboard input and a SQL query.
+
+## Topic and chapter progress
+
+- Open **অধ্যায়ের চেকলিস্ট** near the top of a lesson or use the box next to a topic heading. Selecting the title in the checklist jumps to the topic. The box changes progress without navigating. The last tick completes the chapter. Clearing one topic keeps the other ticks.
+- The sidebar and course map show an empty box for an untouched chapter, a minus sign for partial progress and a check mark for completion. Clicking an empty or partial box marks the entire chapter complete. Clicking a completed chapter's box clears all its topic ticks. Use the lesson checklist to undo just one topic.
+- [ChapterPage.tsx](src/pages/ChapterPage.tsx) builds the list from heading IDs. Keep those IDs stable across content rebuilds. Generic Example and Syntax headings are skipped. Eight chapters without topic headings use the preview and main lesson as their two items. [ProgressCheck.tsx](src/components/ProgressCheck.tsx) and [checklist.css](src/styles/checklist.css) provide the shared controls.
+- [useProgress.ts](src/hooks/useProgress.ts) stores `completedSlugs`, `lastVisitedSlug` and optional `checkedTopics` under `jadur-shohor-progress-v1` in localStorage. The topic map stores only partial chapters, for example `{"sql/ch-01":["practice"]}`. A completed chapter implies all its topics are checked. Existing completions still work, including old JavaScript slugs without a course ID.
+- Tabs on the same site and browser profile share updates. Progress stays on that browser and device. Clearing site data removes it. If saving fails, a Bengali warning appears and ticks remain in memory until the page reloads.
 
 ## Start locally
 
@@ -75,6 +83,9 @@ Check [the production preview](http://127.0.0.1:4173/) on desktop and mobile. Fo
 | Live check | Expected result |
 | --- | --- |
 | [Homepage](https://resonant-flan-ae2ea0.netlify.app/) | Ten course cards. Increase the notebook count to three and confirm the total is ১৫০ টাকা. |
+| [Topic checklist](https://resonant-flan-ae2ea0.netlify.app/course/sql/ch-01) | Tick the box beside নিজে SQL চালাও and reload. Open অধ্যায়ের চেকলিস্ট and check for ১/৩. Tick the other two, then undo one and confirm ২/৩. |
+| [Course map](https://resonant-flan-ae2ea0.netlify.app/course/sql) | Open in another tab. Mark the partial first chapter complete without navigating. Check the first tab for three ticks. Click the sidebar check mark to clear the chapter. |
+| [Algorithm introduction](https://resonant-flan-ae2ea0.netlify.app/course/algorithm/intro) | Confirm the checklist opens by default and both শুরুর উদাহরণ and মূল পাঠ can be checked. |
 | [SQL editor](https://resonant-flan-ae2ea0.netlify.app/course/sql/ch-01) | Run `SELECT COUNT(*), SUM(stock) FROM books;` and expect 6 titles and 19 copies. If the example appears but Run fails, check the worker and WASM requests under `/assets/`. |
 | [SQL project](https://resonant-flan-ae2ea0.netlify.app/course/sql/ch-32) | March sales total 850. Check quiz feedback, mark the chapter complete and reload to confirm saved progress. |
 | [Binary search](https://resonant-flan-ae2ea0.netlify.app/course/algorithm/ch-04) | With 8 selected, advance one step and find it in the fourth position. |
