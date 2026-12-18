@@ -1,5 +1,6 @@
 import React from 'react';
 import { courseGoals, examples } from '../lessons';
+import { ProgressCheck } from '../components/ProgressCheck';
 import { Link, useParams } from 'react-router-dom';
 import { getAllChapters, type CourseId, type CourseMeta, type TocData } from '../types/content';
 
@@ -10,6 +11,8 @@ export interface CoursePageProps {
   tocLoading: boolean;
   tocError: string | null;
   onRetryToc: () => void;
+  toggleComplete: (courseId: CourseId, slug: string) => void;
+  getCheckedTopics: (courseId: CourseId, slug: string) => string[];
   isCompleted: (courseId: CourseId, slug: string) => boolean;
   getCourseCompletedCount: (courseId: CourseId) => number;
 }
@@ -26,6 +29,8 @@ export const CoursePage: React.FC<CoursePageProps> = ({
   tocError,
   onRetryToc,
   isCompleted,
+  toggleComplete,
+  getCheckedTopics,
   getCourseCompletedCount,
 }) => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -121,7 +126,7 @@ export const CoursePage: React.FC<CoursePageProps> = ({
 
         <div className="home-hero-actions">
           <Link to={`/course/${course.id}/${firstSlug}`} className="w3-btn">
-            প্রথম অধ্যায় শুরু করো »
+            {completedCount === totalChapters ? 'আবার পড়ো »' : 'প্রথম অধ্যায় শুরু করো »'}
           </Link>
 
           {course.hasRunnableJs && (
@@ -133,7 +138,7 @@ export const CoursePage: React.FC<CoursePageProps> = ({
 
         <div className="home-progress">
           <div className="home-progress-header">
-            <span>এই কোর্সে তোমার অগ্রগতি</span>
+            <span>{completedCount === totalChapters ? '✓ কোর্স সম্পন্ন' : 'এই কোর্সে তোমার অগ্রগতি'}</span>
             <span>
               {completedCount} / {totalChapters} অধ্যায় সম্পন্ন ({progressPercent}%)
             </span>
@@ -156,6 +161,9 @@ export const CoursePage: React.FC<CoursePageProps> = ({
           কোর্সের মানচিত্র (Course Map)
         </h2>
 
+        <p className="checklist-help">
+          অধ্যায় শেষ হলে পাশের ঘরে টিক দাও। টিক সরাতে আবার চাপো। অগ্রগতি এই ব্রাউজারেই থাকে।
+        </p>
         <div className="home-parts-grid">
           {toc?.parts.map((part) => {
             const partCompleted = part.chapters.filter((ch) =>
@@ -168,7 +176,7 @@ export const CoursePage: React.FC<CoursePageProps> = ({
                 <div className="part-card-header">
                   <span className="part-card-badge">পর্ব {part.number}</span>
                   <span className="part-card-count">
-                    {partCompleted}/{part.chapters.length} সম্পন্ন
+                    {partCompleted === part.chapters.length && '✓ '}{partCompleted}/{part.chapters.length} সম্পন্ন
                   </span>
                 </div>
 
@@ -181,22 +189,24 @@ export const CoursePage: React.FC<CoursePageProps> = ({
                 <ul className="part-card-chapters">
                   {part.chapters.map((ch) => {
                     const done = isCompleted(course.id, ch.slug);
+                    const partial = getCheckedTopics(course.id, ch.slug).length > 0;
                     const question = examples[course.id][ch.slug]?.[0];
                     const displayLabel =
                       ch.label === ch.title ? ch.title : `${ch.label}: ${ch.title}`;
 
                     return (
                       <li key={ch.id} className="part-card-chapter-item">
+                        <ProgressCheck
+                          label={`${displayLabel} সম্পন্ন`}
+                          checked={done}
+                          partial={partial}
+                          onToggle={() => toggleComplete(course.id, ch.slug)}
+                        />
                         <Link to={`/course/${course.id}/${ch.slug}`}>
                           <span>
                             {displayLabel.replaceAll('`', '')}
                             {question && <small className="chapter-question">{question}</small>}
                           </span>
-                          {done && (
-                            <span className="sidebar-check" aria-label="সম্পন্ন">
-                              ✓
-                            </span>
-                          )}
                         </Link>
                       </li>
                     );

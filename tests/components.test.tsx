@@ -326,6 +326,7 @@ describe('Sidebar', () => {
     render(
       <MemoryRouter>
         <Sidebar
+          toggleComplete={vi.fn()}
           toc={sampleToc}
           currentSlug="variables"
           isCompleted={(slug) => slug === 'variables'}
@@ -342,12 +343,12 @@ describe('Sidebar', () => {
     const activeLink = screen.getByRole('link', { name: /অধ্যায় ১: ভেরিয়েবল ও ডেটা টাইপ/ });
     expect(activeLink).toHaveAttribute('href', '/course/js/variables');
     expect(activeLink).toHaveAttribute('aria-current', 'page');
-    expect(activeLink).toHaveTextContent('✓');
+    expect(screen.getByRole('checkbox', { name: /ভেরিয়েবল ও ডেটা টাইপ/ })).toBeChecked();
 
     // label === title should render just 'ফাংশন', not 'ফাংশন: ফাংশন'
     const fnLink = screen.getByRole('link', { name: 'ফাংশন' });
     expect(fnLink).toHaveAttribute('href', '/course/js/functions');
-    expect(fnLink).not.toHaveTextContent('✓');
+    expect(screen.getByRole('checkbox', { name: /ফাংশন/ })).not.toBeChecked();
 
     fireEvent.click(fnLink);
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -357,6 +358,7 @@ describe('Sidebar', () => {
     render(
       <MemoryRouter>
         <Sidebar
+          toggleComplete={vi.fn()}
           toc={sampleToc}
           courseId="git-github"
           courseTitle="Git ও GitHub"
@@ -377,6 +379,7 @@ describe('Sidebar', () => {
     render(
       <MemoryRouter>
         <Sidebar
+          toggleComplete={vi.fn()}
           toc={sampleToc}
           currentSlug="variables"
           isCompleted={() => false}

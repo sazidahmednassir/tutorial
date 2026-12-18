@@ -307,6 +307,36 @@ describe('App multi-course integration', () => {
     expect(gitTab).toHaveAttribute('aria-current', 'page');
   });
 
+  it('lets readers toggle the same topic from its heading and checklist without leaving the lesson', async () => {
+    render(<MemoryRouter initialEntries={['/course/js/ch-01']}><AppContent /></MemoryRouter>);
+    const topic = await screen.findByRole('checkbox', { name: 'JavaScript কী? সম্পন্ন' });
+    fireEvent.click(topic);
+    expect(topic).toBeChecked();
+    expect(screen.getByRole('heading', { name: 'JavaScript কী?' })).toBeInTheDocument();
+    expect(screen.getByText('1/7 সম্পন্ন')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('অধ্যায়ের চেকলিস্ট'));
+    const checklist = screen.getByRole('checkbox', { name: 'চেকলিস্টে JavaScript কী? সম্পন্ন' });
+    expect(checklist).toBeChecked();
+    expect(screen.getByRole('link', { name: 'JavaScript কী?' })).toHaveAttribute('href', '#js-ki');
+    fireEvent.click(checklist);
+    expect(topic).not.toBeChecked();
+    expect(screen.getByText('0/7 সম্পন্ন')).toBeInTheDocument();
+  });
+
+  it('keeps course and sidebar checkboxes in sync without opening a chapter', async () => {
+    render(<MemoryRouter initialEntries={['/course/js']}><AppContent /></MemoryRouter>);
+    const first = await screen.findByRole('checkbox', { name: /^অধ্যায় ১: জাদুর শহরে স্বাগতম সম্পন্ন/ });
+    const menu = screen.getByRole('checkbox', { name: /^মেনুতে অধ্যায় ১: জাদুর শহরে স্বাগতম সম্পন্ন/ });
+    fireEvent.click(first);
+    expect(menu).toBeChecked();
+    fireEvent.click(screen.getByRole('checkbox', { name: /^অধ্যায় ২: প্রথম মন্ত্র সম্পন্ন/ }));
+    expect(screen.getByText('✓ কোর্স সম্পন্ন')).toBeInTheDocument();
+    fireEvent.click(menu);
+    expect(first).not.toBeChecked();
+    expect(screen.queryByText('✓ কোর্স সম্পন্ন')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /জাদুর শহর JS/ })).toBeInTheDocument();
+  });
+
   it('renders /course/js/ch-01, updates progress pill on Mark Complete, and opens/closes Try-it modal', async () => {
     render(
       <MemoryRouter initialEntries={['/course/js/ch-01']}>

@@ -8,7 +8,7 @@ export function LessonPreview({ example }: { example: LessonExample }) {
   const id = useId();
 
   return (
-    <section className="lesson-preview" aria-labelledby={id}>
+    <section id="lesson-preview" className="lesson-preview" aria-labelledby={id}>
       <span className="lesson-kicker">একটু ভেবে দেখো</span>
       <h2 id={id}>{question}</h2>
       <ol className="lesson-flow">

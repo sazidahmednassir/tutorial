@@ -92,7 +92,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="home-progress">
           <div className="home-progress-header">
-            <span>তোমার সামগ্রিক অগ্রগতি</span>
+            <span>{totalChapters > 0 && totalCompleted === totalChapters
+              ? '✓ সব কোর্স সম্পন্ন' : 'তোমার সামগ্রিক অগ্রগতি'}</span>
             <span>
               {totalCompleted} / {totalChapters} অধ্যায় সম্পন্ন ({progressPercent}%)
             </span>
@@ -147,7 +148,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="course-card-progress">
                   <div className="course-card-progress-header">
-                    <span>অগ্রগতি</span>
+                    <span>{done === course.totalChapters ? '✓ কোর্স সম্পন্ন' : 'অগ্রগতি'}</span>
                     <span>
                       {done} / {course.totalChapters} সম্পন্ন
                     </span>
@@ -169,7 +170,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="course-card-footer">
                   <Link to={`/course/${course.id}`} className="w3-btn course-card-cta">
-                    শেখা শুরু করো »
+                    {done === course.totalChapters ? 'আবার পড়ো »' : done ? 'শেখা চালিয়ে যাও »' : 'শেখা শুরু করো »'}
                   </Link>
                 </div>
               </article>

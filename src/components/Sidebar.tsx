@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { examples } from '../lessons';
+import { ProgressCheck } from './ProgressCheck';
 import { Link } from 'react-router-dom';
 import type { CourseId, TocData } from '../types/content';
 
@@ -9,6 +10,8 @@ export interface SidebarProps {
   courseTitle?: string;
   currentSlug?: string;
   isCompleted: (slug: string) => boolean;
+  isPartial?: (slug: string) => boolean;
+  toggleComplete: (slug: string) => void;
   open: boolean;
   collapsed?: boolean;
   onClose: () => void;
@@ -24,6 +27,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   courseTitle,
   currentSlug,
   isCompleted,
+  isPartial,
+  toggleComplete,
   open,
   collapsed = false,
   onClose,
@@ -103,7 +108,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       ch.label === ch.title ? ch.title : `${ch.label}: ${ch.title}`;
 
                     return (
-                      <li key={ch.id}>
+                      <li key={ch.id} className="sidebar-chapter">
+                        <ProgressCheck
+                          label={`মেনুতে ${displayLabel} সম্পন্ন`}
+                          checked={completed}
+                          partial={isPartial?.(ch.slug)}
+                          onToggle={() => toggleComplete(ch.slug)}
+                        />
                         <Link
                           to={`/course/${courseId}/${ch.slug}`}
                           className={`sidebar-link${isActive ? ' active' : ''}`}
@@ -111,11 +122,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onClick={onClose}
                         >
                           <span className="sidebar-link-text">{displayLabel.replaceAll('`', '')}</span>
-                          {completed && (
-                            <span className="sidebar-check" aria-label="সম্পন্ন">
-                              ✓
-                            </span>
-                          )}
                         </Link>
                       </li>
                     );

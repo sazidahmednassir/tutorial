@@ -6,6 +6,7 @@ const SqlExercise = React.lazy(() => import('./SqlExercise'));
 
 export interface BlockRendererProps {
   blocks: ContentBlock[];
+  topicCheck?: (id: string) => React.ReactNode;
   onTryIt: (payload: TryItPayload) => void;
 }
 
@@ -38,25 +39,23 @@ export function renderInlineText(text: string): React.ReactNode {
  * Renders structured chapter ContentBlock arrays into semantic HTML and
  * interactive CodeExampleCard instances.
  */
-export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt }) => {
+export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt, topicCheck }) => {
   return (
-    <div className="chapter-blocks">
+    <div className="chapter-blocks" id="lesson-body">
       {blocks.map((block, index) => {
         switch (block.type) {
           case 'heading': {
             // The example card already labels the snippet.
             if (block.text === 'Example' && blocks[index + 1]?.type === 'code') return null;
-            if (block.level === 2) {
-              return (
-                <h2 key={`${block.id}-${index}`} id={block.id} className="content-h2">
-                  {renderInlineText(block.text)}
-                </h2>
-              );
-            }
+            const Heading = block.level === 2 ? 'h2' : 'h3';
+            const check = topicCheck?.(block.id);
             return (
-              <h3 key={`${block.id}-${index}`} id={block.id} className="content-h3">
-                {renderInlineText(block.text)}
-              </h3>
+              <Heading key={`${block.id}-${index}`} id={block.id}
+                aria-label={check ? block.text.replaceAll('`', '') : undefined}
+                className={`content-h${block.level}${check ? ' topic-heading' : ''}`}>
+                {check}
+                <span>{renderInlineText(block.text)}</span>
+              </Heading>
             );
           }
 

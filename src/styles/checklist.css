@@ -1,0 +1,162 @@
+/* Keep the sign's hit area separate from nearby navigation links. */
+.progress-check {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  cursor: pointer;
+}
+
+.progress-check input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.progress-check span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--bg-page);
+  border: 1.5px solid var(--text-secondary);
+  border-radius: 6px;
+  color: var(--lesson-ink);
+  font: 700 16px/1 system-ui, sans-serif;
+}
+
+.progress-check:hover span,
+.progress-check input:indeterminate + span {
+  background: var(--lesson-tint);
+  border-color: var(--lesson-button);
+}
+
+.progress-check input:checked + span {
+  background: var(--lesson-button);
+  border-color: var(--lesson-button);
+  color: white;
+}
+
+.progress-check input:focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--lesson-button);
+}
+
+.sidebar-chapter, .part-card-chapter-item, .lesson-index li, .topic-heading {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-chapter {
+  padding-left: 4px;
+}
+
+.sidebar-chapter .sidebar-link {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: stretch;
+  padding: 6px 10px 6px 2px;
+}
+
+.sidebar-chapter:has(.active), .sidebar-link.active {
+  background: var(--lesson-button);
+}
+
+.sidebar-chapter:has(.active) .progress-check span {
+  border-color: white;
+}
+
+.sidebar-chapter .progress-check span {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.part-card-chapter-item, .topic-heading {
+  align-items: flex-start;
+}
+
+.part-card-chapter-item a {
+  flex: 1;
+  padding-top: 6px;
+}
+
+.part-card-chapter-item:has(:checked) a,
+.topic-heading:has(:checked), .chapter-finish a {
+  color: var(--lesson-ink);
+}
+
+.topic-heading .progress-check {
+  margin: -2px 4px 0 -8px;
+}
+
+.topic-heading.content-h3 .progress-check { margin-top: -5px; }
+
+.lesson-index, #lesson-preview, #lesson-body { scroll-margin-top: 112px; }
+
+.lesson-index {
+  margin-bottom: 16px;
+  border: 1px solid var(--lesson-line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: var(--lesson-tint);
+}
+
+.topic-count {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 0.92rem;
+}
+
+.lesson-index ul {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.lesson-index li + li {
+  border-top: 1px solid var(--lesson-line);
+}
+
+.lesson-index li a {
+  padding: 6px 0;
+  text-underline-offset: 3px;
+}
+
+.checklist-help {
+  color: var(--text-secondary);
+  margin: 8px 0 16px;
+}
+
+.lesson-index .checklist-help { margin-bottom: 6px; }
+
+.chapter-finish {
+  margin-top: 24px;
+  padding: 16px 0;
+  border-block: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.progress-warning {
+  background: var(--callout-trap-bg);
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+@media (forced-colors: active) {
+  .progress-check input { opacity: 1; width: 22px; height: 22px; margin: auto; }
+  .progress-check span { visibility: hidden; }
+}

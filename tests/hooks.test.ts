@@ -56,6 +56,65 @@ describe('useTheme', () => {
 describe('useProgress', () => {
   beforeEach(() => localStorage.clear());
 
+  it('restores partial topics, completes the last one, then reopens only the unchecked topic', () => {
+    const ids = ['practice', 'explanation', 'exercise'];
+    const first = renderHook(() => useProgress());
+    act(() => first.result.current.toggleTopic('sql', 'ch-01', 'practice', ids));
+    first.unmount();
+
+    const { result } = renderHook(() => useProgress());
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual(['practice']);
+    expect(result.current.getCheckedTopics('js', 'ch-01')).toEqual([]);
+    expect(result.current.getCourseCompletedCount('sql')).toBe(0);
+    act(() => {
+      result.current.toggleTopic('sql', 'ch-01', 'explanation', ids);
+      result.current.toggleTopic('sql', 'ch-01', 'exercise', ids);
+    });
+    expect(result.current.isCompleted('sql', 'ch-01')).toBe(true);
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual([]);
+    act(() => result.current.toggleTopic('sql', 'ch-01', 'explanation', ids));
+    expect(result.current.isCompleted('sql', 'ch-01')).toBe(false);
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual(['practice', 'exercise']);
+    act(() => result.current.toggleComplete('sql', 'ch-01'));
+    expect(result.current.isCompleted('sql', 'ch-01')).toBe(true);
+    act(() => result.current.toggleComplete('sql', 'ch-01'));
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual([]);
+    expect(result.current.isCompleted('sql', 'ch-01')).toBe(false);
+  });
+
+  it('reflects progress edits and site data clearing from another tab', () => {
+    const { result } = renderHook(() => useProgress());
+    const key = 'jadur-shohor-progress-v1';
+    localStorage.setItem(key, JSON.stringify({
+      checkedTopics: { 'sql/ch-01': ['practice', null, 'practice'] },
+      completedSlugs: ['ch-01'],
+    }));
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key })); });
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual(['practice']);
+    expect(result.current.isCompleted('js', 'ch-01')).toBe(true);
+    localStorage.clear();
+    act(() => { window.dispatchEvent(new StorageEvent('storage')); });
+    expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual([]);
+    expect(result.current.completedSlugs).toEqual([]);
+  });
+
+  it('keeps ticks in memory and reports a storage failure until saving succeeds', () => {
+    const { result } = renderHook(() => useProgress());
+    const setter = vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new Error('storage blocked');
+    });
+    try {
+      act(() => result.current.toggleTopic('sql', 'ch-01', 'one', ['one', 'two']));
+      expect(result.current.saveFailed).toBe(true);
+      expect(result.current.getCheckedTopics('sql', 'ch-01')).toEqual(['one']);
+      act(() => result.current.markVisited('sql', 'ch-01'));
+      expect(result.current.saveFailed).toBe(false);
+      expect(localStorage.getItem('jadur-shohor-progress-v1')).toContain('"sql/ch-01":["one"]');
+    } finally {
+      setter.mockRestore();
+    }
+  });
+
   it('builds and parses composite progress keys with js fallback for legacy slugs', () => {
     expect(makeProgressKey('js', 'ch-01')).toBe('js/ch-01');
     expect(makeProgressKey('algorithm', 'ch-03')).toBe('algorithm/ch-03');

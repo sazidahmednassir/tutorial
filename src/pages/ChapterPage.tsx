@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BlockRenderer, renderInlineText } from '../components/BlockRenderer';
 import { LessonPreview } from '../components/LessonPreview';
+import { ProgressCheck } from '../components/ProgressCheck';
 import { Practice } from '../components/Practice';
 import { examples } from '../lessons';
 import type { TryItPayload } from '../components/CodeExampleCard';
@@ -12,6 +13,8 @@ export interface ChapterPageProps {
   courses: CourseMeta[];
   isCompleted: (courseId: CourseId, slug: string) => boolean;
   toggleComplete: (courseId: CourseId, slug: string) => void;
+  getCheckedTopics: (courseId: CourseId, slug: string) => string[];
+  toggleTopic: (courseId: CourseId, slug: string, id: string, topicIds: string[]) => void;
   markVisited: (courseId: CourseId, slug: string) => void;
   onTryIt: (payload: TryItPayload) => void;
 }
@@ -25,8 +28,11 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
   isCompleted,
   toggleComplete,
   markVisited,
+  getCheckedTopics,
+  toggleTopic,
   onTryIt,
 }) => {
+  const checklist = useRef<HTMLDetailsElement>(null);
   const { courseId, slug } = useParams<{ courseId: string; slug: string }>();
   const validCourseId = isValidCourseId(courseId) ? courseId : undefined;
   const { chapter, loading, error, retry } = useChapterData(validCourseId, slug);
@@ -122,11 +128,28 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
     && (first.text + second.text).replace(/\s/g, '') === chapter.title.replace(/\s/g, '');
   const blocks = splitTitle ? chapter.blocks.slice(2) : chapter.blocks;
   const headings = blocks.filter(block => block.type === 'heading');
-  const mainHeadings = headings.filter(heading => heading.level === 2);
-  const sections = (mainHeadings.length >= 2 ? mainHeadings : headings)
-    .filter(heading => !['Example', 'Syntax'].includes(heading.text));
-
+  const topics = headings.filter(heading => !['Example', 'Syntax'].includes(heading.text));
+  const sections = topics.length ? topics : [
+    ...(example ? [{ id: 'lesson-preview', text: 'শুরুর উদাহরণ' }] : []),
+    { id: 'lesson-body', text: 'মূল পাঠ' },
+  ];
+  const topicIds = sections.map(section => section.id);
   const completed = isCompleted(validCourseId, chapter.slug);
+  const checked = new Set(completed ? topicIds : getCheckedTopics(validCourseId, chapter.slug));
+  const count = topicIds.filter(id => checked.has(id)).length;
+  const progressLabel = `${count.toLocaleString('bn-BD')}/${topicIds.length.toLocaleString('bn-BD')}`;
+  const checkTopic = (id: string, inList = false) => {
+    const topic = sections.find(section => section.id === id);
+    if (!topic) return null;
+    return (
+      <ProgressCheck
+        label={`${inList ? 'চেকলিস্টে ' : ''}${topic.text} সম্পন্ন`}
+        checked={checked.has(id)}
+        onToggle={() => toggleTopic(validCourseId, chapter.slug, id, topicIds)}
+      />
+    );
+  };
+  const toggleChapter = () => toggleComplete(validCourseId, chapter.slug);
   const prevTo = chapter.prevSlug
     ? `/course/${validCourseId}/${chapter.prevSlug}`
     : `/course/${validCourseId}`;
@@ -172,7 +195,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
           type="button"
           className={`${completed ? 'w3-btn' : 'w3-btn-outline'} chapter-complete-btn`}
           aria-pressed={completed}
-          onClick={() => toggleComplete(validCourseId, chapter.slug)}
+          onClick={toggleChapter}
         >
           {completed ? 'সম্পন্ন ✓' : 'সম্পন্ন হিসেবে চিহ্নিত করো'}
         </button>
@@ -180,27 +203,43 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
 
       {navButtons}
 
+      <details className="lesson-index" id="checklist" ref={checklist} open={!topics.length || undefined}>
+        <summary>
+          অধ্যায়ের চেকলিস্ট
+          <span className="topic-count" aria-live="polite">
+            {completed && '✓ '}{progressLabel} সম্পন্ন
+          </span>
+        </summary>
+        <p className="checklist-help">
+          বিষয় পড়া শেষ হলে ঘরে টিক দাও। সব ঘরে টিক দিলে অধ্যায় সম্পন্ন হবে। টিকগুলো এই ব্রাউজারেই থাকে।
+        </p>
+        <ul>
+          {sections.map(section => (
+            <li key={section.id}>
+              {checkTopic(section.id, true)}
+              <a href={`#${section.id}`}>{renderInlineText(section.text)}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
       {example && <LessonPreview example={example} />}
       <Practice courseId={validCourseId} slug={chapter.slug} />
 
-      {sections.length >= 2 && (
-        <details className="lesson-index">
-          <summary>এই অধ্যায়ে কী কী আছে</summary>
-          <ol>
-            {sections.map(section => (
-              <li key={section.id}>
-                <a href={`#${section.id}`}>{renderInlineText(section.text)}</a>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
-
       <BlockRenderer
         blocks={blocks}
+        topicCheck={checkTopic}
         onTryIt={onTryIt}
       />
 
+      <footer className="chapter-finish">
+        <a href="#checklist" onClick={() => {
+          if (checklist.current) checklist.current.open = true;
+        }}>চেকলিস্ট ↑ · {progressLabel}</a>
+        <button type="button" className="w3-btn" aria-pressed={completed} onClick={toggleChapter}>
+          {completed ? '✓ টিক সরাও' : 'অধ্যায় শেষ করেছি'}
+        </button>
+      </footer>
       {navButtons}
     </article>
   );

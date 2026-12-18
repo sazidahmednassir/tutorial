@@ -21,6 +21,8 @@
   overflow-wrap: anywhere;
 }
 
+.lesson-preview { margin-bottom: 20px; }
+
 .lesson-kicker {
   color: var(--lesson-ink);
   font-size: 0.92rem;
@@ -110,22 +112,10 @@
   font-size: 1.08rem;
 }
 
-.lesson-index {
-  margin: 12px 0 24px;
-  border-bottom: 1px solid var(--border-color);
-  padding: 8px 0 14px;
-}
-
 .lesson-index summary {
   cursor: pointer;
   font-weight: 600;
   color: var(--lesson-ink);
-}
-
-.lesson-index ol {
-  margin: 10px 0;
-  padding-inline-start: 26px;
-  line-height: 2;
 }
 
 .lesson-index a,

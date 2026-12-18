@@ -63,6 +63,9 @@ export const AppContent: React.FC = () => {
     lastVisited,
     isCompleted,
     toggleComplete,
+    getCheckedTopics,
+    toggleTopic,
+    saveFailed,
     markVisited,
     getCourseCompletedCount,
   } = useProgress();
@@ -187,12 +190,19 @@ export const AppContent: React.FC = () => {
           toc={toc}
           currentSlug={routeSlug}
           isCompleted={(slug) => isCompleted(sidebarCourseId, slug)}
+          isPartial={(slug) => getCheckedTopics(sidebarCourseId, slug).length > 0}
+          toggleComplete={(slug) => toggleComplete(sidebarCourseId, slug)}
           open={sidebarOpen}
           collapsed={sidebarCollapsed}
           onClose={() => setSidebarOpen(false)}
         />
 
         <main className="main-content">
+          {saveFailed && (
+            <p className="content-container progress-warning" role="alert">
+              এই ব্রাউজারে অগ্রগতি সেভ করা যাচ্ছে না। পাতা আবার খুললে নতুন টিকগুলো হারিয়ে যেতে পারে।
+            </p>
+          )}
           <Routes>
             <Route
               path="/"
@@ -220,6 +230,8 @@ export const AppContent: React.FC = () => {
                   tocError={tocError}
                   onRetryToc={retryToc}
                   isCompleted={isCompleted}
+                  toggleComplete={toggleComplete}
+                  getCheckedTopics={getCheckedTopics}
                   getCourseCompletedCount={getCourseCompletedCount}
                 />
               }
@@ -231,6 +243,8 @@ export const AppContent: React.FC = () => {
                   courses={courses}
                   isCompleted={isCompleted}
                   toggleComplete={toggleComplete}
+                  getCheckedTopics={getCheckedTopics}
+                  toggleTopic={toggleTopic}
                   markVisited={markVisited}
                   onTryIt={setTryItPayload}
                 />
