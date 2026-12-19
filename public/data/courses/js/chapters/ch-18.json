@@ -3,11 +3,11 @@
   "slug": "ch-18",
   "partId": "part-5",
   "label": "অধ্যায় ১৮",
-  "title": "চাবিওয়ালা সিন্দুক",
+  "title": "অবজেক্টে ক্রেতার তথ্য",
   "pageStart": 180,
   "pageEnd": 192,
   "codeCount": 46,
-  "partTitle": "শহরের গুদাম",
+  "partTitle": "পণ্য ও ক্রেতার তথ্য",
   "prevSlug": "ch-17",
   "nextSlug": "ch-19",
   "blocks": [
@@ -247,7 +247,7 @@
       "type": "heading",
       "id": "sec-8-সিন্দুকের-ভেতরে-মন্ত্র-method",
       "level": 3,
-      "text": "সিন্দুকের ভেতরে মন্ত্র: method"
+      "text": "অবজেক্টের ভেতরে ফাংশন: method"
     },
     {
       "type": "paragraph",
@@ -255,7 +255,7 @@
     },
     {
       "type": "code",
-      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → জাদুর দোকান এ স্বাগতম",
+      "code": "const dokan = {\n  naam: \"পাড়ার দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → পাড়ার দোকান এ স্বাগতম",
       "language": "javascript",
       "runtime": "both"
     },
@@ -299,7 +299,7 @@
     },
     {
       "type": "paragraph",
-      "text": "আধুনিক আর বেশি প্রচলিত উপায়, object থেকে array বানিয়ে নেওয়া, যাতে আগের অধ্যায়ের সব মন্ত্র ব্যবহার করা যায়:"
+      "text": "আধুনিক আর বেশি প্রচলিত উপায়, object থেকে array বানিয়ে নেওয়া, যাতে আগের অধ্যায়ের সব মেথড ব্যবহার করা যায়:"
     },
     {
       "type": "code",
@@ -614,7 +614,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "এই অধ্যায়ের destructuring আর spread ছাড়া আধুনিক React কোডের একটা লাইনও পড়া যায় না:"
       ]
@@ -743,7 +743,7 @@
     },
     {
       "type": "code",
-      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  malik: { naam: \"ইফতে\", phone: \"01700000000\" },\n  shakha: [\n    { shohor: \"ঢাকা\", stock: { shirt: 12, tupi: 0 } },\n    { shohor: \"খুলনা\", stock: { shirt: 5, tupi: 8 } },\n  ],\n};",
+      "code": "const dokan = {\n  naam: \"পাড়ার দোকান\" ,\n  malik: { naam: \"ইফতে\", phone: \"01700000000\" },\n  shakha: [\n    { shohor: \"ঢাকা\", stock: { shirt: 12, tupi: 0 } },\n    { shohor: \"খুলনা\", stock: { shirt: 5, tupi: 8 } },\n  ],\n};",
       "language": "javascript",
       "runtime": "both"
     },

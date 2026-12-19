@@ -3,11 +3,11 @@
   "slug": "ch-16",
   "partId": "part-5",
   "label": "অধ্যায় ১৬",
-  "title": "সারি সারি তাক",
+  "title": "অ্যারেতে পণ্যের তালিকা",
   "pageStart": 159,
   "pageEnd": 168,
   "codeCount": 28,
-  "partTitle": "শহরের গুদাম",
+  "partTitle": "পণ্য ও ক্রেতার তথ্য",
   "prevSlug": "ch-15",
   "nextSlug": "ch-17",
   "blocks": [
@@ -171,7 +171,7 @@
     },
     {
       "type": "paragraph",
-      "text": "তাকের দুই মাথায় জিনিস যোগ বা সরানোর জন্য চারটা মন্ত্র:"
+      "text": "তাকের দুই মাথায় জিনিস যোগ বা সরানোর জন্য চারটা মেথড:"
     },
     {
       "type": "code",
@@ -181,7 +181,7 @@
     },
     {
       "type": "paragraph",
-      "text": "মন্ত্রকোথায় কাজফেরত দেয়"
+      "text": "মেথড · কোন পাশে কাজ করে · কী ফেরত দেয়"
     },
     {
       "type": "paragraph",
@@ -206,7 +206,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "push আর pop দ্রুত, কারণ শুধু শেষ খোপে কাজ। unshift আর shift ধীর, কারণ শুরুতে কিছু যোগ বা সরালে বাকি সব জিনিসের নম্বর এক ঘর করে সরাতে হয়। ছোট array তে পার্থক্য টের পাবে না, কিন্তু লাখো জিনিসের array তে পাবে।"
       ]
@@ -349,11 +349,11 @@
     },
     {
       "type": "paragraph",
-      "text": "দুটো মিলিয়ে ছোট জাদু: একটা লেখার সব dash কে space বানাও:"
+      "text": "দুটি মেথড একসঙ্গে ব্যবহার করি: একটা লেখার সব dash কে space বানাও:"
     },
     {
       "type": "code",
-      "code": "console.log(\"jadur-shohor-js\".split(\"-\").join(\" \")); // → jadur shohor js",
+      "code": "console.log(\"local-shop-js\".split(\"-\").join(\" \")); // → local shop js",
       "language": "javascript",
       "runtime": "both"
     },
@@ -365,7 +365,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(Array.from(\"জাদু\")); // → [ 'জ', '◌া', 'দ', '◌ু' ]\nconsole.log(Array(3).fill(0)); // → [ 0, 0, 0 ]",
+      "code": "console.log(Array.from(\"খাতা\")); // → [ 'খ', '◌া', 'ত', '◌া' ]\nconsole.log(Array(3).fill(0)); // → [ 0, 0, 0 ]",
       "language": "javascript",
       "runtime": "both"
     },
@@ -468,12 +468,12 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ array state নিয়ে কাজের সময় অধ্যায় ৫ এর নিয়মটা আবার ফিরে আসে: সরাসরি বদলাবে না, নতুন বানাবে।",
         "```jsx const [cart, setCart] = useState([\"শার্ট\"]);",
         "// ❌ React বুঝবে না কিছু বদলেছে cart.push(\"টুপি\"); setCart(cart); // ✅ নতুন তাক, নতুন ঠিকানা setCart([...cart, \"টুপি\"]); ```",
-        "push , pop , splice এর মতো যেসব মন্ত্র মূল array বদলায়, React state এ সেগুলো এড়িয়ে চলতে হয়। তাই React এ spread আর পরের অধ্যায়ের filter , map এর মতো নতুন array দেয় এমন মন্ত্রগুলো প্রতিদিনের সঙ্গী।",
+        "push , pop , splice এর মতো যেসব মেথড মূল array বদলায়, React state এ সেগুলো এড়িয়ে চলতে হয়। তাই React এ spread আর পরের অধ্যায়ের filter , map এর মতো নতুন array দেয় এমন মেথডগুলো প্রতিদিনের সঙ্গী।",
         "Vue এর নিয়ম উল্টো। Vue ভেতরে ভেতরে array এর উপর নজর রাখে, তাই cart.value.push(\"টুপি\") লিখলেই Vue টের পায় আর screen আপডেট করে। React আর Vue এর দর্শনের একটা বড় পার্থক্য এখানেই, পর্ব ১০ এ বিস্তারিত।"
       ]
     },

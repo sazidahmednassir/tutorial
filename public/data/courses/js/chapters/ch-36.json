@@ -3,11 +3,11 @@
   "slug": "ch-36",
   "partId": "part-9",
   "label": "অধ্যায় ৩৬",
-  "title": "শহরের গতি",
+  "title": "অ্যাপের গতি বাড়াও",
   "pageStart": 373,
   "pageEnd": 384,
   "codeCount": 17,
-  "partTitle": "শহরের গোপন কৌশল",
+  "partTitle": "অ্যাপের গতি ও নিরাপত্তা",
   "prevSlug": "ch-35",
   "nextSlug": "ch-37",
   "blocks": [
@@ -217,7 +217,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Animation বা screen এর চেহারা বদলানোর কাজের জন্য একটা বিশেষ মন্ত্র আছে:"
+      "text": "Animation বা screen এর চেহারা বদলানোর কাজের জন্য একটা বিশেষ মেথড আছে:"
     },
     {
       "type": "code",
@@ -233,7 +233,7 @@
       "type": "heading",
       "id": "sec-7-৩৬-৪-দালানে-হাত-দেওয়ার-খরচ",
       "level": 2,
-      "text": "৩৬.৪ দালানে হাত দেওয়ার খরচ"
+      "text": "৩৬.৪ DOM বদলানোর খরচ"
     },
     {
       "type": "paragraph",
@@ -327,7 +327,7 @@
       "type": "heading",
       "id": "sec-10-৩৬-৬-memory-শহরের-পরিচ্ছন্নতাকর্মী",
       "level": 2,
-      "text": "৩৬.৬ Memory: শহরের পরিচ্ছন্নতাকর্মী"
+      "text": "৩৬.৬ মেমরি কীভাবে খালি হয়?"
     },
     {
       "type": "paragraph",
@@ -335,7 +335,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ৪ এ বলেছিলাম, বাক্সগুলো থাকে শহরের গুদামে, মানে memory তে। কিন্তু সেই বাক্সগুলো মুছে ফেলে কে? তুমি কখনো delete বা free লেখোনি।"
+      "text": "কোড চলার সময় পণ্যের তালিকা মেমরিতে থাকে। পরে সেই তালিকায় পৌঁছানোর আর কোনো উপায় না থাকলে তার জায়গা খালি করে কে?"
     },
     {
       "type": "paragraph",
@@ -347,7 +347,7 @@
     },
     {
       "type": "code",
-      "code": "function kaj() {\n  const bishal = new Array(1_000_000).fill(\"জাদু\");\n  return bishal.length;\n}\n\nkaj(); // function  শেষ, bishal এ আর কেউ পৌঁছাতে পারে না → GC পরিষ্কার করবে",
+      "code": "function kaj() {\n  const bishal = new Array(1_000_000).fill(\"খাতা\");\n  return bishal.length;\n}\n\nkaj(); // function  শেষ, bishal এ আর কেউ পৌঁছাতে পারে না → GC পরিষ্কার করবে",
       "language": "javascript",
       "runtime": "both"
     },
@@ -474,7 +474,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ ধীরগতির সবচেয়ে সাধারণ কারণ হলো অকারণে আবার আঁকা। একটা component এর state বদলালে তার সব সন্তান component ও আবার চলে, তাদের কিছু না বদলালেও। এর জন্য তিনটা হাতিয়ার:",
         "• React.memo(Component) : props না বদলালে আবার এঁকো না",

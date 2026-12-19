@@ -3,11 +3,11 @@
   "slug": "ch-14",
   "partId": "part-4",
   "label": "অধ্যায় ১৪",
-  "title": "মন্ত্রের স্মৃতি",
+  "title": "ক্লোজার কীভাবে আগের মান মনে রাখে?",
   "pageStart": 136,
   "pageEnd": 145,
   "codeCount": 18,
-  "partTitle": "মন্ত্রের বই",
+  "partTitle": "ফাংশন",
   "prevSlug": "ch-13",
   "nextSlug": "ch-15",
   "blocks": [
@@ -59,7 +59,7 @@
     },
     {
       "type": "code",
-      "code": "function bahir() {\n  const gopon = \"🔑 জাদুর চাবি\";\n\n  function bhitor() {\n    return gopon;\n  }\n\n  return bhitor; // বন্ধনী নেই! function টাই ফেরত যাচ্ছে, ডাকা হচ্ছে না\n}\n\nconst pawaFunction = bahir();\nconsole.log(pawaFunction()); // → 🔑 জাদুর চাবি",
+      "code": "function bahir() {\n  const gopon = \"🔑 দোকানের চাবি\";\n\n  function bhitor() {\n    return gopon;\n  }\n\n  return bhitor; // বন্ধনী নেই! function টাই ফেরত যাচ্ছে, ডাকা হচ্ছে না\n}\n\nconst pawaFunction = bahir();\nconsole.log(pawaFunction()); // → 🔑 দোকানের চাবি",
       "language": "javascript",
       "runtime": "both"
     },
@@ -208,7 +208,7 @@
       "type": "heading",
       "id": "sec-7-১৪-৪-মন্ত্র-বানানোর-কারখানা",
       "level": 2,
-      "text": "১৪.৪ মন্ত্র বানানোর কারখানা"
+      "text": "১৪.৪ ফাংশন থেকে নতুন ফাংশন"
     },
     {
       "type": "paragraph",
@@ -246,7 +246,7 @@
       "type": "heading",
       "id": "sec-8-১৪-৫-একবারের-মন্ত্র-once",
       "level": 2,
-      "text": "১৪.৫ একবারের মন্ত্র: once"
+      "text": "১৪.৫ একবার চলা ফাংশন: once"
     },
     {
       "type": "paragraph",
@@ -286,7 +286,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এর জন্য একটা নতুন মন্ত্র লাগবে, setTimeout । এটা একটা function নেয় আর কিছু সময় পরে সেটা চালায়:"
+      "text": "এর জন্য একটি নতুন ফাংশন লাগবে, setTimeout । এটা একটা function নেয় আর কিছু সময় পরে সেটা চালায়:"
     },
     {
       "type": "code",
@@ -296,7 +296,7 @@
     },
     {
       "type": "paragraph",
-      "text": "1000 মানে ১০০০ millisecond, মানে ১ সেকেন্ড। খেয়াল করো, setTimeout অপেক্ষা করে না, নিচের কোড আগে চলে যায়। কেন, সেটা অধ্যায় ২৯ এর ঘড়িঘরের রহস্য। এখন শুধু জানো: কাজটা পরে হবে।"
+      "text": "1000 মানে ১০০০ millisecond, মানে ১ সেকেন্ড। খেয়াল করো, setTimeout অপেক্ষা করে না, নিচের কোড আগে চলে যায়। কেন, সেটা অধ্যায় ২৯ এর ইভেন্ট লুপের রহস্য। এখন শুধু জানো: কাজটা পরে হবে।"
     },
     {
       "type": "paragraph",
@@ -351,7 +351,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এর hooks পুরোটাই closure এর উপর দাঁড়িয়ে। আর React এর সবচেয়ে বিভ্রান্তিকর bug গুলোর একটার নাম stale closure, মানে বাসি স্মৃতি:",
         "```jsx function Counter() { const [count, setCount] = useState(0);",

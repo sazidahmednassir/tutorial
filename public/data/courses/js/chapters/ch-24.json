@@ -3,17 +3,17 @@
   "slug": "ch-24",
   "partId": "part-7",
   "label": "অধ্যায় ২৪",
-  "title": "দালানের নকশা",
+  "title": "DOM দিয়ে পাতার অংশ খুঁজো",
   "pageStart": 246,
   "pageEnd": 254,
   "codeCount": 19,
-  "partTitle": "শহরের দালানকোঠা",
+  "partTitle": "ওয়েব পেজে কাজ",
   "prevSlug": "ch-23",
   "nextSlug": "ch-25",
   "blocks": [
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১ এ একটা ছোট জাদু দেখিয়েছিলাম, button চাপলে \"ঘর অন্ধকার\" লেখাটা বদলে \"ঘর আলোকিত!\" হয়ে যায়। বলেছিলাম পর্ব ৭ এ গিয়ে প্রতিটা লাইন নিজে লিখতে পারবে। সেই পর্বে এসে গেছি।"
+      "text": "প্রথম অধ্যায়ে আরও একটি খাতা বোতাম চাপলে মোট দাম বদলেছিল। এবার দেখবে JavaScript কীভাবে পাতার ঠিক সেই অংশটি খুঁজে পায়।"
     },
     {
       "type": "paragraph",
@@ -21,7 +21,7 @@
     },
     {
       "type": "code",
-      "code": "<h1>জাদুর দোকান </h1>\n<p>আজকের offer: ২০% ছাড়</p>",
+      "code": "<h1>পাড়ার দোকান </h1>\n<p>আজকের offer: ২০% ছাড়</p>",
       "language": "html",
       "runtime": "both"
     },
@@ -35,7 +35,7 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এর কাছে page মানে এই গাছ। গাছের কোনো object বদলালে, browser সাথে সাথে screen এ সেটা দেখায়। অধ্যায় ১ এর সেই জাদুর পুরো রহস্য এটাই।"
+      "text": "JavaScript এর কাছে page মানে এই গাছ। গাছের কোনো object বদলালে, browser সাথে সাথে screen এ সেটা দেখায়। প্রথম অধ্যায়ে এভাবেই মোট দাম বদলেছিল।"
     },
     {
       "type": "heading",
@@ -49,7 +49,7 @@
     },
     {
       "type": "code",
-      "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>জাদুর দোকান </title>\n  </head>\n  <body>\n    <h1>জাদুর দোকান </h1>\n    <ul>\n      <li>শার্ট</li>\n      <li>টুপি</li>\n    </ul>\n  </body>\n</html>",
+      "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>পাড়ার দোকান </title>\n  </head>\n  <body>\n    <h1>পাড়ার দোকান </h1>\n    <ul>\n      <li>শার্ট</li>\n      <li>টুপি</li>\n    </ul>\n  </body>\n</html>",
       "language": "html",
       "runtime": "both"
     },
@@ -59,7 +59,7 @@
     },
     {
       "type": "code",
-      "code": "document\n└── html\n    ├── head\n    │ └── title\n    │ └── \"জাদুর দোকান\"\n    └── body\n        ├── h1\n        │ └── \"জাদুর দোকান\"\n        └── ul\n            ├── li\n            │ └── \"শার্ট\"\n            └── li\n                └── \"টুপি\"",
+      "code": "document\n└── html\n    ├── head\n    │ └── title\n    │ └── \"পাড়ার দোকান\"\n    └── body\n        ├── h1\n        │ └── \"পাড়ার দোকান\"\n        └── ul\n            ├── li\n            │ └── \"শার্ট\"\n            └── li\n                └── \"টুপি\"",
       "language": "javascript",
       "runtime": "both"
     },
@@ -115,7 +115,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "Elements tab এ কোনো element এ ক্লিক করে select করো। তারপর Console tab এ গিয়ে লেখো $0 । সেই element টা JavaScript object হিসেবে হাতে চলে আসবে। $0.textContent = \"বদলে গেল!\" লিখে দেখো। কোনো page এর কোড লেখার আগে পরীক্ষা করতে এটা দারুণ।"
       ]
@@ -132,7 +132,7 @@
     },
     {
       "type": "code",
-      "code": "<header>\n  <h1 id=\"shironam\">জাদুর দোকান </h1>\n</header>\n\n<ul id=\"talika\" class=\"pondo-talika\">\n  <li class=\"pondo\" data-id=\"101\" data-dam=\"850\">শার্ট</li>\n  <li class=\"pondo sesh\" data-id=\"102\" data-dam=\"250\">টুপি</li>\n  <li class=\"pondo\" data-id=\"103\" data-dam=\"1450\">\n    <span>জিন্স</span> <b>নতুন</b>\n  </li>\n</ul>\n\n<input id=\"khoj\" value=\"মোজা\" placeholder=\"খুঁজুন\">\n<a href=\"/cart\" title=\"কার্ট দেখুন\" >কার্ট</a>",
+      "code": "<header>\n  <h1 id=\"shironam\">পাড়ার দোকান </h1>\n</header>\n\n<ul id=\"talika\" class=\"pondo-talika\">\n  <li class=\"pondo\" data-id=\"101\" data-dam=\"850\">শার্ট</li>\n  <li class=\"pondo sesh\" data-id=\"102\" data-dam=\"250\">টুপি</li>\n  <li class=\"pondo\" data-id=\"103\" data-dam=\"1450\">\n    <span>জিন্স</span> <b>নতুন</b>\n  </li>\n</ul>\n\n<input id=\"khoj\" value=\"মোজা\" placeholder=\"খুঁজুন\">\n<a href=\"/cart\" title=\"কার্ট দেখুন\" >কার্ট</a>",
       "language": "javascript",
       "runtime": "both"
     },
@@ -144,7 +144,7 @@
     },
     {
       "type": "code",
-      "code": "// 🌐 browser\nconst shironam = document.getElementById(\"shironam\");\nconsole.log(shironam.textContent); // → জাদুর দোকান",
+      "code": "// 🌐 browser\nconst shironam = document.getElementById(\"shironam\");\nconsole.log(shironam.textContent); // → পাড়ার দোকান",
       "language": "javascript",
       "runtime": "browser"
     },
@@ -318,7 +318,7 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা খুব দরকারি মন্ত্র। কোনো element থেকে উপরের দিকে উঠতে থাকে, আর selector মেলে এমন প্রথম পূর্বপুরুষ (বা নিজে) দেয়:"
+      "text": "একটা খুব দরকারি মেথড। কোনো element থেকে উপরের দিকে উঠতে থাকে, আর selector মেলে এমন প্রথম পূর্বপুরুষ (বা নিজে) দেয়:"
     },
     {
       "type": "code",
@@ -419,7 +419,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React আর Vue তে এই অধ্যায়ের querySelector প্রায় কখনো লিখতে হয় না। তুমি DOM খুঁজে বদলাও না, বরং বলে দাও data অনুযায়ী page দেখতে কেমন হবে, আর framework নিজেই DOM খুঁজে বদলায় (পরের অধ্যায়ের জানালায় আরো বিস্তারিত)।",
         "তবু মাঝে মাঝে সরাসরি একটা element লাগে, যেমন page খুলতেই একটা input এ cursor বসাতে। তখন React এ useRef , Vue তে template ref , যা আসলে এই অধ্যায়ের element object টাই হাতে দেয়।",

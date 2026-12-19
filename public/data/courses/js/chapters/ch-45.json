@@ -3,21 +3,21 @@
   "slug": "ch-45",
   "partId": "part-10",
   "label": "অধ্যায় ৪৫",
-  "title": "Angular",
+  "title": "Angular দিয়ে তালিকা",
   "pageStart": 468,
   "pageEnd": 477,
   "codeCount": 16,
-  "partTitle": "পাশের শহরগুলো",
+  "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-44",
   "nextSlug": "ch-46",
   "blocks": [
     {
       "type": "paragraph",
-      "text": "এখন পর্যন্ত দেখা শহরগুলোর একটা মিল আছে: তারা ছোট থেকে শুরু, আর যা লাগে তা নিজে বেছে নিয়ে যোগ করতে হয়। jQuery শুধু DOM এর জন্য। HTMX শুধু HTML এর নতুন ক্ষমতা। Vue নিজেকে বলে progressive, ধাপে ধাপে বড় হয়। React শুধু UI, বাকি সব অন্যদের কাছ থেকে।"
+      "text": "তালিকার পাশাপাশি আলাদা পণ্যের পাতা আর অর্ডার ফর্ম চাইলে আরও কয়েকটি কাজ যোগ হবে। কোন পাতা খুলবে আর ফর্মের তথ্য ঠিক আছে কি না, দুটোই দেখতে হবে।"
     },
     {
       "type": "paragraph",
-      "text": "Angular এর পথ উল্টো। সে শুরু থেকেই একটা পুরো শহর, নিজের রাস্তা, নিজের ডাকঘর, নিজের পাহারাদার, নিজের আইন সহ। Routing, form, server এর সাথে কথা, testing, project বানানো আর build করার tool, সব কিছু একই দলের তৈরি, একসাথে কাজ করার জন্য নকশা করা।"
+      "text": "Angular-এ রাউটিং, ফর্ম, সার্ভারের সঙ্গে যোগাযোগ আর পরীক্ষা করার জন্য একই দলের তৈরি সরঞ্জাম পাওয়া যায়।"
     },
     {
       "type": "paragraph",
@@ -104,11 +104,11 @@
       "type": "heading",
       "id": "sec-3-৪৫-৩-জাদুর-তালিকা-angular-এ",
       "level": 2,
-      "text": "৪৫.৩ জাদুর তালিকা, Angular এ"
+      "text": "৪৫.৩ পণ্যের তালিকা, Angular এ"
     },
     {
       "type": "code",
-      "code": "import { Component, computed, signal } from \"@angular/core\";\nimport { PRODUCTS, taka, bangla } from \"./products\";\n\n@Component({\n  selector: \"app-root\",\n  standalone: true,\n  template: `\n    <h1>জাদুর তালিকা</h1>\n    <input\n      [value]=\"khoj()\"\n      (input)=\"khoj.set($any($event.target).value.trim())\"\n      placeholder=\"পণ্য খুঁজুন...\"\n    />\n\n    <ul>\n      @for (p of dekhano(); track p.id) {\n        <li>\n          {{ p.naam }}: {{ taka(p.dam) }}\n          <button (click)=\"kinun(p.id)\">কিনুন</button>\n        </li>\n      } @empty {\n        <li>কিছু পাওয়া যায়নি</li>\n      }\n    </ul>\n\n    @if (cart().length === 0) {\n      <p>cart খালি</p>\n    } @else {\n      <p>cart এ {{ bangla(cart().length) }} টা,  মোট {{ taka(mot()) }}</p>\n      <button (click)=\"cart.set([])\">cart খালি করুন</button>\n    }\n  `,\n})\nexport class App {\n  khoj = signal(\"\");\n  cart = signal<number[]>([]);\n\n  dekhano = computed(() => PRODUCTS.filter((p) => p.naam.includes(this.khoj())));\n  mot = computed(() =>\n    this.cart().reduce((j, id) => j + PRODUCTS.find((p) => p.id === id)!.dam, 0)\n  );\n\n  taka = taka;\n  bangla = bangla;\n\n  kinun(id: number) {\n    this.cart.update((c) => [...c, id]);\n  }\n}",
+      "code": "import { Component, computed, signal } from \"@angular/core\";\nimport { PRODUCTS, taka, bangla } from \"./products\";\n\n@Component({\n  selector: \"app-root\",\n  standalone: true,\n  template: `\n    <h1>পণ্যের তালিকা</h1>\n    <input\n      [value]=\"khoj()\"\n      (input)=\"khoj.set($any($event.target).value.trim())\"\n      placeholder=\"পণ্য খুঁজুন...\"\n    />\n\n    <ul>\n      @for (p of dekhano(); track p.id) {\n        <li>\n          {{ p.naam }}: {{ taka(p.dam) }}\n          <button (click)=\"kinun(p.id)\">কিনুন</button>\n        </li>\n      } @empty {\n        <li>কিছু পাওয়া যায়নি</li>\n      }\n    </ul>\n\n    @if (cart().length === 0) {\n      <p>cart খালি</p>\n    } @else {\n      <p>cart এ {{ bangla(cart().length) }} টা,  মোট {{ taka(mot()) }}</p>\n      <button (click)=\"cart.set([])\">cart খালি করুন</button>\n    }\n  `,\n})\nexport class App {\n  khoj = signal(\"\");\n  cart = signal<number[]>([]);\n\n  dekhano = computed(() => PRODUCTS.filter((p) => p.naam.includes(this.khoj())));\n  mot = computed(() =>\n    this.cart().reduce((j, id) => j + PRODUCTS.find((p) => p.id === id)!.dam, 0)\n  );\n\n  taka = taka;\n  bangla = bangla;\n\n  kinun(id: number) {\n    this.cart.update((c) => [...c, id]);\n  }\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -124,7 +124,7 @@
     },
     {
       "type": "paragraph",
-      "text": "(বইয়ের সাথের projects/pasher-shohor/angular/ এ শুধু এই মূল file গুলো আছে, আর বাকি Angular প্রজেক্টের কাঠামো Angular CLI দিয়ে বানাতে হবে, ৪৫.৭ এ।)"
+      "text": "আগে ৪৫.৭ অংশে দেখানো Angular CLI দিয়ে প্রজেক্ট তৈরি করো। তারপর এই ফাইলগুলো বসাও।"
     },
     {
       "type": "paragraph",
@@ -300,11 +300,11 @@
       "type": "heading",
       "id": "sec-10-৪৫-৭-পুরো-শহর-angular-এর-ব্যবস্থা",
       "level": 2,
-      "text": "৪৫.৭ পুরো শহর: Angular এর ব্যবস্থা"
+      "text": "৪৫.৭ Angular-এর নিজস্ব সরঞ্জাম"
     },
     {
       "type": "paragraph",
-      "text": "এখানেই Angular সবার থেকে আলাদা। এই শহরের অফিশিয়াল অংশ:"
+      "text": "এখানেই Angular সবার থেকে আলাদা। Angular-এর নিজস্ব কয়েকটি অংশ:"
     },
     {
       "type": "paragraph",
@@ -312,7 +312,7 @@
     },
     {
       "type": "code",
-      "code": "npx @angular/cli new jadur-talika\ncd jadur-talika\nnpx ng serve\nnpx ng generate component pondo-sari",
+      "code": "npx @angular/cli new product-list\ncd product-list\nnpx ng serve\nnpx ng generate component pondo-sari",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -391,7 +391,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "তিনটা বড় framework এর reactivity এর যাত্রাপথ এখন একই বিন্দুর দিকে যাচ্ছে, আর সেটা দেখতে বেশ মজার। Vue শুরু থেকেই reactive বাক্স ( ref ) আর নির্ভরতা খুঁজে বের করার পথে ছিল। Angular বহু বছর zone.js এর পথে হেঁটে শেষে signal এ এসেছে, যা ধারণায় Vue এর ref এর খুব কাছাকাছি। Solid.js আর Svelte এর মতো নতুন framework ও signal এর ধারণার উপর দাঁড়ানো। এমনকি JavaScript এর নিজের জন্যও signal যোগ করার একটা প্রস্তাব TC39 (অধ্যায় ১) এ আলোচনায় আছে।",
         "React এখনো নিজের পথে আছে, \"সব আবার চালাও, তারপর পার্থক্য মেলাও\", আর তার Compiler দিয়ে সেই পথকেই দ্রুত বানানোর চেষ্টা করছে।",
@@ -466,7 +466,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "Angular CLI দিয়ে একটা নতুন প্রজেক্ট বানাও, আর projects/pasher-shohor/angular/ এর file গুলো বসিয়ে চালাও। তোমার Angular সংস্করণে মূল component এর file এর নাম আর class এর নাম কী? দরকার হলে import এর নাম মিলিয়ে নাও।",
+        "Angular CLI দিয়ে একটা নতুন প্রজেক্ট বানাও, আর উদাহরণের ফাইলগুলো বসিয়ে চালাও। তোমার Angular সংস্করণে মূল component এর file এর নাম আর class এর নাম কী? দরকার হলে import এর নাম মিলিয়ে নাও।",
         "৪৫.৭ এর CartService টা বানাও, আর app এর cart signal এর জায়গায় সেটা ব্যবহার করো। তারপর ng generate component cart-icon দিয়ে একটা ছোট component বানাও, যা একই service থেকে শুধু সংখ্যাটা দেখায়। দুটো component কি একই cart দেখছে?"
       ]
     },
@@ -475,7 +475,7 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "তিন শহরের একই মন্ত্র",
+        "তিনটি ফ্রেমওয়ার্কে একই কাজ",
         "এই শেষ তিন অধ্যায়ে তিনটা framework দেখলে, আর প্রত্যেকে একটা করে \"reactive বাক্স\" দেয়: Vue এর ref , React এর useState , Angular এর signal ।",
         "নিচের তিনটা প্রশ্নের উত্তর প্রতিটা framework এর জন্য লেখো, একটা টেবিলে:",
         "1.কীভাবে পড়ো? ( x.value , x , x() )",

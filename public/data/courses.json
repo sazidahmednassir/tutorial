@@ -3,8 +3,8 @@
     {
       "id": "js",
       "shortLabel": "JavaScript",
-      "title": "জাদুর শহর JS",
-      "subtitle": "JS কঠিন না, শুধু শহরটা চেনা হয়নি।",
+      "title": "সহজ JavaScript",
+      "subtitle": "খাতার দাম থেকে শুরু করে নিজের ওয়েব অ্যাপ বানাও।",
       "author": "Ifte Samul Ohy",
       "icon": "⚡",
       "hasRunnableJs": true,
@@ -91,8 +91,8 @@
     {
       "id": "git-github",
       "shortLabel": "Git & GitHub",
-      "title": "Git ও GitHub: আদি থেকে অন্ত",
-      "subtitle": "প্রথম commit থেকে team-এ কাজ পর্যন্ত — বাংলায় Git ও GitHub-এর পূর্ণ বই",
+      "title": "সহজ Git ও GitHub",
+      "subtitle": "দোকানের দামের তালিকা দিয়ে কমিট, ব্রাঞ্চ আর দলবদ্ধ কাজ শেখো।",
       "author": "ইফতে সামউল ওহী",
       "icon": "🌿",
       "hasRunnableJs": false,

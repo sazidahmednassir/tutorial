@@ -3,11 +3,11 @@
   "slug": "ch-04",
   "partId": "part-2",
   "label": "অধ্যায় ৪",
-  "title": "বাক্সে জিনিস রাখা",
+  "title": "ভ্যারিয়েবলে দাম রাখো",
   "pageStart": 34,
   "pageEnd": 42,
   "codeCount": 23,
-  "partTitle": "জাদুর বাক্স",
+  "partTitle": "দাম, সংখ্যা ও লেখা",
   "prevSlug": "ch-03",
   "nextSlug": "ch-05",
   "blocks": [
@@ -87,7 +87,7 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা ভালো মানসিক ছবি: শহরের একটা বিশাল গুদাম আছে, যার নাম memory। let বললে গুদামে একটা খালি বাক্স বের করে তার গায়ে লেবেল লাগানো হয়। = দিয়ে ভেতরে জিনিস রাখা হয়। পরে যখনই লেবেলের নাম ধরে ডাকবে, engine গুদামে গিয়ে বাক্সটা খুলে ভেতরের জিনিসটা এনে দেবে।"
+      "text": "দোকানে খাতার গায়ে দামের লেবেল দেখেছ? let dam = 50 লিখলে dam হলো নাম আর 50 হলো তার মান। পরে dam = 60 লিখলে একই নামে নতুন দাম পাবে।"
     },
     {
       "type": "heading",
@@ -169,7 +169,7 @@
     },
     {
       "type": "code",
-      "code": "const deliveryCharge = 60;\nconst dokanerNaam = \"জাদুর দোকান\" ;\n\ndeliveryCharge = 100;\n// → TypeError: Assignment to constant variable.",
+      "code": "const deliveryCharge = 60;\nconst dokanerNaam = \"পাড়ার দোকান\" ;\n\ndeliveryCharge = 100;\n// → TypeError: Assignment to constant variable.",
       "language": "javascript",
       "runtime": "both"
     },
@@ -215,7 +215,7 @@
       "type": "heading",
       "id": "sec-6-৪-৪-var-পুরনো-শহরের-বাক্স",
       "level": 2,
-      "text": "৪.৪ var : পুরনো শহরের বাক্স"
+      "text": "৪.৪ var : ভ্যারিয়েবল ঘোষণার পুরোনো উপায়"
     },
     {
       "type": "paragraph",
@@ -321,7 +321,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "নিশ্চিত না হলে const দাও। ভুল করে মান বদলাতে গেলে engine error দিয়ে জানিয়ে দেবে, আর তখন let এ বদলে নিলেই হলো। উল্টোটা, মানে দরকার ছাড়া let দিলে, কেউ কখনো জানাবে না।"
       ]
@@ -408,7 +408,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ তুমি এরকম লাইন অনেক দেখবে:"
       ]
@@ -504,7 +504,7 @@
     },
     {
       "type": "code",
-      "code": "let jadu = \"আলো\";\njadu = jadu + \" আর ছায়া\";\nconst shesh = jadu;\njadu = \"অন্ধকার\";\nconsole.log(shesh);",
+      "code": "let item = \"খাতা\";\nitem = item + \" আর কলম\";\nconst shesh = item;\nitem = \"পেন্সিল\";\nconsole.log(shesh);",
       "language": "javascript",
       "runtime": "both"
     },
@@ -542,7 +542,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ইঙ্গিত: ক তে ভাবো, shesh বাক্সে কী রাখা হয়েছিল: jadu বাক্সটা নিজে, নাকি সেই মুহূর্তে তার ভেতরের জিনিসের একটা কপি?"
+      "text": "ইঙ্গিত: ক তে ভাবো, shesh বাক্সে কী রাখা হয়েছিল: item বাক্সটা নিজে, নাকি সেই মুহূর্তে তার ভেতরের জিনিসের একটা কপি?"
     }
   ]
 }

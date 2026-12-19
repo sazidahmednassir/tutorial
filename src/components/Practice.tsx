@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PriceDemo } from './PriceDemo';
 import type { CourseId } from '../types/content';
 
 const bn = new Intl.NumberFormat('bn-BD').format;
@@ -75,15 +76,46 @@ function BinaryNumber() {
   );
 }
 
-const files = ['a.txt', 'b.txt'];
+const priceSteps = [
+  ['পুরোনো দাম ৫০ টাকা। এবার ফাইলে দাম বদলে দেখো।', 'দাম ৬০ টাকা করো'],
+  ['ফাইল সেভ হয়েছে। পরের কমিটের জন্য এই বদলটি বেছে নাও।', 'git add prices.txt'],
+  ['নতুন দাম স্টেজে আছে। এবার নিজের কম্পিউটারে কমিট করে রাখো।', 'git commit -m "খাতার দাম ৬০ টাকা"'],
+  ['নিজের ইতিহাসে নতুন দাম আছে। GitHub-এ এখনো আগের দাম।', 'git push'],
+  ['সহকর্মী এবার GitHub-এ ৬০ টাকা দেখবেন। আগের কমিটে ৫০ টাকাও খুঁজে পাবেন।', 'আবার চেষ্টা করো'],
+];
+
+function PriceHistory() {
+  const [step, setStep] = useState(0);
+  const [hint, action] = priceSteps[step];
+  return (
+    <section className="practice price-history">
+      <h3>কোথায় কোন দাম আছে?</h3>
+      <p>ধরে নাও দোকানের প্রজেক্টটি GitHub-এ যুক্ত। এখানে শুধু অনুশীলন হবে।</p>
+      <ol>
+        {['ফাইল', 'স্টেজ', 'শেষ কমিট', 'GitHub'].map((label, index) => (
+          <li key={label} aria-current={step === index + 1 ? 'step' : undefined}>
+            {label}
+            <strong>{step > index ? '৬০' : '৫০'} টাকা</strong>
+          </li>
+        ))}
+      </ol>
+      <p role="status">{hint}</p>
+      <button type="button" className="w3-btn" onClick={() => setStep((step + 1) % priceSteps.length)}>
+        {action}
+      </button>
+    </section>
+  );
+}
+
+const files = ['prices.txt', 'address.txt'];
 
 function Staging() {
-  const [staged, setStaged] = useState(['a.txt']);
+  const [staged, setStaged] = useState([files[0]]);
 
   return (
     <section className="practice">
       <h3>পরের কমিটে কী রাখবে?</h3>
-      <p>দুটি ফাইলেই বদল আছে। টিক দিয়ে বেছে নাও। এখানে শুধু বাছাইয়ের অনুশীলন করছ।</p>
+      <p>খাতার দাম আর দোকানের ঠিকানা বদলেছে। টিক দিয়ে বেছে নাও কোন ফাইলটি কমিট করবে।</p>
       <div className="staging-demo">
         <fieldset>
           <legend>বদলানো ফাইল</legend>
@@ -108,6 +140,8 @@ function Staging() {
 }
 
 export function Practice({ courseId, slug }: { courseId: CourseId; slug: string }) {
+  if (courseId === 'js' && (slug === 'intro' || slug === 'ch-01')) return <PriceDemo />;
+  if (courseId === 'git-github' && (slug === 'ch-02' || slug === 'ch-19')) return <PriceHistory />;
   if (courseId === 'algorithm' && slug === 'ch-04') return <BinarySearch />;
   if (courseId === 'networking' && slug === 'ch-04') return <BinaryNumber />;
   if (courseId === 'git-github' && slug === 'ch-05') return <Staging />;

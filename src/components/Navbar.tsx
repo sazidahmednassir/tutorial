@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           ☰
         </button>
         <Link to="/" className="navbar-brand">
-          <span>জাদুর শহর</span>
+          <span>সহজ কোড</span>
           <span className="brand-badge">DOCS</span>
         </Link>
       </div>

@@ -3,11 +3,11 @@
   "slug": "ch-13",
   "partId": "part-4",
   "label": "অধ্যায় ১৩",
-  "title": "মন্ত্রের সীমানা",
+  "title": "স্কোপ আর ভ্যারিয়েবলের সীমানা",
   "pageStart": 126,
   "pageEnd": 135,
   "codeCount": 20,
-  "partTitle": "মন্ত্রের বই",
+  "partTitle": "ফাংশন",
   "prevSlug": "ch-12",
   "nextSlug": "ch-14",
   "blocks": [
@@ -25,7 +25,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এর সমাধান হলো সীমানা। প্রতিটা মন্ত্রের নিজের একটা ঘর, যার ভেতরের বাক্স বাইরের কেউ দেখতে পায় না, ছুঁতেও পারে না। এই সীমানাকে বলে scope।"
+      "text": "এর সমাধান হলো সীমানা। প্রতিটি ফাংশনের নিজের একটা ঘর, যার ভেতরের বাক্স বাইরের কেউ দেখতে পায় না, ছুঁতেও পারে না। এই সীমানাকে বলে scope।"
     },
     {
       "type": "paragraph",
@@ -39,11 +39,11 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এর শহরে বাক্স তিন ধরনের জায়গায় থাকতে পারে:"
+      "text": "JavaScript-এ ভ্যারিয়েবল তিন ধরনের জায়গায় থাকতে পারে:"
     },
     {
       "type": "paragraph",
-      "text": "Global scope: সব function এর বাইরে, file এর একদম উপরের স্তরে। শহরের খোলা ময়দান, সবাই দেখতে পায়।"
+      "text": "Global scope: সব function এর বাইরে, file এর একদম উপরের স্তরে। একই স্ক্রিপ্টের বিভিন্ন অংশ থেকে ব্যবহার করা যায়।"
     },
     {
       "type": "paragraph",
@@ -55,7 +55,7 @@
     },
     {
       "type": "code",
-      "code": "const dokan = \"জাদুর দোকান\" ; // global: ময়দান\n\nfunction hisab() {\n  const mot = 960; // function: বাড়ি\n\n  if (mot > 500) {\n    const chhar = 50; // block: ঘর\n    console.log(dokan, mot, chhar); // → জাদুর দোকান 960 50\n  }\n\n  console.log(chhar); // → ReferenceError: chhar is not defined\n}\n\nhisab();\nconsole.log(mot); // → ReferenceError: mot is not defined",
+      "code": "const dokan = \"পাড়ার দোকান\" ; // global: ময়দান\n\nfunction hisab() {\n  const mot = 960; // function: বাড়ি\n\n  if (mot > 500) {\n    const chhar = 50; // block: ঘর\n    console.log(dokan, mot, chhar); // → পাড়ার দোকান 960 50\n  }\n\n  console.log(chhar); // → ReferenceError: chhar is not defined\n}\n\nhisab();\nconsole.log(mot); // → ReferenceError: mot is not defined",
       "language": "javascript",
       "runtime": "both"
     },
@@ -206,7 +206,7 @@
     },
     {
       "type": "paragraph",
-      "text": "নিয়ম: বাক্স যতটা সম্ভব ছোট সীমানায় রাখো। যে বাক্স শুধু একটা function এ লাগে, সেটা সেই function এর ভেতরে। যেটা শুধু একটা if এ লাগে, সেটা সেই if এর ভেতরে। Global এ রাখবে শুধু সত্যিকারের পুরো শহরের জিনিস, আর সেগুলোও প্রায়ই const ।"
+      "text": "নিয়ম: বাক্স যতটা সম্ভব ছোট সীমানায় রাখো। যে বাক্স শুধু একটা function এ লাগে, সেটা সেই function এর ভেতরে। যেটা শুধু একটা if এ লাগে, সেটা সেই if এর ভেতরে। Global এ রাখবে শুধু সত্যিকারের পুরো প্রোগ্রামের দরকারি মান, আর সেগুলোও প্রায়ই const ।"
     },
     {
       "type": "paragraph",
@@ -383,7 +383,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "আধুনিক প্রজেক্টে প্রতিটা file আসলে একটা module (অধ্যায় ২৩)। Module এর নিজস্ব একটা scope থাকে: file এর উপরের স্তরে বানানো বাক্সও global না, শুধু সেই file এর। এক file এর mot আরেক file এর mot এর সাথে কখনো সংঘর্ষ করে না। শুরুর সমস্যাটা এভাবেই বড় প্রজেক্টে সমাধান করা হয়।",
         "React এ প্রতিবার component function চলার সময় (render) নতুন একটা function scope তৈরি হয়, নতুন সব বাক্স নিয়ে। অধ্যায় ৪ এর useState এর const count কেন প্রতিবার নতুন, সেটা এখন আরো পরিষ্কার: প্রতিটা render আলাদা একটা function call, আলাদা বাড়ি।",

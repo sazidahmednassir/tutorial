@@ -3,11 +3,11 @@
   "slug": "ch-12",
   "partId": "part-4",
   "label": "অধ্যায় ১২",
-  "title": "মন্ত্র বানানো",
+  "title": "ফাংশন দিয়ে একই হিসাব বারবার করো",
   "pageStart": 114,
   "pageEnd": 125,
   "codeCount": 30,
-  "partTitle": "মন্ত্রের বই",
+  "partTitle": "ফাংশন",
   "prevSlug": "ch-11",
   "nextSlug": "ch-13",
   "blocks": [
@@ -35,21 +35,21 @@
     },
     {
       "type": "paragraph",
-      "text": "যা দরকার তা হলো একটা মন্ত্র। একবার লিখে একটা নাম দেবে, তারপর যেখানে দরকার শুধু নাম ধরে ডাকবে। নিয়ম বদলালে শুধু মন্ত্রটা বদলাবে, সব জায়গা নিজে নিজে ঠিক হয়ে যাবে।"
+      "text": "প্রতিটি অর্ডারে ডেলিভারি খরচের নিয়ম একই। নিয়মটা একবার লিখে নাম দাও getDelivery। তারপর অর্ডার এলে সেই নাম ধরে হিসাব চাও।"
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এ এই মন্ত্রের নাম function। আর এই পর্বটা বইয়ের সবচেয়ে গুরুত্বপূর্ণ অংশ, কারণ বাকি সব কিছু, React থেকে শুরু করে async পর্যন্ত, function এর উপর দাঁড়িয়ে।"
+      "text": "একটি কাজের কোড এভাবে এক জায়গায় রাখলে তাকে ফাংশন বলে। নিয়ম বদলালে শুধু সেই ফাংশনটি ঠিক করতে হবে।"
     },
     {
       "type": "heading",
       "id": "sec-1-১২-১-প্রথম-মন্ত্র",
       "level": 2,
-      "text": "১২.১ প্রথম মন্ত্র"
+      "text": "১২.১ প্রথম ফাংশন"
     },
     {
       "type": "code",
-      "code": "function swagotom() {\n  console.log(\"জাদুর দোকানে স্বাগতম! 🛍\" );\n}",
+      "code": "function swagotom() {\n  console.log(\"পাড়ার দোকানে স্বাগতম! 🛍\" );\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -63,31 +63,31 @@
     },
     {
       "type": "paragraph",
-      "text": "function \"একটা মন্ত্র বানাচ্ছি\""
+      "text": "function দিয়ে ফাংশনের সংজ্ঞা শুরু হয়।"
     },
     {
       "type": "paragraph",
-      "text": "swagotom মন্ত্রের নাম অংশ মানে"
+      "text": "swagotom হলো ফাংশনের নাম।"
     },
     {
       "type": "paragraph",
-      "text": "() মন্ত্রের জন্য কী কী উপকরণ লাগবে (এখানে কিছুই না)"
+      "text": "() এর ভেতরে ইনপুটের নাম লেখা যায়। এখানে কিছু লাগছে না।"
     },
     {
       "type": "paragraph",
-      "text": "{ ... } মন্ত্র পড়লে কী ঘটবে"
+      "text": "{ } এর ভেতরের কোড চলে যখন ফাংশনটি ডাকি।"
     },
     {
       "type": "paragraph",
-      "text": "এই কোড চালালে কিছুই দেখাবে না। কারণ তুমি মন্ত্রটা শুধু লিখেছ, এখনো পড়োনি। রান্নার রেসিপি লিখে রাখা আর রান্না করা আলাদা জিনিস।"
+      "text": "এখনো বার্তা দেখাবে না। তুমি শুধু ফাংশনটি বানিয়েছ।"
     },
     {
       "type": "paragraph",
-      "text": "মন্ত্র পড়তে (function call করতে) নামের পরে বন্ধনী দাও:"
+      "text": "ফাংশন চালাতে নামের পরে বন্ধনী দাও। একে বলে function call।"
     },
     {
       "type": "code",
-      "code": "swagotom(); // → জাদুর দোকানে স্বাগতম! 🛍\nswagotom(); // → জাদুর দোকানে স্বাগতম! 🛍",
+      "code": "swagotom(); // → পাড়ার দোকানে স্বাগতম! 🛍\nswagotom(); // → পাড়ার দোকানে স্বাগতম! 🛍",
       "language": "javascript",
       "runtime": "both"
     },
@@ -111,7 +111,7 @@
     },
     {
       "type": "paragraph",
-      "text": "swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। এই পার্থক্য অধ্যায় ১৫ তে খুব গুরুত্বপূর্ণ হবে।"
+      "text": "swagotom হলো ফাংশনটি, আর swagotom() লিখলে সেটি চলে। এই পার্থক্য অধ্যায় ১৫ তে খুব গুরুত্বপূর্ণ হবে।"
     },
     {
       "type": "heading",
@@ -131,7 +131,7 @@
     },
     {
       "type": "paragraph",
-      "text": "বন্ধনীর ভেতরের naam হলো parameter, মন্ত্রের একটা ফাঁকা ঘর। ডাকার সময় যা দাও ( \"রহিম\" ), তাকে বলে argument। Function চলার সময় naam একটা সাধারণ বাক্সের মতো কাজ করে, যার ভেতরে argument টা রাখা আছে।"
+      "text": "বন্ধনীর ভেতরের naam হলো parameter, ফাংশনে মান নেওয়ার একটি জায়গা। ডাকার সময় যা দাও ( \"রহিম\" ), তাকে বলে argument। Function চলার সময় naam একটা সাধারণ বাক্সের মতো কাজ করে, যার ভেতরে argument টা রাখা আছে।"
     },
     {
       "type": "paragraph",
@@ -300,7 +300,7 @@
       "type": "heading",
       "id": "sec-7-১২-৫-মন্ত্র-বাক্সে-রাখা-function-expression",
       "level": 2,
-      "text": "১২.৫ মন্ত্র বাক্সে রাখা: function expression"
+      "text": "১২.৫ ভ্যারিয়েবলে ফাংশন রাখা: function expression"
     },
     {
       "type": "paragraph",
@@ -328,7 +328,7 @@
       "type": "heading",
       "id": "sec-8-১২-৬-ছোট-মন্ত্র-arrow-function",
       "level": 2,
-      "text": "১২.৬ ছোট মন্ত্র: arrow function"
+      "text": "১২.৬ ছোট ফাংশন: arrow function"
     },
     {
       "type": "paragraph",
@@ -420,7 +420,7 @@
     },
     {
       "type": "code",
-      "code": "const banao = () => { naam: \"জাদু\" };\nconsole.log(banao()); // → undefined 😕",
+      "code": "const banao = () => { naam: \"খাতা\" };\nconsole.log(banao()); // → undefined 😕",
       "language": "javascript",
       "runtime": "both"
     },
@@ -430,7 +430,7 @@
     },
     {
       "type": "code",
-      "code": "const banao = () => ({ naam: \"জাদু\" });\nconsole.log(banao()); // → { naam: 'জাদু' }",
+      "code": "const banao = () => ({ naam: \"খাতা\" });\nconsole.log(banao()); // → { naam: 'খাতা' }",
       "language": "javascript",
       "runtime": "both"
     },
@@ -516,13 +516,13 @@
       "type": "heading",
       "id": "sec-12-১২-৯-ভালো-মন্ত্রের-গুণ",
       "level": 2,
-      "text": "১২.৯ ভালো মন্ত্রের গুণ"
+      "text": "১২.৯ ভালো ফাংশন লেখার নিয়ম"
     },
     {
       "type": "heading",
       "id": "sec-13-এক-মন্ত্র-এক-কাজ",
       "level": 3,
-      "text": "এক মন্ত্র, এক কাজ"
+      "text": "এক ফাংশন, এক কাজ"
     },
     {
       "type": "paragraph",
@@ -584,7 +584,7 @@
       "type": "heading",
       "id": "sec-16-মন্ত্রের-পরিচয়পত্র-jsdoc",
       "level": 3,
-      "text": "মন্ত্রের পরিচয়পত্র: JSDoc"
+      "text": "ফাংশনের কাজ লিখে রাখা: JSDoc"
     },
     {
       "type": "paragraph",
@@ -603,7 +603,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ পুরো screen টা function দিয়ে তৈরি। প্রতিটা component আসলে একটা সাধারণ JavaScript function, যা HTML এর মতো দেখতে কিছু (JSX) return করে:",
         "```jsx function Swagotom({ naam = \"অতিথি\" }) { return"

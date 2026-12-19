@@ -16,8 +16,8 @@ const mockCoursesManifest: CoursesManifest = {
     {
       id: 'js',
       shortLabel: 'JavaScript',
-      title: 'জাদুর শহর JS',
-      subtitle: 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।',
+      title: 'সহজ JavaScript',
+      subtitle: 'খাতার দাম থেকে শুরু করে নিজের ওয়েব অ্যাপ বানাও।',
       author: 'Ifte Samul Ohy',
       icon: '⚡',
       hasRunnableJs: true,
@@ -38,7 +38,7 @@ const mockCoursesManifest: CoursesManifest = {
     {
       id: 'git-github',
       shortLabel: 'Git & GitHub',
-      title: 'Git ও GitHub: আদি থেকে অন্ত',
+      title: 'সহজ Git ও GitHub',
       subtitle: 'প্রথম commit থেকে team-এ কাজ পর্যন্ত',
       author: 'ইফতে সামউল ওহী',
       icon: '🌿',
@@ -61,15 +61,15 @@ const mockCoursesManifest: CoursesManifest = {
 };
 
 const mockJsToc: TocData = {
-  bookTitle: 'জাদুর শহর JS',
-  subtitle: 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।',
+  bookTitle: 'সহজ JavaScript',
+  subtitle: 'খাতার দাম থেকে শুরু করে নিজের ওয়েব অ্যাপ বানাও।',
   author: 'Ifte Samul Ohy',
   totalChapters: 2,
   parts: [
     {
       id: 'part-1',
       number: '১',
-      title: 'শহরের দরজা',
+      title: 'প্রথম প্রোগ্রাম',
       summary: 'JS কী, কোথায় চলে, প্রথম program',
       chapters: [
         {
@@ -77,7 +77,7 @@ const mockJsToc: TocData = {
           slug: 'ch-01',
           partId: 'part-1',
           label: 'অধ্যায় ১',
-          title: 'জাদুর শহরে স্বাগতম',
+          title: 'দোকানের প্রথম হিসাব',
           pageStart: 7,
           pageEnd: 12,
           codeCount: 1,
@@ -87,7 +87,7 @@ const mockJsToc: TocData = {
           slug: 'ch-02',
           partId: 'part-1',
           label: 'অধ্যায় ২',
-          title: 'প্রথম মন্ত্র',
+          title: 'প্রথম কোড চালাও',
           pageStart: 13,
           pageEnd: 21,
           codeCount: 2,
@@ -98,7 +98,7 @@ const mockJsToc: TocData = {
 };
 
 const mockGitToc: TocData = {
-  bookTitle: 'Git ও GitHub: আদি থেকে অন্ত',
+  bookTitle: 'সহজ Git ও GitHub',
   subtitle: 'প্রথম commit থেকে team-এ কাজ পর্যন্ত',
   author: 'ইফতে সামউল ওহী',
   totalChapters: 2,
@@ -139,11 +139,11 @@ const mockSearchIndex: SearchEntry[] = [
     courseId: 'js',
     courseShortLabel: 'JavaScript',
     slug: 'ch-01',
-    partTitle: 'পর্ব ১: শহরের দরজা',
+    partTitle: 'পর্ব ১: প্রথম প্রোগ্রাম',
     label: 'অধ্যায় ১',
-    title: 'জাদুর শহরে স্বাগতম',
+    title: 'দোকানের প্রথম হিসাব',
     headings: ['JavaScript কী?'],
-    excerpt: 'জাদুর শহরে স্বাগতম।',
+    excerpt: 'দোকানের প্রথম হিসাব।',
   },
   {
     courseId: 'git-github',
@@ -161,9 +161,9 @@ const mockJsChapter1: ChapterData = {
   id: 'ch-01',
   slug: 'ch-01',
   partId: 'part-1',
-  partTitle: 'পর্ব ১: শহরের দরজা',
+  partTitle: 'পর্ব ১: প্রথম প্রোগ্রাম',
   label: 'অধ্যায় ১',
-  title: 'জাদুর শহরে স্বাগতম',
+  title: 'দোকানের প্রথম হিসাব',
   pageStart: 7,
   pageEnd: 12,
   codeCount: 1,
@@ -174,7 +174,7 @@ const mockJsChapter1: ChapterData = {
     { type: 'paragraph', text: 'জাভাস্ক্রিপ্ট হলো ওয়েবের প্রাণ।' },
     {
       type: 'code',
-      code: 'console.log("স্বাগতম জাদুর শহরে!");',
+      code: 'console.log("দোকানে স্বাগতম!");',
       language: 'javascript',
       runtime: 'both',
     },
@@ -280,10 +280,10 @@ describe('App multi-course integration', () => {
       await screen.findByRole('heading', { level: 1, name: /বাংলায় প্রোগ্রামিং টিউটোরিয়াল/ })
     ).toBeInTheDocument();
 
-    expect(screen.getByRole('heading', { level: 3, name: /জাদুর শহর JS/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /সহজ JavaScript/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: /ডাকঘরে Algorithm/ })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 3, name: /Git ও GitHub: আদি থেকে অন্ত/ })
+      screen.getByRole('heading', { level: 3, name: /সহজ Git ও GitHub/ })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 3, name: /Git ও GitHub চিট শিট/ })
@@ -301,7 +301,7 @@ describe('App multi-course integration', () => {
     fireEvent.click(gitTab);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /Git ও GitHub: আদি থেকে অন্ত/ })
+      await screen.findByRole('heading', { level: 1, name: /সহজ Git ও GitHub/ })
     ).toBeInTheDocument();
     expect(await screen.findByText(/Version control ও প্রথম repository/)).toBeInTheDocument();
     expect(gitTab).toHaveAttribute('aria-current', 'page');
@@ -325,16 +325,16 @@ describe('App multi-course integration', () => {
 
   it('keeps course and sidebar checkboxes in sync without opening a chapter', async () => {
     render(<MemoryRouter initialEntries={['/course/js']}><AppContent /></MemoryRouter>);
-    const first = await screen.findByRole('checkbox', { name: /^অধ্যায় ১: জাদুর শহরে স্বাগতম সম্পন্ন/ });
-    const menu = screen.getByRole('checkbox', { name: /^মেনুতে অধ্যায় ১: জাদুর শহরে স্বাগতম সম্পন্ন/ });
+    const first = await screen.findByRole('checkbox', { name: /^অধ্যায় ১: দোকানের প্রথম হিসাব সম্পন্ন/ });
+    const menu = screen.getByRole('checkbox', { name: /^মেনুতে অধ্যায় ১: দোকানের প্রথম হিসাব সম্পন্ন/ });
     fireEvent.click(first);
     expect(menu).toBeChecked();
-    fireEvent.click(screen.getByRole('checkbox', { name: /^অধ্যায় ২: প্রথম মন্ত্র সম্পন্ন/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /^অধ্যায় ২: প্রথম কোড চালাও সম্পন্ন/ }));
     expect(screen.getByText('✓ কোর্স সম্পন্ন')).toBeInTheDocument();
     fireEvent.click(menu);
     expect(first).not.toBeChecked();
     expect(screen.queryByText('✓ কোর্স সম্পন্ন')).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: /জাদুর শহর JS/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /সহজ JavaScript/ })).toBeInTheDocument();
   });
 
   it('renders /course/js/ch-01, updates progress pill on Mark Complete, and opens/closes Try-it modal', async () => {
@@ -345,7 +345,7 @@ describe('App multi-course integration', () => {
     );
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /জাদুর শহরে স্বাগতম/ })
+      await screen.findByRole('heading', { level: 1, name: /দোকানের প্রথম হিসাব/ })
     ).toBeInTheDocument();
     expect(screen.getByText(/জাভাস্ক্রিপ্ট হলো ওয়েবের প্রাণ।/)).toBeInTheDocument();
 
@@ -363,7 +363,7 @@ describe('App multi-course integration', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(await screen.findByRole('textbox', { name: 'কোড এডিটর' })).toHaveValue(
-      'console.log("স্বাগতম জাদুর শহরে!");'
+      'console.log("দোকানে স্বাগতম!");'
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
@@ -380,7 +380,7 @@ describe('App multi-course integration', () => {
     );
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /জাদুর শহরে স্বাগতম/ })
+      await screen.findByRole('heading', { level: 1, name: /দোকানের প্রথম হিসাব/ })
     ).toBeInTheDocument();
     expect(screen.getByText(/জাভাস্ক্রিপ্ট হলো ওয়েবের প্রাণ।/)).toBeInTheDocument();
   });
@@ -393,7 +393,7 @@ describe('App multi-course integration', () => {
     );
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /Try it Yourself Playground/ })
+      await screen.findByRole('heading', { level: 1, name: /JavaScript Playground/ })
     ).toBeInTheDocument();
 
     unmount();

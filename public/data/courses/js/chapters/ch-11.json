@@ -3,11 +3,11 @@
   "slug": "ch-11",
   "partId": "part-3",
   "label": "অধ্যায় ১১",
-  "title": "ভুলের ফাঁদ",
+  "title": "ভুল খুঁজে ঠিক করো",
   "pageStart": 102,
   "pageEnd": 112,
   "codeCount": 18,
-  "partTitle": "শহরের রাস্তা",
+  "partTitle": "সিদ্ধান্ত ও পুনরাবৃত্তি",
   "prevSlug": "ch-10",
   "nextSlug": "ch-12",
   "blocks": [
@@ -73,7 +73,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ReferenceError এমন নাম যা শহরে নেই বানানো হয়নি এমন variable Error মানে উদাহরণ"
+      "text": "ReferenceError অঘোষিত নাম বানানো হয়নি এমন variable Error মানে উদাহরণ"
     },
     {
       "type": "paragraph",
@@ -109,7 +109,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সংখ্যার তো বড় হাত-ছোট হাত নেই। এই মন্ত্রটা শুধু string এর আছে। \"is not a function\" দেখলে প্রথমে দেখো, জিনিসটা আসলে কোন ধরনের ( typeof )।"
+      "text": "সংখ্যার তো বড় হাত-ছোট হাত নেই। এই মেথডটি শুধু string এর আছে। \"is not a function\" দেখলে প্রথমে দেখো, জিনিসটা আসলে কোন ধরনের ( typeof )।"
     },
     {
       "type": "heading",
@@ -337,7 +337,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "নাম আলাদা করে না লিখে বাক্সটাকে { } এর ভেতরে দাও:"
       ]
@@ -469,7 +469,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "Node এর কোডও একইভাবে debug করা যায়। VS Code এ file খুলে লাইন নম্বরের বাম পাশে ক্লিক করে লাল বিন্দু বসাও, তারপর F5 চেপে Node.js বেছে নাও। Browser এর মতোই থামবে, আর বাম পাশে সব বাক্সের মান দেখাবে।"
       ]
@@ -514,7 +514,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "সাধারণ JavaScript এ একটা error পুরো script থামিয়ে দেয়। Framework এ একটা ছোট component এর error কি পুরো app ভেঙে ফেলবে? এর জন্য প্রত্যেকের নিজস্ব জাল আছে।",
         "React এ আছে Error Boundary: app এর কোনো অংশকে এর ভেতরে রাখলে, সেই অংশে error হলে শুধু ওই অংশের জায়গায় একটা বিকল্প বার্তা দেখায়, বাকি app চলতে থাকে। অনেকটা একটা বড় try...catch যা component কে ঘিরে রাখে।",

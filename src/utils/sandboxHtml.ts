@@ -192,7 +192,7 @@ ${safeCss}
 <body>
 <div class="demo-box">
   <h2>CSS Preview</h2>
-  <p>জাদুর শহর JS — স্টাইল প্রিভিউ বক্স</p>
+  <p>পাড়ার দোকান — আজকের দাম</p>
   <button class="btn" type="button">বাটন</button>
 </div>
 </body>

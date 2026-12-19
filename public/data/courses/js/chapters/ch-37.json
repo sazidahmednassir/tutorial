@@ -3,11 +3,11 @@
   "slug": "ch-37",
   "partId": "part-9",
   "label": "অধ্যায় ৩৭",
-  "title": "শহরের পাহারাদার",
+  "title": "ওয়েব অ্যাপের নিরাপত্তা",
   "pageStart": 385,
   "pageEnd": 396,
   "codeCount": 14,
-  "partTitle": "শহরের গোপন কৌশল",
+  "partTitle": "অ্যাপের গতি ও নিরাপত্তা",
   "prevSlug": "ch-36",
   "nextSlug": "ch-38",
   "blocks": [
@@ -100,7 +100,7 @@
     },
     {
       "type": "paragraph",
-      "text": "আক্রমণকারী এই দুষ্টু link টা Facebook এ ছড়িয়ে দেয়, \"দেখো জাদুর দোকানে কী অফার!\" যে ক্লিক করে, তার browser এ কোড চলে।"
+      "text": "আক্রমণকারী এই দুষ্টু link টা Facebook এ ছড়িয়ে দেয়, \"দেখো পাড়ার দোকানে কী অফার!\" যে ক্লিক করে, তার browser এ কোড চলে।"
     },
     {
       "type": "paragraph",
@@ -204,7 +204,7 @@
     },
     {
       "type": "code",
-      "code": "function nirapodLink(lekha) {\n  try {\n    const url = new URL(lekha, location.origin);\n    return [\"http:\", \"https:\"].includes(url.protocol) ? url.href : null;\n  } catch {\n    return null;\n  }\n}\n\nnirapodLink(\"https://facebook.com/jadurdokan\"); // → ঠিক আছে\nnirapodLink(\"/pondo/1\"); // → নিজের site এর link, ঠিক আছে\nnirapodLink(\"javascript:alert(1)\"); // → null\nnirapodLink(\" JaVaScRiPt:alert(1)\"); // → null\nnirapodLink(\"java\\tscript:alert(1)\"); // → null",
+      "code": "function nirapodLink(lekha) {\n  try {\n    const url = new URL(lekha, location.origin);\n    return [\"http:\", \"https:\"].includes(url.protocol) ? url.href : null;\n  } catch {\n    return null;\n  }\n}\n\nnirapodLink(\"https://facebook.com/localshop\"); // → ঠিক আছে\nnirapodLink(\"/pondo/1\"); // → নিজের site এর link, ঠিক আছে\nnirapodLink(\"javascript:alert(1)\"); // → null\nnirapodLink(\" JaVaScRiPt:alert(1)\"); // → null\nnirapodLink(\"java\\tscript:alert(1)\"); // → null",
       "language": "javascript",
       "runtime": "both"
     },
@@ -372,13 +372,13 @@
     },
     {
       "type": "code",
-      "code": "<!-- দুষ্টু-site.com এ -->\n<form action=\"https://jadurdokan.com/api/thikana-bodlao\" method=\"POST\">\n  <input name=\"thikana\" value=\"চোরের বাড়ি\" >\n</form>\n<script>document.forms[0].submit();</script>",
+      "code": "<!-- দুষ্টু-site.com এ -->\n<form action=\"https://shop.example.com/api/thikana-bodlao\" method=\"POST\">\n  <input name=\"thikana\" value=\"চোরের বাড়ি\" >\n</form>\n<script>document.forms[0].submit();</script>",
       "language": "html",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "তুমি জাদুর দোকানে login করা অবস্থায় এই site খুললে, browser form টা জাদুর দোকানে পাঠাবে, তোমার login cookie সহ। জাদুর দোকান দেখবে একটা বৈধ login এর request, আর ঠিকানা বদলে দেবে। দুষ্টু site উত্তরটা পড়তে পারবে না (CORS), কিন্তু পড়ার দরকারও নেই, ক্ষতি তো হয়েই গেছে।"
+      "text": "তুমি পাড়ার দোকানে login করা অবস্থায় এই site খুললে, browser form টা পাড়ার দোকানে পাঠাবে, তোমার login cookie সহ। পাড়ার দোকান দেখবে একটা বৈধ login এর request, আর ঠিকানা বদলে দেবে। দুষ্টু site উত্তরটা পড়তে পারবে না (CORS), কিন্তু পড়ার দরকারও নেই, ক্ষতি তো হয়েই গেছে।"
     },
     {
       "type": "paragraph",
@@ -436,7 +436,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কী ঘটল? JSON.parse \"__proto__\" কে একটা সাধারণ key হিসেবে রাখে। কিন্তু gobhirMelao এর ভেতরে lokkho[\"__proto__\"] লিখলে সেটা সাধারণ খোপ না, সেটা হলো lokkho এর পূর্বপুরুষ , মানে Object.prototype (অধ্যায় ২১.১)। তারপর তার ভেতরে isAdmin = true বসানো হলো। শহরের সব সাধারণ object এর আদি পুরুষের গায়ে বিষ মেশানো হলো। আর অধ্যায় ২১ এর নিয়মে, সব object নিজের কাছে না পেলে আদি পুরুষের কাছে খোঁজে।"
+      "text": "কী ঘটল? JSON.parse \"__proto__\" কে একটা সাধারণ key হিসেবে রাখে। কিন্তু gobhirMelao এর ভেতরে lokkho[\"__proto__\"] লিখলে সেটা সাধারণ খোপ না, সেটা হলো lokkho এর পূর্বপুরুষ , মানে Object.prototype (অধ্যায় ২১.১)। তারপর তার ভেতরে isAdmin = true বসানো হলো। সব সাধারণ object এর আদি পুরুষের গায়ে বিষ মেশানো হলো। আর অধ্যায় ২১ এর নিয়মে, সব object নিজের কাছে না পেলে আদি পুরুষের কাছে খোঁজে।"
     },
     {
       "type": "paragraph",
@@ -528,7 +528,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "তিনটা বড় framework ই XSS এর বিরুদ্ধে ডিফল্ট সুরক্ষা দেয়: {naam} (React), {{ naam }} (Vue, Angular), সব সময় textContent এর মতো নিরাপদে বসে। বিপদের দরজা খুলতে হয় ইচ্ছা করে, আর নামগুলোই সতর্ক করে:",
         "•React: dangerouslySetInnerHTML={{ __html: lekha }} , নামেই \"বিপজ্জনকভাবে\"",

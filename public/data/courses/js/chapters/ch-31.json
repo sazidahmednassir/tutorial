@@ -3,11 +3,11 @@
   "slug": "ch-31",
   "partId": "part-8",
   "label": "অধ্যায় ৩১",
-  "title": "প্রতিশ্রুতির চিঠি",
+  "title": "Promise দিয়ে ফল বা ভুল সামলানো",
   "pageStart": 317,
   "pageEnd": 326,
   "codeCount": 25,
-  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "partTitle": "সময় ও সার্ভারের তথ্য",
   "prevSlug": "ch-30",
   "nextSlug": "ch-32",
   "blocks": [
@@ -142,7 +142,7 @@
     },
     {
       "type": "paragraph",
-      "text": "new Promise একটা function নেয় (নাম executor), যা দুটো মন্ত্র পায়: resolve আর reject । কাজ শেষে এদের একটা ডাকো।"
+      "text": "new Promise একটা function নেয় (নাম executor), যা দুটি ফাংশন পায়: resolve আর reject । কাজ শেষে এদের একটা ডাকো।"
     },
     {
       "type": "paragraph",
@@ -194,7 +194,7 @@
       "type": "heading",
       "id": "sec-4-৩১-৪-শিকল-পিরামিড-ভাঙার-জাদু",
       "level": 2,
-      "text": "৩১.৪ শিকল: পিরামিড ভাঙার জাদু"
+      "text": "৩১.৪ শিকল: ধাপগুলো আলাদা করা"
     },
     {
       "type": "paragraph",
@@ -350,7 +350,7 @@
     },
     {
       "type": "paragraph",
-      "text": "আগের অধ্যায়ের শেষে চারটা সূক্ষ্ম নিয়ম মেনে একসাথে অনেক কাজ চালিয়েছিলে: গণনা, ক্রম, একবারের error, খালি তালিকা। Promise এ এর জন্য তৈরি মন্ত্র আছে।"
+      "text": "আগের অধ্যায়ের শেষে চারটা সূক্ষ্ম নিয়ম মেনে একসাথে অনেক কাজ চালিয়েছিলে: গণনা, ক্রম, একবারের error, খালি তালিকা। Promise এ এর জন্য তৈরি মেথড আছে।"
     },
     {
       "type": "heading",
@@ -432,7 +432,7 @@
     },
     {
       "type": "paragraph",
-      "text": "মন্ত্র সফল হয় যখন ব্যর্থ হয় যখন"
+      "text": "মেথড সফল হয় যখন ব্যর্থ হয় যখন"
     },
     {
       "type": "paragraph",
@@ -453,7 +453,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "আধুনিক web এর প্রায় প্রতিটা async কাজ promise ফেরত দেয়: fetch , file.text() , navigator.clipboard.writeText() , dynamic import() , Node এর fs/promises । তাই promise না জানলে কোনো framework এ server থেকে data আনা যায় না।",
         "React এ server এর data আনার সবচেয়ে জনপ্রিয় library TanStack Query (আগের নাম React Query)। তুমি তাকে শুধু একটা function দাও যা promise ফেরত দেয়, বাকি সব সে সামলায়: loading অবস্থা, error, cache, আবার চেষ্টা:"

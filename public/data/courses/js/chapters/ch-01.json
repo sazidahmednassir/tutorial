@@ -3,21 +3,21 @@
   "slug": "ch-01",
   "partId": "part-1",
   "label": "অধ্যায় ১",
-  "title": "জাদুর শহরে স্বাগতম",
+  "title": "ওয়েব পেজে JavaScript কী করে?",
   "pageStart": 7,
   "pageEnd": 12,
   "codeCount": 1,
-  "partTitle": "শহরের দরজা",
+  "partTitle": "প্রথম প্রোগ্রাম",
   "prevSlug": "intro",
   "nextSlug": "ch-02",
   "blocks": [
     {
       "type": "paragraph",
-      "text": "একটা ছোট পরীক্ষা করো। Facebook খুলে কারও post এ একটা react দাও।"
+      "text": "উপরের উদাহরণে দুটো খাতা বেছে নাও। মোট দাম ১০০ টাকা। এবার + বোতামটি একবার চাপো।"
     },
     {
       "type": "paragraph",
-      "text": "সংখ্যাটা ১২ থেকে ১৩ হয়ে গেল। কিন্তু খেয়াল করেছ, পুরো page টা আবার load হয়নি? উপরের দিকে scroll করা জায়গা যেখানে ছিল সেখানেই আছে, শুধু ওই ছোট্ট সংখ্যাটা বদলেছে।"
+      "text": "খাতা হলো তিনটি, দাম হলো ১৫০ টাকা। পুরো পাতা আবার খুলতে হয়নি। শুধু সংখ্যা আর মোট দাম বদলেছে।"
     },
     {
       "type": "paragraph",
@@ -33,55 +33,55 @@
     },
     {
       "type": "paragraph",
-      "text": "উত্তর: JavaScript। তোমার browser এর ভেতরে বসে থাকা একজন অদৃশ্য জাদুকর, যে page টাকে জীবন্ত করে তোলে।"
+      "text": "এই কাজগুলো করে JavaScript। তুমি বোতাম চাপলে কোন হিসাব করতে হবে আর ফল কোথায় দেখাতে হবে, তা কোডে লেখা থাকে।"
     },
     {
       "type": "paragraph",
-      "text": "এই অধ্যায়ে আমরা সেই জাদুকরের সাথে পরিচিত হব। সে কে, কোথায় থাকে, কোথা থেকে এসেছে, আর কেন তাকে চেনা তোমার জন্য জরুরি।"
+      "text": "দোকানের পাতায় একটি বোতাম বানিয়ে দেখি কোন অংশ কী কাজ করে।"
     },
     {
       "type": "heading",
       "id": "sec-1-১-১-একটা-web-page-আসলে-একটা-শহর",
       "level": 2,
-      "text": "১.১ একটা web page আসলে একটা শহর"
+      "text": "১.১ HTML, CSS আর JavaScript"
     },
     {
       "type": "paragraph",
-      "text": "যেকোনো web page তিনটা জিনিস দিয়ে তৈরি। একটা শহরের সাথে মিলিয়ে দেখো:"
+      "text": "একটি খাতা যোগ করার জন্য তিনটি কাজ আছে।"
     },
     {
       "type": "paragraph",
-      "text": "অংশ শহরে এটা কী কাজ"
+      "text": "বোতাম বানাও → সাজাও → ক্লিক করলে হিসাব বদলাও।"
     },
     {
       "type": "paragraph",
-      "text": "HTML দালানের কাঠামো: ইট, দেয়াল, দরজা, জানালাকোথায় কী থাকবে"
+      "text": "১। HTML দিয়ে বোতাম আর মোট দাম দেখানোর জায়গা তৈরি করি।"
     },
     {
       "type": "paragraph",
-      "text": "CSS রং, সাজসজ্জা, আলো, বাগানদেখতে কেমন হবে"
+      "text": "২। CSS দিয়ে বোতাম সবুজ করি, দামটা বড় করে লিখি।"
     },
     {
       "type": "paragraph",
-      "text": "JavaScript শহরের জাদু: দরজা খোলা, বাতি জ্বলা, ঘটনা ঘটা কী ঘটবে, কখন ঘটবে"
+      "text": "৩। JavaScript দিয়ে ক্লিক গুনি আর মোট দাম বের করি।"
     },
     {
       "type": "paragraph",
-      "text": "শুধু HTML আর CSS দিয়ে সুন্দর একটা শহর বানানো যায়, কিন্তু সেই শহর ছবির মতো স্থির। দরজায় টোকা দিলে কেউ খোলে না, সুইচ টিপলে বাতি জ্বলে না। JavaScript সেই শহরে প্রাণ দেয়।"
+      "text": "নিচের উদাহরণে শুরুতে একটি খাতা আছে। প্রথম ক্লিকে দুটি, দ্বিতীয় ক্লিকে তিনটি হবে। প্রতিবার খাতার সংখ্যাকে ৫০ দিয়ে গুণ করলেই মোট দাম পাওয়া যায়।"
     },
     {
       "type": "paragraph",
-      "text": "একটা ছোট উদাহরণ দেখো। এখনই সব বোঝার দরকার নেই, শুধু চোখ বুলাও:"
+      "text": "কোড চালিয়ে বোতামে দুবার চাপো। তারপর ৫০ বদলে ৬০ লিখে আবার দেখো।"
     },
     {
       "type": "code",
-      "code": "<!-- 🌐 browser -->\n<button id=\"batti\">বাতি জ্বালাও</button>\n<p id=\"lekha\">ঘর অন্ধকার</p>\n<script>\n  const button = document.getElementById(\"batti\");\n  const lekha = document.getElementById(\"lekha\");\n\n  button.addEventListener(\"click\", function () {\n    lekha.textContent = \"ঘর আলোকিত! 💡\";\n  });\n</script>",
+      "code": "<button id=\"add\" style=\"background:green;color:white\">আরও একটি খাতা</button>\n<p id=\"bill\"></p>\n<script>\n  const price = 50;\n  let count = 1;\n  const bill = document.getElementById(\"bill\");\n  function showBill() {\n    bill.textContent = count + \"টি খাতার দাম \" + price * count + \" টাকা\";\n  }\n  showBill();\n  document.getElementById(\"add\").addEventListener(\"click\", function () {\n    count = count + 1;\n    showBill();\n  });\n</script>",
       "language": "html",
       "runtime": "browser"
     },
     {
       "type": "paragraph",
-      "text": "Button আর লেখাটা বানিয়েছে HTML। কিন্তু button চাপলে লেখা বদলে যাওয়ার কাজটা করছে <script> এর ভেতরের JavaScript। মাত্র কয়েক লাইন, অথচ page টা এখন তোমার কথা শোনে।"
+      "text": "প্রথমে showBill() একবার চলে। ক্লিক করলে count এক বাড়ে, তারপর showBill() নতুন দাম দেখায়।"
     },
     {
       "type": "paragraph",
@@ -91,7 +91,7 @@
       "type": "heading",
       "id": "sec-2-১-২-জাদুকর-থাকে-কোথায়-javascript-engine",
       "level": 2,
-      "text": "১.২ জাদুকর থাকে কোথায়: JavaScript engine"
+      "text": "১.২ JavaScript engine কীভাবে কোড চালায়?"
     },
     {
       "type": "paragraph",
@@ -99,7 +99,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এই কাজ করে JavaScript engine। একে শহরের বিদ্যুৎকেন্দ্র ভাবতে পারো: তুমি নকশা দাও, আর engine সেই নকশা অনুযায়ী শহরে বিদ্যুৎ পাঠিয়ে সব চালু করে।"
+      "text": "ব্রাউজারের JavaScript engine কোড পড়ে চালায়। যেমন price * count দেখলে সে ওই দুই মান গুণ করে।"
     },
     {
       "type": "paragraph",
@@ -129,7 +129,7 @@
       "type": "heading",
       "id": "sec-3-শহরের-বাইরে-জাদু-node-js",
       "level": 3,
-      "text": "শহরের বাইরে জাদু: Node.js"
+      "text": "ব্রাউজারের বাইরে Node.js"
     },
     {
       "type": "paragraph",
@@ -137,7 +137,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এর মানে দাঁড়াল, JavaScript এখন আর শুধু web page এর জাদুকর না। সে server চালাতে পারে, file পড়তে পারে, database এর সাথে কথা বলতে পারে।"
+      "text": "Node.js দিয়ে JavaScript চালিয়ে ফাইল পড়া, সার্ভার চালানো আর ডেটাবেস থেকে তথ্য আনা যায়।"
     },
     {
       "type": "paragraph",
@@ -161,7 +161,7 @@
       "type": "heading",
       "id": "sec-4-১-৩-একটু-ইতিহাস-দশ-দিনের-জাদু",
       "level": 2,
-      "text": "১.৩ একটু ইতিহাস: দশ দিনের জাদু"
+      "text": "১.৩ একটু ইতিহাস: প্রথম দশ দিন"
     },
     {
       "type": "paragraph",
@@ -187,7 +187,7 @@
       "type": "heading",
       "id": "sec-5-ecmascript-শহরের-সংবিধান",
       "level": 3,
-      "text": "ECMAScript: শহরের সংবিধান"
+      "text": "ECMAScript কী?"
     },
     {
       "type": "paragraph",
@@ -195,7 +195,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এটাকে শহরের সংবিধান ভাবো। JavaScript হলো শহর, ECMAScript হলো তার সংবিধান। প্রতিটা browser এর engine এই সংবিধান মেনে চলে।"
+      "text": "একই হিসাব যেন সব ব্রাউজারে একই ফল দেয়, সে জন্য ইঞ্জিনগুলো ECMAScript-এর নিয়ম মেনে চলে।"
     },
     {
       "type": "paragraph",
@@ -220,7 +220,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "ইন্টারনেটে কোনো JS টিউটোরিয়াল পড়ার সময় যদি দেখো সব জায়গায় var লেখা, বুঝে নেবে লেখাটা সম্ভবত ২০১৫ এর আগের ধারায় লেখা। তথ্য ভুল না হলেও পদ্ধতিটা পুরনো হতে পারে।"
       ]
@@ -246,7 +246,7 @@
       "type": "heading",
       "id": "sec-7-১-৫-জাদুকরের-স্বভাব",
       "level": 2,
-      "text": "১.৫ জাদুকরের স্বভাব"
+      "text": "১.৫ JavaScript-এর বৈশিষ্ট্য"
     },
     {
       "type": "paragraph",
@@ -262,7 +262,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Single-threaded: JavaScript একসাথে একটাই কাজ করে। তাহলে একই সাথে গান বাজানো, data আনা আর button চাপা সামলায় কীভাবে? এর উত্তর শহরের ঘড়িঘরে, মানে event loop এ। (অধ্যায় ২৯)"
+      "text": "Single-threaded: JavaScript একসাথে একটাই কাজ করে। তাহলে একই সাথে গান বাজানো, data আনা আর button চাপা সামলায় কীভাবে? এর উত্তর event loop-এ। (অধ্যায় ২৯)"
     },
     {
       "type": "paragraph",
@@ -271,12 +271,12 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
-        "React, Vue, Angular, HTMX, এগুলো আলাদা কোনো ভাষা না। এরা সবাই JavaScript দিয়ে লেখা, JavaScript এর উপর দাঁড়িয়ে থাকা শহর।",
+        "React, Vue, Angular, HTMX, এগুলো আলাদা কোনো ভাষা না। এরা সবাই JavaScript দিয়ে লেখা, ওয়েব অ্যাপ তৈরির সরঞ্জাম।",
         "React শিখতে গেলে তুমি আসলে সারাক্ষণ JavaScript ই লিখবে: array এর map , object destructuring, arrow function, Promise। যে JavaScript জানে না, সে React এ গিয়ে প্রতিটা লাইনে আটকে যায়, আর ভাবে React কঠিন। আসলে কঠিন লাগে JavaScript না জানার কারণে।",
         "HTMX একটু আলাদা। এটা তোমাকে খুব কম JavaScript লিখে interactive page বানাতে দেয়। কিন্তু HTMX নিজেও একটা JavaScript library, আর কোনো কিছু ভাঙলে সেটা বুঝতে JavaScript জানাই লাগবে।",
-        "তাই এই শহরের মূল নিয়ম: আগে JavaScript, তারপর framework।"
+        "তাই শেখার সহজ ক্রম হলো আগে JavaScript, তারপর framework।"
       ]
     },
     {

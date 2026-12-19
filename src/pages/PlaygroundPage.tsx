@@ -9,19 +9,12 @@ interface PlaygroundLocationState {
   runtime?: RuntimeKind;
 }
 
-const DEFAULT_PLAYGROUND_CODE = `// জাদুর শহর JS — Interactive Playground
-const shohortarNaam = "জাদুর শহর JS";
-const jatri = "তুমি";
+const DEFAULT_PLAYGROUND_CODE = `// খাতার দাম বা সংখ্যা বদলে আবার চালাও।
+const price = 50;
+const count = 2;
+const total = price * count;
 
-function swagatam(naam) {
-  return \`স্বাগতম \${naam}! \${shohortarNaam}-এ তোমার যাত্রা শুরু হলো।\`;
-}
-
-console.log(swagatam(jatri));
-
-const shongkha = [1, 2, 3, 4, 5];
-const digun = shongkha.map((n) => n * 2);
-console.log("দ্বিগুণ সংখ্যা:", digun);
+console.log("মোট দাম", total, "টাকা");
 `;
 
 /**
@@ -42,7 +35,7 @@ export const PlaygroundPage: React.FC = () => {
   return (
     <div className="playground-container">
       <header className="playground-header">
-        <h1>▶ জাদুর শহর JS — Try it Yourself Playground</h1>
+        <h1>▶ JavaScript Playground — নিজে কোড চালাও</h1>
         <p className="playground-subtitle">
           যেকোনো JavaScript, HTML বা CSS কোড এখানে লিখে সরাসরি চালিয়ে দেখো।
         </p>

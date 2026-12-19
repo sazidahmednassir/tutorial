@@ -258,7 +258,7 @@ export const AppContent: React.FC = () => {
                 <div className="content-container">
                   <div className="status-banner status-not-found">
                     <h1>৪০৪ — পেজটি পাওয়া যায়নি</h1>
-                    <p>তুমি যে ঠিকানায় এসেছো তা জাদুর শহরে খুঁজে পাওয়া যায়নি।</p>
+                    <p>এই ঠিকানায় কোনো পাঠ খুঁজে পাওয়া যায়নি।</p>
                     <div className="status-actions">
                       <Link to="/" className="w3-btn">
                         হোমে ফিরে যাও

@@ -3,11 +3,11 @@
   "slug": "ch-43",
   "partId": "part-10",
   "label": "অধ্যায় ৪৩",
-  "title": "Vue",
+  "title": "Vue দিয়ে তালিকা",
   "pageStart": 449,
   "pageEnd": 457,
   "codeCount": 19,
-  "partTitle": "পাশের শহরগুলো",
+  "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-42",
   "nextSlug": "ch-44",
   "blocks": [
@@ -27,7 +27,7 @@
       "type": "heading",
       "id": "sec-1-৪৩-১-জাদুর-তালিকা-vue-তে",
       "level": 2,
-      "text": "৪৩.১ জাদুর তালিকা, Vue তে"
+      "text": "৪৩.১ পণ্যের তালিকা, Vue তে"
     },
     {
       "type": "paragraph",
@@ -35,7 +35,7 @@
     },
     {
       "type": "code",
-      "code": "<div id=\"app\">\n  <h1>জাদুর তালিকা</h1>\n  <input v-model.trim=\"khoj\" placeholder=\"পণ্য খুঁজুন...\">\n\n  <ul>\n    <li v-for=\"p in dekhano\" :key=\"p.id\">\n      {{ p.naam }}: {{ taka(p.dam) }}\n      <button @click=\"kinun(p.id)\">কিনুন</button>\n    </li>\n  </ul>\n\n  <p v-if=\"cart.length === 0\">cart খালি</p>\n  <template v-else>\n    <p>cart এ {{ bangla(cart.length) }} টা,  মোট {{ taka(mot) }} </p>\n    <button @click=\"cart = []\">cart খালি করুন </button>\n  </template>\n</div>\n\n<script type=\"module\">\n  import { createApp, ref, computed } from \"https://unpkg.com/vue@3/dist/vue.esm-\nbrowser.js\";\n  import { PRODUCTS, taka, bangla } from \"../products.js\";\n  createApp({\n    setup() {\n      const khoj = ref(\"\");\n      const cart = ref([]);\n\n      const dekhano = computed(() => PRODUCTS.filter((p) => p.naam.includes(khoj.value))\n);\n      const mot = computed(() =>\n        cart.value.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0)\n      );\n\n      function kinun(id) {\n        cart.value.push(id);\n      }\n\n      return { khoj, cart, dekhano, mot, kinun, taka, bangla };\n    },\n  }).mount(\"#app\");\n</script>",
+      "code": "<div id=\"app\">\n  <h1>পণ্যের তালিকা</h1>\n  <input v-model.trim=\"khoj\" placeholder=\"পণ্য খুঁজুন...\">\n\n  <ul>\n    <li v-for=\"p in dekhano\" :key=\"p.id\">\n      {{ p.naam }}: {{ taka(p.dam) }}\n      <button @click=\"kinun(p.id)\">কিনুন</button>\n    </li>\n  </ul>\n\n  <p v-if=\"cart.length === 0\">cart খালি</p>\n  <template v-else>\n    <p>cart এ {{ bangla(cart.length) }} টা,  মোট {{ taka(mot) }} </p>\n    <button @click=\"cart = []\">cart খালি করুন </button>\n  </template>\n</div>\n\n<script type=\"module\">\n  import { createApp, ref, computed } from \"https://unpkg.com/vue@3/dist/vue.esm-\nbrowser.js\";\n  import { PRODUCTS, taka, bangla } from \"../products.js\";\n  createApp({\n    setup() {\n      const khoj = ref(\"\");\n      const cart = ref([]);\n\n      const dekhano = computed(() => PRODUCTS.filter((p) => p.naam.includes(khoj.value))\n);\n      const mot = computed(() =>\n        cart.value.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0)\n      );\n\n      function kinun(id) {\n        cart.value.push(id);\n      }\n\n      return { khoj, cart, dekhano, mot, kinun, taka, bangla };\n    },\n  }).mount(\"#app\");\n</script>",
       "language": "html",
       "runtime": "both"
     },
@@ -186,7 +186,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার JavaScript এর অংশ, আর Vue এর আসল জাদু।"
+      "text": "এবার JavaScript এর অংশ, আর Vue কীভাবে বদল বুঝতে পারে।"
     },
     {
       "type": "code",
@@ -360,7 +360,7 @@
       "type": "heading",
       "id": "sec-15-৪৩-৫-vue-এর-শহর",
       "level": 2,
-      "text": "৪৩.৫ Vue এর শহর"
+      "text": "৪৩.৫ Vue-এর অন্যান্য সরঞ্জাম"
     },
     {
       "type": "paragraph",
@@ -383,7 +383,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "Vue আর আগের অধ্যায়ের HTMX এর মধ্যে একটা অপ্রত্যাশিত বন্ধুত্ব আছে: দুজনেই HTML কে কেন্দ্রে রাখে। Vue এর template দেখতে সাধারণ HTML, শুধু কিছু বাড়তি attribute সহ, আর HTMX ও তাই। একজন HTML জানা designer দুটোই পড়তে পারে। এজন্যই Vue এর CDN সংস্করণ অনেক সময় server-rendered site এ (Django, Laravel) ঠিক সেই অংশে বসানো হয় যেখানে HTMX এর চেয়ে বেশি browser-side কাজ লাগে, যেমন একটা জটিল filter এর panel।",
         "পরের অধ্যায়ের React এর পথ আলাদা। React এ HTML এর ভেতরে JavaScript না, বরং JavaScript এর ভেতরে HTML (JSX)। v-for নেই, আছে .map() । v-if নেই, আছে && আর ternary। Vue তে তুমি নতুন কিছু শব্দ শেখো, React এ পুরনো JavaScript ই ব্যবহার করো। কোনটা ভালো, সেটা নিয়ে developer দের মধ্যে অনন্ত বিতর্ক। সত্যি হলো, দুটোই চমৎকার, আর দুটোর পেছনে একই মূল ধারণা: state থেকে ছবি, keyed তালিকা, component, একদিকে data এর প্রবাহ।"
@@ -439,7 +439,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/vue/index.html চালাও। Browser এ Vue DevTools extension install করো, আর component এর state দেখো। \"কিনুন\" চাপলে সেখানে cart বদলাতে দেখো।",
+        "projects/product-list/vue/index.html চালাও। Browser এ Vue DevTools extension install করো, আর component এর state দেখো। \"কিনুন\" চাপলে সেখানে cart বদলাতে দেখো।",
         "App এ ৪০ এর অনুশীলন ২ এর feature যোগ করো (একই পণ্য কয়বার, \"−\" বোতাম)। একটা computed দিয়ে cart থেকে [{ pondo, poriman }] এর তালিকা বানাও (অধ্যায় ১৯ এর Map দিয়ে গোনা)।",
         "watch দিয়ে cart কে localStorage এ রাখো (অধ্যায় ২৭), আর শুরুতে সেখান থেকে পড়ো। Reload করে দেখো।",
         "একটা \"দাম অনুযায়ী সাজাও\" dropdown যোগ করো ( v-model দিয়ে), আর dekhano computed এ toSorted দিয়ে সাজাও (অধ্যায় ১৭)।"
@@ -479,7 +479,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শেষে এই ছোট্ট reactivity দিয়ে জাদুর তালিকা টা চালাও: amarEffect এর ভেতরে DOM আঁকো। Search box এ লিখলে কি নিজে থেকে তালিকা আবার আঁকা হচ্ছে, কোনো render() ডাকা ছাড়া? অভিনন্দন, তুমি এইমাত্র Vue এরহৃ দয় বানিয়ে ফেললে।"
+      "text": "শেষে এই ছোট্ট reactivity দিয়ে পণ্যের তালিকা টা চালাও: amarEffect এর ভেতরে DOM আঁকো। Search box এ লিখলে কি নিজে থেকে তালিকা আবার আঁকা হচ্ছে, কোনো render() ডাকা ছাড়া? অভিনন্দন, তুমি এইমাত্র Vue এরহৃ দয় বানিয়ে ফেললে।"
     }
   ]
 }

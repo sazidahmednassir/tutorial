@@ -3,11 +3,11 @@
   "slug": "ch-32",
   "partId": "part-8",
   "label": "অধ্যায় ৩২",
-  "title": "অপেক্ষার মন্ত্র",
+  "title": "async আর await",
   "pageStart": 327,
   "pageEnd": 335,
   "codeCount": 17,
-  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "partTitle": "সময় ও সার্ভারের তথ্য",
   "prevSlug": "ch-31",
   "nextSlug": "ch-33",
   "blocks": [
@@ -87,7 +87,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"দাঁড়াও\" শুনে ভয় পেও না। অধ্যায় ২৯ এর ঘড়িঘর মনে করো। await কেরানিকে আটকায় না, শুধু এই function টাকে থামিয়ে রাখে।"
+      "text": "\"দাঁড়াও\" শুনে ভয় পেও না। অধ্যায় ২৯ এর ইভেন্ট লুপ মনে করো। await কেরানিকে আটকায় না, শুধু এই function টাকে থামিয়ে রাখে।"
     },
     {
       "type": "paragraph",
@@ -305,7 +305,7 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা গুরুত্বপূর্ণ বোঝাপড়া: async / await নতুন কোনো জাদু না। এটা promise এর উপর একটা সুন্দর মোড়ক, অধ্যায় ২২ এ class যেমন prototype এর মোড়ক ছিল। ভেতরে সেই একই promise, একই microtask, একই ঘড়িঘর।"
+      "text": "একটা গুরুত্বপূর্ণ বোঝাপড়া: async / await কীভাবে কাজ করে? এটা promise এর উপর একটা সুন্দর মোড়ক, অধ্যায় ২২ এ class যেমন prototype এর মোড়ক ছিল। ভেতরে সেই একই promise, একই microtask, একই ইভেন্ট লুপ।"
     },
     {
       "type": "paragraph",
@@ -327,7 +327,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ component লোড হওয়ার সময় data আনার কাজ হয় useEffect এর ভেতরে। কিন্তু একটা অদ্ভুত নিয়ম আছে: useEffect এর function নিজে async হতে পারে না।"
       ]

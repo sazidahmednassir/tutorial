@@ -3,35 +3,35 @@
   "slug": "ch-02",
   "partId": "part-1",
   "label": "অধ্যায় ২",
-  "title": "প্রথম মন্ত্র",
+  "title": "প্রথম কোড চালাও",
   "pageStart": 13,
   "pageEnd": 21,
   "codeCount": 25,
-  "partTitle": "শহরের দরজা",
+  "partTitle": "প্রথম প্রোগ্রাম",
   "prevSlug": "ch-01",
   "nextSlug": "ch-03",
   "blocks": [
     {
       "type": "paragraph",
-      "text": "তুমি জাদু শিখতে চাও। বই কিনলে, মন্ত্র মুখস্থ করলে। কিন্তু মন্ত্রটা পড়বে কোথায়? কোন জায়গায় দাঁড়িয়ে বললে জাদু আসলে ঘটবে?"
+      "text": "দুটি খাতার দাম বের করতে ৫০ আর ২ গুণ করতে হবে। এই হিসাবটা JavaScript দিয়ে কোথায় করবে?"
     },
     {
       "type": "paragraph",
-      "text": "প্রোগ্রামিং শিখতে গিয়ে অনেকে প্রথম দিনেই এখানে আটকে যায়। কোন software লাগবে, কী install করতে হবে, কোথায় লিখতে হবে, কীভাবে চালাতে হবে। Setup করতে করতেই আগ্রহ শেষ।"
+      "text": "শুরুতে শুধু এই পাতা আর একটি ব্রাউজার লাগবে। কোডের নিচে চালানোর বোতাম পেলে সেখানেই চেষ্টা করো।"
     },
     {
       "type": "paragraph",
-      "text": "সুখবর হলো, JavaScript এর জন্য তোমার কম্পিউটারে এই মুহূর্তে সব আছে। যে browser এ তুমি Facebook চালাও, তার ভেতরেই একটা মন্ত্রকক্ষ লুকিয়ে আছে।"
+      "text": "নিজের ব্রাউজারেও ছোট হিসাব করে দেখা যায়। যেখানে কোড লিখে ফল দেখবে, তার নাম Console।"
     },
     {
       "type": "paragraph",
-      "text": "এই অধ্যায়ে আমরা তিনটা জায়গায় মন্ত্র পড়া শিখব: browser এর console, একটা HTML page, আর Node.js।"
+      "text": "প্রথমে Console, তারপর HTML ফাইল আর শেষে Node.js দিয়ে কোড চালাব।"
     },
     {
       "type": "heading",
       "id": "sec-1-২-১-browser-এর-মন্ত্রকক্ষ-console",
       "level": 2,
-      "text": "২.১ Browser এর মন্ত্রকক্ষ: Console"
+      "text": "২.১ ব্রাউজারের Console-এ হিসাব"
     },
     {
       "type": "paragraph",
@@ -48,25 +48,25 @@
     },
     {
       "type": "paragraph",
-      "text": "একটা প্যানেল খুলবে, নিচে একটা > চিহ্ন দেখবে। এটাই console, জাদুর শহরের পরীক্ষাগার। এখানে যা লিখবে, Enter চাপলেই engine সেটা চালিয়ে ফলাফল দেখাবে।"
+      "text": "Console-এ > চিহ্নের পাশে কোড লেখো। Enter চাপলে ফল দেখবে।"
     },
     {
       "type": "paragraph",
-      "text": "প্রথমে একটা হিসাব করাও:"
+      "text": "প্রথমে দুই খাতার দাম বের করো। গুণ করতে * লিখি।"
     },
     {
       "type": "code",
-      "code": "2 + 3\n// → 5",
+      "code": "50 * 2\n// → 100",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "এবার তোমার প্রথম মন্ত্র:"
+      "text": "এবার একই হিসাবের ফলের সঙ্গে টাকাও লিখি।"
     },
     {
       "type": "code",
-      "code": "console.log(\"স্বাগতম, জাদুর শহরে!\");\n// → স্বাগতম, জাদুর শহরে!",
+      "code": "console.log(50 * 2, \"টাকা\");\n// → 100 টাকা",
       "language": "javascript",
       "runtime": "both"
     },
@@ -76,7 +76,7 @@
     },
     {
       "type": "paragraph",
-      "text": "console.log() হলো JavaScript এর সবচেয়ে বেশি ব্যবহৃত মন্ত্র। বন্ধনীর ভেতরে যা দেবে, console এ সেটা দেখাবে। লেখা (text) দিতে চাইলে সেটাকে উদ্ধৃতিচিহ্নের ভেতরে রাখতে হয়: \"এভাবে\" । সংখ্যা হলে উদ্ধৃতিচিহ্ন লাগে না।"
+      "text": "console.log() দিয়ে ফল দেখানো যায়। বন্ধনীর ভেতরে যা দেবে, console এ সেটা দেখাবে। লেখা (text) দিতে চাইলে সেটাকে উদ্ধৃতিচিহ্নের ভেতরে রাখতে হয়: \"এভাবে\" । সংখ্যা হলে উদ্ধৃতিচিহ্ন লাগে না।"
     },
     {
       "type": "paragraph",
@@ -94,7 +94,7 @@
     },
     {
       "type": "code",
-      "code": "// 🌐 browser\nalert(\"জাদু কাজ করছে!\");",
+      "code": "// 🌐 browser\nalert(\"অর্ডার নেওয়া হয়েছে!\");",
       "language": "javascript",
       "runtime": "browser"
     },
@@ -113,7 +113,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "Console এ উপরের তীর (↑) চাপলে আগের লেখা কোড আবার চলে আসে। একই কোড একটু বদলে বারবার চালাতে এটা খুব কাজের। আর Ctrl + L চাপলে console পরিষ্কার হয়ে যায়।"
       ]
@@ -143,7 +143,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার তোমার কম্পিউটারে একটা folder বানাও, নাম দাও jadur-shohor । এই বইয়ের সব কাজ এখানে হবে। VS Code এ File → Open Folder দিয়ে folder টা খোলো।"
+      "text": "এবার তোমার কম্পিউটারে একটা folder বানাও, নাম দাও local-shop । এই বইয়ের সব কাজ এখানে হবে। VS Code এ File → Open Folder দিয়ে folder টা খোলো।"
     },
     {
       "type": "paragraph",
@@ -151,7 +151,7 @@
     },
     {
       "type": "code",
-      "code": "jadur-shohor/\n├── ch02/\n│ ├── index.html\n│ └── script.js\n├── ch03/\n└── ...",
+      "code": "local-shop/\n├── ch02/\n│ ├── index.html\n│ └── script.js\n├── ch03/\n└── ...",
       "language": "javascript",
       "runtime": "both"
     },
@@ -159,7 +159,7 @@
       "type": "heading",
       "id": "sec-3-২-৩-দালানে-জাদু-বসানো-html-এর-ভেতরে-javascript",
       "level": 2,
-      "text": "২.৩ দালানে জাদু বসানো: HTML এর ভেতরে JavaScript"
+      "text": "২.৩ HTML ফাইলে JavaScript চালাও"
     },
     {
       "type": "paragraph",
@@ -167,22 +167,22 @@
     },
     {
       "type": "code",
-      "code": "<!-- 🌐 browser -->\n<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম মন্ত্র</title>\n</head>\n<body>\n  <h1>জাদুর শহর</h1>\n  <p id=\"barta\">এখনো কোনো জাদু হয়নি। </p>\n\n  <script>\n    console.log(\"page এর ভেতর থেকে বলছি!\" );\n    document.getElementById(\"barta\").textContent = \"জাদু হয়ে গেছে! ✨\" ;\n  </script>\n</body>\n</html>",
+      "code": "<!-- 🌐 browser -->\n<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম হিসাব</title>\n</head>\n<body>\n  <h1>পাড়ার দোকান</h1>\n  <p id=\"barta\">দাম হিসাব হচ্ছে। </p>\n\n  <script>\n    console.log(\"page এর ভেতর থেকে বলছি!\" );\n    document.getElementById(\"barta\").textContent = \"দুটি খাতার দাম ১০০ টাকা।\" ;\n  </script>\n</body>\n</html>",
       "language": "html",
       "runtime": "browser"
     },
     {
       "type": "paragraph",
-      "text": "File টা save করো। তারপর file এর উপর right click করে Open with Live Server বেছে নাও। Browser এ page টা খুলবে, আর লেখা থাকবে \"জাদু হয়ে গেছে! ✨\"।"
+      "text": "File টা save করো। তারপর file এর উপর right click করে Open with Live Server বেছে নাও। Browser এ page টা খুলবে, আর লেখা থাকবে \"দুটি খাতার দাম ১০০ টাকা।\"।"
     },
     {
       "type": "paragraph",
-      "text": "HTML এ লেখা ছিল \"এখনো কোনো জাদু হয়নি\", কিন্তু page দেখাচ্ছে অন্য কথা। <script> এর ভেতরের JavaScript page load হওয়ার সময় লেখাটা বদলে দিয়েছে। Console খুলে দেখো, সেখানে \"page এর ভেতর থেকে বলছি!\" লেখাটাও আছে।"
+      "text": "HTML এ লেখা ছিল \"দাম হিসাব হচ্ছে\", কিন্তু page দেখাচ্ছে অন্য কথা। <script> এর ভেতরের JavaScript page load হওয়ার সময় লেখাটা বদলে দিয়েছে। Console খুলে দেখো, সেখানে \"page এর ভেতর থেকে বলছি!\" লেখাটাও আছে।"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "<meta charset=\"UTF-8\"> লাইনটা বাদ দিও না। এটা না থাকলে অনেক সময় বাংলা লেখা ভেঙে অদ্ভুত চিহ্ন হয়ে যায়।"
       ]
@@ -191,7 +191,7 @@
       "type": "heading",
       "id": "sec-4-মন্ত্র-আলাদা-খাতায়-external-script",
       "level": 3,
-      "text": "মন্ত্র আলাদা খাতায়: external script"
+      "text": "আলাদা ফাইলে JavaScript"
     },
     {
       "type": "paragraph",
@@ -203,7 +203,7 @@
     },
     {
       "type": "code",
-      "code": "// 🌐 browser (script.js)\nconsole.log(\"আলাদা খাতা থেকে বলছি!\" );\ndocument.getElementById(\"barta\").textContent = \"আলাদা খাতার জাদু! 📖\";",
+      "code": "// 🌐 browser (script.js)\nconsole.log(\"script.js থেকে বলছি!\" );\ndocument.getElementById(\"barta\").textContent = \"তিনটি খাতার দাম ১৫০ টাকা।\";",
       "language": "javascript",
       "runtime": "browser"
     },
@@ -219,7 +219,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Save করো। Page এ এবার লেখা আসবে \"আলাদা খাতার জাদু! 📖\"।"
+      "text": "Save করো। Page এ এবার লেখা আসবে \"তিনটি খাতার দাম ১৫০ টাকা।\"।"
     },
     {
       "type": "heading",
@@ -233,7 +233,7 @@
     },
     {
       "type": "code",
-      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম মন্ত্র</title>\n  <script src=\"script.js\"></script>\n</head>",
+      "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>প্রথম হিসাব</title>\n  <script src=\"script.js\"></script>\n</head>",
       "language": "javascript",
       "runtime": "both"
     },
@@ -249,7 +249,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কেন? Browser HTML উপর থেকে নিচে পড়ে। <head> এ script পেয়েই সে সেটা চালিয়ে দেয়। কিন্তু তখনো <body> পড়াই হয়নি, মানে barta নামের <p> টা তখনো শহরে তৈরিই হয়নি। যে দালান এখনো বানানো হয়নি, তার দরজায় রং করতে গেলে তো ব্যর্থ হবেই।"
+      "text": "ব্রাউজার ওপর থেকে নিচে HTML পড়ে। এখানে script চলার সময় barta নামের অনুচ্ছেদটি এখনো তৈরি হয়নি। তাই সেটি খুঁজলে null পাওয়া যায়।"
     },
     {
       "type": "paragraph",
@@ -277,7 +277,7 @@
       "type": "heading",
       "id": "sec-6-২-৪-শহরের-বাইরে-মন্ত্র-node-js",
       "level": 2,
-      "text": "২.৪ শহরের বাইরে মন্ত্র: Node.js"
+      "text": "২.৪ Node.js দিয়ে ফাইল চালাও"
     },
     {
       "type": "paragraph",
@@ -308,7 +308,7 @@
     },
     {
       "type": "code",
-      "code": "// 🟢 node (hello.js)\nconsole.log(\"শহরের বাইরে থেকে বলছি!\" );\nconsole.log(\"২ আর ৩ মিলে হয়\", 2 + 3);",
+      "code": "// 🟢 node (hello.js)\nconsole.log(\"Node.js থেকে বলছি!\" );\nconsole.log(\"২ আর ৩ মিলে হয়\", 2 + 3);",
       "language": "javascript",
       "runtime": "node"
     },
@@ -328,7 +328,7 @@
     },
     {
       "type": "code",
-      "code": "শহরের বাইরে থেকে বলছি!\n২ আর ৩ মিলে হয় 5",
+      "code": "Node.js থেকে বলছি!\n২ আর ৩ মিলে হয় 5",
       "language": "javascript",
       "runtime": "both"
     },
@@ -414,11 +414,11 @@
       "type": "heading",
       "id": "sec-9-২-৫-console-এর-আরো-মন্ত্র",
       "level": 2,
-      "text": "২.৫ Console এর আরো মন্ত্র"
+      "text": "২.৫ Console-এ ফল দেখানোর আরও উপায়"
     },
     {
       "type": "paragraph",
-      "text": "console.log ছাড়াও console এর আরো কিছু দরকারি মন্ত্র আছে:"
+      "text": "console.log ছাড়াও console এর আরও কিছু দরকারি মেথড আছে:"
     },
     {
       "type": "code",
@@ -448,15 +448,15 @@
       "type": "heading",
       "id": "sec-10-২-৬-শহরবাসীর-সাথে-কথা-prompt-ও-confirm",
       "level": 2,
-      "text": "২.৬ শহরবাসীর সাথে কথা: prompt ও confirm"
+      "text": "২.৬ ব্যবহারকারীর উত্তর নেওয়া: prompt ও confirm"
     },
     {
       "type": "paragraph",
-      "text": "alert শুধু বার্তা দেখায়। কিন্তু browser এ আরো দুটো মন্ত্র আছে যা দিয়ে ব্যবহারকারীর কাছ থেকে উত্তর নেওয়া যায়:"
+      "text": "alert শুধু বার্তা দেখায়। কিন্তু browser এ আরও দুটি ফাংশন আছে যা দিয়ে ব্যবহারকারীর কাছ থেকে উত্তর নেওয়া যায়:"
     },
     {
       "type": "code",
-      "code": "// 🌐 browser\nconst naam = prompt(\"তোমার নাম কী?\" );\nalert(\"জাদুর শহরে স্বাগতম, \" + naam + \"!\");\n\nconst raji = confirm(\"শহর ঘুরে দেখতে চাও?\" );\nconsole.log(raji);\n// OK চাপলে → true, Cancel চাপলে → false",
+      "code": "// 🌐 browser\nconst naam = prompt(\"তোমার নাম কী?\" );\nalert(\"দোকানে স্বাগতম, \" + naam + \"!\");\n\nconst raji = confirm(\"দামের তালিকা দেখতে চাও?\" );\nconsole.log(raji);\n// OK চাপলে → true, Cancel চাপলে → false",
       "language": "javascript",
       "runtime": "browser"
     },
@@ -475,7 +475,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "যে Node.js এইমাত্র install করলে, React আর Vue তে কাজ শুরু করতে সেটাই লাগবে। আধুনিক React বা Vue প্রজেক্ট সাধারণত এভাবে তৈরি করা হয়:"
       ]

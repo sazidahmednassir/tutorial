@@ -3,11 +3,11 @@
   "slug": "ch-06",
   "partId": "part-2",
   "label": "অধ্যায় ৬",
-  "title": "চেহারা বদলের জাদু",
+  "title": "লেখা থেকে সংখ্যায় রূপান্তর",
   "pageStart": 51,
   "pageEnd": 59,
   "codeCount": 28,
-  "partTitle": "জাদুর বাক্স",
+  "partTitle": "দাম, সংখ্যা ও লেখা",
   "prevSlug": "ch-05",
   "nextSlug": "ch-07",
   "blocks": [
@@ -41,7 +41,7 @@
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এর শহরে জিনিসপত্র দরকার পড়লে নিজে নিজে চেহারা বদলে ফেলে। একে বলে type coercion। এটা না বুঝলে JavaScript কে পাগলাটে মনে হবে। বুঝলে দেখবে, পাগলামির পেছনে কয়েকটা সহজ নিয়ম আছে।"
+      "text": "ফর্মে ৫০ লিখলে তা প্রায়ই \"50\" লেখা হিসেবে আসে। \"50\" + 2 দিলে \"502\", আর Number(\"50\") + 2 দিলে 52। কোন কাজে কোন মানের ধরন বদলায় তা এবার দেখব।"
     },
     {
       "type": "heading",
@@ -193,7 +193,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(Boolean(1)); // → true\nconsole.log(Boolean(0)); // → false\nconsole.log(Boolean(\"জাদু\")); // → true\nconsole.log(Boolean(\"\")); // → false",
+      "code": "console.log(Boolean(1)); // → true\nconsole.log(Boolean(0)); // → false\nconsole.log(Boolean(\"খাতা\")); // → true\nconsole.log(Boolean(\"\")); // → false",
       "language": "javascript",
       "runtime": "both"
     },
@@ -217,7 +217,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(\"জাদুর\" + \" শহর\"); // → জাদুর শহর",
+      "code": "console.log(\"পাড়ার\" + \" দোকান\"); // → পাড়ার দোকান",
       "language": "javascript",
       "runtime": "both"
     },
@@ -280,7 +280,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "Implicit রূপান্তরের নিয়মগুলো মুখস্থ করার দরকার নেই। দরকার একটা অভ্যাস: হিসাবের আগে নিজে রূপান্তর করো। বাইরে থেকে আসা যেকোনো মান (form, URL, API) ব্যবহারের আগে Number() দিয়ে সংখ্যা বানিয়ে নাও। তাহলে JavaScript এর নিজস্ব অনুমানের উপর নির্ভর করতে হবে না।"
       ]
@@ -453,7 +453,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শহরের পাহারাদারের কথা ভাবো। তার হাতে আটজন সন্দেহভাজনের ছবি আছে। এই আটজনের কাউকে দেখলে সে গেট বন্ধ করে দেয়। বাকি যে কেউ এলে গেট খোলা।"
+      "text": "খাতার সংখ্যা 0 হলে Boolean(0) হয় false। কিন্তু ফর্ম থেকে পাওয়া \"0\" এক অক্ষরের লেখা, তাই Boolean(\"0\") হয় true।"
     },
     {
       "type": "paragraph",
@@ -481,7 +481,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(!!\"জাদু\"); // → true\nconsole.log(!!0); // → false",
+      "code": "console.log(!!\"খাতা\"); // → true\nconsole.log(!!0); // → false",
       "language": "javascript",
       "runtime": "both"
     },
@@ -492,7 +492,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ একটা খুব পরিচিত bug ৬.৫ এর কারণে ঘটে। ধরো cart এ পণ্য থাকলে তালিকা দেখাতে চাও:"
       ]
@@ -573,7 +573,7 @@
     },
     {
       "type": "code",
-      "code": "\"10\" + 5\n\"10\" - 5\n\"10\" * \"2\"\n10 + 5 + \"5\"\n\"5\" + 10 + 5\ntrue + true\n\"জাদু\" * 2",
+      "code": "\"10\" + 5\n\"10\" - 5\n\"10\" * \"2\"\n10 + 5 + \"5\"\n\"5\" + 10 + 5\ntrue + true\n\"খাতা\" * 2",
       "language": "javascript",
       "runtime": "both"
     },

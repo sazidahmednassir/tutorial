@@ -3,11 +3,11 @@
   "slug": "ch-28",
   "partId": "part-7",
   "label": "অধ্যায় ২৮",
-  "title": "🛠 প্রজেক্ট ১: জাদুর খাতা",
+  "title": "প্রজেক্ট ১ · কাজের খাতা",
   "pageStart": 285,
   "pageEnd": 298,
   "codeCount": 21,
-  "partTitle": "শহরের দালানকোঠা",
+  "partTitle": "ওয়েব পেজে কাজ",
   "prevSlug": "ch-27",
   "nextSlug": "ch-29",
   "blocks": [
@@ -17,7 +17,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এই অধ্যায়ে কোনো নতুন জিনিস শিখবে না। বরং শুরু থেকে শেষ পর্যন্ত একটা পুরো app বানাবে: জাদুর খাতা, একটা কাজের তালিকা (todo list)।"
+      "text": "এই অধ্যায়ে কোনো নতুন জিনিস শিখবে না। বরং শুরু থেকে শেষ পর্যন্ত একটা পুরো app বানাবে: কাজের খাতা, একটা কাজের তালিকা (todo list)।"
     },
     {
       "type": "paragraph",
@@ -25,7 +25,7 @@
     },
     {
       "type": "paragraph",
-      "text": "পুরো কোড বইয়ের সাথে projects/jadur-khata/ folder এ দেওয়া আছে। কিন্তু প্রথমে না দেখে নিজে বানানোর চেষ্টা করো, আটকে গেলে তবেই দেখো।"
+      "text": "প্রথমে task-list নামে একটি ফোল্ডার বানাও। নিচের ধাপ ধরে একটি করে ফাইল যোগ করো।"
     },
     {
       "type": "heading",
@@ -35,7 +35,7 @@
     },
     {
       "type": "paragraph",
-      "text": "জাদুর খাতায় থাকবে:"
+      "text": "কাজের খাতায় থাকবে:"
     },
     {
       "type": "list",
@@ -74,7 +74,7 @@
     },
     {
       "type": "code",
-      "code": "jadur-khata/\n├── index.html ← কাঠামো আর ছাঁচ\n├── style.css ←  চেহারা\n└── src/\n    ├── storage.js ← নিরাপদ স্মৃতিঘর (অধ্যায় ২৭)\n    └── app.js ← state, নিয়ম, render, ঘটনা",
+      "code": "task-list/\n├── index.html ← কাঠামো আর ছাঁচ\n├── style.css ←  চেহারা\n└── src/\n    ├── storage.js ← নিরাপদ স্মৃতিঘর (অধ্যায় ২৭)\n    └── app.js ← state, নিয়ম, render, ঘটনা",
       "language": "text",
       "runtime": "both"
     },
@@ -98,7 +98,7 @@
     },
     {
       "type": "code",
-      "code": "<main class=\"khata\">\n  <header>\n    <h1>📒 জাদুর খাতা</h1>\n    <p class=\"tarikh\" id=\"aj\"></p>\n  </header>\n\n  <form id=\"notun-form\" autocomplete=\"off\">\n    <input id=\"notun-lekha\" name=\"lekha\" placeholder=\"আজ কী করবেন?\" maxlength=\"200\" requi\nred>\n    <button type=\"submit\"> যোগ করুন </button>\n  </form>\n\n  <nav class=\"filter\" id=\"filter\">\n    <button data-filter=\"shob\">সব</button>\n    <button data-filter=\"baki\">বাকি</button>\n    <button data-filter=\"shesh\"> শেষ </button>\n  </nav>\n\n  <ul id=\"talika\" class=\"talika\"></ul>\n\n  <p id=\"khali\" class=\"khali\" hidden></p>\n\n  <footer class=\"nicher-sari\">\n    <span id=\"gonona\"></span>\n    <button id=\"shesh-muchho\" class=\"link-btn\"> শেষ হওয়াগুলো মুছুন </button>\n  </footer>\n</main>\n\n<template id=\"kaj-chach\">\n  <li class=\"kaj\">\n    <input type=\"checkbox\" class=\"tik\" aria-label=\"শেষ হয়েছে\" >\n    <span class=\"lekha\"></span>\n    <input class=\"edit\" hidden maxlength=\"200\">\n    <button class=\"muchho\" aria-label=\"মুছুন\">✕</button>\n  </li>\n</template>",
+      "code": "<main class=\"khata\">\n  <header>\n    <h1>📒 কাজের খাতা</h1>\n    <p class=\"tarikh\" id=\"aj\"></p>\n  </header>\n\n  <form id=\"notun-form\" autocomplete=\"off\">\n    <input id=\"notun-lekha\" name=\"lekha\" placeholder=\"আজ কী করবেন?\" maxlength=\"200\" requi\nred>\n    <button type=\"submit\"> যোগ করুন </button>\n  </form>\n\n  <nav class=\"filter\" id=\"filter\">\n    <button data-filter=\"shob\">সব</button>\n    <button data-filter=\"baki\">বাকি</button>\n    <button data-filter=\"shesh\"> শেষ </button>\n  </nav>\n\n  <ul id=\"talika\" class=\"talika\"></ul>\n\n  <p id=\"khali\" class=\"khali\" hidden></p>\n\n  <footer class=\"nicher-sari\">\n    <span id=\"gonona\"></span>\n    <button id=\"shesh-muchho\" class=\"link-btn\"> শেষ হওয়াগুলো মুছুন </button>\n  </footer>\n</main>\n\n<template id=\"kaj-chach\">\n  <li class=\"kaj\">\n    <input type=\"checkbox\" class=\"tik\" aria-label=\"শেষ হয়েছে\" >\n    <span class=\"lekha\"></span>\n    <input class=\"edit\" hidden maxlength=\"200\">\n    <button class=\"muchho\" aria-label=\"মুছুন\">✕</button>\n  </li>\n</template>",
       "language": "javascript",
       "runtime": "both"
     },
@@ -190,7 +190,7 @@
     },
     {
       "type": "paragraph",
-      "text": "দেখো কত ছোট আর পরিষ্কার। প্রতিটা এক লাইনের কাজ, আর পুরো পর্ব ৫ এর মন্ত্রগুলো এখানে। kajUlta তে map দিয়ে প্রতিটা কাজ দেখা হচ্ছে, যার id মেলে শুধু তার একটা নতুন কপি বানানো হচ্ছে ( { ...t, hoyeche: ! t.hoyeche } ), বাকিরা যেমন ছিল তেমনই। অধ্যায় ১৮ এর কঠিন ধাঁধার অপরিবর্তনীয় আপডেট।"
+      "text": "দেখো কত ছোট আর পরিষ্কার। প্রতিটা এক লাইনের কাজ, আর পুরো পর্ব ৫ এর মেথডগুলো এখানে। kajUlta তে map দিয়ে প্রতিটা কাজ দেখা হচ্ছে, যার id মেলে শুধু তার একটা নতুন কপি বানানো হচ্ছে ( { ...t, hoyeche: ! t.hoyeche } ), বাকিরা যেমন ছিল তেমনই। অধ্যায় ১৮ এর কঠিন ধাঁধার অপরিবর্তনীয় আপডেট।"
     },
     {
       "type": "paragraph",
@@ -386,7 +386,7 @@
     },
     {
       "type": "code",
-      "code": "const STORAGE_KEY = \"jadur-khata:v1\";\nconst FILTERS = [\"shob\", \"baki\", \"shesh\"];\n\nlet state = stateLoad();\n\nfunction khaliState() {\n  return { version: 1, tasks: [], filter: \"shob\" };\n}\n\nfunction stateLoad() {\n  const data = porao(STORAGE_KEY, null);\n  if (!data || data.version !== 1 || !Array.isArray(data.tasks)) {\n    return khaliState();\n  }\n\n  const tasks = data.tasks.filter(\n    (t) =>\n      t &&\n      typeof t.id === \"string\" &&\n      typeof t.lekha === \"string\" &&\n      t.lekha.trim() !== \"\" &&\n      typeof t.hoyeche === \"boolean\"\n  );\n\n  const filter = FILTERS.includes(data.filter) ? data.filter : \"shob\";\n  return { version: 1, tasks, filter };\n}",
+      "code": "const STORAGE_KEY = \"task-list:v1\";\nconst FILTERS = [\"shob\", \"baki\", \"shesh\"];\n\nlet state = stateLoad();\n\nfunction khaliState() {\n  return { version: 1, tasks: [], filter: \"shob\" };\n}\n\nfunction stateLoad() {\n  const data = porao(STORAGE_KEY, null);\n  if (!data || data.version !== 1 || !Array.isArray(data.tasks)) {\n    return khaliState();\n  }\n\n  const tasks = data.tasks.filter(\n    (t) =>\n      t &&\n      typeof t.id === \"string\" &&\n      typeof t.lekha === \"string\" &&\n      t.lekha.trim() !== \"\" &&\n      typeof t.hoyeche === \"boolean\"\n  );\n\n  const filter = FILTERS.includes(data.filter) ? data.filter : \"shob\";\n  return { version: 1, tasks, filter };\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -510,10 +510,10 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "এই app টা যেমন বানালে, ঠিক সেটাই React এ:",
-        "```jsx function JadurKhata() { const [state, setState] = useLocalStorage(\"jadur-khata:v1\", khaliState()); const dekhano = dekhanoTasks(state.tasks, state.filter); return (",
+        "```jsx function TaskList() { const [state, setState] = useLocalStorage(\"task-list:v1\", khaliState()); const dekhano = dekhanoTasks(state.tasks, state.filter); return (",
         "{dekhano.map((t) => ( • setState({ ...state, tasks: kajUlta(state.tasks, t.id) })} /> {t.lekha}",
         "))}",
         "); } ```",
@@ -569,11 +569,11 @@
         "ভাবার প্রশ্ন: স্তূপ কত বড় হতে দেবে? হাজার বার বদলালে হাজারটা state memory তে। একটা সীমা বসাও, ধরো ৫০। আর filter বদলানো কি undo এর স্তূপে যাওয়া উচিত, নাকি শুধু কাজের বদল?",
         "খ. রপ্তানি আর আমদানি",
         "দুটো button:",
-        "•\"খাতা download করুন\": পুরো state একটা .json file হিসেবে download হবে। (ইঙ্গিত: new Blob([json], { type: \"application/json\" }) , URL.createObjectURL , আর একটা অদৃশ্য <a download=\"jadur- khata.json\"> তৈরি করে তার click() ।)",
+        "•\"খাতা download করুন\": পুরো state একটা .json file হিসেবে download হবে। (ইঙ্গিত: new Blob([json], { type: \"application/json\" }) , URL.createObjectURL , আর একটা অদৃশ্য <a download=\"task-list.json\"> তৈরি করে তার click() ।)",
         "•\"খাতা upload করুন\": একটা <input type=\"file\"> দিয়ে সেই file বেছে নিলে তার কাজগুলো খাতায় আসবে। (ইঙ্গিত: file.text() দিয়ে file এর লেখা পাওয়া যায়, কিন্তু এটা অপেক্ষা করতে হয়, অধ্যায় ২৩.৬ এর মতো await লাগবে।) Upload এর সময় দুটো প্রশ্নের সিদ্ধান্ত তোমার:",
         "1.বর্তমান কাজগুলো মুছে দেবে, নাকি নতুনগুলো যোগ করবে? একই id দুই জায়গায় থাকলে কী হবে?",
         "2.কেউ ইচ্ছা করে ভুল বা ক্ষতিকর file দিলে? stateLoad এর যাচাইয়ের নিয়ম এখানেও কীভাবে ব্যবহার করবে? (ইঙ্গিত: যাচাইয়ের অংশটা আলাদা একটা function বানিয়ে ফেলো, যা যেকোনো data নেয়।)",
-        "await দরকার হওয়া দেখে বুঝতেই পারছ, পরের পর্বে কী আসছে। File পড়া, server থেকে data আনা, অপেক্ষা করা: শহরের ঘড়িঘর আর ডাকঘরের রহস্য।"
+        "await দরকার হওয়া দেখে বুঝতেই পারছ, পরের পর্বে কী আসছে। File পড়া, server থেকে data আনা, অপেক্ষা করা: ইভেন্ট লুপ আর সার্ভার থেকে তথ্য আনা।"
       ]
     }
   ]

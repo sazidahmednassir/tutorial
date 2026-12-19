@@ -3,11 +3,11 @@
   "slug": "ch-07",
   "partId": "part-2",
   "label": "অধ্যায় ৭",
-  "title": "কথার জাদু",
+  "title": "স্ট্রিং দিয়ে রসিদ লেখো",
   "pageStart": 60,
   "pageEnd": 68,
-  "codeCount": 33,
-  "partTitle": "জাদুর বাক্স",
+  "codeCount": 32,
+  "partTitle": "দাম, সংখ্যা ও লেখা",
   "prevSlug": "ch-06",
   "nextSlug": "ch-08",
   "blocks": [
@@ -39,7 +39,7 @@
     },
     {
       "type": "paragraph",
-      "text": "লেখা নিয়ে এরকম কাজ প্রতিটা প্রজেক্টে প্রতিদিন হয়। এই অধ্যায়ে শিখব লেখার সাথে জাদু করা।"
+      "text": "লেখা নিয়ে এরকম কাজ প্রতিটা প্রজেক্টে প্রতিদিন হয়। এই অধ্যায়ে শিখব লেখা কাটা, জোড়া লাগানো আর খোঁজা।"
     },
     {
       "type": "heading",
@@ -163,24 +163,14 @@
     },
     {
       "type": "code",
-      "code": "const receipt = `",
-      "language": "javascript",
-      "runtime": "both"
-    },
-    {
-      "type": "paragraph",
-      "text": "জাদুর দোকান"
-    },
-    {
-      "type": "code",
-      "code": "------------\nপণ্য: টি-শার্ট\nমোট: 960 টাকা\n`;\nconsole.log(receipt);",
+      "code": "const receipt = `\nপাড়ার দোকান\n------------\nপণ্য: টি-শার্ট\nমোট: 960 টাকা\n`;\nconsole.log(receipt);",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "লেখার ভেতরে কোনো বাক্সের মান বসাতে হলে সবসময় template literal ব্যবহার করো। + দিয়ে জোড়া লাগানো শুধু খুব ছোট কাজের জন্য রেখে দাও।"
       ]
@@ -233,21 +223,21 @@
     },
     {
       "type": "code",
-      "code": "console.log(\"জাদু\".length); // → 4",
+      "code": "console.log(\"খাতা\".length); // → 4",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "\"জাদু\" তো দুই অক্ষর, জা আর দু। চার কেন?"
+      "text": "\"খাতা\" তো দুই অক্ষর, খা আর তা। চার কেন?"
     },
     {
       "type": "paragraph",
-      "text": "কারণ কম্পিউটারের চোখে \"জাদু\" হলো চারটা আলাদা টুকরো: জ , ◌া , দ , ◌ু । আমরা যেটাকে একটা অক্ষর দেখি, সেটা আসলে ব্যঞ্জনবর্ণ আর কারচিহ্ন জোড়া লেগে তৈরি।"
+      "text": "JavaScript-এ length গোনে UTF-16 কোড ইউনিট। “খাতা” লিখতে খ, া, ত, া লাগে। তাই চোখে খা আর তা দেখলেও length হয় ৪।"
     },
     {
       "type": "code",
-      "code": "console.log(\"জাদু\"[1]); // → ◌া",
+      "code": "console.log(\"খাতা\"[1]); // → ◌া",
       "language": "javascript",
       "runtime": "both"
     },
@@ -278,14 +268,14 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "মানুষের চোখে যা একটা অক্ষর, সেটা গুনতে JavaScript এ একটা বিশেষ যন্ত্র আছে:"
       ]
     },
     {
       "type": "code",
-      "code": "const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });\n console.log([...segmenter.segment(\"জাদু\")].length); // → 2\n console.log([...segmenter.segment(\"ক্ষমা\")].length); // → 2",
+      "code": "const segmenter = new Intl.Segmenter(\"bn\", { granularity: \"grapheme\" });\n console.log([...segmenter.segment(\"খাতা\")].length); // → 2\n console.log([...segmenter.segment(\"ক্ষমা\")].length); // → 2",
       "language": "javascript",
       "runtime": "both"
     },
@@ -305,7 +295,7 @@
     },
     {
       "type": "code",
-      "code": "let shobdo = \"জাদু\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → জাদু",
+      "code": "let shobdo = \"খাতা\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → খাতা",
       "language": "javascript",
       "runtime": "both"
     },
@@ -317,11 +307,11 @@
       "type": "heading",
       "id": "sec-8-৭-৪-লেখার-মন্ত্র-string-method",
       "level": 2,
-      "text": "৭.৪ লেখার মন্ত্র: string method"
+      "text": "৭.৪ স্ট্রিং মেথডের ব্যবহার"
     },
     {
       "type": "paragraph",
-      "text": "String এর সাথে কাজ করার জন্য JavaScript এ প্রচুর তৈরি মন্ত্র আছে, যাদের বলে method। Method ডাকা হয় বিন্দু দিয়ে: lekha.methodNaam() ।"
+      "text": "String এর সাথে কাজ করার জন্য JavaScript এ অনেক তৈরি মেথড আছে। Method ডাকা হয় বিন্দু দিয়ে: lekha.methodNaam() ।"
     },
     {
       "type": "heading",
@@ -439,7 +429,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(\"jadur-shohor-js\".split(\"-\"));\n// → [ 'jadur', 'shohor', 'js' ]",
+      "code": "console.log(\"local-shop-js\".split(\"-\"));\n// → [ 'local', 'shop', 'js' ]",
       "language": "javascript",
       "runtime": "both"
     },
@@ -477,7 +467,7 @@
       "type": "heading",
       "id": "sec-16-মন্ত্রের-শিকল",
       "level": 3,
-      "text": "মন্ত্রের শিকল"
+      "text": "পরপর একাধিক মেথড"
     },
     {
       "type": "paragraph",
@@ -526,7 +516,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "Template literal এর ${ } ধারণাটা প্রায় সব framework এ আছে, একটু ভিন্ন চেহারায়:"
       ]
@@ -539,7 +529,7 @@
     },
     {
       "type": "paragraph",
-      "text": "গর্ত রেখে মান বসানো, একই জাদু। আর তিনটা framework ই একটা গুরুত্বপূর্ণ কাজ নিজে করে দেয়: কাস্টমারের দেওয়া নামে যদি কোনো ক্ষতিকর HTML কোড থাকে, সেটা কোড হিসেবে না চালিয়ে সাধারণ লেখা হিসেবে দেখায়।"
+      "text": "গর্ত রেখে মান বসানো, একই নিয়ম। আর তিনটা framework ই একটা গুরুত্বপূর্ণ কাজ নিজে করে দেয়: কাস্টমারের দেওয়া নামে যদি কোনো ক্ষতিকর HTML কোড থাকে, সেটা কোড হিসেবে না চালিয়ে সাধারণ লেখা হিসেবে দেখায়।"
     },
     {
       "type": "paragraph",
@@ -557,7 +547,7 @@
       "items": [
         "উদ্ধৃতির ভেতরে একই উদ্ধৃতি। Escape করো ( \\\" ) অথবা বাইরে অন্য ধরনের উদ্ধৃতি দাও।",
         "Template literal এ backtick এর বদলে সাধারণ উদ্ধৃতি। \"মোট: ${mot}\" লিখলে ${mot} হুবহু লেখা হিসেবেই দেখাবে।",
-        "বাংলা লেখায় length কে অক্ষর সংখ্যা ভাবা। \"জাদু\" এর length ৪।",
+        "বাংলা লেখায় length কে অক্ষর সংখ্যা ভাবা। \"খাতা\" এর length ৪।",
         "Method কে মূল string বদলাবে ভাবা। naam.trim(); একা লিখলে কিছুই হয় না। ফলাফল একটা বাক্সে রাখতে হয়: naam = naam.trim();",
         "replace দিয়ে সব বদলানোর আশা। শুধু প্রথমটা বদলায়। সবগুলোর জন্য replaceAll ।",
         "slice এর শেষ অবস্থান অন্তর্ভুক্ত ভাবা। slice(0, 3) অবস্থান ০, ১, ২ নেয়, ৩ না।",
@@ -596,7 +586,7 @@
         "একটা phone number \"01812345678\" থেকে এভাবে দেখাও: 018****5678 (মাঝের চার অঙ্ক লুকানো)। slice আর repeat ব্যবহার করো।",
         "কাস্টমার নামের ঘরে লিখেছে \" md. rahim uddin \" । এটাকে পরিষ্কার করে \"MD. RAHIM UDDIN\" বানাও।",
         "একটা file এর নাম \"invoice-2026.pdf\" । এটা PDF কিনা, আর নামে \"invoice\" আছে কিনা, দুটো আলাদা লাইনে দেখাও।",
-        "\"জাদুর শহর\" এর length কত হবে, আগে অনুমান করো। তারপর চালিয়ে দেখো, আর split(\"\") দিয়ে টুকরোগুলোও দেখো।"
+        "\"পাড়ার দোকান\" এর length কত হবে, আগে অনুমান করো। তারপর চালিয়ে দেখো, আর split(\"\") দিয়ে টুকরোগুলোও দেখো।"
       ]
     },
     {

@@ -3,11 +3,11 @@
   "slug": "ch-44",
   "partId": "part-10",
   "label": "অধ্যায় ৪৪",
-  "title": "React",
+  "title": "React দিয়ে তালিকা",
   "pageStart": 458,
   "pageEnd": 467,
   "codeCount": 17,
-  "partTitle": "পাশের শহরগুলো",
+  "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-43",
   "nextSlug": "ch-45",
   "blocks": [
@@ -31,7 +31,7 @@
       "type": "heading",
       "id": "sec-1-৪৪-১-মূল-মন্ত্র-ui-f-state",
       "level": 2,
-      "text": "৪৪.১ মূল মন্ত্র: UI = f(state)"
+      "text": "৪৪.১ মূল নিয়ম: UI = f(state)"
     },
     {
       "type": "paragraph",
@@ -53,11 +53,11 @@
       "type": "heading",
       "id": "sec-2-৪৪-২-জাদুর-তালিকা-react-এ",
       "level": 2,
-      "text": "৪৪.২ জাদুর তালিকা, React এ"
+      "text": "৪৪.২ পণ্যের তালিকা, React এ"
     },
     {
       "type": "code",
-      "code": "import { useState } from \"react\";\nimport { PRODUCTS, taka, bangla } from \"./products.js\";\n\nfunction PondoSari({ pondo, onKinun }) {\n  return (\n    <li>\n      {pondo.naam}: {taka(pondo.dam)}{\" \"}\n      <button onClick={() => onKinun(pondo.id)}>কিনুন</button>\n    </li>\n  );\n}\n\nfunction CartBox({ cart, onKhali }) {\n  if (cart.length === 0) return <p>cart খালি</p>;\n\n  const mot = cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0);\n  return (\n    <>\n      <p>cart এ {bangla(cart.length)} টা, মোট {taka(mot)}</p>\n      <button onClick={onKhali}>cart খালি করুন </button>\n    </>\n  );\n}\n\nexport default function App() {\n  const [khoj, setKhoj] = useState(\"\");\n  const [cart, setCart] = useState([]);\n\n  const dekhano = PRODUCTS.filter((p) => p.naam.includes(khoj));\n\n  return (\n    <>\n      <h1>জাদুর তালিকা</h1>\n      <input\n        value={khoj}\n        onChange={(e) => setKhoj(e.target.value.trim())}\n        placeholder=\"পণ্য খুঁজুন...\"\n      />\n      <ul>\n        {dekhano.map((p) => (\n          <PondoSari key={p.id} pondo={p} onKinun={(id) => setCart([...cart, id])} />\n        ))}\n      </ul>\n      <CartBox cart={cart} onKhali={() => setCart([])} />\n    </>\n  );\n}",
+      "code": "import { useState } from \"react\";\nimport { PRODUCTS, taka, bangla } from \"./products.js\";\n\nfunction PondoSari({ pondo, onKinun }) {\n  return (\n    <li>\n      {pondo.naam}: {taka(pondo.dam)}{\" \"}\n      <button onClick={() => onKinun(pondo.id)}>কিনুন</button>\n    </li>\n  );\n}\n\nfunction CartBox({ cart, onKhali }) {\n  if (cart.length === 0) return <p>cart খালি</p>;\n\n  const mot = cart.reduce((j, id) => j + PRODUCTS.find((p) => p.id === id).dam, 0);\n  return (\n    <>\n      <p>cart এ {bangla(cart.length)} টা, মোট {taka(mot)}</p>\n      <button onClick={onKhali}>cart খালি করুন </button>\n    </>\n  );\n}\n\nexport default function App() {\n  const [khoj, setKhoj] = useState(\"\");\n  const [cart, setCart] = useState([]);\n\n  const dekhano = PRODUCTS.filter((p) => p.naam.includes(khoj));\n\n  return (\n    <>\n      <h1>পণ্যের তালিকা</h1>\n      <input\n        value={khoj}\n        onChange={(e) => setKhoj(e.target.value.trim())}\n        placeholder=\"পণ্য খুঁজুন...\"\n      />\n      <ul>\n        {dekhano.map((p) => (\n          <PondoSari key={p.id} pondo={p} onKinun={(id) => setCart([...cart, id])} />\n        ))}\n      </ul>\n      <CartBox cart={cart} onKhali={() => setCart([])} />\n    </>\n  );\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -365,19 +365,19 @@
     },
     {
       "type": "code",
-      "code": "npm create vite@latest jadur-talika -- --template react\ncd jadur-talika\nnpm install\nnpm run dev",
+      "code": "npm create vite@latest product-list -- --template react\ncd product-list\nnpm install\nnpm run dev",
       "language": "bash",
       "runtime": "terminal"
     },
     {
       "type": "paragraph",
-      "text": "তারপর src/App.jsx এর জায়গায় এই অধ্যায়ের কোড বসাও, আর src/products.js এ পণ্যের তালিকা। অথবা বইয়ের projects/pasher-shohor/react/ folder এ তৈরি প্রজেক্ট আছে: npm install , তারপর npm run dev ।"
+      "text": "এই অধ্যায়ের কোড src/App.jsx আর পণ্যের তালিকা src/products.js ফাইলে রাখো। নিজের প্রজেক্ট ফোল্ডারে npm install চালিয়ে তারপর npm run dev দাও।"
     },
     {
       "type": "heading",
       "id": "sec-14-৪৪-৮-react-এর-শহর",
       "level": 2,
-      "text": "৪৪.৮ React এর শহর"
+      "text": "৪৪.৮ React-এর অন্যান্য সরঞ্জাম"
     },
     {
       "type": "paragraph",
@@ -402,7 +402,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "Vue আর React এর একটা মূল পার্থক্য, যা এই দুই অধ্যায় পাশাপাশি রাখলে স্পষ্ট হয়:",
         "Vue জানে কোন state কোথায় ব্যবহার হয় (Proxy দিয়ে দেখে), তাই শুধু সেই component আবার আঁকে যে সেই state পড়েছে।",
@@ -443,7 +443,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "React (২০১৩, Facebook) এর মূল মন্ত্র: UI = f(state)। প্রতিবার পুরো UI বর্ণনা করো, React শুধু পার্থক্যটুকু DOM এ বসায়।",
+        "React (২০১৩, Facebook) এর মূল নিয়ম: UI = f(state)। প্রতিবার পুরো UI বর্ণনা করো, React শুধু পার্থক্যটুকু DOM এ বসায়।",
         "JSX হলো JavaScript এর ভেতরে HTML এর মতো লেখা, যা function call এ রূপান্তরিত হয়। { } এ শুধু expression।",
         "Component একটা function, props তার parameter (শুধু পড়া যায়)। Data নিচে props দিয়ে, খবর উপরে callback দিয়ে।",
         "useState দেয় মান আর বদলানোর function। set ডাকলে component আবার চলে (render)।",
@@ -464,7 +464,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/react/ চালাও। React DevTools extension install করো, আর Components tab এ প্রতিটা component এর props আর state দেখো। \"Highlight updates when components render\" চালু করে search box এ লেখো। কোন কোন component আবার আঁকা হচ্ছে?",
+        "নিজের React প্রজেক্ট চালাও। React DevTools extension install করো, আর Components tab এ প্রতিটা component এর props আর state দেখো। \"Highlight updates when components render\" চালু করে search box এ লেখো। কোন কোন component আবার আঁকা হচ্ছে?",
         "৪০ এর অনুশীলন ২ এর feature (একই পণ্য কয়বার, \"−\" বোতাম) যোগ করো। CartBox এর ভেতরে Map দিয়ে গুনতে পারো (অধ্যায় ১৯)।",
         "অধ্যায় ২৭ এর জানালার useLocalStorage hook টা লেখো (অধ্যায় ২৭ এর porao আর rakho দিয়ে), আর cart এর জন্য useState এর জায়গায় ব্যবহার করো।",
         "এই component এ তিনটা ভুল আছে, খুঁজে ঠিক করো:"
@@ -481,7 +481,7 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "ক. আবহাওয়ার জাদু, React এ",
+        "ক. আবহাওয়ার খবর, React এ",
         "অধ্যায় ৩৪ এর আবহাওয়ার app টা React এ নতুন করে লেখো। শর্ত:",
         "1. weather.js আর api.js কোনো বদল ছাড়া ব্যবহার করবে (অধ্যায় ৩৪ এ ইচ্ছা করে এদের DOM থেকে আলাদা রাখা হয়েছিল, এবার সেই সিদ্ধান্তের পুরস্কার)",
         "2.একটা custom hook useAbohawa(elaka) , যা ফেরত দেয় { tothyo, opekkha, bortho, abar }",

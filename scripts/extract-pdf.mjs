@@ -1,3 +1,4 @@
+import { adaptCourseMap, adaptLesson } from './shop-lessons.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -349,6 +350,7 @@ function finalizeCourseBlocks(blocks, courseId) {
 }
 
 async function writeCourseOutput(courseMeta, parts, chapterBlocksMap) {
+  adaptCourseMap(courseMeta.id, parts);
   const courseDir = path.join(COURSES_DIR, courseMeta.id);
   const chaptersDir = path.join(courseDir, 'chapters');
   fs.mkdirSync(chaptersDir, { recursive: true });
@@ -368,6 +370,7 @@ async function writeCourseOutput(courseMeta, parts, chapterBlocksMap) {
     const nextSlug = i < flatChapters.length - 1 ? flatChapters[i + 1].ch.slug : null;
     const blocks = finalizeCourseBlocks(chapterBlocksMap.get(ch.slug) || [], courseMeta.id);
 
+    adaptLesson(courseMeta.id, ch.slug, blocks);
     const codeCount = blocks.filter((b) => b.type === 'code').length;
     const calloutCount = blocks.filter((b) => b.type === 'callout').length;
     ch.codeCount = codeCount;
@@ -515,7 +518,7 @@ async function extractJsCourse(pdfPath) {
         id: 'part-0',
         number: '০',
         title: 'শুরুর কথা',
-        summary: 'লেখকের কথা, বইটা কার জন্য এবং শহরের মানচিত্র',
+        summary: 'খাতার দাম দিয়ে প্রথম হিসাব',
         chapters: [
           {
             id: 'intro',
@@ -592,8 +595,8 @@ async function extractJsCourse(pdfPath) {
     {
       id: 'js',
       shortLabel: 'JavaScript',
-      title: 'জাদুর শহর JS',
-      subtitle: 'JS কঠিন না, শুধু শহরটা চেনা হয়নি।',
+      title: 'সহজ JavaScript',
+      subtitle: 'খাতার দাম থেকে শুরু করে নিজের ওয়েব অ্যাপ বানাও।',
       author: 'Ifte Samul Ohy',
       icon: '⚡',
       hasRunnableJs: true,
@@ -948,8 +951,8 @@ async function extractGitGithubCourse(pdfPath) {
     {
       id: 'git-github',
       shortLabel: 'Git & GitHub',
-      title: 'Git ও GitHub: আদি থেকে অন্ত',
-      subtitle: 'প্রথম commit থেকে team-এ কাজ পর্যন্ত — বাংলায় Git ও GitHub-এর পূর্ণ বই',
+      title: 'সহজ Git ও GitHub',
+      subtitle: 'দোকানের দামের তালিকা দিয়ে কমিট, ব্রাঞ্চ আর দলবদ্ধ কাজ শেখো।',
       author: 'ইফতে সামউল ওহী',
       icon: '🌿',
       hasRunnableJs: false,

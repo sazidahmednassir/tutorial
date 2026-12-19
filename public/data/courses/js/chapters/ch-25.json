@@ -3,11 +3,11 @@
   "slug": "ch-25",
   "partId": "part-7",
   "label": "অধ্যায় ২৫",
-  "title": "দালান বদলানো",
+  "title": "পাতায় লেখা বদলাও",
   "pageStart": 255,
   "pageEnd": 263,
   "codeCount": 23,
-  "partTitle": "শহরের দালানকোঠা",
+  "partTitle": "ওয়েব পেজে কাজ",
   "prevSlug": "ch-24",
   "nextSlug": "ch-26",
   "blocks": [
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "text": "সবচেয়ে সহজ কাজ, আর অধ্যায় ১ এর সেই জাদু:"
+      "text": "সবচেয়ে সহজ কাজ, আর প্রথম অধ্যায়ের মতো লেখা বদলানো:"
     },
     {
       "type": "code",
@@ -380,7 +380,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "২৫.৫ এর render function এর ধারণাটাই React:"
       ]

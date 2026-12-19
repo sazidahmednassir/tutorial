@@ -9,7 +9,7 @@ import { BlockRenderer } from '../src/components/BlockRenderer';
 import type { ContentBlock, CourseMeta, SearchEntry, TocData } from '../src/types/content';
 
 const sampleToc: TocData = {
-  bookTitle: 'জাদুর শহর JS',
+  bookTitle: 'সহজ JavaScript',
   subtitle: 'বাংলায় জাভাস্ক্রিপ্ট টিউটোরিয়াল',
   author: 'লেখক',
   totalChapters: 3,
@@ -110,7 +110,7 @@ const sampleCourses: CourseMeta[] = [
   {
     id: 'js',
     shortLabel: 'JavaScript',
-    title: 'জাদুর শহর JS',
+    title: 'সহজ JavaScript',
     subtitle: 'JS কঠিন না',
     author: 'Ifte Samul Ohy',
     icon: '⚡',
@@ -132,7 +132,7 @@ const sampleCourses: CourseMeta[] = [
   {
     id: 'git-github',
     shortLabel: 'Git & GitHub',
-    title: 'Git ও GitHub: আদি থেকে অন্ত',
+    title: 'সহজ Git ও GitHub',
     subtitle: 'বাংলায় Git ও GitHub',
     author: 'ইফতে সামউল ওহী',
     icon: '🌿',
@@ -336,7 +336,7 @@ describe('Sidebar', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('জাদুর শহর JS')).toBeInTheDocument();
+    expect(screen.getByText('সহজ JavaScript')).toBeInTheDocument();
     expect(screen.getByText('পর্ব ১: ভিত্তি')).toBeInTheDocument();
     expect(screen.getByText('পর্ব ২: ডম ও ব্রাউজার')).toBeInTheDocument();
 
@@ -417,7 +417,7 @@ describe('Navbar', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('link', { name: /জাদুর শহর/ })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /সহজ কোড/ })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: /Playground/ })).toHaveAttribute('href', '/try');
     expect(screen.getByText('2/10 সম্পন্ন')).toBeInTheDocument();
 

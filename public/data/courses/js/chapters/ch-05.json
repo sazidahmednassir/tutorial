@@ -3,11 +3,11 @@
   "slug": "ch-05",
   "partId": "part-2",
   "label": "অধ্যায় ৫",
-  "title": "বাক্সের রকমফের",
+  "title": "সংখ্যা, লেখা আর অন্য ধরনের মান",
   "pageStart": 43,
   "pageEnd": 50,
   "codeCount": 24,
-  "partTitle": "জাদুর বাক্স",
+  "partTitle": "দাম, সংখ্যা ও লেখা",
   "prevSlug": "ch-04",
   "nextSlug": "ch-06",
   "blocks": [
@@ -31,13 +31,13 @@
     },
     {
       "type": "paragraph",
-      "text": "বাক্সে কী ধরনের জিনিস আছে, সেটা না জানলে এরকম ভুল প্রতিদিন হবে। এই অধ্যায়ে আমরা JavaScript এর শহরে যত রকম জিনিস আছে সেগুলো চিনব।"
+      "text": "বাক্সে কী ধরনের জিনিস আছে, সেটা না জানলে এরকম ভুল প্রতিদিন হবে। এই অধ্যায়ে আমরা JavaScript-এ যত ধরনের মান আছে সেগুলো চিনব।"
     },
     {
       "type": "heading",
       "id": "sec-1-৫-১-শহরের-জিনিসপত্র-data-type",
       "level": 2,
-      "text": "৫.১ শহরের জিনিসপত্র: data type"
+      "text": "৫.১ মানের ধরন বা data type"
     },
     {
       "type": "paragraph",
@@ -49,7 +49,7 @@
     },
     {
       "type": "paragraph",
-      "text": "string \"জাদু\" , 'ঢাকা' লেখা"
+      "text": "string \"খাতা\" , 'ঢাকা' লেখা"
     },
     {
       "type": "paragraph",
@@ -141,7 +141,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শহরের প্রতিটা সুইচ হয় চালু, নয় বন্ধ। মাঝামাঝি কিছু নেই। অধ্যায় ৯ এ সিদ্ধান্ত নেওয়ার সময় boolean ই হবে মূল অস্ত্র।"
+      "text": "দোকানের বাতির সুইচ হয় চালু, নয় বন্ধ। মাঝামাঝি কিছু নেই। অধ্যায় ৯ এ সিদ্ধান্ত নেওয়ার সময় boolean ই হবে মূল অস্ত্র।"
     },
     {
       "type": "callout",
@@ -211,7 +211,7 @@
     },
     {
       "type": "paragraph",
-      "text": "symbol এমন একটা মান যা পুরো শহরে অনন্য, আর কারো সাথে কখনো মিলবে না। অধ্যায় ৩৫ এ এর ব্যবহার দেখবে।"
+      "text": "Symbol() ডাকলে প্রতিবার আলাদা একটি মান পাও। একই বর্ণনা দিলেও দুটি কলের ফল আলাদা। অধ্যায় ৩৫-এ এর ব্যবহার দেখবে।"
     },
     {
       "type": "code",
@@ -231,7 +231,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(typeof \"জাদু\"); // → string\nconsole.log(typeof 450); // → number\nconsole.log(typeof true); // → boolean\nconsole.log(typeof undefined); // → undefined\nconsole.log(typeof 10n); // → bigint\nconsole.log(typeof Symbol()); // → symbol\nconsole.log(typeof { a: 1 }); // → object",
+      "code": "console.log(typeof \"খাতা\"); // → string\nconsole.log(typeof 450); // → number\nconsole.log(typeof true); // → boolean\nconsole.log(typeof undefined); // → undefined\nconsole.log(typeof 10n); // → bigint\nconsole.log(typeof Symbol()); // → symbol\nconsole.log(typeof { a: 1 }); // → object",
       "language": "javascript",
       "runtime": "both"
     },
@@ -355,7 +355,7 @@
     },
     {
       "type": "code",
-      "code": "const dokan1 = { naam: \"জাদুর দোকান\" };\nconst dokan2 = dokan1;\ndokan2.naam = \"নতুন দোকান\" ;\n\nconsole.log(dokan1.naam); // → নতুন দোকান 😲",
+      "code": "const dokan1 = { naam: \"পাড়ার দোকান\" };\nconst dokan2 = dokan1;\ndokan2.naam = \"নতুন দোকান\" ;\n\nconsole.log(dokan1.naam); // → নতুন দোকান 😲",
       "language": "javascript",
       "runtime": "both"
     },
@@ -365,7 +365,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কারণ object সরাসরি বাক্সে থাকে না। Object থাকে শহরের গুদামের একটা আলাদা ঘরে, আর বাক্সে থাকে শুধু সেই ঘরের ঠিকানা লেখা একটা চিরকুট । const dokan2 = dokan1 লিখলে চিরকুটটার ফটোকপি হয়, ঘরের না। এখন দুটো বাক্সে দুটো চিরকুট, কিন্তু দুটোতেই একই ঠিকানা। যে চিরকুট ধরেই যাও, একই ঘরে পৌঁছাবে।"
+      "text": "কারণ object সরাসরি বাক্সে থাকে না। Object থাকে মেমরির একটা আলাদা ঘরে, আর বাক্সে থাকে শুধু সেই ঘরের ঠিকানা লেখা একটা চিরকুট । const dokan2 = dokan1 লিখলে চিরকুটটার ফটোকপি হয়, ঘরের না। এখন দুটো বাক্সে দুটো চিরকুট, কিন্তু দুটোতেই একই ঠিকানা। যে চিরকুট ধরেই যাও, একই ঘরে পৌঁছাবে।"
     },
     {
       "type": "paragraph",
@@ -383,7 +383,7 @@
     },
     {
       "type": "code",
-      "code": "console.log(5 === 5); // → true\nconsole.log(\"জাদু\" === \"জাদু\"); // → true\nconsole.log({ a: 1 } === { a: 1 }); // → false 😲",
+      "code": "console.log(5 === 5); // → true\nconsole.log(\"খাতা\" === \"খাতা\"); // → true\nconsole.log({ a: 1 } === { a: 1 }); // → false 😲",
       "language": "javascript",
       "runtime": "both"
     },
@@ -409,7 +409,7 @@
     },
     {
       "type": "code",
-      "code": "let shobdo = \"জাদু\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → জাদু",
+      "code": "let shobdo = \"খাতা\";\nshobdo[0] = \"ক\";\nconsole.log(shobdo); // → খাতা",
       "language": "javascript",
       "runtime": "both"
     },
@@ -420,7 +420,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ একটা বিখ্যাত নিয়ম আছে: state সরাসরি বদলাবে না, নতুন object বানাবে।",
         "```jsx // ❌ ভুল: React বুঝবেই না কিছু বদলেছে user.naam = \"নতুন নাম\"; setUser(user);",
@@ -505,7 +505,7 @@
     },
     {
       "type": "code",
-      "code": "let x = \"জাদু\";\nlet y = x;\ny = \"মন্ত্র\";\nconsole.log(x);\n\nconst p = { shohor: \"ঢাকা\" };\nconst q = p;\nq.shohor = \"রাজশাহী\";\nconsole.log(p.shohor);",
+      "code": "let x = \"খাতা\";\nlet y = x;\ny = \"কলম\";\nconsole.log(x);\n\nconst p = { shohor: \"ঢাকা\" };\nconst q = p;\nq.shohor = \"রাজশাহী\";\nconsole.log(p.shohor);",
       "language": "javascript",
       "runtime": "both"
     },

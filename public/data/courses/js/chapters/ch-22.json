@@ -3,11 +3,11 @@
   "slug": "ch-22",
   "partId": "part-6",
   "label": "অধ্যায় ২২",
-  "title": "কারখানার নকশা",
+  "title": "ক্লাস থেকে অবজেক্ট তৈরি",
   "pageStart": 223,
   "pageEnd": 234,
   "codeCount": 22,
-  "partTitle": "শহরের নাগরিক",
+  "partTitle": "বড় প্রোগ্রাম গোছানো",
   "prevSlug": "ch-21",
   "nextSlug": "ch-23",
   "blocks": [
@@ -37,7 +37,7 @@
     },
     {
       "type": "paragraph",
-      "text": "২০১৫ সালে ES6 এ এসবের সমাধান এল: class। নতুন কোনো জাদু না, ভেতরে ভেতরে সেই একই prototype। কিন্তু নকশাটা এক জায়গায়, পরিষ্কার, আর অনেক নিরাপদ।"
+      "text": "২০১৫ সালে ES6 এ এসবের সমাধান এল: class। ভেতরে সেই একই prototype। কিন্তু নকশাটা এক জায়গায়, পরিষ্কার, আর অনেক নিরাপদ।"
     },
     {
       "type": "heading",
@@ -243,7 +243,7 @@
     },
     {
       "type": "code",
-      "code": "class DigitalPondo extends Pondo {\n  constructor(naam, dam, fileSize) {\n    super(naam, dam); // বাবার constructor ডাকো\n    this.fileSize = fileSize; // তারপর নিজের জিনিস\n  }\n\n  dekhao() {\n    return `${super.dekhao()} (ডাউনলোড, ${this.fileSize} MB)`;\n  }\n}\n\nconst ebook = new DigitalPondo(\"জাদুর শহর\", 99, 12);\n\nconsole.log(ebook.dekhao());\n// → জাদুর শহর: 99 টাকা (ডাউনলোড, 12 MB)\nconsole.log(ebook.vatSoho); // → 104 (বাবার কাছ থেকে পাওয়া)\nconsole.log(ebook instanceof DigitalPondo); // → true\nconsole.log(ebook instanceof Pondo); // → true",
+      "code": "class DigitalPondo extends Pondo {\n  constructor(naam, dam, fileSize) {\n    super(naam, dam); // বাবার constructor ডাকো\n    this.fileSize = fileSize; // তারপর নিজের জিনিস\n  }\n\n  dekhao() {\n    return `${super.dekhao()} (ডাউনলোড, ${this.fileSize} MB)`;\n  }\n}\n\nconst ebook = new DigitalPondo(\"পাড়ার দোকান\", 99, 12);\n\nconsole.log(ebook.dekhao());\n// → পাড়ার দোকান: 99 টাকা (ডাউনলোড, 12 MB)\nconsole.log(ebook.vatSoho); // → 104 (বাবার কাছ থেকে পাওয়া)\nconsole.log(ebook instanceof DigitalPondo); // → true\nconsole.log(ebook instanceof Pondo); // → true",
       "language": "javascript",
       "runtime": "both"
     },
@@ -386,7 +386,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "Angular এ প্রতিটা component, প্রতিটা service একটা TypeScript class:"
       ]

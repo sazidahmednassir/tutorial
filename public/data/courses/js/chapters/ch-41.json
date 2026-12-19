@@ -3,11 +3,11 @@
   "slug": "ch-41",
   "partId": "part-10",
   "label": "অধ্যায় ৪১",
-  "title": "jQuery: পুরনো শহরের গল্প",
+  "title": "jQuery দিয়ে তালিকা",
   "pageStart": 432,
   "pageEnd": 438,
   "codeCount": 8,
-  "partTitle": "পাশের শহরগুলো",
+  "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-40",
   "nextSlug": "ch-42",
   "blocks": [
@@ -17,7 +17,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কিন্তু তখন Internet Explorer আর Firefox একই কাজের জন্য আলাদা আলাদা মন্ত্র বুঝত। Event লাগাতে Firefox এ addEventListener , Internet Explorer এ attachEvent , আর event object পাওয়ার নিয়মও আলাদা। Class দিয়ে element খোঁজার কোনো তৈরি উপায় ছিল না ( querySelector আসেনি, getElementsByClassName ও না)। AJAX এর জন্য XMLHttpRequest বানাতে Internet Explorer এ লাগত new ActiveXObject(\"Microsoft.XMLHTTP\") । প্রতিটা ছোট কাজের জন্য প্রতিটা browser এর আলাদা কোড, if দিয়ে দিয়ে।"
+      "text": "কিন্তু তখন Internet Explorer আর Firefox একই কাজের জন্য আলাদা আলাদা মেথড বুঝত। Event লাগাতে Firefox এ addEventListener , Internet Explorer এ attachEvent , আর event object পাওয়ার নিয়মও আলাদা। Class দিয়ে element খোঁজার কোনো তৈরি উপায় ছিল না ( querySelector আসেনি, getElementsByClassName ও না)। AJAX এর জন্য XMLHttpRequest বানাতে Internet Explorer এ লাগত new ActiveXObject(\"Microsoft.XMLHTTP\") । প্রতিটা ছোট কাজের জন্য প্রতিটা browser এর আলাদা কোড, if দিয়ে দিয়ে।"
     },
     {
       "type": "paragraph",
@@ -95,7 +95,7 @@
       "type": "heading",
       "id": "sec-3-দরকারি-মন্ত্র-আর-তাদের-আধুনিক-রূপ",
       "level": 3,
-      "text": "দরকারি মন্ত্র আর তাদের আধুনিক রূপ"
+      "text": "দরকারি মেথড আর তাদের আধুনিক রূপ"
     },
     {
       "type": "paragraph",
@@ -157,7 +157,7 @@
       "type": "heading",
       "id": "sec-4-৪১-২-জাদুর-তালিকা-jquery-তে",
       "level": 2,
-      "text": "৪১.২ জাদুর তালিকা, jQuery তে"
+      "text": "৪১.২ পণ্যের তালিকা, jQuery তে"
     },
     {
       "type": "code",
@@ -222,7 +222,7 @@
         "querySelector আর querySelectorAll , jQuery এর $ এর আদলে",
         "classList , jQuery এর addClass এর মতো",
         "fetch , $.ajax এর চেয়েও সহজ, promise সহ",
-        "সব browser এর আচরণ একই রকম হয়ে এলো, Internet Explorer বিদায় নিল ফলে যে সমস্যার জন্য jQuery এর জন্ম, সেই সমস্যাটাই আর নেই। অধ্যায় ৪১.১ এর টেবিলের ডান কলাম এখন সব browser এ চলে, কোনো library ছাড়া। একটা জনপ্রিয় website আছে, \"You Might Not Need jQuery\", যার পুরো কাজ হলো দেখানো প্রতিটা jQuery মন্ত্রের সাধারণ JavaScript বিকল্প।"
+        "সব browser এর আচরণ একই রকম হয়ে এলো, Internet Explorer বিদায় নিল ফলে যে সমস্যার জন্য jQuery এর জন্ম, সেই সমস্যাটাই আর নেই। অধ্যায় ৪১.১ এর টেবিলের ডান কলাম এখন সব browser এ চলে, কোনো library ছাড়া। একটা জনপ্রিয় website আছে, \"You Might Not Need jQuery\", যার পুরো কাজ হলো দেখানো প্রতিটা jQuery মেথডের সাধারণ JavaScript বিকল্প।"
       ]
     },
     {
@@ -259,7 +259,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "jQuery এর উত্তরাধিকার আজকের framework গুলোর মধ্যে বেঁচে আছে, অপ্রত্যাশিত জায়গায়।",
         "jQuery দেখিয়েছিল, \"CSS selector দিয়ে element বাছাই করো আর তার উপর কাজ করো\" ধারণাটা কত শক্তিশালী। পরের অধ্যায়ের HTMX ঠিক এটাই ব্যবহার করে: hx-target=\"#cart\" , hx-target=\"closest li\" ।",
@@ -313,7 +313,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/jquery/ এর app টা চালাও। তারপর একই app এ ৪০ এর অনুশীলন ২ এর feature (একই পণ্য কয়বার, \"−\" বোতাম) যোগ করো।",
+        "projects/product-list/jquery/ এর app টা চালাও। তারপর একই app এ ৪০ এর অনুশীলন ২ এর feature (একই পণ্য কয়বার, \"−\" বোতাম) যোগ করো।",
         "এই jQuery কোডটা আধুনিক JavaScript এ লেখো, কোনো library ছাড়া:"
       ]
     },
@@ -336,7 +336,7 @@
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
         "নিজের ছোট্ট jQuery",
-        "jQuery এর মূল জাদুটা আসলে অবাক করা রকম ছোট। নিজে একটা বানাও, নাম দাও $$ (আসল jQuery এর সাথে গুলিয়ে না যেতে):"
+        "jQuery এর মূল কাজটা আসলে অবাক করা রকম ছোট। নিজে একটা বানাও, নাম দাও $$ (আসল jQuery এর সাথে গুলিয়ে না যেতে):"
       ]
     },
     {
@@ -363,7 +363,7 @@
     },
     {
       "type": "paragraph",
-      "text": "শেষে ৪১.২ এর জাদুর তালিকা টা আসল jQuery এর বদলে তোমার $$ দিয়ে চালাও। কত লাইন লাগল তোমার library তে? এখন বুঝতে পারছ, কেন বলা হয় jQuery ছিল \"আধুনিক JavaScript এর নকশার খসড়া\"?"
+      "text": "শেষে ৪১.২ এর পণ্যের তালিকা টা আসল jQuery এর বদলে তোমার $$ দিয়ে চালাও। কত লাইন লাগল তোমার library তে? এখন বুঝতে পারছ, কেন বলা হয় jQuery ছিল \"আধুনিক JavaScript এর নকশার খসড়া\"?"
     }
   ]
 }

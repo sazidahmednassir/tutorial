@@ -3,39 +3,39 @@
   "slug": "ch-03",
   "partId": "part-1",
   "label": "অধ্যায় ৩",
-  "title": "শহরের নিয়মকানুন",
+  "title": "কোড লেখার নিয়ম",
   "pageStart": 22,
   "pageEnd": 32,
   "codeCount": 31,
-  "partTitle": "শহরের দরজা",
+  "partTitle": "প্রথম প্রোগ্রাম",
   "prevSlug": "ch-02",
   "nextSlug": "ch-04",
   "blocks": [
     {
       "type": "paragraph",
-      "text": "ঢাকার রাস্তায় নিয়ম ভাঙলেও অনেক সময় কিছু হয় না। ভুল লেনে গাড়ি চালালে হয়তো কেউ হর্ন দেবে, কিন্তু গাড়ি চলতেই থাকবে।"
+      "text": "দোকানের নাম লিখতে একটি উদ্ধৃতিচিহ্ন বাদ পড়লে কী হবে? আর return লেখার পরেই লাইন বদলালে?"
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এর শহর একটু অদ্ভুত। কিছু নিয়মে সে ভীষণ কড়া: একটা বন্ধনী ভুল জায়গায় পড়লেই পুরো script চলা বন্ধ, একটা লাইনও চলবে না। আবার কিছু নিয়মে সে অতিরিক্ত উদার: তুমি কোনো জিনিস ভুলে গেলে সে নিজেই অনুমান করে বসিয়ে দেয়।"
+      "text": "প্রথম ভুলে কোড চলার আগেই ত্রুটি দেখা দেবে। দ্বিতীয় ক্ষেত্রে কোড চললেও প্রত্যাশিত ফল পাবে না।"
     },
     {
       "type": "paragraph",
-      "text": "সমস্যা হলো, তার অনুমান সবসময় তোমার মনের কথার সাথে মেলে না। এই অধ্যায়ের সবচেয়ে বিপজ্জনক উদাহরণটা দেখো:"
+      "text": "একটি উদাহরণে দেখো লাইন বদলানোর ফলে কীভাবে উত্তর বদলে যায়।"
     },
     {
       "type": "code",
-      "code": "function dao() {\n  return\n  {\n    naam: \"জাদু\"\n  };\n}\n\nconsole.log(dao());\n// → undefined",
+      "code": "function dao() {\n  return\n  {\n    naam: \"খাতা\"\n  };\n}\n\nconsole.log(dao());\n// → undefined",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "তুমি চেয়েছিলে { naam: \"জাদু\" } ফেরত আসুক। এসেছে undefined , মানে কিছুই না। কোনো error নেই, কোনো সতর্কবার্তা নেই, চুপচাপ ভুল ফলাফল।"
+      "text": "তুমি চেয়েছিলে { naam: \"খাতা\" } ফেরত আসুক। এসেছে undefined , মানে কিছুই না। কোনো error নেই, কোনো সতর্কবার্তা নেই, চুপচাপ ভুল ফলাফল।"
     },
     {
       "type": "paragraph",
-      "text": "কেন এমন হলো? এই অধ্যায় শেষে তুমি নিজেই ব্যাখ্যা করতে পারবে। তার আগে শহরের মূল নিয়মগুলো জানতে হবে।"
+      "text": "কেন এমন হলো? এই অধ্যায় শেষে তুমি নিজেই ব্যাখ্যা করতে পারবে। তার আগে কোড লেখার নিয়মগুলো জানতে হবে।"
     },
     {
       "type": "heading",
@@ -63,7 +63,7 @@
     },
     {
       "type": "code",
-      "code": "2 + 3 // মান: 5\n\"জাদুর\" + \" শহর\" // মান: \"জাদুর শহর\"\n10 > 5 // মান: true\nshohor // মান: বাক্সের ভেতরে যা আছে",
+      "code": "2 + 3 // মান: 5\n\"পাড়ার\" + \" দোকান\" // মান: \"পাড়ার দোকান\"\n10 > 5 // মান: true\nshohor // মান: বাক্সের ভেতরে যা আছে",
       "language": "javascript",
       "runtime": "both"
     },
@@ -117,7 +117,7 @@
     },
     {
       "type": "code",
-      "code": "function dao() {\n  return\n  {\n    naam: \"জাদু\"\n  };\n}",
+      "code": "function dao() {\n  return\n  {\n    naam: \"খাতা\"\n  };\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -133,7 +133,7 @@
     },
     {
       "type": "paragraph",
-      "text": "return; মানে খালি হাতে ফেরত যাও, অর্থাৎ undefined । নিচের { naam: \"জাদু\" } অংশটা কখনো চলেই না।"
+      "text": "return; মানে খালি হাতে ফেরত যাও, অর্থাৎ undefined । নিচের { naam: \"খাতা\" } অংশটা কখনো চলেই না।"
     },
     {
       "type": "paragraph",
@@ -141,7 +141,7 @@
     },
     {
       "type": "code",
-      "code": "function dao() {\n  return {\n    naam: \"জাদু\"\n  };\n}\n\nconsole.log(dao());\n// → { naam: 'জাদু' }",
+      "code": "function dao() {\n  return {\n    naam: \"খাতা\"\n  };\n}\n\nconsole.log(dao());\n// → { naam: 'খাতা' }",
       "language": "javascript",
       "runtime": "both"
     },
@@ -157,7 +157,7 @@
     },
     {
       "type": "code",
-      "code": "const naam = \"জাদু\"\nconst baki = naam\n(1 + 2)\nconsole.log(baki)\n// → TypeError: naam is not a function",
+      "code": "const naam = \"খাতা\"\nconst baki = naam\n(1 + 2)\nconsole.log(baki)\n// → TypeError: naam is not a function",
       "language": "javascript",
       "runtime": "both"
     },
@@ -196,7 +196,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "আগের অধ্যায়ে যে Prettier install করেছ, সেটা save করার সময় নিজেই semicolon বসিয়ে দিতে পারে। VS Code এর Settings এ গিয়ে \"Format On Save\" চালু করে দাও। তারপর কোড save করলেই সুন্দর করে সাজানো হয়ে যাবে।"
       ]
@@ -213,13 +213,13 @@
     },
     {
       "type": "code",
-      "code": "let naam = \"ইফতে\";\nlet Naam = \"ওহী\";\nlet NAAM = \"জাদুকর\";\n\nconsole.log(naam); // → ইফতে\nconsole.log(Naam); // → ওহী\nconsole.log(NAAM); // → জাদুকর",
+      "code": "let naam = \"ইফতে\";\nlet Naam = \"ওহী\";\nlet NAAM = \"মিতা\";\n\nconsole.log(naam); // → ইফতে\nconsole.log(Naam); // → ওহী\nconsole.log(NAAM); // → মিতা",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "এখানে তিনটা আলাদা বাক্স, তিনটা আলাদা মান। শহরে \"রহিম\", \"Rahim\" আর \"RAHIM\" তিনজন আলাদা মানুষ, যদিও নাম শুনতে একই।"
+      "text": "JavaScript বড় আর ছোট হাতের অক্ষর আলাদা করে দেখে। তাই naam, Naam আর NAAM তিনটি আলাদা নাম।"
     },
     {
       "type": "paragraph",
@@ -311,7 +311,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "VS Code এ কোনো লাইন বা কয়েকটা লাইন select করে Ctrl + / চাপলে সেগুলো একবারে comment হয়ে যায়। আবার চাপলে comment উঠে যায়। কোনো অংশ সাময়িক বন্ধ রেখে পরীক্ষা করতে এটা খুব কাজের।"
       ]
@@ -364,13 +364,13 @@
     },
     {
       "type": "code",
-      "code": "let shohor2 = \"খুলনা\"; // ✅\nlet _gopon = \"রহস্য\"; // ✅\nlet $dam = 100; // ✅\nlet Class = \"দশম\"; // ✅ (বড় হাতের C, তাই সংরক্ষিত শব্দ না)\n\nlet 2shohor = \"খুলনা\"; // ❌ সংখ্যা দিয়ে শুরু\nlet shohor-2 = \"খুলনা\"; // ❌ মাঝে -\nlet jadur shohor = \"JS\"; // ❌ মাঝে space\nlet class = \"দশম\"; // ❌ সংরক্ষিত শব্দ",
+      "code": "let shohor2 = \"খুলনা\"; // ✅\nlet _gopon = \"রহস্য\"; // ✅\nlet $dam = 100; // ✅\nlet Class = \"দশম\"; // ✅ (বড় হাতের C, তাই সংরক্ষিত শব্দ না)\n\nlet 2shohor = \"খুলনা\"; // ❌ সংখ্যা দিয়ে শুরু\nlet shohor-2 = \"খুলনা\"; // ❌ মাঝে -\nlet shop name = \"JS\"; // ❌ মাঝে space\nlet class = \"দশম\"; // ❌ সংরক্ষিত শব্দ",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "কিছু সংরক্ষিত শব্দ যেগুলো নাম হিসেবে দেওয়া যাবে না: let , const , var , if , else , for , while , function , return , class , new , this , true , false , null । এগুলোর প্রতিটা শহরের কোনো না কোনো সরকারি দপ্তরের নাম, সাধারণ নাগরিক এই নাম নিতে পারে না।"
+      "text": "কিছু সংরক্ষিত শব্দ যেগুলো নাম হিসেবে দেওয়া যাবে না: let , const , var , if , else , for , while , function , return , class , new , this , true , false , null । এই শব্দগুলোর নির্দিষ্ট কাজ আছে।"
     },
     {
       "type": "heading",
@@ -408,13 +408,13 @@
     },
     {
       "type": "code",
-      "code": "let jadurShohor = \"JS\";\nlet userName = \"ifte\";\nlet totalDamWithDelivery = 150;",
+      "code": "let shopName = \"পাড়ার দোকান\";\nlet userName = \"ifte\";\nlet totalDamWithDelivery = 150;",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "শব্দগুলোর মাঝে বড় হাতের অক্ষরগুলো উটের কুঁজের মতো উঁচু হয়ে থাকে, তাই এর নাম camelCase। আর এই বইয়ের নামটা jadurShohor সেই রীতিতেই লেখা, কারণ এই শহরে এভাবেই নাম রাখা হয়।"
+      "text": "shopName-এ প্রথম শব্দ ছোট হাতের অক্ষরে শুরু হয়। পরের শব্দের প্রথম অক্ষর বড় হাতের। এই রীতিকে বলে camelCase।"
     },
     {
       "type": "paragraph",
@@ -426,11 +426,11 @@
     },
     {
       "type": "paragraph",
-      "text": "camelCase jadurShohor variable, function (সবচেয়ে বেশি)"
+      "text": "camelCase shopName variable, function (সবচেয়ে বেশি)"
     },
     {
       "type": "paragraph",
-      "text": "PascalCase JadurShohor class, React component"
+      "text": "PascalCase ShopName class, React component"
     },
     {
       "type": "paragraph",
@@ -448,7 +448,7 @@
     },
     {
       "type": "paragraph",
-      "text": "{ } দিয়ে ঘেরা কোডের অংশকে বলে block। একটা block কে শহরের একটা পাড়া ভাবো, ভেতরের সব statement একসাথে একটা দল।"
+      "text": "এক জোড়া { } দিয়ে কয়েকটি নির্দেশ একসঙ্গে রাখলে তাকে block বলে।"
     },
     {
       "type": "code",
@@ -486,7 +486,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখানে আমরা let দিয়ে কোনো বাক্স বানাইনি, সরাসরি shohor এ মান রেখেছি। JavaScript আপত্তি না করে নিজেই একটা বাক্স বানিয়ে নিয়েছে, তাও পুরো শহরের সবার জন্য খোলা একটা বাক্স (global)।"
+      "text": "এখানে আমরা let দিয়ে কোনো বাক্স বানাইনি, সরাসরি shohor এ মান রেখেছি। JavaScript আপত্তি না করে নিজেই একটা বাক্স বানিয়ে নিয়েছে, তাও সবার জন্য খোলা একটি ভ্যারিয়েবল (global)।"
     },
     {
       "type": "paragraph",
@@ -504,7 +504,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এবার engine সাথে সাথে ধরিয়ে দিল। Strict mode এ শহরের পুলিশ কড়া হয়ে যায়: যে ভুলগুলো আগে চুপচাপ ঘটে যেত, সেগুলোয় এখন error দেয়।"
+      "text": "Strict mode-এ আগে ঘোষণা না করে কোনো নামে মান রাখতে গেলে ReferenceError হয়।"
     },
     {
       "type": "paragraph",
@@ -545,19 +545,19 @@
     },
     {
       "type": "paragraph",
-      "text": "ধরন মানে কখন ধরা পড়ে"
+      "text": "কোন ভুল কখন ধরা পড়ে?"
     },
     {
       "type": "paragraph",
-      "text": "SyntaxError লেখার নিয়মই ভুল, engine বুঝতেই পারছে না চালানোর আগেই, একটা লাইনও চলে না"
+      "text": "SyntaxError — লেখার নিয়মে ভুল থাকলে কোড চালানোর আগেই ধরা পড়ে।"
     },
     {
       "type": "paragraph",
-      "text": "ReferenceError এমন নাম ব্যবহার করেছ যা শহরে নেই চালানোর সময়, ওই লাইনে এসে"
+      "text": "ReferenceError — কোড চলার সময় এমন একটি নাম ব্যবহার করা হয়েছে যা খুঁজে পাওয়া যায়নি।"
     },
     {
       "type": "paragraph",
-      "text": "TypeError জিনিসটা আছে, কিন্তু ভুল কাজে ব্যবহার করছ চালানোর সময়, ওই লাইনে এসে"
+      "text": "TypeError — মানটি আছে, কিন্তু তার ওপর যে কাজ করতে চাও তা করা যায় না।"
     },
     {
       "type": "paragraph",
@@ -570,7 +570,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ তুমি এমন কোড দেখবে:"
       ]
@@ -627,7 +627,7 @@
         "return এর সাথে একই লাইনে মান শুরু করতে হবে।",
         "JavaScript case-sensitive। naam আর Naam আলাদা।",
         "নাম সংখ্যা দিয়ে শুরু হবে না, space বা - থাকবে না, সংরক্ষিত শব্দ হবে না।",
-        "Variable আর function এর নাম camelCase এ: jadurShohor ।",
+        "Variable আর function এর নাম camelCase এ: shopName ।",
         "\"use strict\"; ভুলগুলোকে চুপচাপ ঘটতে না দিয়ে error দেয়।",
         "Error এর তিন অংশ: ধরন, বার্তা, ঠিকানা।"
       ]
@@ -666,7 +666,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "নিচের নামগুলো camelCase এ লেখো: \"delivery charge\", \"total product count\", \"is logged in\", \"jadur shohor er map\"।",
+        "নিচের নামগুলো camelCase এ লেখো: \"delivery charge\", \"total product count\", \"is logged in\", \"shop price list\"।",
         "এই কোডটা এলোমেলো। এই অধ্যায়ের নিয়ম মেনে সাজিয়ে লেখো, আর যেখানে দরকার \"কেন\" বলে দেয় এমন comment যোগ করো:"
       ]
     },
@@ -694,7 +694,7 @@
     },
     {
       "type": "code",
-      "code": "function shohorerNaam() {\n  return\n    \"জাদুর শহর\";\n}\nconsole.log(shohorerNaam());",
+      "code": "function dokanerNaam() {\n  return\n    \"পাড়ার দোকান\";\n}\nconsole.log(dokanerNaam());",
       "language": "javascript",
       "runtime": "both"
     },
@@ -704,7 +704,7 @@
     },
     {
       "type": "code",
-      "code": "let shuru = \"জাদু\"\nlet shesh = shuru\n[0]\nconsole.log(shesh)",
+      "code": "let shuru = \"খাতা\"\nlet shesh = shuru\n[0]\nconsole.log(shesh)",
       "language": "javascript",
       "runtime": "both"
     },

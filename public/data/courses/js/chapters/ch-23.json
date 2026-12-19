@@ -3,11 +3,11 @@
   "slug": "ch-23",
   "partId": "part-6",
   "label": "অধ্যায় ২৩",
-  "title": "শহর ভাগ করা",
+  "title": "মডিউলে কোড ভাগ করো",
   "pageStart": 235,
   "pageEnd": 244,
   "codeCount": 17,
-  "partTitle": "শহরের নাগরিক",
+  "partTitle": "বড় প্রোগ্রাম গোছানো",
   "prevSlug": "ch-22",
   "nextSlug": "ch-24",
   "blocks": [
@@ -364,7 +364,7 @@
     },
     {
       "type": "paragraph",
-      "text": "await শব্দটা নতুন: এর মানে \"লোড শেষ হওয়া পর্যন্ত অপেক্ষা করো।\" কারণ file টা হয়তো internet থেকে আনতে হবে, তাতে সময় লাগে। এটা পর্ব ৮ এর জাদু (অধ্যায় ৩১ আর ৩২), এখন শুধু জেনে রাখো dynamic import আছে, আর button চাপার পরে ভারী module লোড করতে এটা ব্যবহার হয়।"
+      "text": "await শব্দটা নতুন: এর মানে \"লোড শেষ হওয়া পর্যন্ত অপেক্ষা করো।\" কারণ file টা হয়তো internet থেকে আনতে হবে, তাতে সময় লাগে। এটা পর্ব ৮ এর বিষয় (অধ্যায় ৩১ আর ৩২), এখন শুধু জেনে রাখো dynamic import আছে, আর button চাপার পরে ভারী module লোড করতে এটা ব্যবহার হয়।"
     },
     {
       "type": "heading",
@@ -378,13 +378,13 @@
     },
     {
       "type": "code",
-      "code": "jadur-dokan/\n├── index.html\n├── package.json\n└── src/\n    ├── main.js ←  শুরুর বিন্দু, সব জোড়া লাগায়\n    ├── models/\n    │ ├── Pondo.js ← export default class Pondo\n    │ └── Cart.js ← export default class Cart\n    ├── rules/\n    │ ├── delivery.js ← export function getDelivery\n    │ └── discount.js ← export function getDiscount\n    └── utils/\n        ├── format.js ← takaDekhao, maskPhone\n        └── bangla.js ← banglaToEnglish, englishToBangla",
+      "code": "local-shop/\n├── index.html\n├── package.json\n└── src/\n    ├── main.js ←  শুরুর বিন্দু, সব জোড়া লাগায়\n    ├── models/\n    │ ├── Pondo.js ← export default class Pondo\n    │ └── Cart.js ← export default class Cart\n    ├── rules/\n    │ ├── delivery.js ← export function getDelivery\n    │ └── discount.js ← export function getDiscount\n    └── utils/\n        ├── format.js ← takaDekhao, maskPhone\n        └── bangla.js ← banglaToEnglish, englishToBangla",
       "language": "javascript",
       "runtime": "both"
     },
     {
       "type": "paragraph",
-      "text": "প্রতিটা file এর একটা দায়িত্ব, অধ্যায় ১২ এর \"এক মন্ত্র এক কাজ\" এর file সংস্করণ। Delivery এর নিয়ম বদলাতে হলে কোথায় যেতে হবে, নতুন কেউ এসেও এক নজরে বুঝবে।"
+      "text": "প্রতিটা file এর একটা দায়িত্ব, অধ্যায় ১২ এর \"এক ফাংশন এক কাজ\" এর file সংস্করণ। Delivery এর নিয়ম বদলাতে হলে কোথায় যেতে হবে, নতুন কেউ এসেও এক নজরে বুঝবে।"
     },
     {
       "type": "callout",
@@ -397,7 +397,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "আধুনিক frontend এর প্রতিটা প্রজেক্ট module দিয়ে সাজানো। React এ প্রতিটা component সাধারণত নিজের file এ, export default function ProductCard() { ... } । Vue তে প্রতিটা .vue file (Single File Component) একটা module, যার ভেতরে HTML, JavaScript আর CSS একসাথে।",
         "কিন্তু একটা React প্রজেক্টে শত শত module থাকে, আর npm থেকে আনা হাজারো। Browser কে এতগুলো আলাদা file আনতে বললে page খুলতে অনেক সময় লাগবে। তাই Vite এর মতো tool (অধ্যায় ২ এর জানালায় দেখেছিলে) কাজ শেষে সব module জোড়া লাগিয়ে কয়েকটা বড় file বানায়। এই কাজের নাম bundling। React এর JSX কে সাধারণ JavaScript এ রূপান্তরও (অধ্যায় ৩ এর জানালা) এই tool গুলোই করে। অধ্যায় ৩৮ এ বিস্তারিত।",
@@ -469,7 +469,7 @@
       "content": [
         "এই বইয়ে এখন পর্যন্ত তুমি যত function আর class লিখেছ, সব জোড়া লাগিয়ে একটা আসল প্রজেক্ট বানাও।",
         "ক. ভাগ করো",
-        "২৩.৭ এর নকশা ধরে একটা jadur-dokan folder বানাও। নিচের জিনিসগুলো তোমার আগের অধ্যায়ের সমাধান থেকে নিয়ে ঠিক জায়গায় রাখো:",
+        "২৩.৭ এর নকশা ধরে একটা local-shop folder বানাও। নিচের জিনিসগুলো তোমার আগের অধ্যায়ের সমাধান থেকে নিয়ে ঠিক জায়গায় রাখো:",
         "• utils/bangla.js : অধ্যায় ১২ এর banglaToEnglish , englishToBangla",
         "• utils/format.js : takaDekhao , maskPhone",
         "• rules/delivery.js : অধ্যায় ১২ এর কঠিন ধাঁধার getDelivery",

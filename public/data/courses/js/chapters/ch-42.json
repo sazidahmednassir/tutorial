@@ -3,11 +3,11 @@
   "slug": "ch-42",
   "partId": "part-10",
   "label": "অধ্যায় ৪২",
-  "title": "HTMX: HTML এর ভেতরেই জাদু",
+  "title": "HTMX দিয়ে তালিকা",
   "pageStart": 439,
   "pageEnd": 448,
   "codeCount": 18,
-  "partTitle": "পাশের শহরগুলো",
+  "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-41",
   "nextSlug": "ch-43",
   "blocks": [
@@ -39,7 +39,7 @@
       "type": "heading",
       "id": "sec-1-৪২-১-প্রথম-জাদু",
       "level": 2,
-      "text": "৪২.১ প্রথম জাদু"
+      "text": "৪২.১ প্রথম অনুরোধ"
     },
     {
       "type": "code",
@@ -186,7 +186,7 @@
       "type": "heading",
       "id": "sec-7-৪২-৩-জাদুর-তালিকা-htmx-এ",
       "level": 2,
-      "text": "৪২.৩ জাদুর তালিকা, HTMX এ"
+      "text": "৪২.৩ পণ্যের তালিকা, HTMX এ"
     },
     {
       "type": "paragraph",
@@ -200,7 +200,7 @@
     },
     {
       "type": "code",
-      "code": "<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>জাদুর তালিকা: HTMX</title>\n  <script src=\"/htmx.min.js\"></script>\n</head>\n<body>\n  <h1>জাদুর তালিকা</h1>\n\n  <input\n    type=\"search\"\n    name=\"q\"\n    placeholder=\"পণ্য খুঁজুন...\"\n    hx-get=\"/talika\"\n    hx-trigger=\"input changed delay:300ms, search\"\n    hx-target=\"#talika\"\n  >\n\n  <ul id=\"talika\">{{talika}}</ul>\n  <div id=\"cart\">{{cart}}</div>\n</body>\n</html>",
+      "code": "<!DOCTYPE html>\n<html lang=\"bn\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>পণ্যের তালিকা: HTMX</title>\n  <script src=\"/htmx.min.js\"></script>\n</head>\n<body>\n  <h1>পণ্যের তালিকা</h1>\n\n  <input\n    type=\"search\"\n    name=\"q\"\n    placeholder=\"পণ্য খুঁজুন...\"\n    hx-get=\"/talika\"\n    hx-trigger=\"input changed delay:300ms, search\"\n    hx-target=\"#talika\"\n  >\n\n  <ul id=\"talika\">{{talika}}</ul>\n  <div id=\"cart\">{{cart}}</div>\n</body>\n</html>",
       "language": "html",
       "runtime": "both"
     },
@@ -278,7 +278,7 @@
     },
     {
       "type": "code",
-      "code": "cd projects/pasher-shohor/htmx\nnpm install\nnpm start",
+      "code": "cd projects/product-list/htmx\nnpm install\nnpm start",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -482,7 +482,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "HTMX নিজে backend নিরপেক্ষ, যেকোনো ভাষার server এর সাথে চলে। কিন্তু প্রতিটা জনপ্রিয় backend এর জন্য সাহায্যকারী package আছে। Django তে django-htmx , যা request টা HTMX থেকে এসেছে কিনা ( request.htmx ) জানায়, যাতে একই view কখনো পুরো page আর কখনো শুধু একটা টুকরো পাঠাতে পারে। Django এর template এর {% include %} দিয়ে একটা টুকরো (যেমন cart.html ) আলাদা রাখলে, পুরো page আর HTMX এর উত্তর দুটোতেই একই টুকরো ব্যবহার হয়। এই অধ্যায়ের cartHtml function টা ঠিক সেই কাজই করছে, প্রথম page এ আর প্রতিটা \"কিনুন\" এর উত্তরে।",
         "আর React এর দুনিয়াও এখন অনেকটা এই দিকেই হাঁটছে। React এর নতুন Server Components আর Next.js এর Server Actions এর মূল কথা: কিছু component server এ চলবে আর তৈরি হওয়া ফলাফল পাঠাবে, browser এ অকারণ JavaScript না পাঠিয়ে। পদ্ধতি আলাদা, কিন্তু প্রশ্নটা একই যা HTMX তুলেছিল: কতটা browser এ থাকা সত্যিই দরকার?"
@@ -536,7 +536,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "projects/pasher-shohor/htmx/ চালাও। DevTools এর Network tab খুলে প্রতিটা \"কিনুন\" click এ কী request যায় আর কী উত্তর আসে দেখো। Response এর body তে কী? JSON না HTML?",
+        "projects/product-list/htmx/ চালাও। DevTools এর Network tab খুলে প্রতিটা \"কিনুন\" click এ কী request যায় আর কী উত্তর আসে দেখো। Response এর body তে কী? JSON না HTML?",
         "Cart এ প্রতিটা পণ্যের পাশে \"সরান\" বোতাম যোগ করো ( hx-delete )। Server এ একটা নতুন ঠিকানা লাগবে।",
         "\"কিনুন\" এ click করলে cart এর পাশাপাশি পাতার উপরে একটা <span id=\"cart-icon\">🛒 ০</span> এর সংখ্যাও বদলাক, hx-swap-oob দিয়ে।",
         "Search এ ইচ্ছা করে <b>মোটা</b> লেখো। তালিকায় কি মোটা হয়ে দেখাচ্ছে, নাকি লেখা হিসেবে? এবার server.js এ e() সরিয়ে দাও আর আবার চেষ্টা করো (শুধু নিজের কম্পিউটারে)। তারপর আবার ফিরিয়ে দিতে ভুলো না।"

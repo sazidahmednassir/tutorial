@@ -278,6 +278,29 @@
 
 .practice h3, .practice p { margin: 0 0 10px; }
 .practice h3 { font-size: 1.25rem; }
+.practice + .chapter-blocks, .price-demo + .chapter-blocks { margin-top: 18px; }
+.price-history ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+.price-history li {
+  padding: 12px 6px;
+  background: var(--lesson-tint);
+  border: 1px solid var(--lesson-line);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--lesson-ink);
+}
+.price-history strong { display: block; font-size: 1.25rem; }
+.price-history [aria-current] { background: var(--lesson-button); color: white; }
+.price-history button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 550px) {
+  .price-history ol { grid-template-columns: 1fr 1fr; }
+}
 .practice select {
   padding: 3px 10px;
   font: inherit;

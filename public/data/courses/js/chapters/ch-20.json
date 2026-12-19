@@ -3,11 +3,11 @@
   "slug": "ch-20",
   "partId": "part-6",
   "label": "অধ্যায় ২০",
-  "title": "this এর রহস্য",
+  "title": "মেথডে this কাকে বোঝায়?",
   "pageStart": 205,
   "pageEnd": 213,
   "codeCount": 17,
-  "partTitle": "শহরের নাগরিক",
+  "partTitle": "বড় প্রোগ্রাম গোছানো",
   "prevSlug": "ch-19",
   "nextSlug": "ch-21",
   "blocks": [
@@ -17,7 +17,7 @@
     },
     {
       "type": "code",
-      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → জাদুর দোকান এ স্বাগতম",
+      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"পাড়ার দোকান\" ,\n  swagotom() {\n    return `${this.naam} এ স্বাগতম`;\n  },\n};\n\nconsole.log(dokan.swagotom()); // → পাড়ার দোকান এ স্বাগতম",
       "language": "javascript",
       "runtime": "both"
     },
@@ -211,7 +211,7 @@
     },
     {
       "type": "code",
-      "code": "const bandha = dokan.swagotom.bind(dokan);\nbandha(); // → জাদুর দোকান এ স্বাগতম ✅\nsetTimeout(bandha, 2000); // ✅",
+      "code": "const bandha = dokan.swagotom.bind(dokan);\nbandha(); // → পাড়ার দোকান এ স্বাগতম ✅\nsetTimeout(bandha, 2000); // ✅",
       "language": "javascript",
       "runtime": "both"
     },
@@ -267,7 +267,7 @@
     },
     {
       "type": "code",
-      "code": "const shop = {\n  naam: \"জাদু\",\n  items: [\"শার্ট\", \"টুপি\"],\n\n  talika() {\n    return this.items.map(function (item) {\n      return `${this.naam}: ${item}`; // ❌ এই this  কোনটা?\n    });\n  },\n\n  talika2() {\n    return this.items.map(item => `${this.naam}: ${item}`); // ✅\n  },\n};\n\nconsole.log(shop.talika()); // → [ 'undefined: শার্ট', ... ] (বা error)\nconsole.log(shop.talika2()); // → [ 'জাদু: শার্ট', 'জাদু: টুপি' ]",
+      "code": "const shop = {\n  naam: \"খাতা\",\n  items: [\"শার্ট\", \"টুপি\"],\n\n  talika() {\n    return this.items.map(function (item) {\n      return `${this.naam}: ${item}`; // ❌ এই this  কোনটা?\n    });\n  },\n\n  talika2() {\n    return this.items.map(item => `${this.naam}: ${item}`); // ✅\n  },\n};\n\nconsole.log(shop.talika()); // → [ 'undefined: শার্ট', ... ] (বা error)\nconsole.log(shop.talika2()); // → [ 'খাতা: শার্ট', 'খাতা: টুপি' ]",
       "language": "javascript",
       "runtime": "both"
     },
@@ -307,7 +307,7 @@
     },
     {
       "type": "code",
-      "code": "const dokan = {\n  naam: \"জাদুর দোকান\" ,\n  swagotom: () => `${this.naam} এ স্বাগতম`, // ❌\n};\n\nconsole.log(dokan.swagotom()); // → undefined এ স্বাগতম",
+      "code": "const dokan = {\n  naam: \"পাড়ার দোকান\" ,\n  swagotom: () => `${this.naam} এ স্বাগতম`, // ❌\n};\n\nconsole.log(dokan.swagotom()); // → undefined এ স্বাগতম",
       "language": "javascript",
       "runtime": "both"
     },
@@ -355,7 +355,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল",
+      "title": "সহজ উপায়",
       "content": [
         "Browser এ addEventListener দিয়ে button চাপার function দিলে, সাধারণ function এর ভেতরে this হয় সেই button টা নিজেই (browser নিজে এভাবে ডাকে)। Arrow দিলে হয় না। অধ্যায় ২৬ এ event শেখার সময় এটা কাজে লাগবে, তবে সেখানে আমরা this এর বদলে আরো পরিষ্কার একটা উপায় ব্যবহার করব।"
       ]
@@ -363,7 +363,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "this এর এই ঝামেলা React এর ইতিহাস বদলে দিয়েছে। ২০১৯ সালের আগে React component লেখা হতো class দিয়ে (পরের দুই অধ্যায়), আর প্রতিটা component এ এমন লাইন থাকত:"
       ]
@@ -470,7 +470,7 @@
     },
     {
       "type": "code",
-      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"জাদুর দোকান\" ,\n\n  ek() {\n    return this.naam;\n  },\n\n  dui: () => {\n    return typeof this;\n  },\n\n  tin() {\n    const bhitor = () => this.naam;\n    return bhitor();\n  },\n\n  char() {\n    function bhitor() {\n      return this;\n    }\n    return bhitor();\n  },\n\n  pach() {\n    return [1].map(function () {\n      return this;\n    }, this);\n  },\n};\n\nconst onno = { naam: \"অন্য দোকান\" };\n\nconsole.log(dokan.ek()); // ক\nconst ek = dokan.ek;\nconsole.log(ek()); // খ\nconsole.log(dokan.ek.call(onno)); // গ\nconsole.log(dokan.dui()); // ঘ\nconsole.log(dokan.tin()); // ঙ\nconsole.log(dokan.tin.call(onno)); // চ\nconsole.log(dokan.char()); // ছ\nconsole.log(dokan.pach()); // জ\n\nconst bandha = dokan.ek.bind(onno);\nconsole.log(bandha.call(dokan)); // ঝ",
+      "code": "\"use strict\";\n\nconst dokan = {\n  naam: \"পাড়ার দোকান\" ,\n\n  ek() {\n    return this.naam;\n  },\n\n  dui: () => {\n    return typeof this;\n  },\n\n  tin() {\n    const bhitor = () => this.naam;\n    return bhitor();\n  },\n\n  char() {\n    function bhitor() {\n      return this;\n    }\n    return bhitor();\n  },\n\n  pach() {\n    return [1].map(function () {\n      return this;\n    }, this);\n  },\n};\n\nconst onno = { naam: \"অন্য দোকান\" };\n\nconsole.log(dokan.ek()); // ক\nconst ek = dokan.ek;\nconsole.log(ek()); // খ\nconsole.log(dokan.ek.call(onno)); // গ\nconsole.log(dokan.dui()); // ঘ\nconsole.log(dokan.tin()); // ঙ\nconsole.log(dokan.tin.call(onno)); // চ\nconsole.log(dokan.char()); // ছ\nconsole.log(dokan.pach()); // জ\n\nconst bandha = dokan.ek.bind(onno);\nconsole.log(bandha.call(dokan)); // ঝ",
       "language": "javascript",
       "runtime": "both"
     },

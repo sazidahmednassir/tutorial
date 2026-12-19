@@ -3,11 +3,11 @@
   "slug": "ch-15",
   "partId": "part-4",
   "label": "অধ্যায় ১৫",
-  "title": "মন্ত্রের ভেতরে মন্ত্র",
+  "title": "কলব্যাক আর রিকারশন",
   "pageStart": 146,
   "pageEnd": 157,
   "codeCount": 24,
-  "partTitle": "মন্ত্রের বই",
+  "partTitle": "ফাংশন",
   "prevSlug": "ch-14",
   "nextSlug": "ch-16",
   "blocks": [
@@ -37,7 +37,7 @@
       "type": "heading",
       "id": "sec-1-১৫-১-মন্ত্র-যখন-উপকরণ",
       "level": 2,
-      "text": "১৫.১ মন্ত্র যখন উপকরণ"
+      "text": "১৫.১ ফাংশন যখন ইনপুট"
     },
     {
       "type": "code",
@@ -71,11 +71,11 @@
       "type": "heading",
       "id": "sec-2-প্রথম-শ্রেণির-নাগরিক",
       "level": 3,
-      "text": "প্রথম শ্রেণির নাগরিক"
+      "text": "ফাংশনও একটি মান"
     },
     {
       "type": "paragraph",
-      "text": "JavaScript এর শহরে function হলো first-class citizen, মানে সংখ্যা বা লেখার মতো পূর্ণ অধিকারের নাগরিক। অন্য যেকোনো মানের সাথে যা করা যায়, function এর সাথেও তাই:"
+      "text": "JavaScript-এ ফাংশনও একটি মান। তাই সংখ্যা বা লেখার মতো এটিকেও নাম দিয়ে রাখতে পারো, অন্য ফাংশনে পাঠাতে পারো, আবার ফল হিসেবে ফেরতও পেতে পারো।"
     },
     {
       "type": "code",
@@ -153,7 +153,7 @@
       "type": "heading",
       "id": "sec-7-১৫-৩-মন্ত্রের-শিকল-pipe",
       "level": 2,
-      "text": "১৫.৩ মন্ত্রের শিকল: pipe"
+      "text": "১৫.৩ এক ফাংশনের ফল অন্যটিতে পাঠানো (pipe)"
     },
     {
       "type": "paragraph",
@@ -197,7 +197,7 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ১২ এর প্রথম ফাঁদ মনে আছে? swagotom হলো মন্ত্রের বই, swagotom() হলো মন্ত্র পড়া। callback এর বেলায় এটা সবচেয়ে বেশি কামড়ায়:"
+      "text": "অধ্যায় ১২ এর প্রথম ফাঁদ মনে আছে? swagotom হলো ফাংশনটি, আর swagotom() লিখলে সেটি চলে। callback এর বেলায় এটা সবচেয়ে বেশি কামড়ায়:"
     },
     {
       "type": "code",
@@ -227,7 +227,7 @@
       "type": "heading",
       "id": "sec-9-১৫-৫-নিজেকে-ডাকা-মন্ত্র-recursion",
       "level": 2,
-      "text": "১৫.৫ নিজেকে ডাকা মন্ত্র: recursion"
+      "text": "১৫.৫ ফাংশন নিজেকেই ডাকলে: recursion"
     },
     {
       "type": "paragraph",
@@ -420,7 +420,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ callback সবখানে। Button চাপলে কী হবে, সেটা একটা function পাঠিয়ে বলা হয়:"
       ]

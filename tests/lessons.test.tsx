@@ -6,9 +6,28 @@ import { LessonPreview } from '../src/components/LessonPreview';
 import { PriceDemo } from '../src/components/PriceDemo';
 import { Practice } from '../src/components/Practice';
 import { examples } from '../src/lessons';
-import { getAllChapters, VALID_COURSE_IDS, type TocData } from '../src/types/content';
+import { getAllChapters, VALID_COURSE_IDS, type ChapterData, type SearchEntry, type TocData } from '../src/types/content';
 
 describe('Bengali lesson examples', () => {
+  it('keeps the shop lessons, previews, course maps and search results consistent after extraction', () => {
+    const index: SearchEntry[] = JSON.parse(fs.readFileSync('public/data/search-index.json', 'utf8'));
+    for (const id of ['js', 'git-github', 'git-cheat-sheet'] as const) {
+      const base = `public/data/courses/${id}`;
+      const toc: TocData = JSON.parse(fs.readFileSync(`${base}/toc.json`, 'utf8'));
+      const entries = index.filter(entry => entry.courseId === id);
+      const oldTheme = /জাদু|মন্ত্র|jadu|pasher-shohor|ঘড়িঘর/i;
+      expect(JSON.stringify([toc, entries, examples[id]])).not.toMatch(oldTheme);
+      for (const { slug, title } of getAllChapters(toc)) {
+        const chapter: ChapterData = JSON.parse(fs.readFileSync(`${base}/chapters/${slug}.json`, 'utf8'));
+        expect(chapter.title).toBe(title);
+        // Heading IDs are also saved browser keys and must survive changes to visible copy.
+        const copy = JSON.stringify(chapter.blocks, (key, value) => key === 'id' ? undefined : value);
+        expect(copy, `${id}/${slug}`).not.toMatch(oldTheme);
+        expect(entries.find(entry => entry.slug === slug)?.title).toBe(title);
+      }
+    }
+  });
+
   it.each(VALID_COURSE_IDS)('covers every chapter in %s with an individual example', id => {
     const toc: TocData = JSON.parse(fs.readFileSync(`public/data/courses/${id}/toc.json`, 'utf8'));
     const chapters = getAllChapters(toc);
@@ -86,12 +105,24 @@ describe('interactive chapter practice', () => {
     expect(screen.getByRole('status')).toHaveTextContent('8 + 2 = 10');
   });
 
+  it('shows when a new price reaches the file, index, local history and GitHub', () => {
+    render(<Practice courseId="git-github" slug="ch-02" />);
+    const stages = screen.getAllByRole('listitem');
+    for (let step = 0; step <= 4; step++) {
+      stages.forEach((item, index) => {
+        expect(item).toHaveTextContent(index < step ? '৬০ টাকা' : '৫০ টাকা');
+      });
+      fireEvent.click(screen.getByRole('button'));
+    }
+    expect(screen.getAllByText('৫০ টাকা')).toHaveLength(4);
+  });
+
   it('only stages selected files', () => {
     render(<Practice courseId="git-github" slug="ch-05" />);
-    fireEvent.click(screen.getByLabelText('a.txt'));
+    fireEvent.click(screen.getByLabelText('prices.txt'));
     expect(screen.getByRole('status')).toHaveTextContent('কোনো ফাইল নেই');
-    fireEvent.click(screen.getByLabelText('b.txt'));
-    expect(screen.getByRole('status')).toHaveTextContent('git add b.txt');
-    expect(screen.getByRole('status')).not.toHaveTextContent('a.txt');
+    fireEvent.click(screen.getByLabelText('address.txt'));
+    expect(screen.getByRole('status')).toHaveTextContent('git add address.txt');
+    expect(screen.getByRole('status')).not.toHaveTextContent('prices.txt');
   });
 });

@@ -201,7 +201,7 @@ describe('useSearch', () => {
       slug: 'ch-01',
       partTitle: 'পর্ব ১',
       label: 'অধ্যায় ১',
-      title: 'জাদুর শহরে স্বাগতম',
+      title: 'দোকানের প্রথম হিসাব',
       headings: ['JS কী'],
       excerpt: 'JavaScript শুরু',
     },
@@ -234,7 +234,7 @@ describe('useSearch', () => {
     act(() => result.current.setQuery('closure'));
     expect(result.current.results.map((r) => r.slug)).toEqual(['ch-15']);
 
-    act(() => result.current.setQuery('স্বাগতম'));
+    act(() => result.current.setQuery('দোকানের প্রথম'));
     expect(result.current.results.map((r) => r.slug)).toEqual(['ch-01']);
 
     act(() => result.current.setQuery('LEXICAL'));
@@ -357,7 +357,7 @@ describe('useChapterData', () => {
     partId: 'part-1',
     partTitle: 'পর্ব ১',
     label: 'অধ্যায় ১',
-    title: 'জাদুর শহরে স্বাগতম',
+    title: 'দোকানের প্রথম হিসাব',
     pageStart: 1,
     pageEnd: 5,
     codeCount: 1,

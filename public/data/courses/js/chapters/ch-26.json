@@ -3,11 +3,11 @@
   "slug": "ch-26",
   "partId": "part-7",
   "label": "অধ্যায় ২৬",
-  "title": "শহরের ঘটনা",
+  "title": "ক্লিক ও অন্যান্য ইভেন্ট",
   "pageStart": 264,
   "pageEnd": 274,
   "codeCount": 23,
-  "partTitle": "শহরের দালানকোঠা",
+  "partTitle": "ওয়েব পেজে কাজ",
   "prevSlug": "ch-25",
   "nextSlug": "ch-27",
   "blocks": [
@@ -21,11 +21,11 @@
     },
     {
       "type": "paragraph",
-      "text": "কোডকে তাই অপেক্ষা করতে জানতে হবে। \"যখন এটা ঘটবে, তখন এই কাজ করো।\" শহরে কিছু ঘটলে (দরজায় টোকা, ঘণ্টা বাজা) কেউ একজন সাড়া দেবে।"
+      "text": "ক্রেতা আরও একটি খাতা বোতাম চাপলেই সংখ্যা বাড়াতে চাই। তাই ব্রাউজারকে বলে রাখি, ক্লিক হলে এই ফাংশনটি চালাও।"
     },
     {
       "type": "paragraph",
-      "text": "শহরের এই ঘটনাগুলোর নাম event।"
+      "text": "ক্লিক, টাইপ করা বা ফর্ম পাঠানোর মতো ঘটনাকে বলে event।"
     },
     {
       "type": "heading",
@@ -35,7 +35,7 @@
     },
     {
       "type": "code",
-      "code": "<button id=\"swagotom-btn\">চাপো</button>\n// 🌐 browser\nconst btn = document.querySelector(\"#swagotom-btn\");\n\nbtn.addEventListener(\"click\", () => {\n  console.log(\"জাদুর দোকানে স্বাগতম! 🎉\" );\n});",
+      "code": "<button id=\"swagotom-btn\">চাপো</button>\n// 🌐 browser\nconst btn = document.querySelector(\"#swagotom-btn\");\n\nbtn.addEventListener(\"click\", () => {\n  console.log(\"পাড়ার দোকানে স্বাগতম! 🎉\" );\n});",
       "language": "html",
       "runtime": "browser"
     },
@@ -109,7 +109,7 @@
       "type": "heading",
       "id": "sec-4-২৬-৩-শহরের-নানা-ঘটনা",
       "level": 2,
-      "text": "২৬.৩ শহরের নানা ঘটনা"
+      "text": "২৬.৩ বিভিন্ন ধরনের ইভেন্ট"
     },
     {
       "type": "heading",
@@ -458,7 +458,7 @@
       "type": "heading",
       "id": "sec-16-২৬-৮-ধৈর্যের-মন্ত্র-debounce",
       "level": 2,
-      "text": "২৬.৮ ধৈর্যের মন্ত্র: debounce"
+      "text": "২৬.৮ টাইপ করা থামলে কাজ শুরু: debounce"
     },
     {
       "type": "paragraph",
@@ -489,7 +489,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "React এ event লেখা হয় JSX এর ভেতরে, camelCase নামে:"
       ]

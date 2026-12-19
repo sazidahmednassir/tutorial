@@ -3,11 +3,11 @@
   "slug": "ch-38",
   "partId": "part-9",
   "label": "অধ্যায় ৩৮",
-  "title": "শহরের বাইরে",
+  "title": "Node.js, npm ও Vite",
   "pageStart": 397,
   "pageEnd": 408,
   "codeCount": 25,
-  "partTitle": "শহরের গোপন কৌশল",
+  "partTitle": "অ্যাপের গতি ও নিরাপত্তা",
   "prevSlug": "ch-37",
   "nextSlug": "ch-39",
   "blocks": [
@@ -17,21 +17,21 @@
     },
     {
       "type": "paragraph",
-      "text": "কিন্তু Node আসলে একটা পুরো আলাদা শহর। Browser এর শহরে আছে DOM, event, localStorage । Node এর শহরে আছে file, folder, network, operating system। ভাষা একই, অধ্যায় ১ থেকে ৩৫ পর্যন্ত যা শিখেছ তার প্রায় সব এখানে হু বহু চলে, শুধু হাতের কাছের যন্ত্রপাতি আলাদা।"
+      "text": "ব্রাউজারে JavaScript দিয়ে দোকানের পাতায় দাম দেখাও। Node.js দিয়ে একই ভাষায় ফাইল থেকে দামের তালিকা পড়তে পারো, সার্ভারও চালাতে পারো।"
     },
     {
       "type": "paragraph",
-      "text": "আর এই শহরের সবচেয়ে বড় বাজার: npm, পৃথিবীর সবচেয়ে বড় software এর ভাণ্ডার, লাখ লাখ package নিয়ে। React, Vue, Angular, Vite, এমনকি HTMX ও সেখানে পাওয়া যায়। আধুনিক frontend এর প্রতিটা প্রজেক্ট শুরু হয় Node আর npm দিয়ে, যদিও শেষ পর্যন্ত কোড চলে browser এ।"
+      "text": "npm দিয়ে অন্যের তৈরি কোড প্যাকেজ হিসেবে প্রজেক্টে যোগ করা যায়। React, Vue আর Vite এভাবেই ইনস্টল করতে পারো।"
     },
     {
       "type": "paragraph",
-      "text": "এই অধ্যায়ে সেই শহরে এক পাক ঘুরে আসব।"
+      "text": "চলো, প্রথমে দেখি কোন কাজ কোথায় করা যায়।"
     },
     {
       "type": "heading",
       "id": "sec-1-৩৮-১-দুই-শহরের-পার্থক্য",
       "level": 2,
-      "text": "৩৮.১ দুই শহরের পার্থক্য"
+      "text": "৩৮.১ ব্রাউজার ও Node.js-এর পার্থক্য"
     },
     {
       "type": "code",
@@ -107,7 +107,7 @@
     },
     {
       "type": "code",
-      "code": "DOKAN_NAAM=জাদুর দোকান\nSMS_API_KEY=sk_live_abc123...",
+      "code": "DOKAN_NAAM=পাড়ার দোকান\nSMS_API_KEY=sk_live_abc123...",
       "language": "javascript",
       "runtime": "both"
     },
@@ -273,7 +273,7 @@
       "type": "heading",
       "id": "sec-7-৩৮-৪-npm-শহরের-বাজার",
       "level": 2,
-      "text": "৩৮.৪ npm: শহরের বাজার"
+      "text": "৩৮.৪ npm দিয়ে প্যাকেজ ইনস্টল"
     },
     {
       "type": "paragraph",
@@ -301,7 +301,7 @@
     },
     {
       "type": "code",
-      "code": "{\n  \"name\": \"jadur-dokan\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"dependencies\": {\n    \"nanoid\": \"^5.0.9\"\n  },\n  \"devDependencies\": {\n    \"prettier\": \"^3.4.2\"\n  }\n}",
+      "code": "{\n  \"name\": \"local-shop\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"node --watch server.js\"\n  },\n  \"dependencies\": {\n    \"nanoid\": \"^5.0.9\"\n  },\n  \"devDependencies\": {\n    \"prettier\": \"^3.4.2\"\n  }\n}",
       "language": "javascript",
       "runtime": "both"
     },
@@ -449,7 +449,7 @@
     },
     {
       "type": "code",
-      "code": "npm create vite@latest jadur-dokan",
+      "code": "npm create vite@latest local-shop",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -459,7 +459,7 @@
     },
     {
       "type": "code",
-      "code": "cd jadur-dokan\nnpm install\nnpm run dev",
+      "code": "cd local-shop\nnpm install\nnpm run dev",
       "language": "bash",
       "runtime": "terminal"
     },
@@ -530,7 +530,7 @@
     },
     {
       "type": "code",
-      "code": "VITE_API_URL=https://api.jadurdokan.com\nSMS_SECRET=sk_live_...\nconsole.log(import.meta.env.VITE_API_URL); // ✅ আছে\nconsole.log(import.meta.env.SMS_SECRET); // undefined, ভালো",
+      "code": "VITE_API_URL=https://api.shop.example.com\nSMS_SECRET=sk_live_...\nconsole.log(import.meta.env.VITE_API_URL); // ✅ আছে\nconsole.log(import.meta.env.SMS_SECRET); // undefined, ভালো",
       "language": "javascript",
       "runtime": "both"
     },
@@ -542,7 +542,7 @@
       "type": "heading",
       "id": "sec-17-৩৮-৭-শহরের-নতুন-প্রতিবেশী",
       "level": 2,
-      "text": "৩৮.৭ শহরের নতুন প্রতিবেশী"
+      "text": "৩৮.৭ JavaScript চালানোর আরও উপায়"
     },
     {
       "type": "paragraph",
@@ -563,7 +563,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "প্রতিটা framework এর প্রজেক্ট শুরুর নিজস্ব command আছে, সবার নিচে npm:"
       ]
@@ -576,7 +576,7 @@
     },
     {
       "type": "paragraph",
-      "text": "আর বড় React প্রজেক্টে প্রায়ই Next.js ( npx create-next-app ), যা React এর উপরে একটা পুরো framework, server আর browser দুই শহরেই চলে। একই কোড কখনো server এ HTML বানায় (অধ্যায় ১ এর"
+      "text": "আর বড় React প্রজেক্টে প্রায়ই Next.js ( npx create-next-app ), যা React এর উপরে একটা পুরো framework, server আর browser দুই পরিবেশেই চলে। একই কোড কখনো server এ HTML বানায় (অধ্যায় ১ এর"
     },
     {
       "type": "callout",
@@ -618,7 +618,7 @@
       "type": "list",
       "ordered": false,
       "items": [
-        "Node একটা আলাদা শহর: DOM নেই, কিন্তু file, network আর operating system আছে। কোড চলে তোমার নিয়ন্ত্রণে।",
+        "Node.js একটি আলাদা পরিবেশ: DOM নেই, কিন্তু file, network আর operating system আছে। কোড চলে তোমার নিয়ন্ত্রণে।",
         "process.argv দেয় command line এর argument, process.env দেয় environment variable। গোপন চাবি .env এ, --env-file দিয়ে পড়ো।",
         "node:fs/promises দিয়ে file পড়া-লেখা, node:path দিয়ে ঠিকানা, import.meta.dirname দিয়ে file এর নিজের folder।",
         "node:http দিয়ে নিজের server। CORS এর অনুমতি দেওয়াও তোমার দায়িত্ব।",

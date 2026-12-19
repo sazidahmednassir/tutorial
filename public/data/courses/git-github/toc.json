@@ -1,6 +1,6 @@
 {
-  "bookTitle": "Git ও GitHub: আদি থেকে অন্ত",
-  "subtitle": "প্রথম commit থেকে team-এ কাজ পর্যন্ত — বাংলায় Git ও GitHub-এর পূর্ণ বই",
+  "bookTitle": "সহজ Git ও GitHub",
+  "subtitle": "দোকানের দামের তালিকা দিয়ে কমিট, ব্রাঞ্চ আর দলবদ্ধ কাজ শেখো।",
   "author": "ইফতে সামউল ওহী",
   "totalChapters": 30,
   "parts": [
@@ -8,7 +8,7 @@
       "id": "part-1",
       "number": "১",
       "title": "শুরুর আগে",
-      "summary": "",
+      "summary": "দাম বদলালে আগের হিসাব খুঁজে পাওয়া আর Git চালু করা",
       "chapters": [
         {
           "id": "ch-01",
@@ -18,7 +18,7 @@
           "title": "Version control কেন দরকার",
           "pageStart": 7,
           "pageEnd": 11,
-          "codeCount": 3
+          "codeCount": 2
         },
         {
           "id": "ch-02",
@@ -46,7 +46,7 @@
       "id": "part-2",
       "number": "২",
       "title": "নিজের কম্পিউটারে Git",
-      "summary": "",
+      "summary": "ফাইল বাছাই করে কমিট করা আর পুরোনো দাম দেখা",
       "chapters": [
         {
           "id": "ch-04",
@@ -104,7 +104,7 @@
       "id": "part-3",
       "number": "৩",
       "title": "ভুল শোধরানো",
-      "summary": "",
+      "summary": "ভুল দাম ঠিক করা আর অসমাপ্ত কাজ আলাদা রাখা",
       "chapters": [
         {
           "id": "ch-09",
@@ -152,7 +152,7 @@
       "id": "part-4",
       "number": "৪",
       "title": "Branch",
-      "summary": "",
+      "summary": "দাম অপরিবর্তিত রেখে আলাদা শাখায় ছাড়ের নিয়ম পরীক্ষা করা",
       "chapters": [
         {
           "id": "ch-13",
@@ -210,7 +210,7 @@
       "id": "part-5",
       "number": "৫",
       "title": "GitHub",
-      "summary": "",
+      "summary": "দোকানের প্রজেক্ট GitHub-এ রাখা আর অন্যদের দেখানো",
       "chapters": [
         {
           "id": "ch-18",
@@ -258,7 +258,7 @@
       "id": "part-6",
       "number": "৬",
       "title": "Team-এ কাজ",
-      "summary": "",
+      "summary": "সহকর্মীকে পরিবর্তন দেখানো, মতামত নেওয়া আর কাজ মেলানো",
       "chapters": [
         {
           "id": "ch-22",
@@ -306,7 +306,7 @@
       "id": "part-7",
       "number": "৭",
       "title": "বাস্তব কাজে Git",
-      "summary": "",
+      "summary": "পরীক্ষা চালানো, কোড প্রকাশ আর সাধারণ সমস্যা সমাধান",
       "chapters": [
         {
           "id": "ch-26",

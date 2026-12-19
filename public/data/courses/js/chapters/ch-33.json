@@ -3,11 +3,11 @@
   "slug": "ch-33",
   "partId": "part-8",
   "label": "অধ্যায় ৩৩",
-  "title": "দূর শহরে চিঠি",
+  "title": "fetch দিয়ে সার্ভার থেকে তথ্য আনো",
   "pageStart": 336,
   "pageEnd": 347,
   "codeCount": 15,
-  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "partTitle": "সময় ও সার্ভারের তথ্য",
   "prevSlug": "ch-32",
   "nextSlug": "ch-34",
   "blocks": [
@@ -26,7 +26,7 @@
     },
     {
       "type": "paragraph",
-      "text": "তথ্য থাকে দূরের একটা শহরে, server এ। তোমার browser এর শহর থেকে সেখানে চিঠি পাঠাতে হবে, আর উত্তরের অপেক্ষা করতে হবে। আগের তিন অধ্যায় জুড়ে অপেক্ষা করা শিখেছ। এবার আসল চিঠি পাঠানোর পালা।"
+      "text": "দোকানের সার্ভারে পণ্যের সর্বশেষ দাম রাখা আছে। ব্রাউজার দাম জানতে অনুরোধ পাঠায়। সার্ভার উত্তর দিলে সেই তথ্য পাতায় দেখাতে পারো।"
     },
     {
       "type": "heading",
@@ -72,7 +72,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ঠিকানা (URL): https://jadurdokan.com/api/products?q=শার্ট"
+      "text": "ঠিকানা (URL): https://shop.example.com/api/products?q=শার্ট"
     },
     {
       "type": "paragraph",
@@ -306,7 +306,7 @@
       "items": [
         "method : ডিফল্ট \"GET\" , তাই GET এর জন্য লিখতে হয় না",
         "headers : Content-Type বলে দিচ্ছে body তে কী ধরনের data। না দিলে server হয়তো বুঝবেই না এটা JSON",
-        "body : একটা string। অধ্যায় ১৯ এর নিয়ম, শহরের বাইরে যা যায় তা প্যাক করে। Object সরাসরি দিলে \"[object Object]\" চলে যাবে (অধ্যায় ২৭ এর পুরনো ফাঁদ)"
+        "body : একটা string। অধ্যায় ১৯ এর নিয়ম, সার্ভারে পাঠানোর আগে JSON বানাও। Object সরাসরি দিলে \"[object Object]\" চলে যাবে (অধ্যায় ২৭ এর পুরনো ফাঁদ)"
       ]
     },
     {
@@ -341,7 +341,7 @@
     },
     {
       "type": "paragraph",
-      "text": "\"শার্ট\" হয়ে গেছে %E0%A6%B6... , প্রতিটা বাংলা অক্ষরের UTF-8 কোড। Server এটা আবার \"শার্ট\" এ ফিরিয়ে নেয়। (অধ্যায় ৭ এ দেখেছিলে \"জাদু\" এর length ৪, এখানে দেখো সেই টুকরোগুলো কীভাবে পাঠানো হয়।)"
+      "text": "\"শার্ট\" হয়ে গেছে %E0%A6%B6... , প্রতিটা বাংলা অক্ষরের UTF-8 কোড। Server এটা আবার \"শার্ট\" এ ফিরিয়ে নেয়। (অধ্যায় ৭ এ দেখেছিলে \"খাতা\" এর length ৪, এখানে দেখো সেই টুকরোগুলো কীভাবে পাঠানো হয়।)"
     },
     {
       "type": "paragraph",
@@ -349,7 +349,7 @@
     },
     {
       "type": "code",
-      "code": "const url = new URL(\"https://jadurdokan.com/api/products\");\nurl.searchParams.set(\"q\", \"টুপি\");\nurl.searchParams.set(\"page\", 2);\n\nawait fetch(url);",
+      "code": "const url = new URL(\"https://shop.example.com/api/products\");\nurl.searchParams.set(\"q\", \"টুপি\");\nurl.searchParams.set(\"page\", 2);\n\nawait fetch(url);",
       "language": "javascript",
       "runtime": "both"
     },
@@ -423,7 +423,7 @@
       "type": "heading",
       "id": "sec-12-৩৩-৮-cors-দূর-শহরের-দারোয়ান",
       "level": 2,
-      "text": "৩৩.৮ CORS: দূর শহরের দারোয়ান"
+      "text": "৩৩.৮ CORS আর সার্ভারের অনুমতি"
     },
     {
       "type": "paragraph",
@@ -431,11 +431,11 @@
     },
     {
       "type": "paragraph",
-      "text": "তোমার দোকান https://jadurdokan.com এ। একটা আবহাওয়ার server https://weather-api.com এ। তোমার page থেকে সেখানে fetch করলে, অনেক সময় console এ এই লাল লেখা দেখবে:"
+      "text": "তোমার দোকান https://shop.example.com এ। একটা আবহাওয়ার server https://weather-api.com এ। তোমার page থেকে সেখানে fetch করলে, অনেক সময় console এ এই লাল লেখা দেখবে:"
     },
     {
       "type": "code",
-      "code": "Access to fetch at 'https://weather-api.com/data' from origin\n'https://jadurdokan.com' has been blocked by CORS policy:\nNo 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "code": "Access to fetch at 'https://weather-api.com/data' from origin\n'https://shop.example.com' has been blocked by CORS policy:\nNo 'Access-Control-Allow-Origin' header is present on the requested resource.",
       "language": "javascript",
       "runtime": "both"
     },
@@ -463,7 +463,7 @@
     },
     {
       "type": "paragraph",
-      "text": "মানে \"যে কেউ পড়তে পারো।\" অথবা শুধু র্নিদিষ্ট site: Access-Control-Allow-Origin: https:// jadurdokan.com । এই অনুমতির ব্যবস্থার নাম CORS (Cross-Origin Resource Sharing)।"
+      "text": "মানে \"যে কেউ পড়তে পারো।\" অথবা শুধু র্নিদিষ্ট site: Access-Control-Allow-Origin: https:// shop.example.com । এই অনুমতির ব্যবস্থার নাম CORS (Cross-Origin Resource Sharing)।"
     },
     {
       "type": "paragraph",
@@ -548,12 +548,12 @@
     },
     {
       "type": "paragraph",
-      "text": "অধ্যায় ২৮ এর জাদুর খাতায় খালি অবস্থার দুই রকম বার্তা দিয়েছিলে। Server এর data তে অপেক্ষা আর ব্যর্থ অবস্থাও যোগ হয়। অনেক app শুধু সফল অবস্থার নকশা করে, আর internet ধীর হলে সাদা page, বা error হলে নীরবে কিছুই না। এই তিনটা অবস্থার যত্নই পেশাদার কাজের চিহ্ন।"
+      "text": "অধ্যায় ২৮ এর কাজের খাতায় খালি অবস্থার দুই রকম বার্তা দিয়েছিলে। Server এর data তে অপেক্ষা আর ব্যর্থ অবস্থাও যোগ হয়। অনেক app শুধু সফল অবস্থার নকশা করে, আর internet ধীর হলে সাদা page, বা error হলে নীরবে কিছুই না। এই তিনটা অবস্থার যত্নই পেশাদার কাজের চিহ্ন।"
     },
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "Framework এর দুনিয়ায় fetch এর উপরে কয়েকটা জনপ্রিয় স্তর আছে:",
         "•axios: একটা পুরনো জনপ্রিয় library। ৪০৪, ৫০০ এ নিজে থেকেই error দেয় (৩৩.৪ এর ফাঁদ নেই), JSON নিজে থেকে পড়ে, upload এর progress দেখায়। অনেক React আর Vue প্রজেক্টে দেখবে।",
@@ -645,7 +645,7 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "তোমার jadur-dokan প্রজেক্টের জন্য একটা পেশাদার মানের src/utils/api.js module বানাও, যা প্রজেক্টের সব server যোগাযোগ সামলাবে।",
+        "তোমার local-shop প্রজেক্টের জন্য একটা পেশাদার মানের src/utils/api.js module বানাও, যা প্রজেক্টের সব server যোগাযোগ সামলাবে।",
         "ক. নিজের error এর জাত",
         "অধ্যায় ২২ এর মতো তিনটা error class:",
         "• NetworkError : চিঠি পৌঁছায়নি",

@@ -3,11 +3,11 @@
   "slug": "ch-21",
   "partId": "part-6",
   "label": "অধ্যায় ২১",
-  "title": "বংশের গল্প",
+  "title": "প্রোটোটাইপে মেথড খোঁজা",
   "pageStart": 214,
   "pageEnd": 222,
   "codeCount": 19,
-  "partTitle": "শহরের নাগরিক",
+  "partTitle": "বড় প্রোগ্রাম গোছানো",
   "prevSlug": "ch-20",
   "nextSlug": "ch-22",
   "blocks": [
@@ -140,11 +140,11 @@
     },
     {
       "type": "paragraph",
-      "text": "প্রতিটা array এর পূর্বপুরুষ হলো Array.prototype , একটা বিশেষ object যার ভেতরে map , filter , push , sort , আগের দুই অধ্যায়ের সব মন্ত্র রাখা। cart.map চাইলে engine cart এ খোঁজে, পায় না, তারপর Array.prototype এ খোঁজে, পায়।"
+      "text": "প্রতিটা array এর পূর্বপুরুষ হলো Array.prototype , একটা বিশেষ object যার ভেতরে map , filter , push , sort , আগের দুই অধ্যায়ের সব মেথড রাখা। cart.map চাইলে engine cart এ খোঁজে, পায় না, তারপর Array.prototype এ খোঁজে, পায়।"
     },
     {
       "type": "paragraph",
-      "text": "তাই শহরে লাখো array থাকলেও map function আছে একটাই, সবাই সেটা ভাগাভাগি করে। মেমরির কোনো অপচয় নেই।"
+      "text": "তাই কোডে লাখো array থাকলেও map function আছে একটাই, সবাই সেটা ভাগাভাগি করে। মেমরির কোনো অপচয় নেই।"
     },
     {
       "type": "paragraph",
@@ -294,7 +294,7 @@
       "type": "heading",
       "id": "sec-7-২১-৫-শহরের-পুরনো-দালানে-হাত-দিও-না",
       "level": 2,
-      "text": "২১.৫ ⚠ শহরের পুরনো দালানে হাত দিও না"
+      "text": "২১.৫ ⚠ বিল্ট-ইন প্রোটোটাইপ বদলানোর ঝুঁকি"
     },
     {
       "type": "paragraph",
@@ -308,7 +308,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এখন শহরের সব array এ shesh আছে। চমৎকার শোনায়, কিন্তু এটা কখনো করবে না। কারণ:"
+      "text": "এখন সব array এ shesh আছে। চমৎকার শোনায়, কিন্তু এটা কখনো করবে না। কারণ:"
     },
     {
       "type": "list",
@@ -349,7 +349,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "পরের অধ্যায়ের class যেহেতু prototype এর মোড়ক, যেকোনো framework যেখানে class আছে (Angular এর component, React এর পুরনো class component), তার ভেতরে এই অধ্যায়ের বংশতালিকা চলছে। React এর পুরনো class component এ this.setState কোথা থেকে আসে? extends React.Component লেখার কারণে তোমার component এর বংশতালিকায় React.Component.prototype ঢুকে গেছে, আর setState সেখানে রাখা।",
         "Vue এর পুরনো সংস্করণে (Vue 2) plugin লেখার জনপ্রিয় উপায় ছিল Vue.prototype.$http = ... , যাতে সব component এ this.$http পাওয়া যায়। ঠিক ২১.৩ এর ধারণা, এক জায়গায় রাখো, সবাই পাবে। Vue 3 এ এটা বদলে app.config.globalProperties হয়েছে, ২১.৫ এর মতো সবার ভাগের জিনিসে হাত দেওয়ার ঝুঁকি কমাতে।"
@@ -430,7 +430,7 @@
       "variant": "puzzle",
       "title": "🔥 কঠিন ধাঁধা",
       "content": [
-        "এই অধ্যায়ের দুটো জাদুকে নিজের হাতে বানাও। এটা করতে পারলে বুঝবে prototype এর আর কোনো রহস্য তোমার কাছে বাকি নেই।",
+        "এই অধ্যায়ের দুটি পদ্ধতি নিজের হাতে বানাও। এটা করতে পারলে বুঝবে prototype এর আর কোনো রহস্য তোমার কাছে বাকি নেই।",
         "ক. নিজের new",
         "২১.৪ এ new এর চারটা ধাপ দেখেছ। একটা function লেখো amarNew(Constructor, ...args) , যা new শব্দটা ব্যবহার না করে ঠিক একই কাজ করে:"
       ]
@@ -443,7 +443,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ইঙ্গিত: ধাপ ১ আর ২ একসাথে করে একটা মন্ত্র, যা এই অধ্যায়ে শিখেছ। ধাপ ৩ এ constructor কে চালাতে হবে র্নিদিষ্ট this দিয়ে, যা আগের অধ্যায়ে শিখেছ। আর ধাপ ৪ এর বিশেষ শর্তটা ভুলো না: constructor নিজে কোনো object return করলে সেটাই ফেরত যায়। (এটা পরীক্ষা করতে এমন একটা constructor বানাও যা return { vishesh: true } করে।)"
+      "text": "ইঙ্গিত: ধাপ ১ আর ২ একসাথে করে একটা মেথড, যা এই অধ্যায়ে শিখেছ। ধাপ ৩ এ constructor কে চালাতে হবে র্নিদিষ্ট this দিয়ে, যা আগের অধ্যায়ে শিখেছ। আর ধাপ ৪ এর বিশেষ শর্তটা ভুলো না: constructor নিজে কোনো object return করলে সেটাই ফেরত যায়। (এটা পরীক্ষা করতে এমন একটা constructor বানাও যা return { vishesh: true } করে।)"
     },
     {
       "type": "paragraph",

@@ -29,7 +29,7 @@
     },
     {
       "type": "code",
-      "code": "আপনার ল্যাপটপ                GitHub করিমের কম্পিউটার\n  ┌──────────────┐ ┌──────────────┐\n┌──────────────┐\n  │ dokan repo │ ─push─→ │ dokan repo │ ←─push── │ dokan repo\n│\n  │ (পুরো │ ←─pull─ │ (পুরো │ ──pull─→ │ (পুরো │\n  │ history) │ │ history) │ │ history)\n│\n  └──────────────┘ └──────────────┘\n└──────────────┘",
+      "code": "আপনার কম্পিউটার → git push → GitHub\nGitHub → git pull → করিমের কম্পিউটার\n\nকরিমের কম্পিউটার → git push → GitHub\nGitHub → git pull → আপনার কম্পিউটার",
       "language": "text",
       "runtime": "both"
     },

@@ -3,11 +3,11 @@
   "slug": "ch-30",
   "partId": "part-8",
   "label": "অধ্যায় ৩০",
-  "title": "ডাকঘরের চিঠি",
+  "title": "কাজ শেষে কলব্যাক",
   "pageStart": 308,
   "pageEnd": 316,
   "codeCount": 13,
-  "partTitle": "ঘড়িঘর ও ডাকঘর",
+  "partTitle": "সময় ও সার্ভারের তথ্য",
   "prevSlug": "ch-29",
   "nextSlug": "ch-31",
   "blocks": [
@@ -27,7 +27,7 @@
     },
     {
       "type": "paragraph",
-      "text": "undefined ! কেন? ঘড়িঘরের ভাষায় ধাপে ধাপে:"
+      "text": "undefined ! কেন? ইভেন্ট লুপের ভাষায় ধাপে ধাপে:"
     },
     {
       "type": "list",
@@ -55,15 +55,15 @@
     },
     {
       "type": "paragraph",
-      "text": "ডাকঘরের কথা ভাবো। তুমি দূর শহরে চিঠি পাঠালে। উত্তর আসতে কয়েকদিন লাগবে। তুমি কি ডাকঘরের সামনে দাঁড়িয়ে থাকবে? না। তুমি নিজের ঠিকানা দিয়ে আসবে: \"উত্তর এলে এই ঠিকানায় পৌঁছে দিও।\" তারপর বাড়ি ফিরে নিজের কাজ করবে।"
+      "text": "খাতা শেষ হয়ে গেছে। দোকানদারকে ফোন নম্বর দিয়ে বললে, খাতা এলে আমাকে জানাবেন। এবার তুমি বাড়ি ফিরে অন্য কাজ করতে পারো।"
     },
     {
       "type": "paragraph",
-      "text": "সেই ঠিকানাটাই callback:"
+      "text": "তথ্য এলে যে ফাংশনটি চালাতে বলেছ, সেটিই callback।"
     },
     {
       "type": "code",
-      "code": "function dataAno(callback) {\n  setTimeout(() => {\n    const data = { naam: \"রহিম\" };\n    callback(data); // data এসেছে, এবার জানাও\n  }, 1000);\n}\n\ndataAno((customer) => {\n  console.log(customer); // → { naam: 'রহিম' } ✅ (এক সেকেন্ড পরে)\n});\n\nconsole.log(\"অপেক্ষার সময় অন্য কাজ চলছে...\");\nঅপেক্ষার সময় অন্য কাজ চলছে...\n{ naam: 'রহিম' }",
+      "code": "function dataAno(callback) {\n  setTimeout(() => {\n    callback({ naam: \"রহিম\" });\n  }, 1000);\n}\n\ndataAno(customer => console.log(customer)); // প্রায় এক সেকেন্ড পরে\nconsole.log(\"অপেক্ষার সময় অন্য কাজ চলছে...\"); // আগে দেখাবে",
       "language": "javascript",
       "runtime": "both"
     },
@@ -117,7 +117,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Node এর পুরনো সব মন্ত্র এভাবে লেখা:"
+      "text": "Node এর পুরনো সব মেথড এভাবে লেখা:"
     },
     {
       "type": "code",
@@ -288,7 +288,7 @@
     {
       "type": "callout",
       "variant": "framework",
-      "title": "🪟 পাশের শহরের জানালা",
+      "title": "ফ্রেমওয়ার্কে ব্যবহার",
       "content": [
         "২০১০ এর দিকে web এ AJAX এর রাজা ছিল jQuery, আর তার ধারা ছিল callback:"
       ]
