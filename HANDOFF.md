@@ -1,18 +1,27 @@
 # সহজ কোড · Bengali tutorial project handoff
 
-Updated 19 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `bf14f49`](https://github.com/sazidahmednassir/tutorial/commit/bf14f4926427c03ded4142d56c70b38cec2dd80b)
+Updated 19 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `c87161a`](https://github.com/sazidahmednassir/tutorial/commit/c87161a0149ca4383ca07a9983122b86280196cf)
 
-The live site has **10 courses, 55 parts and 247 chapters**. Each chapter starts with a Bengali question, a three-step example and an answer the reader can reveal. Every chapter has a checklist with browser-saved topic ticks. The newest course is [SQL](https://resonant-flan-ae2ea0.netlify.app/course/sql), with 32 editable examples, 32 exercises with solutions and a final sales report and quiz.
+The live site has **10 courses, 55 parts and 247 chapters**. Each chapter includes a Bengali question, a three-step example and an answer the reader can reveal. The 46 numbered JavaScript lessons now open with a short definition and place the three-step review at the end. Every chapter has a checklist with browser-saved topic ticks. The newest course is [SQL](https://resonant-flan-ae2ea0.netlify.app/course/sql), with 32 editable examples, 32 exercises with solutions and a final sales report and quiz.
+
+## Reading and editing the JavaScript lessons
+
+The [JavaScript variables lesson](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-04) illustrates the pattern. Use **উদাহরণ দেখো** to jump from the introduction to an existing snippet. Under the code, the reader sees its result, two short steps and a question with a collapsible answer. **নিজে যাচাই করো** jumps straight to the question. The [scope](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-13) and [closure](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-14) lessons follow the same pattern. The introduction and author pages keep the earlier layout.
+
+- [js-explanations.mjs](scripts/js-explanations.mjs) edits headings and prose after the shop and variable adaptations. Match the opening words of the normalized source paragraph. The extractor reports missing matches. Retain the heading ID when changing its visible text.
+- [js-tutorial.mjs](scripts/js-tutorial.mjs) matches one code fragment per numbered chapter. It generates the guide and example index. Keep the match unique. Add a setup note for partial examples or projects that need other files or a server. Those examples have an editor label and may require an external runtime.
+- [BlockRenderer.tsx](src/components/BlockRenderer.tsx) renders the guide around the existing code card. The search excerpt includes the definition and example title. The original 960 JavaScript code blocks and 741 heading IDs match release `b1f276d`. Some original comments and sample strings still use the earlier analogies or names. They are part of the preserved code.
+- The TypeScript, Linux, Networking and Docker titles now use সহজ. Their tip labels display the actual tip title. SQL uses সহজ কোড in the course credits.
 
 ## Shop examples in JavaScript and Git
 
-[সহজ JavaScript](https://resonant-flan-ae2ea0.netlify.app/course/js) starts with the price of a notebook. Readers change the quantity, see the bill and run the code. [সহজ Git ও GitHub](https://resonant-flan-ae2ea0.netlify.app/course/git-github) follows a price change from the file to the staging area, a local commit and GitHub. The exercise is a browser simulation. It never runs a Git command or contacts GitHub. The shared navigation now says সহজ কোড. Other courses keep their own titles.
+[সহজ JavaScript](https://resonant-flan-ae2ea0.netlify.app/course/js) starts with the price of a notebook. Readers change the quantity, see the bill and run the code. [সহজ Git ও GitHub](https://resonant-flan-ae2ea0.netlify.app/course/git-github) follows a price change from the file to the staging area, a local commit and GitHub. The exercise is a browser simulation. It never runs a Git command or contacts GitHub. The shared navigation now says সহজ কোড.
 
 [shop-lessons.mjs](scripts/shop-lessons.mjs) adapts the PDF text for the web after normalization and before the chapter files and search index are written. Edit the chapter titles, section rewrites, shared project names and sample output there. If a source paragraph changes, check the matching text in the script. Keep existing heading IDs even when the Bengali label changes. The 83 pages across JavaScript, Git and the Git cheat sheet retain their original routes and 1,067 heading IDs.
 
 [variable-lessons.mjs](scripts/variable-lessons.mjs) supplies the explanations and tables for JavaScript chapters 4 and 5. The examples change one T-shirt price from 450 to 490, then show how two names can refer to the same product. Chapter 16 applies the rule to shopping carts in [shop-lessons.mjs](scripts/shop-lessons.mjs). Keep the original anchor IDs, which also identify previously checked topics.
 
-The production build and all 128 tests in 10 files passed. A full rebuild reproduced the checked-in lesson data. All eight built assets and five changed data files matched the live site byte for byte. Desktop Chrome and mobile touch emulation verified chapter 4 progress after reload, the price update and expected assignment error, chapter 5 shared references and the chapter 16 page.
+The production build and all 130 tests in 10 files passed. A clean data rebuild preserved chapter order, code blocks and heading IDs across all 247 chapters. All eight assets and 123 changed data files matched the Netlify deployment byte for byte. Desktop Chrome and mobile touch emulation verified saved topic progress after reload, the example and question links, answer disclosure, and the console results in chapters 4, 13 and 14. Chapters 23, 29 and 46 also loaded at both widths.
 
 ## Topic and chapter progress
 
@@ -92,6 +101,7 @@ Check [the production preview](http://127.0.0.1:4173/) on desktop and mobile. Fo
 | --- | --- |
 | [Homepage](https://resonant-flan-ae2ea0.netlify.app/) | Ten course cards. Increase the notebook count to three and confirm the total is ১৫০ টাকা. |
 | [JavaScript variables](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-04) | In section ৪.৩, run the product example. Expect 450 then 490. Append `product = { dam: 500 };` and rerun to see the assignment error. In chapter 5, the shared product should print 490 twice. |
+| [JavaScript closure](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-14) | Follow উদাহরণ দেখো, run the counter and verify 1, 2, 3. Expand উত্তর মিলিয়ে নাও and check the question against the code. |
 | [JavaScript bill](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-01) | Increase the quantity to three for ১৫০ টাকা. Run the first HTML snippet and click its button twice for 150 টাকা. Reload after ticking a topic. |
 | [Git price change](https://resonant-flan-ae2ea0.netlify.app/course/git-github/ch-02) | Change the price from ৫০ to ৬০. Step through add, commit and push. The new price reaches GitHub only at the last step. Reset to ৫০. |
 | [Topic checklist](https://resonant-flan-ae2ea0.netlify.app/course/sql/ch-01) | Tick the box beside নিজে SQL চালাও and reload. Open অধ্যায়ের চেকলিস্ট and check for ১/৩. Tick the other two, then undo one and confirm ২/৩. |
