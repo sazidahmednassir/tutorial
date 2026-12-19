@@ -1,10 +1,16 @@
-# জাদুর শহর · Bengali tutorial project handoff
+# সহজ কোড · Bengali tutorial project handoff
 
-Updated 18 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `cde6d56`](https://github.com/sazidahmednassir/tutorial/commit/cde6d56085c9317d31bfa77365fad491ded34f8a)
+Updated 19 December 2026 · [Public site](https://resonant-flan-ae2ea0.netlify.app/) · [Repository](https://github.com/sazidahmednassir/tutorial) · [Verified application release `77184cf`](https://github.com/sazidahmednassir/tutorial/commit/77184cf7cdeb60dc4827c6e47d725d582e0eec9f)
 
-The live site has **10 courses, 55 parts and 247 chapters**. Each chapter starts with a Bengali question, a three-step example and an answer the reader can reveal. The original lessons follow the examples. The newest course is [SQL](https://resonant-flan-ae2ea0.netlify.app/course/sql), with 32 editable examples, 32 exercises with solutions and a final sales report and quiz.
+The live site has **10 courses, 55 parts and 247 chapters**. Each chapter starts with a Bengali question, a three-step example and an answer the reader can reveal. Every chapter has a checklist with browser-saved topic ticks. The newest course is [SQL](https://resonant-flan-ae2ea0.netlify.app/course/sql), with 32 editable examples, 32 exercises with solutions and a final sales report and quiz.
 
-**All 247 chapters now have a checklist.** Readers can click the box beside a topic to mark it complete and click again to undo. The release passed 125 tests in 10 files and the production build. All eight built assets, the course manifest and the search index matched production byte for byte. Live Chrome checks passed at desktop width and with mobile touch emulation. They covered topic and chapter toggles, reloads, two tabs, navigation and the checklist for chapters without headings. The desktop check also verified keyboard input and a SQL query.
+## Shop examples in JavaScript and Git
+
+[সহজ JavaScript](https://resonant-flan-ae2ea0.netlify.app/course/js) starts with the price of a notebook. Readers change the quantity, see the bill and run the code. [সহজ Git ও GitHub](https://resonant-flan-ae2ea0.netlify.app/course/git-github) follows a price change from the file to the staging area, a local commit and GitHub. The exercise is a browser simulation. It never runs a Git command or contacts GitHub. The shared navigation now says সহজ কোড. Other courses keep their own titles.
+
+[shop-lessons.mjs](scripts/shop-lessons.mjs) adapts the PDF text for the web after normalization and before the chapter files and search index are written. Edit the chapter titles, section rewrites, shared project names and sample output there. If a source paragraph changes, check the matching text in the script. Keep existing heading IDs even when the Bengali label changes. The 83 pages across JavaScript, Git and the Git cheat sheet retain their original routes and 1,067 heading IDs.
+
+The production build and all 127 tests in 10 files passed. All eight built assets and 58 changed data files matched the live site byte for byte. Desktop Chrome and mobile touch emulation verified price changes, progress after reload, Git staging and push simulation, course maps, search and the playground. Desktop Chrome also ran the HTML bill and the JavaScript receipt in the lesson editor.
 
 ## Topic and chapter progress
 
@@ -31,7 +37,7 @@ Open the URL Vite prints, usually [localhost:5173](http://localhost:5173/). A cl
 | --- | --- |
 | Course goals and chapter previews | [src/lessons/index.ts](src/lessons/index.ts) registers the courses. Edit the corresponding file in [src/lessons](src/lessons) for each non-SQL course. Match the chapter slug exactly. |
 | Teaching style | Keep one concrete question, a starting value, an action, a result and a short Bengali explanation. [LessonPreview.tsx](src/components/LessonPreview.tsx) displays those five fields. The course map and search use the same examples. |
-| Interactive visuals | [PriceDemo.tsx](src/components/PriceDemo.tsx) drives the homepage. [Practice.tsx](src/components/Practice.tsx) contains binary search, binary numbers and Git staging. Styles are in [lessons.css](src/styles/lessons.css). |
+| Interactive visuals | [PriceDemo.tsx](src/components/PriceDemo.tsx) drives the homepage and opening JavaScript lessons. [Practice.tsx](src/components/Practice.tsx) contains binary search, binary numbers, the Git price history simulation and file staging. Styles are in [lessons.css](src/styles/lessons.css). |
 | SQL lessons, solutions and quiz | Edit [scripts/sql-course.mjs](scripts/sql-course.mjs). Edit [src/sql/shop.js](src/sql/shop.js) for the bookshop schema and seed rows. Run `npm run build:sql-course` and review the generated changes. |
 | TypeScript, Linux, networking or Docker lessons | Edit the matching `scripts/build-*-course.mjs` file and run its individual build command below. |
 | PDF-derived lessons | [extract-pdf.mjs](scripts/extract-pdf.mjs) handles JavaScript, Algorithm and the two Git courses. [extract-mobile-automation.mjs](scripts/extract-mobile-automation.mjs) handles Appium separately. Use the rebuild order below. |
@@ -83,6 +89,8 @@ Check [the production preview](http://127.0.0.1:4173/) on desktop and mobile. Fo
 | Live check | Expected result |
 | --- | --- |
 | [Homepage](https://resonant-flan-ae2ea0.netlify.app/) | Ten course cards. Increase the notebook count to three and confirm the total is ১৫০ টাকা. |
+| [JavaScript bill](https://resonant-flan-ae2ea0.netlify.app/course/js/ch-01) | Increase the quantity to three for ১৫০ টাকা. Run the first HTML snippet and click its button twice for 150 টাকা. Reload after ticking a topic. |
+| [Git price change](https://resonant-flan-ae2ea0.netlify.app/course/git-github/ch-02) | Change the price from ৫০ to ৬০. Step through add, commit and push. The new price reaches GitHub only at the last step. Reset to ৫০. |
 | [Topic checklist](https://resonant-flan-ae2ea0.netlify.app/course/sql/ch-01) | Tick the box beside নিজে SQL চালাও and reload. Open অধ্যায়ের চেকলিস্ট and check for ১/৩. Tick the other two, then undo one and confirm ২/৩. |
 | [Course map](https://resonant-flan-ae2ea0.netlify.app/course/sql) | Open in another tab. Mark the partial first chapter complete without navigating. Check the first tab for three ticks. Click the sidebar check mark to clear the chapter. |
 | [Algorithm introduction](https://resonant-flan-ae2ea0.netlify.app/course/algorithm/intro) | Confirm the checklist opens by default and both শুরুর উদাহরণ and মূল পাঠ can be checked. |
