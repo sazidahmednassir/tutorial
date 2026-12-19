@@ -130,7 +130,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: HTTP Method-গুলোর মূল পার্থক্য",
+      "title": "HTTP Method-গুলোর মূল পার্থক্য",
       "content": [
         "`GET` শুধু ডেটা পড়ে (Safe ও Idempotent), `POST` নতুন রিসোর্স তৈরি করে, `PUT` পুরো রিসোর্স রিপ্লেস করে, `PATCH` আংশিক আপডেট করে, আর `DELETE` রিসোর্স মুছে ফেলে।"
       ]

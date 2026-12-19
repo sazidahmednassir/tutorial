@@ -66,7 +66,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: কীভাবে বুঝবে `@types/*` লাগবে কিনা?",
+      "title": "কীভাবে বুঝবে `@types/*` লাগবে কিনা?",
       "content": [
         "কোনো প্যাকেজ ইম্পোর্ট করলে VS Code যদি এরর দেয় `Could not find a declaration file for module \"...\"`, তাহলে মেসেজের নিচেই লেখা থাকে `Try npm i --save-dev @types/...`—ওই কমান্ডটি চালালেই সমাধান!"
       ]

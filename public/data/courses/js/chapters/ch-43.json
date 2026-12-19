@@ -10,6 +10,19 @@
   "partTitle": "একই অ্যাপ বানানোর পাঁচটি উপায়",
   "prevSlug": "ch-42",
   "nextSlug": "ch-44",
+  "guide": {
+    "introduction": "Vue-তে ডেটা আর সেই ডেটা কীভাবে দেখাবে তা টেমপ্লেটে যুক্ত করা যায়। ডেটা বদলালে সংশ্লিষ্ট অংশও আপডেট হয়।",
+    "title": "ঝুড়ি খালি হলে কোন লেখা দেখাবে?",
+    "exampleIndex": 19,
+    "result": "কোনো পণ্য না থাকলে “cart খালি” দেখা যায়।",
+    "steps": [
+      "`cart.length` ঝুড়িতে কয়টি পণ্য আছে বলে। শূন্য হলে v-if-এর শর্ত সত্য।",
+      "একটি পণ্য যোগ হলে শর্ত মিথ্যা হয়। তখন v-else-এর অংশ দেখা যায়।"
+    ],
+    "question": "শেষ পণ্যটি সরিয়ে দিলে কোন অংশটি আবার দেখা যাবে?",
+    "answer": "v-if-এর অনুচ্ছেদটি। কারণ length আবার শূন্য।",
+    "setup": "Vue টেমপ্লেটে cart তালিকার সঙ্গে ব্যবহার করো।"
+  },
   "blocks": [
     {
       "type": "paragraph",
@@ -196,7 +209,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ref একটা বিশেষ বাক্স বানায়। ভেতরের মান থাকে .value তে:"
+      "text": "ref দিয়ে এমন মান তৈরি হয় যার পরিবর্তন Vue শনাক্ত করতে পারে। JavaScript-এ .value দিয়ে সেই মান পড়া যায়।"
     },
     {
       "type": "code",
@@ -206,7 +219,7 @@
     },
     {
       "type": "paragraph",
-      "text": "আর Vue এই বাক্সগুলোর উপর নজর রাখে। কোনোটার মান বদলালে, যে যে জায়গা এই মান ব্যবহার করে, Vue নিজে থেকে সেগুলো আবার আঁকে। তোমার কখনো render() ডাকতে হয় না।"
+      "text": "এই মান বদলালে Vue পর্দার যে অংশে মানটি ব্যবহার করা হয়েছে তা হালনাগাদ করে। আলাদা করে render() ডাকতে হয় না।"
     },
     {
       "type": "paragraph",
@@ -422,7 +435,7 @@
       "items": [
         "Vue (২০১৪, Evan You) একটা progressive framework: একটা script tag থেকে পুরো app পর্যন্ত।",
         "Template এ directive: {{ }} লেখা, v-for তালিকা, v-if শর্ত, @ ঘটনা, : attribute, v-model দুই দিকের বাঁধন।",
-        "ref একটা reactive বাক্স, JavaScript এ .value দিয়ে, template এ সরাসরি।",
+        "ref একটা reactive ভ্যারিয়েবল, JavaScript এ .value দিয়ে, template এ সরাসরি।",
         "computed হিসাব করা মান, নিজে থেকে memoize হয়।",
         "Reactivity এর ভিত্তি Proxy: বদল নিজে থেকে ধরা পড়ে, তাই push সরাসরি কাজ করে।",
         "Single File Component ( .vue ): HTML, JavaScript, scoped CSS একসাথে। Props নিচে, event উপরে।",
@@ -468,7 +481,7 @@
       "type": "list",
       "ordered": true,
       "items": [
-        "একটা global বাক্স cholteThakaEffect , যেখানে এই মুহূর্তে যে effect চলছে সেটা থাকবে।",
+        "একটা global ভ্যারিয়েবল cholteThakaEffect , যেখানে এই মুহূর্তে যে effect চলছে সেটা থাকবে।",
         "amarEffect(fn) : cholteThakaEffect = fn , তারপর fn() চালাও, তারপর cholteThakaEffect = null ।",
         "amarReactive(obj) : একটা Proxy ফেরত দাও, যার - get ফাঁদে: cholteThakaEffect থাকলে, মনে রাখো \"এই key টা এই effect পড়েছে\"। (একটা Map, key থেকে effect এর Set, অধ্যায় ১৯।) - set ফাঁদে: মান বদলাও, তারপর এই key যারা পড়েছিল সেই সব effect আবার চালাও।"
       ]

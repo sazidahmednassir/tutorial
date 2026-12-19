@@ -89,7 +89,19 @@ export type ContentBlock =
   | { type: 'list'; ordered: boolean; items: string[] }
   | { type: 'table'; headers: string[]; rows: string[][] };
 
+export interface ExampleGuide {
+  introduction: string;
+  title: string;
+  exampleIndex: number;
+  result: string;
+  steps: string[];
+  question: string;
+  answer: string;
+  setup?: string;
+}
+
 export interface ChapterData extends TocChapter {
+  guide?: ExampleGuide;
   partTitle: string;
   prevSlug: string | null;
   nextSlug: string | null;

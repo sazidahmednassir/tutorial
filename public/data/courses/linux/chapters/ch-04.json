@@ -90,7 +90,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: এক কমান্ডে অনেকগুলো ফাইল তৈরি (Brace Expansion)",
+      "title": "এক কমান্ডে অনেকগুলো ফাইল তৈরি (Brace Expansion)",
       "content": [
         "Bash-এ `touch day-{1..5}.txt` লিখলে একসাথে `day-1.txt` থেকে `day-5.txt` পর্যন্ত ৫টি ফাইল তৈরি হয়ে যাবে! একইভাবে `mkdir -p app/{src,tests,docs}` দিয়ে এক কমান্ডেই ৩টি সাব-ফোল্ডার বানানো যায়।"
       ]

@@ -109,7 +109,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: একই `RUN`-এ ইনস্টল ও ক্লিনআপ করো",
+      "title": "একই `RUN`-এ ইনস্টল ও ক্লিনআপ করো",
       "content": [
         "যদি `apt-get install` চালাও, তবে আলাদা `RUN` লাইনে ক্যাশ ডিলিট করলে সাইজ কমবে না—কারণ আগের লেয়ারে ফাইলটা থেকেই যায়! এক লাইনে লেখো: `RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*`।"
       ]

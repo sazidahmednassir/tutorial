@@ -86,7 +86,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: বাস্তব TCP কোনটা ব্যবহার করে?",
+      "title": "বাস্তব TCP কোনটা ব্যবহার করে?",
       "content": [
         "বাস্তব TCP মূলত Go-Back-N এবং Selective Repeat-এর একটি হাইব্রিড! এটি Cumulative ACK ব্যবহার করে, আবার আধুনিক TCP-তে SACK (Selective Acknowledgment) অপশন থাকায় আউট-অফ-অর্ডার সেগমেন্ট বাফার করে শুধু হারানো অংশটুকুই রিট্রান্সমিট করতে পারে।"
       ]

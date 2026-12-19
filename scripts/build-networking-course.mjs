@@ -12,7 +12,7 @@ const CHAPTERS_DIR = path.join(COURSE_DIR, 'chapters');
 const COURSE_META = {
   id: 'networking',
   shortLabel: 'Networking',
-  title: 'জাদুর শহর Networking',
+  title: 'সহজ Networking',
   subtitle: 'OSI থেকে Subnetting, TCP/UDP ও DNS — freeCodeCamp কোর্স বাংলায়',
   author: 'freeCodeCamp (Kshitij Sharma) ভিত্তিক বাংলা টিউটোরিয়াল',
   icon: '🌐',
@@ -28,7 +28,7 @@ const p = (text) => ({ type: 'paragraph', text });
 const js = (code) => ({ type: 'code', code: code.trim(), language: 'javascript', runtime: 'both' });
 const bash = (code) => ({ type: 'code', code: code.trim(), language: 'bash', runtime: 'terminal' });
 const textCode = (code) => ({ type: 'code', code: code.trim(), language: 'text', runtime: 'terminal' });
-const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title: `🪄 জাদুর কৌশল: ${title}`, content });
+const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title, content });
 const trap = (title, ...content) => ({ type: 'callout', variant: 'trap', title: `⚠ ফাঁদ: ${title}`, content });
 const puzzle = (title, ...content) => ({ type: 'callout', variant: 'puzzle', title: `🔥 কঠিন ধাঁধা: ${title}`, content });
 const list = (items, ordered = false) => ({ type: 'list', ordered, items });
@@ -1228,7 +1228,7 @@ traceroute example.com
         label: 'অধ্যায় ২০',
         title: 'অনুশীলন ও প্র্যাকটিস প্রবলেম (DPP)',
         blocks: [
-          p('অভিনন্দন! তুমি জাদুর শহর Networking-এর ১৯টি অধ্যায় সফলভাবে শেষ করে ফেলেছ! এবার freeCodeCamp কোর্সের Daily Practice Problems (DPP) থেকে অনুপ্রাণিত ৫টি ক্লাসিক প্রবলেম নিজে সমাধান করার পালা। আগে নিজে কাগজে-কলমে চেষ্টা করো, তারপর নিচের রানযোগ্য JavaScript কোড চালিয়ে উত্তর মিলিয়ে নাও!'),
+          p('অভিনন্দন! তুমি সহজ Networking-এর ১৯টি অধ্যায় সফলভাবে শেষ করে ফেলেছ! এবার freeCodeCamp কোর্সের Daily Practice Problems (DPP) থেকে অনুপ্রাণিত ৫টি ক্লাসিক প্রবলেম নিজে সমাধান করার পালা। আগে নিজে কাগজে-কলমে চেষ্টা করো, তারপর নিচের রানযোগ্য JavaScript কোড চালিয়ে উত্তর মিলিয়ে নাও!'),
 
           h2('প্রবলেম ১: CIDR সাবনেট বিশ্লেষণ'),
           p('একটি হোস্টের IP অ্যাড্রেস `172.16.45.190/26`। এই সাবনেটের Subnet Mask, Network ID, Broadcast Address এবং ব্যবহারযোগ্য প্রথম ও শেষ হোস্ট IP বের করো।'),

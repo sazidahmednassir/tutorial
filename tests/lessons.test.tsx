@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import fs from 'node:fs';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { BlockRenderer } from '../src/components/BlockRenderer';
 import { LessonPreview } from '../src/components/LessonPreview';
 import { PriceDemo } from '../src/components/PriceDemo';
 import { Practice } from '../src/components/Practice';
@@ -9,6 +10,43 @@ import { examples } from '../src/lessons';
 import { getAllChapters, VALID_COURSE_IDS, type ChapterData, type SearchEntry, type TocData } from '../src/types/content';
 
 describe('Bengali lesson examples', () => {
+  function readJsLesson(slug: string): ChapterData {
+    return JSON.parse(fs.readFileSync(`public/data/courses/js/chapters/${slug}.json`, 'utf8'));
+  }
+
+  it('connects every numbered JS lesson to an existing example with a Bengali explanation', () => {
+    const toc: TocData = JSON.parse(fs.readFileSync('public/data/courses/js/toc.json', 'utf8'));
+    const lessons = getAllChapters(toc).filter(ch => ch.slug.startsWith('ch-'));
+    expect(lessons).toHaveLength(46);
+    for (const { slug } of lessons) {
+      const { guide, blocks } = readJsLesson(slug);
+      if (!guide) throw new Error(`Missing guide for ${slug}`);
+      expect(blocks[guide.exampleIndex].type).toBe('code');
+      expect(guide.steps).toHaveLength(2);
+      for (const text of [guide.title, guide.introduction, guide.result, ...guide.steps, guide.question, guide.answer]) {
+        expect(text, slug).toMatch(/[অ-হ]/);
+        expect(text.split('`').length % 2).toBe(1);
+      }
+      const prose = blocks.filter(b => b.type !== 'code');
+      expect(JSON.stringify(prose, (k, v) => k === 'id' ? undefined : v), slug)
+        .not.toMatch(/বাক্স|ট্রাংক|চিরকুট|সিন্দুক|কেরানি|পিঠের ব্যাগ/);
+    }
+  });
+
+  it('runs the original const example and lets the reader reveal the answer', () => {
+    const { guide, blocks } = readJsLesson('ch-04');
+    const onTryIt = vi.fn();
+    const { container } = render(<BlockRenderer blocks={blocks} guide={guide} onTryIt={onTryIt} />);
+    expect(container.querySelectorAll('.code-card')).toHaveLength(blocks.filter(b => b.type === 'code').length);
+    expect(container.querySelectorAll('#explained-example .code-card')).toHaveLength(1);
+    fireEvent.click(container.querySelector('#explained-example .try-it-btn')!);
+    expect(onTryIt).toHaveBeenCalledWith(expect.objectContaining({ code: expect.stringContaining('product.dam = 490;') }));
+    const answer = screen.getByText(guide!.answer);
+    expect(answer).not.toBeVisible();
+    fireEvent.click(screen.getByText('উত্তর মিলিয়ে নাও'));
+    expect(answer).toBeVisible();
+  });
+
   it('uses the same product example for const and references, keeping the original topic link', () => {
     const chapters = ['04', '05', '16'].map(number => {
       const chapter: ChapterData = JSON.parse(fs.readFileSync(

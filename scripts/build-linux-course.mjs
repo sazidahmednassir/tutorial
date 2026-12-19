@@ -12,7 +12,7 @@ const CHAPTERS_DIR = path.join(COURSE_DIR, 'chapters');
 const COURSE_META = {
   id: 'linux',
   shortLabel: 'Linux & Bash',
-  title: 'জাদুর শহর Linux & Bash',
+  title: 'সহজ Linux & Bash',
   subtitle: 'Linux টার্মিনাল ও Bash স্ক্রিপ্টিং — W3Schools গাইড বাংলায়',
   author: 'W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল',
   icon: '🐧',
@@ -27,7 +27,7 @@ const h3 = (text) => ({ type: 'heading', level: 3, text });
 const p = (text) => ({ type: 'paragraph', text });
 const bash = (code) => ({ type: 'code', code: code.trim(), language: 'bash', runtime: 'terminal' });
 const textCode = (code) => ({ type: 'code', code: code.trim(), language: 'text', runtime: 'terminal' });
-const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title: `🪄 জাদুর কৌশল: ${title}`, content });
+const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title, content });
 const trap = (title, ...content) => ({ type: 'callout', variant: 'trap', title: `⚠ ফাঁদ: ${title}`, content });
 const puzzle = (title, ...content) => ({ type: 'callout', variant: 'puzzle', title: `🔥 কঠিন ধাঁধা: ${title}`, content });
 const list = (items, ordered = false) => ({ type: 'list', ordered, items });
@@ -1397,7 +1397,7 @@ crontab -l
         label: 'অধ্যায় ২০',
         title: 'অনুশীলন ও ৫টি বাস্তব Bash প্রজেক্ট (Exercises & Projects)',
         blocks: [
-          p('অভিনন্দন! তুমি Linux টার্মিনাল থেকে শুরু করে স্ট্রিক্ট মোড ও Cron পর্যন্ত পুরো জাদুর শহর ঘুরে ফেলেছো। এখন সময় হয়েছে সব জ্ঞান একত্র করে ৫টি বাস্তবধর্মী Bash অটোমেশন প্রজেক্ট বানানোর! প্রতিটি চ্যালেঞ্জের আগে নিজে ভাবো, তারপর সমাধানটি দেখে মিলিয়ে নাও।'),
+          p('অভিনন্দন! তুমি Linux টার্মিনাল থেকে শুরু করে স্ট্রিক্ট মোড ও Cron পর্যন্ত সবগুলো অধ্যায় শেষ করেছ। এখন সময় হয়েছে সব জ্ঞান একত্র করে ৫টি বাস্তবধর্মী Bash অটোমেশন প্রজেক্ট বানানোর! প্রতিটি চ্যালেঞ্জের আগে নিজে ভাবো, তারপর সমাধানটি দেখে মিলিয়ে নাও।'),
 
           h2('২০.১ প্রজেক্ট ১: অটোমেটিক তারিখযুক্ত ব্যাকআপ স্ক্রিপ্ট'),
           puzzle(

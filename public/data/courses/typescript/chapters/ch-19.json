@@ -82,7 +82,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: `as` বনাম `satisfies`",
+      "title": "`as` বনাম `satisfies`",
       "content": [
         "যখন তুমি টাইপ চেক করতে চাও কিন্তু ভ্যারিয়েবলের সুনির্দিষ্ট টাইপ হারাতে চাও না, তখন `: Type` বা `as Type`-এর বদলে `satisfies Type` ব্যবহার করো।"
       ]

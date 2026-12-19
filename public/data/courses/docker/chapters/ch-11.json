@@ -78,7 +78,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: পাসওয়ার্ডের বদলে Personal Access Token ব্যবহার করো",
+      "title": "পাসওয়ার্ডের বদলে Personal Access Token ব্যবহার করো",
       "content": [
         "Docker Hub-এ `docker login` করার সময় মূল অ্যাকাউন্ট পাসওয়ার্ডের বদলে Docker Hub Settings থেকে একটি **Personal Access Token (PAT)** তৈরি করে সেটি ব্যবহার করা অনেক বেশি নিরাপদ (বিশেষ করে CI/CD-তে)।"
       ]

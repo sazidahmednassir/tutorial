@@ -17,7 +17,7 @@ const meta = {
   shortLabel: 'SQL',
   title: 'বাংলায় SQL — বইয়ের দোকানের ডেটাবেস',
   subtitle: 'বই, ক্রেতা আর অর্ডারের তথ্য দিয়ে SQL শেখো। ব্রাউজারেই কুয়েরি চালিয়ে ফল দেখো।',
-  author: 'জাদুর শহর',
+  author: 'সহজ কোড',
   icon: '🗃️',
   hasRunnableJs: false,
   totalChapters: parts.reduce((count, part) => count + part.chapters.length, 0),

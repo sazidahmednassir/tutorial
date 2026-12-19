@@ -12,7 +12,7 @@ const CHAPTERS_DIR = path.join(COURSE_DIR, 'chapters');
 const COURSE_META = {
   id: 'typescript',
   shortLabel: 'TypeScript',
-  title: 'জাদুর শহর TypeScript',
+  title: 'সহজ TypeScript',
   subtitle: 'JavaScript-এর ওপর টাইপের বর্ম — W3Schools গাইড বাংলায়',
   author: 'W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল',
   icon: '🔷',
@@ -28,7 +28,7 @@ const p = (text) => ({ type: 'paragraph', text });
 const ts = (code) => ({ type: 'code', code: code.trim(), language: 'typescript', runtime: 'both' });
 const bash = (code) => ({ type: 'code', code: code.trim(), language: 'bash', runtime: 'terminal' });
 const textCode = (code) => ({ type: 'code', code: code.trim(), language: 'text', runtime: 'terminal' });
-const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title: `🪄 জাদুর কৌশল: ${title}`, content });
+const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title, content });
 const trap = (title, ...content) => ({ type: 'callout', variant: 'trap', title: `⚠ ফাঁদ: ${title}`, content });
 const puzzle = (title, ...content) => ({ type: 'callout', variant: 'puzzle', title: `🔥 কঠিন ধাঁধা: ${title}`, content });
 const list = (items, ordered = false) => ({ type: 'list', ordered, items });

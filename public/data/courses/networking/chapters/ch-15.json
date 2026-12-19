@@ -115,7 +115,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: ইন্টারনেটের বাইরের রাউটিং কে করে? BGP!",
+      "title": "ইন্টারনেটের বাইরের রাউটিং কে করে? BGP!",
       "content": [
         "RIP ও OSPF হলো Intra-AS (একই প্রতিষ্ঠান বা ISP-র ভেতরের) রাউটিং প্রোটোকল। আর দুটি ভিন্ন ISP বা Autonomous System-এর মধ্যে ইন্টারনেট-ব্যাপী রাউটিং করে BGP (Border Gateway Protocol)—যাকে ইন্টারনেটের আঠা বলা হয়!"
       ]

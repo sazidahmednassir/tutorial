@@ -124,7 +124,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
   const example = examples[validCourseId][chapter.slug];
   // Some PDF titles were extracted as two headings above the actual text.
   const [first, second] = chapter.blocks;
-  const splitTitle = first?.type === 'heading' && second?.type === 'heading'
+  const splitTitle = !chapter.guide && first?.type === 'heading' && second?.type === 'heading'
     && (first.text + second.text).replace(/\s/g, '') === chapter.title.replace(/\s/g, '');
   const blocks = splitTitle ? chapter.blocks.slice(2) : chapter.blocks;
   const headings = blocks.filter(block => block.type === 'heading');
@@ -203,6 +203,14 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
 
       {navButtons}
 
+      {chapter.guide && (
+        <div className="lesson-introduction">
+          <p>{renderInlineText(chapter.guide.introduction)}</p>
+          <a href="#explained-example">উদাহরণ দেখো ↓</a>
+          <a href="#example-question">নিজে যাচাই করো ↓</a>
+        </div>
+      )}
+
       <details className="lesson-index" id="checklist" ref={checklist} open={!topics.length || undefined}>
         <summary>
           অধ্যায়ের চেকলিস্ট
@@ -223,15 +231,17 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({
         </ul>
       </details>
 
-      {example && <LessonPreview example={example} />}
+      {example && !chapter.guide && <LessonPreview example={example} />}
       <Practice courseId={validCourseId} slug={chapter.slug} />
 
       <BlockRenderer
         blocks={blocks}
+        guide={chapter.guide}
         topicCheck={checkTopic}
         onTryIt={onTryIt}
       />
 
+      {example && chapter.guide && <LessonPreview example={example} />}
       <footer className="chapter-finish">
         <a href="#checklist" onClick={() => {
           if (checklist.current) checklist.current.open = true;

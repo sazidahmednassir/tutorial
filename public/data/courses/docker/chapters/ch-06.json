@@ -90,7 +90,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: Alpine ইমেজে `bash` না পেলে `sh` ব্যবহার করো",
+      "title": "Alpine ইমেজে `bash` না পেলে `sh` ব্যবহার করো",
       "content": [
         "অনেক মিনিমাল ইমেজে (বিশেষ করে `alpine`-ভিত্তিক ইমেজে) সাইজ কমানোর জন্য `bash` ইনস্টল করা থাকে না। তখন `docker exec -it my-app bash` এরর দিলে ঘাবড়ে যেও না—স্রেফ `docker exec -it my-app sh` চালাও!"
       ]

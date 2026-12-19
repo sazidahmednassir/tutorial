@@ -101,7 +101,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: Windows-এ প্রজেক্ট রাখো WSL2 ফাইল সিস্টেমে",
+      "title": "Windows-এ প্রজেক্ট রাখো WSL2 ফাইল সিস্টেমে",
       "content": [
         "Windows-এ Docker ব্যবহার করলে প্রজেক্ট ফাইলগুলো `C:\\Users\\...`-এর বদলে WSL2 Ubuntu-এর ভেতর (`/home/user/projects`) রাখো। এতে ফাইল সিঙ্ক ও বিল্ড স্পিড ১০ গুণ পর্যন্ত দ্রুত হবে!"
       ]

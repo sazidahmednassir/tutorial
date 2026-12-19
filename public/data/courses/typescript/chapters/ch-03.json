@@ -89,7 +89,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: কখন Explicit লিখবে আর কখন Inference?",
+      "title": "কখন Explicit লিখবে আর কখন Inference?",
       "content": [
         "ভ্যারিয়েবল ডিক্লেয়ার করার সাথে সাথেই মান বসিয়ে দিলে TypeScript-এর Inference-এর ওপর ভরসা করো—কোড পরিষ্কার থাকে। আর যখন মান পরে বসাবে (`let result: number;`) বা ফাংশনের প্যারামিটার লিখবে, তখন অবশ্যই Explicit টাইপ দাও।"
       ]

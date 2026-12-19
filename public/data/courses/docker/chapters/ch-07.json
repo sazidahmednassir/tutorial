@@ -126,7 +126,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: সবসময় `CMD`-এ JSON Array (Exec Form) ব্যবহার করো",
+      "title": "সবসময় `CMD`-এ JSON Array (Exec Form) ব্যবহার করো",
       "content": [
         "`CMD node server.js`-এর বদলে `CMD [\"node\", \"server.js\"]` লেখো। এতে `node` সরাসরি PID 1 হিসেবে চলে এবং `docker stop`-এর `SIGTERM` সিগন্যাল সঠিকভাবে পেয়ে দ্রুত ও নিরাপদে বন্ধ হয়।"
       ]

@@ -66,7 +66,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: Optional প্যারামিটার সবসময় শেষে রাখো",
+      "title": "Optional প্যারামিটার সবসময় শেষে রাখো",
       "content": [
         "আবশ্যিক (required) প্যারামিটারের আগে কখনো Optional প্যারামিটার রাখা যায় না। যেমন `(a?: number, b: number)` ভুল—লিখতে হবে `(b: number, a?: number)`।"
       ]

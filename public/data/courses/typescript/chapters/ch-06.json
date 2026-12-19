@@ -66,7 +66,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: React-এর `useState` কিন্তু টাপল!",
+      "title": "React-এর `useState` কিন্তু টাপল!",
       "content": [
         "React-এ `const [count, setCount] = useState(0)` লেখার সময় যে `[value, setter]` পাও, সেটিই বাস্তব জীবনে টাপলের সবচেয়ে বিখ্যাত উদাহরণ।"
       ]

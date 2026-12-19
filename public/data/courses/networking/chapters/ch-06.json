@@ -69,7 +69,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: JavaScript-এ `>>> 0` কেন ব্যবহার করা হলো?",
+      "title": "JavaScript-এ `>>> 0` কেন ব্যবহার করা হলো?",
       "content": [
         "JavaScript-এর বিটওয়াইজ অপারেটরগুলো ৩২-বিট সাইনড ইন্টিজার নিয়ে কাজ করে, তাই প্রথম বিট `1` হলে সংখ্যা ঋণাত্মক হয়ে যায়। শেষে `>>> 0` (unsigned right shift by 0) দিলে সেটি নিখুঁত 32-bit unsigned integer হয়ে যায়!"
       ]

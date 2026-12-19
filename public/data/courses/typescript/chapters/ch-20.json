@@ -114,7 +114,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: এরপর কী করবে?",
+      "title": "এরপর কী করবে?",
       "content": [
         "তোমার পরবর্তী React, Next.js বা Node.js প্রজেক্টে `npx tsc --init` দিয়ে TypeScript চালু করে ফেলো। প্রতিদিন একটু করে টাইপ লিখলেই TypeScript তোমার সেরা সুপারপাওয়ার হয়ে উঠবে!"
       ]

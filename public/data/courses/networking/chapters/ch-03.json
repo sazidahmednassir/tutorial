@@ -141,7 +141,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: ৭টি লেয়ার মনে রাখার সহজ সূত্র",
+      "title": "৭টি লেয়ার মনে রাখার সহজ সূত্র",
       "content": [
         "নিচ থেকে ওপরে (L1 → L7): \"Please Do Not Throw Sausage Pizza Away\" — Physical, Data Link, Network, Transport, Session, Presentation, Application। অথবা ওপর থেকে নিচে (L7 → L1): \"All People Seem To Need Data Processing\"!"
       ]

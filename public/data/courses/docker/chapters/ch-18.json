@@ -110,7 +110,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: এরপর তোমার পরবর্তী পদক্ষেপ কী?",
+      "title": "এরপর তোমার পরবর্তী পদক্ষেপ কী?",
       "content": [
         "নিজের যেকোনো একটি পুরনো Node.js, Python বা React প্রজেক্ট নাও—তাতে একটি `.dockerignore`, Multi-Stage `Dockerfile` এবং `compose.yaml` যোগ করে Docker Hub-এ পুশ করে ফেলো। এরপর যদি বড় স্কেলে কন্টেইনার অর্কেস্ট্রেশন শিখতে চাও, তবে তোমার পরবর্তী গন্তব্য হবে **Kubernetes (K8s)** এবং **GitHub Actions CI/CD**!"
       ]

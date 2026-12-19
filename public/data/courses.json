@@ -14,7 +14,7 @@
     {
       "id": "typescript",
       "shortLabel": "TypeScript",
-      "title": "জাদুর শহর TypeScript",
+      "title": "সহজ TypeScript",
       "subtitle": "JavaScript-এর ওপর টাইপের বর্ম — W3Schools গাইড বাংলায়",
       "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
       "icon": "🔷",
@@ -27,7 +27,7 @@
       "shortLabel": "SQL",
       "title": "বাংলায় SQL — বইয়ের দোকানের ডেটাবেস",
       "subtitle": "বই, ক্রেতা আর অর্ডারের তথ্য দিয়ে SQL শেখো। ব্রাউজারেই কুয়েরি চালিয়ে ফল দেখো।",
-      "author": "জাদুর শহর",
+      "author": "সহজ কোড",
       "icon": "🗃️",
       "hasRunnableJs": false,
       "totalChapters": 32,
@@ -36,7 +36,7 @@
     {
       "id": "linux",
       "shortLabel": "Linux & Bash",
-      "title": "জাদুর শহর Linux & Bash",
+      "title": "সহজ Linux & Bash",
       "subtitle": "Linux টার্মিনাল ও Bash স্ক্রিপ্টিং — W3Schools গাইড বাংলায়",
       "author": "W3Schools-ভিত্তিক বাংলা টিউটোরিয়াল",
       "icon": "🐧",
@@ -47,7 +47,7 @@
     {
       "id": "networking",
       "shortLabel": "Networking",
-      "title": "জাদুর শহর Networking",
+      "title": "সহজ Networking",
       "subtitle": "OSI থেকে Subnetting, TCP/UDP ও DNS — freeCodeCamp কোর্স বাংলায়",
       "author": "freeCodeCamp (Kshitij Sharma) ভিত্তিক বাংলা টিউটোরিয়াল",
       "icon": "🌐",
@@ -58,7 +58,7 @@
     {
       "id": "docker",
       "shortLabel": "Docker",
-      "title": "জাদুর শহর Docker",
+      "title": "সহজ Docker",
       "subtitle": "কন্টেইনার, Dockerfile, Volumes ও Docker Compose — The Docker Handbook বাংলায়",
       "author": "freeCodeCamp (Farhan Hasin Chowdhury) ভিত্তিক বাংলা টিউটোরিয়াল",
       "icon": "🐳",

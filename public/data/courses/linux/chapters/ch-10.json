@@ -66,7 +66,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: পোর্টেবল Shebang: `#!/usr/bin/env bash`",
+      "title": "পোর্টেবল Shebang: `#!/usr/bin/env bash`",
       "content": [
         "কিছু সিস্টেমে (যেমন macOS বা NixOS) নতুন ভার্সনের Bash `/bin/bash`-এ না থেকে `/usr/local/bin/bash`-এ থাকতে পারে। তাই পোর্টেবল স্ক্রিপ্টের শুরুতে `#!/usr/bin/env bash` লেখা চমৎকার অভ্যাস!"
       ]

@@ -101,7 +101,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: DORA মনে রাখো, DHCP ভুলবে না!",
+      "title": "DORA মনে রাখো, DHCP ভুলবে না!",
       "content": [
         "D = Discover, O = Offer, R = Request, A = Acknowledge। DHCP চলে UDP পোর্ট `67` (সার্ভার) ও `68` (ক্লায়েন্ট)-এ।"
       ]

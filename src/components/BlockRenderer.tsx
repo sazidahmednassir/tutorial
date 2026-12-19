@@ -1,11 +1,12 @@
 import React from 'react';
-import type { CalloutVariant, ContentBlock } from '../types/content';
+import type { CalloutVariant, ContentBlock, ExampleGuide } from '../types/content';
 import { CodeExampleCard, type TryItPayload } from './CodeExampleCard';
 
 const SqlExercise = React.lazy(() => import('./SqlExercise'));
 
 export interface BlockRendererProps {
   blocks: ContentBlock[];
+  guide?: ExampleGuide;
   topicCheck?: (id: string) => React.ReactNode;
   onTryIt: (payload: TryItPayload) => void;
 }
@@ -39,7 +40,7 @@ export function renderInlineText(text: string): React.ReactNode {
  * Renders structured chapter ContentBlock arrays into semantic HTML and
  * interactive CodeExampleCard instances.
  */
-export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt, topicCheck }) => {
+export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt, topicCheck, guide }) => {
   return (
     <div className="chapter-blocks" id="lesson-body">
       {blocks.map((block, index) => {
@@ -75,16 +76,39 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({ blocks, onTryIt, t
               </React.Suspense>
             );
 
-          case 'code':
-            return (
+          case 'code': {
+            const card = (
               <CodeExampleCard
                 key={index}
+                needsSetup={index === guide?.exampleIndex && !!guide.setup}
                 code={block.code}
                 language={block.language}
                 runtime={block.runtime}
                 onTryIt={onTryIt}
               />
             );
+            if (index !== guide?.exampleIndex) return card;
+            return (
+              <section id="explained-example" className="explained-example" key={index}>
+                <h3>{guide.title}</h3>
+                {guide.setup && <p className="example-setup">{renderInlineText(guide.setup)}</p>}
+                {card}
+                <p className="example-result"><strong>ফলাফল</strong> {renderInlineText(guide.result)}</p>
+                <h4>কোডটি কীভাবে কাজ করে?</h4>
+                <ol>
+                  {guide.steps.map(step => <li key={step}>{renderInlineText(step)}</li>)}
+                </ol>
+                <div id="example-question">
+                  <h4>নিজে যাচাই করো</h4>
+                  <p>{renderInlineText(guide.question)}</p>
+                  <details>
+                    <summary>উত্তর মিলিয়ে নাও</summary>
+                    <p>{renderInlineText(guide.answer)}</p>
+                  </details>
+                </div>
+              </section>
+            );
+          }
 
           case 'callout':
             return (

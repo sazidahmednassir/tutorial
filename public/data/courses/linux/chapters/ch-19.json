@@ -118,7 +118,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: Cron-এ সবসময় পূর্ণ পাথ (Absolute Path) দাও",
+      "title": "Cron-এ সবসময় পূর্ণ পাথ (Absolute Path) দাও",
       "content": [
         "Cron-এর এনভায়রনমেন্টে সাধারণ টার্মিনালের মতো সম্পূর্ণ `$PATH` থাকে না। তাই Cron জবে সবসময় `/home/user/scripts/backup.sh` এবং স্ক্রিপ্টের ভেতরেও লগ ফাইলের পূর্ণ পাথ ব্যবহার করো!"
       ]

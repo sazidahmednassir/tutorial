@@ -12,7 +12,7 @@ const CHAPTERS_DIR = path.join(COURSE_DIR, 'chapters');
 const COURSE_META = {
   id: 'docker',
   shortLabel: 'Docker',
-  title: 'জাদুর শহর Docker',
+  title: 'সহজ Docker',
   subtitle: 'কন্টেইনার, Dockerfile, Volumes ও Docker Compose — The Docker Handbook বাংলায়',
   author: 'freeCodeCamp (Farhan Hasin Chowdhury) ভিত্তিক বাংলা টিউটোরিয়াল',
   icon: '🐳',
@@ -27,7 +27,7 @@ const h3 = (text) => ({ type: 'heading', level: 3, text });
 const p = (text) => ({ type: 'paragraph', text });
 const bash = (code) => ({ type: 'code', code: code.trim(), language: 'bash', runtime: 'terminal' });
 const textCode = (code) => ({ type: 'code', code: code.trim(), language: 'text', runtime: 'terminal' });
-const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title: `🪄 জাদুর কৌশল: ${title}`, content });
+const tip = (title, ...content) => ({ type: 'callout', variant: 'tip', title, content });
 const trap = (title, ...content) => ({ type: 'callout', variant: 'trap', title: `⚠ ফাঁদ: ${title}`, content });
 const puzzle = (title, ...content) => ({ type: 'callout', variant: 'puzzle', title: `🔥 কঠিন ধাঁধা: ${title}`, content });
 const list = (items, ordered = false) => ({ type: 'list', ordered, items });

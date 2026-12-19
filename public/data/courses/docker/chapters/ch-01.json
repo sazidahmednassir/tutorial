@@ -112,7 +112,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: Docker কি শুধুই Linux-এ চলে?",
+      "title": "Docker কি শুধুই Linux-এ চলে?",
       "content": [
         "কন্টেইনার প্রযুক্তি মূলত Linux কার্নেলের ফিচার। তবে Windows (WSL2 ব্যাকএন্ড) এবং macOS-এ Docker Desktop নিজে থেকেই পেছনে একটি হালকা Linux VM চালিয়ে তোমাকে পুরোপুরি নেটিভ Docker অভিজ্ঞতা দেয়!"
       ]

@@ -10,6 +10,19 @@
   "partTitle": "অ্যাপের গতি ও নিরাপত্তা",
   "prevSlug": "ch-37",
   "nextSlug": "ch-39",
+  "guide": {
+    "introduction": "Node.js দিয়ে ব্রাউজারের বাইরে JavaScript চালানো যায়। যেমন ফাইল পড়া বা সার্ভার চালানো। একই ভাষা হলেও ব্রাউজার আর Node.js-এর সুবিধাগুলো আলাদা।",
+    "title": "কোড কোথায় চলছে?",
+    "exampleIndex": 5,
+    "result": "সাধারণ Node.js পরিবেশে পরপর undefined, undefined, object, object।",
+    "steps": [
+      "Node.js-এ সাধারণত ব্রাউজারের window আর document থাকে না। তাই প্রথম দুটি লাইনে undefined আসে।",
+      "globalThis দিয়ে চলতি পরিবেশের গ্লোবাল অবজেক্ট পাও। process দিয়ে Node.js প্রক্রিয়ার তথ্য পাও।"
+    ],
+    "question": "একটি HTML শিরোনাম খুঁজতে সাধারণত কোথায় কোড চালাবে?",
+    "answer": "ব্রাউজারে। সেখানেই পেজের document তৈরি হয়।",
+    "setup": "নমুনার ফল পেতে Node.js দিয়ে ফাইলটি চালাও।"
+  },
   "blocks": [
     {
       "type": "paragraph",
@@ -441,7 +454,7 @@
       "type": "heading",
       "id": "sec-14-৩৮-৬-আধুনিক-frontend-এর-কারখানা-vite",
       "level": 2,
-      "text": "৩৮.৬ আধুনিক frontend এর কারখানা: Vite"
+      "text": "৩৮.৬ Vite দিয়ে প্রজেক্ট তৈরি"
     },
     {
       "type": "paragraph",
@@ -496,7 +509,7 @@
       "ordered": false,
       "items": [
         "Bundling: তোমার শত শত module আর npm এর package জোড়া লাগিয়ে অল্প কয়েকটা file (অধ্যায় ২৩ এর জানালা)",
-        "Minify: সব space, comment, লম্বা বাক্সের নাম সরিয়ে ছোট করা। const pondogulo = ... হয়ে যায় const"
+        "Minify: সব space, comment, লম্বা ভ্যারিয়েবলের নাম সরিয়ে ছোট করা। const pondogulo = ... হয়ে যায় const"
       ]
     },
     {
@@ -516,7 +529,7 @@
     },
     {
       "type": "paragraph",
-      "text": "dist folder টাই server এ upload করা হয়। এখানে Node লাগে না, এটা সাধারণ HTML, CSS, JavaScript এর file। Node আর npm শুধু বানানোর কারখানা, চালানোর জায়গা browser।"
+      "text": "এই প্রজেক্টে dist ফোল্ডারের ফাইলগুলো সার্ভারে প্রকাশ করা হয়। Node ও npm লাগে প্রজেক্ট তৈরি করতে। ব্রাউজারে চলে তৈরি করা HTML, CSS আর JavaScript।"
     },
     {
       "type": "heading",

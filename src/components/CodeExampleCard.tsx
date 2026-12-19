@@ -18,6 +18,7 @@ export interface CodeExampleCardProps {
   language: CodeLanguage;
   runtime: RuntimeKind;
   title?: string;
+  needsSetup?: boolean;
   onTryIt: (payload: TryItPayload) => void;
 }
 
@@ -60,6 +61,7 @@ export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
   language,
   runtime,
   title = 'উদাহরণ (Example)',
+  needsSetup,
   onTryIt,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -137,7 +139,7 @@ export const CodeExampleCard: React.FC<CodeExampleCardProps> = ({
             className="w3-btn try-it-btn"
             onClick={() => onTryIt({ code, language, runtime })}
           >
-            নিজে চালিয়ে দেখো (Try it Yourself) »
+            {needsSetup ? 'কোডটি এডিটরে দেখো »' : 'নিজে চালিয়ে দেখো (Try it Yourself) »'}
           </button>
         </div>
       )}

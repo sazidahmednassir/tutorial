@@ -1,4 +1,6 @@
 import { adaptCourseMap, adaptLesson } from './shop-lessons.mjs';
+import { explainTopics } from './js-explanations.mjs';
+import { buildGuide } from './js-tutorial.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -371,17 +373,20 @@ async function writeCourseOutput(courseMeta, parts, chapterBlocksMap) {
     const blocks = finalizeCourseBlocks(chapterBlocksMap.get(ch.slug) || [], courseMeta.id);
 
     adaptLesson(courseMeta.id, ch.slug, blocks);
+    if (courseMeta.id === 'js') explainTopics(ch.slug, blocks);
     const codeCount = blocks.filter((b) => b.type === 'code').length;
     const calloutCount = blocks.filter((b) => b.type === 'callout').length;
     ch.codeCount = codeCount;
     totalCodeBlocks += codeCount;
     totalCallouts += calloutCount;
 
+    const guide = courseMeta.id === 'js' ? buildGuide(ch.slug, blocks) : undefined;
     const chapterData = {
       ...ch,
       partTitle: part.title,
       prevSlug,
       nextSlug,
+      guide,
       blocks,
     };
 
@@ -400,7 +405,7 @@ async function writeCourseOutput(courseMeta, parts, chapterBlocksMap) {
       label: ch.label,
       title: ch.title,
       headings,
-      excerpt: buildExcerpt(blocks),
+      excerpt: guide ? [guide.introduction, guide.title, buildExcerpt(blocks)].join(' ') : buildExcerpt(blocks),
     });
   }
 

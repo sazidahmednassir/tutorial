@@ -82,7 +82,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "title": "🪄 জাদুর কৌশল: তিনটি MAC পরিবার এক নজরে",
+      "title": "তিনটি MAC পরিবার এক নজরে",
       "content": [
         "Random Access = আগে গেলে আগে পাবে (ALOHA, CSMA/CD, CSMA/CA)। Controlled Access = অনুমতি বা টোকেন নিয়ে পাঠানো (Polling, Token Passing)। Channelization = চ্যানেল ভাগ করে নেওয়া (FDMA, TDMA, CDMA)।"
       ]

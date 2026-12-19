@@ -10,6 +10,18 @@
   "partTitle": "বড় প্রোগ্রাম গোছানো",
   "prevSlug": "ch-20",
   "nextSlug": "ch-22",
+  "guide": {
+    "introduction": "কোনো অবজেক্টের নিজের মধ্যে একটি প্রপার্টি না থাকলে JavaScript তার প্রোটোটাইপে খোঁজে। অ্যারের অনেক মেথড এভাবেই পাওয়া যায়।",
+    "title": "cart কোথা থেকে map পায়?",
+    "exampleIndex": 25,
+    "result": "দুটি পরীক্ষাতেই `true`।",
+    "steps": [
+      "প্রথম পরীক্ষা দেখায় cart-এর প্রোটোটাইপ `Array.prototype`।",
+      "দ্বিতীয় পরীক্ষা দেখায় map ওই প্রোটোটাইপের নিজের মেথড। এ কারণেই cart.map ব্যবহার করা যায়।"
+    ],
+    "question": "cart-এ পণ্য যোগ করলে কি map আবার লিখতে হবে?",
+    "answer": "না। তালিকার উপাদান বদলালেও প্রোটোটাইপ আগেরটাই থাকে।"
+  },
   "blocks": [
     {
       "type": "paragraph",
@@ -96,7 +108,7 @@
     },
     {
       "type": "paragraph",
-      "text": "এই খোঁজার পথকে বলে prototype chain। অধ্যায় ১৩ এর scope chain এর মতো শোনাচ্ছে? দুটো আলাদা জিনিস, কিন্তু একই ধরনের চিন্তা। Scope chain খোঁজে বাক্স (variable), prototype chain খোঁজে object এর খোপ (property)।"
+      "text": "এই খোঁজার পথকে বলে prototype chain। অধ্যায় ১৩ এর scope chain এর মতো শোনাচ্ছে? দুটো আলাদা জিনিস, কিন্তু একই ধরনের চিন্তা। Scope chain খোঁজে ভ্যারিয়েবল (variable), prototype chain খোঁজে object এর খোপ (property)।"
     },
     {
       "type": "paragraph",
@@ -224,11 +236,11 @@
       "type": "heading",
       "id": "sec-6-২১-৪-পুরনো-দিনের-কারখানা-constructor-function-আর",
       "level": 2,
-      "text": "২১.৪ পুরনো দিনের কারখানা: constructor function আর new"
+      "text": "২১.৪ constructor function আর new"
     },
     {
       "type": "paragraph",
-      "text": "প্রতিটা পণ্যের জন্য Object.create , তারপর একটা একটা খোপ ভরা, এটা ক্লান্তিকর। ২০১৫ এর আগে JavaScript এ এর জন্য একটা কারখানা পদ্ধতি ছিল: constructor function।"
+      "text": "প্রতিটি পণ্যের জন্য একই প্রপার্টি বারবার লেখার বদলে একবার constructor function লিখতে পারো। তারপর শুধু পণ্যের তথ্য দিয়ে সেটি ডাকলেই হয়।"
     },
     {
       "type": "code",
@@ -284,7 +296,7 @@
     },
     {
       "type": "paragraph",
-      "text": "new ছাড়া এটা একটা সাধারণ function call, বিন্দু ছাড়া। আগের অধ্যায়ের নিয়ম ২: this হলো undefined । Strict mode ছাড়া আরো খারাপ, this হতো global object, আর naam আর dam চুপচাপ global বাক্স হয়ে যেত। পরের অধ্যায়ের class এই ফাঁদ বন্ধ করে দেয়।"
+      "text": "new ছাড়া এটা একটা সাধারণ function call, বিন্দু ছাড়া। আগের অধ্যায়ের নিয়ম ২: this হলো undefined । Strict mode ছাড়া আরো খারাপ, this হতো global object, আর naam আর dam চুপচাপ global ভ্যারিয়েবল হয়ে যেত। পরের অধ্যায়ের class এই ফাঁদ বন্ধ করে দেয়।"
     },
     {
       "type": "paragraph",
@@ -334,7 +346,7 @@
     },
     {
       "type": "paragraph",
-      "text": "কখনো এমন object লাগে যার কোনো পূর্বপুরুষ নেই, একদম খালি, যেমন অধ্যায় ১৯ এর মতো গণনার সিন্দুক, যেখানে কেউ key হিসেবে \"toString\" লিখলেও গোলমাল হবে না:"
+      "text": "কোনো প্রোটোটাইপ ছাড়াই অবজেক্ট তৈরি করা যায়। যেমন গণনার সময় toString নামের key ব্যবহার করতে চাইলে এভাবে উত্তরাধিকারসূত্রে পাওয়া প্রপার্টির সঙ্গে নামের সংঘর্ষ এড়াতে পারো।"
     },
     {
       "type": "code",
