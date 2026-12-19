@@ -1,0 +1,57 @@
+{
+  "id": "ch-07",
+  "slug": "ch-07",
+  "partId": "part-1",
+  "label": "টপিক ৭",
+  "title": "User Acceptance Testing",
+  "pageStart": 6,
+  "pageEnd": 6,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-06",
+  "nextSlug": "ch-08",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "The client or real user tests the system and confirms: \"Yes, this is what we wanted.\" The tester supports UAT, but the final acceptance comes from the business side."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "শেষে ক্লায়েন্ট নিজে দেখে বলে, এটা তার ব্যবসার প্রয়োজনের সাথে মিলছে কি না। আমাদের টেস্ট পাস মানেই ক্লায়েন্টের প্রয়োজন মিটেছে — এমনটা সবসময় নয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Your testing is fully passed, but in UAT the client says the report format is wrong. Who is correct, you or the client?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"Both can be correct. I tested against the written requirement and it passed. The client is testing against their business need. I will compare the requirement, the UAT feedback and the actual report, then discuss with the BA whether it is a bug or a change request.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "UAT catches the gap between \"built as written\" and \"needed by business\". A good tester does not fight the client; he finds the gap and makes it clear."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ch-21",
+  "slug": "ch-21",
+  "partId": "part-5",
+  "label": "টপিক ২১",
+  "title": "Tester in Agile / Scrum",
+  "pageStart": 13,
+  "pageEnd": 13,
+  "codeCount": 0,
+  "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+  "prevSlug": "ch-20",
+  "nextSlug": "ch-22",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "In Agile, testing is not a last step. The tester joins from requirement discussion, writes cases while developers code, tests each story in the same sprint, and gives quick feedback daily."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "টেস্টিং শেষ দিনের কাজ নয়। রিকোয়ারমেন্ট আলোচনা থেকেই টেস্টার থাকবে, স্টোরি তৈরি হলেই একটা একটা করে টেস্ট করবে, আর সমস্যা দেখলেই আগেভাগে জানাবে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "In your sprint, developers give all stories for testing on the last day. Testing cannot finish. How will you handle this?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will raise it in the daily stand-up early, not on the last day. I will ask for stories one by one as they are ready, prepare test cases and data in advance, and test in priority order. If time is still short, I will report the risk clearly so the team decides together.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Agile means early and continuous testing. A tester who waits silently and fails at the end is not working in Agile, whatever the team calls it."
+      ]
+    }
+  ]
+}

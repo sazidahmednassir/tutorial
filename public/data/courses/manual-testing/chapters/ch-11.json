@@ -1,0 +1,57 @@
+{
+  "id": "ch-11",
+  "slug": "ch-11",
+  "partId": "part-2",
+  "label": "টপিক ১১",
+  "title": "Positive and Negative Testing",
+  "pageStart": 8,
+  "pageEnd": 8,
+  "codeCount": 0,
+  "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+  "prevSlug": "ch-10",
+  "nextSlug": "ch-12",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Positive: valid input, system should accept. Negative: invalid input, system should reject safely with a clear message. A system is tested by how it handles wrong input."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ঠিক ইনপুট দিলে সিস্টেম নেবে, ভুল ইনপুট দিলে নিরাপদে ফিরিয়ে দেবে — দুটোই দেখতে হয়। টাকার জায়গায় অক্ষর দিলে অ্যাপ ক্র্যাশ করা মানে নেগেটিভ টেস্টিং করা হয়নি।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "The amount field accepts letters like \"abc\" and the app crashes. Which type of testing was missing?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"Negative testing was missing. I will test letters, special characters, empty value, zero, negative amount and very large amount. The system must reject each one with a clear message, never crash, and never deduct money.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Real users type wrong things every day. In payment systems, one unhandled invalid input can mean wrong money movement."
+      ]
+    }
+  ]
+}

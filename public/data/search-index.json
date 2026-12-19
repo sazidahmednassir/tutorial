@@ -3489,6 +3489,308 @@
     "excerpt": "[ ] ফোন লাগানো আছে, অনুমতি দেওয়া আছে [ ] ফোনের নাম resources/device.registry.json ফাইলে আছে [ ] অ্যাপের ফাইল বা bundle id ঠিক আছে [ ] .env ফাইলে দরকারি তথ্য আছে [ ] Appium driver install করা আছে [ ] টেস্টের ছোট নাম r..."
   },
   {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "intro",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "ভূমিকা",
+    "title": "Full Testing Flow (Smoke → Regression → Retest)",
+    "headings": [
+      "গাইডটি যেভাবে ব্যবহার করবেন (How to Use This Guide)",
+      "সম্পূর্ণ টেস্টিং ফ্লো (Full Testing Flow)"
+    ],
+    "excerpt": "Every topic in simple English: what it means, a real scenario question, the answer to say in the interview, and why that answer is correct. How to use this book: Read the concept first. Then cover the green answer and..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-01",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ১",
+    "title": "Smoke Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "A quick check of the most important functions when a new build arrives. If smoke fails, stop testing and return the build. No need to test deep features on a broken build. নতুন বিল্ড এলে প্রথমে লগইন, হোম পেজের মতো সবচ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-02",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ২",
+    "title": "Sanity vs Retesting",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "They are not the same. Retesting = check the exact bug again with the same steps, to confirm it is fixed. Sanity = a quick check of the whole feature area around the fix, to confirm nothing near it broke and the area ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-03",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ৩",
+    "title": "Functional Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Check that each feature works as written in the requirement. Input goes in, correct output comes out. You test what the system does, not how it looks or how fast it is. রিকোয়ারমেন্টে যা লেখা আছে, ফিচার ঠিক সেটাই করছে..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-04",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ৪",
+    "title": "Integration Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Check that two or more modules work together and data flows correctly between them. Each module may pass alone, but fail when connected. আলাদাভাবে দুটো মডিউল ঠিক থাকলেও, একসাথে জোড়া লাগালে ডেটা ঠিকমতো যাচ্ছে কি না দে..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-05",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ৫",
+    "title": "System and End-to-End Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Test the complete system like a real user, from start to finish, in an environment close to production. Example: login, check balance, send money, receiver gets SMS, history shows the transaction. পুরো যাত্রাটা আসল ইউ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-06",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ৬",
+    "title": "Regression Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "After a change or bug fix, re-run old test cases to confirm old features still work. New code can break old behaviour without anyone noticing. ছোট্ট একটা পরিবর্তনের পরও পুরনো ফিচার ভেঙে যেতে পারে। তাই বদলানো জায়গা আর..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-07",
+    "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+    "label": "টপিক ৭",
+    "title": "User Acceptance Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "The client or real user tests the system and confirms: \"Yes, this is what we wanted.\" The tester supports UAT, but the final acceptance comes from the business side. শেষে ক্লায়েন্ট নিজে দেখে বলে, এটা তার ব্যবসার প্রয..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-08",
+    "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+    "label": "টপিক ৮",
+    "title": "Requirements and Acceptance Criteria",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Before testing, understand what to test. Acceptance criteria are the conditions that must be true for a story to be accepted. If a criteria is unclear, ask - never assume. বুঝতে না পারলে অনুমান করা যাবে না। BA ও ডেভেল..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-09",
+    "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+    "label": "টপিক ৯",
+    "title": "Writing a Good Test Case",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "A good test case has: ID, title, precondition, steps, test data, expected result. Anyone should be able to run it and get the same result. One test case checks one thing. ভালো টেস্ট কেস এমনভাবে লিখতে হয় যাতে অন্য টেস..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-10",
+    "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+    "label": "টপিক ১০",
+    "title": "Boundary and Equivalence Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Equivalence: divide inputs into groups; test one value from each group. Boundary: test the edge values, because bugs live at edges. Example rule: amount must be 10 to 25,000. সব সংখ্যা টেস্ট করা যায় না, তাই সীমানার ম..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-11",
+    "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+    "label": "টপিক ১১",
+    "title": "Positive and Negative Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Positive: valid input, system should accept. Negative: invalid input, system should reject safely with a clear message. A system is tested by how it handles wrong input. ঠিক ইনপুট দিলে সিস্টেম নেবে, ভুল ইনপুট দিলে নির..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-12",
+    "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+    "label": "টপিক ১২",
+    "title": "Test Case Priority (Risk-Based)",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "You cannot test everything when time is short. Test first what can hurt the user or the business most: money, login, data loss. Cosmetic issues come last. সময় কম থাকলে টাকা, লগইন আর ডেটা হারানোর মতো বড় ঝুঁকির কেস আগ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-13",
+    "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+    "label": "টপিক ১৩",
+    "title": "Defect Life Cycle",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "A bug moves through states: New → Assigned → Fixed → Retest → Closed. If retest fails, it is Reopened. It can also be Deferred, Duplicate, or Rejected with a valid reason. ডেভেলপার বাগ Fixed বললেই কাজ শেষ নয়। টেস্টার..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-14",
+    "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+    "label": "টপিক ১৪",
+    "title": "Severity vs Priority",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Severity = how bad the impact is (tester decides). Priority = how soon it must be fixed (business decides with the team). They are not always equal. Severity মানে ক্ষতিটা কত বড়, আর Priority মানে কত তাড়াতাড়ি ফিক্স ক..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-15",
+    "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+    "label": "টপিক ১৫",
+    "title": "Bug Report and \"Cannot Reproduce\"",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "A good bug report has: clear title, environment and build, exact steps, test data, expected result, actual result, screenshot/video, severity and priority. If a developer cannot reproduce it, usually proof is missing ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-16",
+    "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+    "label": "টপিক ১৬",
+    "title": "Exploratory Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Testing without a fixed script. You learn the app, design tests and execute them at the same time, following your curiosity and experience. It finds bugs that written cases miss. স্ক্রিপ্ট ছাড়া নিজের বুদ্ধি আর অভিজ্ঞ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-17",
+    "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+    "label": "টপিক ১৭",
+    "title": "Compatibility Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Check the app works correctly on different devices, operating system versions, browsers, screen sizes and networks. \"Works on my phone\" is not enough. শুধু নিজের ফোনে চললেই হবে না। ছোট স্ক্রিন, পুরনো Android আর ধীর নে..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-18",
+    "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+    "label": "টপিক ১৮",
+    "title": "Usability Testing",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Check how easy and clear the app is for a real user. Is the message understandable? Can the user finish the task without help? Functional correctness is not enough if users get confused. ফিচার ঠিকমতো কাজ করলেও মেসেজ ব..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-19",
+    "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+    "label": "টপিক ১৯",
+    "title": "Performance Testing Basics",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Load testing: expected number of users, check response time. Stress testing: beyond the limit, find where it breaks. Spike: sudden rush, like salary day or Eid. Manual testers should know the concepts and observe slow..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-20",
+    "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+    "label": "টপিক ২০",
+    "title": "Security and Access Control",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Every user should see and do only what their role allows. A normal user must not open admin pages, and one user must not see another user's data - even by changing the URL or ID. যার যে পেজে অধিকার নেই, সে যেন লিংক কপ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-21",
+    "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+    "label": "টপিক ২১",
+    "title": "Tester in Agile / Scrum",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "In Agile, testing is not a last step. The tester joins from requirement discussion, writes cases while developers code, tests each story in the same sprint, and gives quick feedback daily. টেস্টিং শেষ দিনের কাজ নয়। র..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "ch-22",
+    "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+    "label": "টপিক ২২",
+    "title": "Entry, Exit and Release Decision",
+    "headings": [
+      "মূল ধারণা (Concept)"
+    ],
+    "excerpt": "Entry criteria: conditions to start testing (build ready, smoke passed, test data ready). Exit criteria: conditions to stop (planned cases run, no open critical/high bugs, report shared). টেস্ট শুরু আর শেষের শর্ত আগে ..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "cheat-sheet",
+    "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+    "label": "চিট শিট",
+    "title": "Cheat Sheet (Quick Interview Reference)",
+    "headings": [
+      "বিভ্রান্তিকর জোড়াগুলোর তুলনা (Confusing Pairs)",
+      "মুখস্থ রাখার মতো এক-লাইনের সংজ্ঞা (One-Line Definitions to Memorise)"
+    ],
+    "excerpt": "Smoke = বিল্ড চলছে কি না; Sanity = ফিক্সের জায়গাটা স্থির কি না; Retesting = ঠিক ওই বাগটা ফিক্স হয়েছে কি না; Regression = পুরনো কিছু ভাঙল কি না; Severity = ক্ষতি কত বড়; Priority = কত তাড়াতাড়ি ফিক্স করতে হবে। Smoke..."
+  },
+  {
+    "courseId": "manual-testing",
+    "courseShortLabel": "Manual Testing",
+    "slug": "practice-questions",
+    "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+    "label": "প্র্যাকটিস",
+    "title": "Practice Questions (Self-Test)",
+    "headings": [
+      "নিজে উত্তর বলুন (Practice Questions — Answer Out Loud)"
+    ],
+    "excerpt": "Cover the topics and answer each question in 4-5 sentences. Use the formula: definition, example, why. প্রতিটি প্রশ্নের উত্তর মুখে বলুন — প্রথমে এক লাইনে সংজ্ঞা, তারপর একটা উদাহরণ, শেষে কেন এটা গুরুত্বপূর্ণ। আটকে গেলে..."
+  },
+  {
     "courseId": "algorithm",
     "courseShortLabel": "Algorithm",
     "slug": "intro",

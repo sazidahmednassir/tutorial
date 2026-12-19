@@ -1,0 +1,57 @@
+{
+  "id": "practice-questions",
+  "slug": "practice-questions",
+  "partId": "part-5",
+  "label": "প্র্যাকটিস",
+  "title": "Practice Questions (Self-Test)",
+  "pageStart": 15,
+  "pageEnd": 15,
+  "codeCount": 0,
+  "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+  "prevSlug": "cheat-sheet",
+  "nextSlug": null,
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-practice-questions",
+      "level": 2,
+      "text": "নিজে উত্তর বলুন (Practice Questions — Answer Out Loud)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cover the topics and answer each question in 4-5 sentences. Use the formula: definition, example, why."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় প্র্যাকটিস নির্দেশনা",
+      "content": [
+        "প্রতিটি প্রশ্নের উত্তর মুখে বলুন — প্রথমে এক লাইনে সংজ্ঞা, তারপর একটা উদাহরণ, শেষে কেন এটা গুরুত্বপূর্ণ। আটকে গেলে ওই টপিকের বেগুনি বাংলা বাক্সটা আবার পড়ুন।"
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "A build passes smoke but payment fails for low-balance users. Which testing catches it?",
+        "Developer fixed a bug but you have only 30 minutes before release. What will you run?",
+        "Login works, but after login the user lands on a page he has no access to. What bug is this?",
+        "Amount field accepts 0 and payment \"succeeds\". Which cases were missing?",
+        "Two modules pass alone, together they show wrong total. Name the testing type.",
+        "A bug is low severity but must be fixed today. Give one example and explain.",
+        "Client rejects a feature your team tested as passed. What will you check first?",
+        "App works on your phone, crashes on an old Android phone. What is your plan?",
+        "All cases pass, users still find bugs. What will you add to the process?",
+        "Management wants release with an open critical bug. What exactly will you say?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 Final Advice (চূড়ান্ত পরামর্শ)",
+      "content": [
+        "Interviewers at mid level do not want book definitions only. They want judgement: what you test first, what you skip, what risk you report. Every answer in this book shows that judgement. Practise saying the green answers in your own words, with your own project example added at the end."
+      ]
+    }
+  ]
+}

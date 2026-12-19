@@ -1,0 +1,57 @@
+{
+  "id": "ch-17",
+  "slug": "ch-17",
+  "partId": "part-4",
+  "label": "টপিক ১৭",
+  "title": "Compatibility Testing",
+  "pageStart": 11,
+  "pageEnd": 11,
+  "codeCount": 0,
+  "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+  "prevSlug": "ch-16",
+  "nextSlug": "ch-18",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check the app works correctly on different devices, operating system versions, browsers, screen sizes and networks. \"Works on my phone\" is not enough."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "শুধু নিজের ফোনে চললেই হবে না। ছোট স্ক্রিন, পুরনো Android আর ধীর নেটেও লগইন ও পেমেন্ট ঠিকমতো চলতে হবে, কারণ বেশিরভাগ ইউজারই মাঝারি দামের ফোন ব্যবহার করে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "The payment button is cut off on small-screen phones, but fine on your test phone. How will you prevent this?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will test on a device matrix based on our real users: small and large screens, old and new Android versions, and slow network. Critical journeys like login and payment must pass on every supported device, not only the newest one.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Most users in Bangladesh use mid-range and older phones. Compatibility testing protects those users, who are the majority."
+      ]
+    }
+  ]
+}

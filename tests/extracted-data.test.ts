@@ -20,13 +20,14 @@ const EXPECTED_COURSES: CourseId[] = [
   'networking',
   'docker',
   'mobile-automation',
+  'manual-testing',
   'algorithm',
   'git-github',
   'git-cheat-sheet',
 ];
 
 describe('extracted multi-course JSON integrity', () => {
-  it('generates courses.json with all 10 courses and removes legacy root toc/chapters', () => {
+  it('generates courses.json with all 11 courses and removes legacy root toc/chapters', () => {
     expect(fs.existsSync(path.join(DATA_DIR, 'toc.json'))).toBe(false);
     expect(fs.existsSync(path.join(DATA_DIR, 'chapters'))).toBe(false);
 
@@ -165,7 +166,7 @@ describe('extracted multi-course JSON integrity', () => {
     expect(misclassifiedAlgoPseudo).toBe(0);
   });
 
-  it('generates unified search-index.json covering all 10 courses (247 entries) with courseId and courseShortLabel', () => {
+  it('generates unified search-index.json covering all 11 courses (272 entries) with courseId and courseShortLabel', () => {
     const manifest: CoursesManifest = JSON.parse(
       fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
     );
@@ -174,7 +175,7 @@ describe('extracted multi-course JSON integrity', () => {
     );
 
     const expectedTotal = manifest.courses.reduce((sum, c) => sum + c.totalChapters, 0);
-    expect(expectedTotal).toBe(247);
+    expect(expectedTotal).toBe(272);
     expect(index.length).toBe(expectedTotal);
 
     for (const course of manifest.courses) {
@@ -460,5 +461,77 @@ describe('extracted multi-course JSON integrity', () => {
     expect(codeBlockCount).toBeGreaterThanOrEqual(100);
     expect(tableCount).toBeGreaterThanOrEqual(40);
     expect(calloutCount).toBeGreaterThanOrEqual(40);
+  });
+
+  it('validates manual-testing course structure (5 parts, 25 chapters, bilingual Bengali+English callouts, clean tables)', () => {
+    const manifest: CoursesManifest = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses.json'), 'utf8')
+    );
+    const mtCourse = manifest.courses.find((c) => c.id === 'manual-testing');
+    expect(mtCourse).toBeDefined();
+    expect(mtCourse?.hasRunnableJs).toBe(false);
+    expect(mtCourse?.totalParts).toBe(5);
+    expect(mtCourse?.totalChapters).toBe(25);
+
+    const mtToc: TocData = JSON.parse(
+      fs.readFileSync(path.join(DATA_DIR, 'courses', 'manual-testing', 'toc.json'), 'utf8')
+    );
+    expect(mtToc.parts.length).toBe(5);
+    expect(mtToc.totalChapters).toBe(25);
+
+    const allChapters = mtToc.parts.flatMap((p) => p.chapters);
+    expect(allChapters.length).toBe(25);
+
+    let tableCount = 0;
+    let calloutCount = 0;
+
+    for (const ch of allChapters) {
+      const raw = fs.readFileSync(
+        path.join(DATA_DIR, 'courses', 'manual-testing', 'chapters', `${ch.slug}.json`),
+        'utf8'
+      );
+      expect(raw, `PUA leak in manual-testing/${ch.slug}`).not.toMatch(/[\uE000-\uF0FF]/);
+      expect(raw, `Undecoded glyph in manual-testing/${ch.slug}`).not.toMatch(/[\u2800-\u29FF\u2C00-\u2DFF\uFFFD]/);
+      expect(raw, `Missing Bengali in manual-testing/${ch.slug}`).toMatch(/[\u0980-\u09FF]/);
+
+      const parsed: ChapterData = JSON.parse(raw);
+      expect(parsed.blocks.length).toBeGreaterThan(0);
+
+      const headingIds = new Set<string>();
+      for (const block of parsed.blocks) {
+        if (block.type === 'heading') {
+          expect(headingIds.has(block.id), `Duplicate heading id ${block.id} in ${ch.slug}`).toBe(false);
+          expect(block.id.endsWith('-'), `Trailing hyphen in heading id ${block.id} in ${ch.slug}`).toBe(false);
+          headingIds.add(block.id);
+        }
+        if (block.type === 'table') {
+          tableCount++;
+          expect(block.headers.length).toBeGreaterThanOrEqual(2);
+          for (const h of block.headers) {
+            expect(h.trim().length, `Empty table header in manual-testing/${ch.slug}`).toBeGreaterThan(0);
+          }
+          expect(block.rows.length).toBeGreaterThan(0);
+        }
+        if (block.type === 'callout') {
+          calloutCount++;
+        }
+      }
+
+      if (ch.slug.startsWith('ch-')) {
+        const callouts = parsed.blocks.filter((b) => b.type === 'callout');
+        const variants = new Set(callouts.map((c) => c.variant));
+        expect(variants.has('puzzle'), `Missing Bengali puzzle callout in ${ch.slug}`).toBe(true);
+        expect(variants.has('trap'), `Missing SCENARIO trap callout in ${ch.slug}`).toBe(true);
+        expect(variants.has('tip'), `Missing SAY THIS tip callout in ${ch.slug}`).toBe(true);
+        expect(variants.has('framework'), `Missing WHY framework callout in ${ch.slug}`).toBe(true);
+        const titles = callouts.map((c) => c.title).join(' | ');
+        expect(titles).toContain('SCENARIO');
+        expect(titles).toContain('SAY THIS');
+        expect(titles).toContain('WHY');
+      }
+    }
+
+    expect(tableCount).toBeGreaterThanOrEqual(2);
+    expect(calloutCount).toBeGreaterThanOrEqual(90);
   });
 });

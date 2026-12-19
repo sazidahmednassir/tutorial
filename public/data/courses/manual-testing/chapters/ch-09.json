@@ -1,0 +1,57 @@
+{
+  "id": "ch-09",
+  "slug": "ch-09",
+  "partId": "part-2",
+  "label": "টপিক ৯",
+  "title": "Writing a Good Test Case",
+  "pageStart": 7,
+  "pageEnd": 7,
+  "codeCount": 0,
+  "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+  "prevSlug": "ch-08",
+  "nextSlug": "ch-10",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A good test case has: ID, title, precondition, steps, test data, expected result. Anyone should be able to run it and get the same result. One test case checks one thing."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ভালো টেস্ট কেস এমনভাবে লিখতে হয় যাতে অন্য টেস্টারও একই স্টেপে একই রেজাল্ট পায়। শুধু \"লগইন চেক করো\" লিখলে সেটা টেস্ট কেস হয় না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Write a test case for login with a wrong password."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"TC_LOGIN_02. Title: Login fails with wrong password. Precondition: registered user exists. Steps: open login page, enter valid mobile number, enter wrong password, tap Login. Test data: valid number, wrong password. Expected result: login fails, clear error message shows, user stays on login page, no session is created.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "\"Check login\" is not a test case. Clear steps, data and expected result make the test repeatable by any tester, on any day."
+      ]
+    }
+  ]
+}

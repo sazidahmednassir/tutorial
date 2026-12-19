@@ -1,0 +1,57 @@
+{
+  "id": "ch-13",
+  "slug": "ch-13",
+  "partId": "part-3",
+  "label": "টপিক ১৩",
+  "title": "Defect Life Cycle",
+  "pageStart": 9,
+  "pageEnd": 9,
+  "codeCount": 0,
+  "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+  "prevSlug": "ch-12",
+  "nextSlug": "ch-14",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A bug moves through states: New → Assigned → Fixed → Retest → Closed. If retest fails, it is Reopened. It can also be Deferred, Duplicate, or Rejected with a valid reason."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ডেভেলপার বাগ Fixed বললেই কাজ শেষ নয়। টেস্টার নিজে রিটেস্ট করে পাস হলে তবেই বাগ Closed হবে; না হলে প্রমাণসহ Reopen করতে হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A developer marks your bug \"Fixed\", but on retest the bug is still there. What will you do?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will reopen the bug with fresh evidence: build number, exact steps, test data, screenshot or video, and expected vs actual result. I will not close a bug on trust; I close it only after my own retest passes.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "\"Fixed\" is the developer's claim. \"Closed\" is the tester's confirmation. The life cycle keeps both sides honest and traceable."
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-export type CourseId = 'js' | 'typescript' | 'sql' | 'linux' | 'networking' | 'docker' | 'mobile-automation' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
+export type CourseId = 'js' | 'typescript' | 'sql' | 'linux' | 'networking' | 'docker' | 'mobile-automation' | 'manual-testing' | 'algorithm' | 'git-github' | 'git-cheat-sheet';
 export type RuntimeKind = 'browser' | 'node' | 'both' | 'terminal';
 export type CalloutVariant = 'tip' | 'trap' | 'framework' | 'puzzle';
 export type CodeLanguage = 'javascript' | 'typescript' | 'html' | 'css' | 'bash' | 'text';
@@ -11,6 +11,7 @@ export const VALID_COURSE_IDS: readonly CourseId[] = [
   'networking',
   'docker',
   'mobile-automation',
+  'manual-testing',
   'algorithm',
   'git-github',
   'git-cheat-sheet',

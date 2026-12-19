@@ -1,0 +1,57 @@
+{
+  "id": "ch-03",
+  "slug": "ch-03",
+  "partId": "part-1",
+  "label": "টপিক ৩",
+  "title": "Functional Testing",
+  "pageStart": 4,
+  "pageEnd": 4,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-02",
+  "nextSlug": "ch-04",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check that each feature works as written in the requirement. Input goes in, correct output comes out. You test what the system does, not how it looks or how fast it is."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "রিকোয়ারমেন্টে যা লেখা আছে, ফিচার ঠিক সেটাই করছে কি না — এটাই দেখা। যেমন ব্যালেন্স আর পেমেন্টের পরিমাণ সমান হলে পেমেন্ট হওয়া উচিত; এই সমান কেসটাই ডেভেলপাররা প্রায়ই ভুলে যায়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "The requirement says: \"User can send money only if balance is equal to or more than the amount.\" How will you test this feature?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will test three cases. Balance more than amount - payment should succeed. Balance equal to amount - payment should succeed and balance becomes zero. Balance less than amount - payment should fail with a clear insufficient-balance message, and no money should be deducted.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Functional testing follows the requirement line by line. The equal case is important because developers often write \"greater than\" by mistake and forget \"equal\"."
+      ]
+    }
+  ]
+}

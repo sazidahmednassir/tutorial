@@ -1,0 +1,95 @@
+{
+  "id": "cheat-sheet",
+  "slug": "cheat-sheet",
+  "partId": "part-5",
+  "label": "চিট শিট",
+  "title": "Cheat Sheet (Quick Interview Reference)",
+  "pageStart": 14,
+  "pageEnd": 14,
+  "codeCount": 0,
+  "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+  "prevSlug": "ch-22",
+  "nextSlug": "practice-questions",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-confusing-pairs",
+      "level": 2,
+      "text": "বিভ্রান্তিকর জোড়াগুলোর তুলনা (Confusing Pairs)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Pair",
+        "First one",
+        "Second one"
+      ],
+      "rows": [
+        [
+          "Smoke vs Sanity",
+          "Smoke: new build, wide and shallow, \"is it alive?\"",
+          "Sanity: after a fix/change, narrow and deep, \"is this area stable?\""
+        ],
+        [
+          "Retesting vs Regression",
+          "Retesting: exact bug, same steps, \"is this bug fixed?\"",
+          "Regression: old cases, \"did anything old break?\""
+        ],
+        [
+          "Severity vs Priority",
+          "Severity: how bad the impact is",
+          "Priority: how soon to fix it"
+        ],
+        [
+          "Functional vs Usability",
+          "Functional: does it work correctly?",
+          "Usability: can the user understand and use it easily?"
+        ],
+        [
+          "Verification vs Validation",
+          "Verification: are we building it right? (reviews, checks)",
+          "Validation: are we building the right thing? (actual testing)"
+        ],
+        [
+          "Error vs Defect vs Failure",
+          "Error: human mistake. Defect: fault in code.",
+          "Failure: wrong behaviour the user sees"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সারসংক্ষেপ (Quick Bengali Summary)",
+      "content": [
+        "Smoke = বিল্ড চলছে কি না; Sanity = ফিক্সের জায়গাটা স্থির কি না; Retesting = ঠিক ওই বাগটা ফিক্স হয়েছে কি না; Regression = পুরনো কিছু ভাঙল কি না; Severity = ক্ষতি কত বড়; Priority = কত তাড়াতাড়ি ফিক্স করতে হবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-one-line-definitions",
+      "level": 2,
+      "text": "মুখস্থ রাখার মতো এক-লাইনের সংজ্ঞা (One-Line Definitions to Memorise)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Smoke: quick check that a new build is stable enough to test.",
+        "Sanity: quick check that a fixed/changed area is stable.",
+        "Retesting: re-check the exact fixed bug with the same steps.",
+        "Regression: re-check old features after a change.",
+        "Integration: check modules work together and data flows.",
+        "UAT: client confirms the system meets business need."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 Interview Formula (ইন্টারভিউ উত্তর দেওয়ার ফর্মুলা)",
+      "content": [
+        "Definition in one line + one real example + why it matters. Example: \"Sanity testing is a quick check of a changed area. For example, after a balance bug fix, I checked balance history and transaction list. It matters because a fix can break nearby features.\""
+      ]
+    }
+  ]
+}

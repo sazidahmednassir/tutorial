@@ -1,0 +1,57 @@
+{
+  "id": "ch-01",
+  "slug": "ch-01",
+  "partId": "part-1",
+  "label": "টপিক ১",
+  "title": "Smoke Testing",
+  "pageStart": 3,
+  "pageEnd": 3,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "intro",
+  "nextSlug": "ch-02",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A quick check of the most important functions when a new build arrives. If smoke fails, stop testing and return the build. No need to test deep features on a broken build."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "নতুন বিল্ড এলে প্রথমে লগইন, হোম পেজের মতো সবচেয়ে জরুরি জিনিসগুলো চলছে কি না দেখতে হয়। লগইনই যদি না চলে, ভেতরের ফিচার টেস্ট করে কোনো লাভ নেই — বিল্ডটা ফেরত পাঠাতে হবে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A new build comes at 10 AM. The login page shows a blank screen. Your lead asks you to continue testing the payment feature. What will you do?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will stop and report the smoke failure first. Login is a critical function. If users cannot log in, payment testing has no value. I will log a blocker bug with build number and screenshot, and ask for a fixed build.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Smoke testing saves time. It answers one question: is this build stable enough for detailed testing? A blank login means the answer is no."
+      ]
+    }
+  ]
+}

@@ -78,6 +78,17 @@
       "totalParts": 6
     },
     {
+      "id": "manual-testing",
+      "shortLabel": "Manual Testing",
+      "title": "Manual Testing (SQA Interview Prep)",
+      "subtitle": "২২টি বাস্তব SQA সিনারিও প্রশ্ন, ইংরেজি ইন্টারভিউ উত্তর ও সহজ বাংলা ব্যাখ্যা",
+      "author": "SQA Interview Preparation Guide",
+      "icon": "🧪",
+      "hasRunnableJs": false,
+      "totalChapters": 25,
+      "totalParts": 5
+    },
+    {
       "id": "algorithm",
       "shortLabel": "Algorithm",
       "title": "ডাকঘরে Algorithm",

@@ -1,0 +1,57 @@
+{
+  "id": "ch-18",
+  "slug": "ch-18",
+  "partId": "part-4",
+  "label": "টপিক ১৮",
+  "title": "Usability Testing",
+  "pageStart": 11,
+  "pageEnd": 11,
+  "codeCount": 0,
+  "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+  "prevSlug": "ch-17",
+  "nextSlug": "ch-19",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check how easy and clear the app is for a real user. Is the message understandable? Can the user finish the task without help? Functional correctness is not enough if users get confused."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ফিচার ঠিকমতো কাজ করলেও মেসেজ বোঝা না গেলে ইউজার ভয় পেয়ে যায়। \"Error 500\" না লিখে পরিষ্কার লিখতে হবে — পেমেন্ট হয়নি, টাকা কাটা হয়নি, আবার চেষ্টা করুন।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "After a failed payment, the app shows \"Error 500\". Functionally the payment was stopped correctly. Is this acceptable?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"No. The user does not know if money was deducted or not, so the user will panic or pay again. The message must say clearly: payment failed, no money was deducted, please try again. I will log this as a usability bug.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "In money apps, a confusing message creates fear and double payment. Clear communication is a feature, not decoration."
+      ]
+    }
+  ]
+}

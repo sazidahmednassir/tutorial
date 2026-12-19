@@ -1,0 +1,57 @@
+{
+  "id": "ch-02",
+  "slug": "ch-02",
+  "partId": "part-1",
+  "label": "টপিক ২",
+  "title": "Sanity vs Retesting",
+  "pageStart": 3,
+  "pageEnd": 3,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-01",
+  "nextSlug": "ch-03",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "They are not the same. Retesting = check the exact bug again with the same steps, to confirm it is fixed. Sanity = a quick check of the whole feature area around the fix, to confirm nothing near it broke and the area is stable. Retesting is planned and exact; sanity is quick, narrow and mostly unscripted."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "Retesting মানে ঠিক ওই বাগটাই আবার একই স্টেপে চেক করা, ফিক্স হয়েছে কি না। Sanity মানে ফিক্সের আশপাশের ফিচারগুলো দ্রুত দেখা, যাতে ফিক্স করতে গিয়ে কাছের কিছু ভেঙে না যায়। দুটো এক জিনিস নয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A bug was fixed: \"Balance was not updating after payment.\" The developer gives a new build. What will you test, and in what order?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"First I will retest the exact bug with the same steps and same data. If it still fails, I will reopen the bug. If it passes, I will do sanity testing on the related area - balance history, transaction list, low- balance message. Then I will run regression on dependent modules.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Retesting proves this bug is fixed. Sanity proves the area around the fix is stable. Regression proves old features did not break. Three different questions, three different tests."
+      ]
+    }
+  ]
+}
