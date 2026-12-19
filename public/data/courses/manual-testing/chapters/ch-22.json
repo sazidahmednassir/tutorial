@@ -1,0 +1,57 @@
+{
+  "id": "ch-22",
+  "slug": "ch-22",
+  "partId": "part-5",
+  "label": "টপিক ২২",
+  "title": "Entry, Exit and Release Decision",
+  "pageStart": 13,
+  "pageEnd": 13,
+  "codeCount": 0,
+  "partTitle": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+  "prevSlug": "ch-21",
+  "nextSlug": "cheat-sheet",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Entry criteria: conditions to start testing (build ready, smoke passed, test data ready). Exit criteria: conditions to stop (planned cases run, no open critical/high bugs, report shared)."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "টেস্ট শুরু আর শেষের শর্ত আগে থেকে পরিষ্কার থাকতে হবে। রিলিজের শেষ সিদ্ধান্ত ম্যানেজমেন্টের, কিন্তু ঝুঁকির সত্যি রিপোর্ট দেওয়া টেস্টারের দায়িত্ব — ঝুঁকি লুকানো যাবে না।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Release day. One high-severity payment bug is still open, but management wants to release. What is your role?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"My role is to give a clear, honest test report: what was tested, what passed, the open high-severity bug and its user impact, and my recommendation - not ready. The final release decision is management's, but it must be an informed decision, never a hidden risk.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "A tester does not own the release, but owns the truth about quality. Hiding risk to please management is a professional failure."
+      ]
+    }
+  ]
+}

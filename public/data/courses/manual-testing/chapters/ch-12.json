@@ -1,0 +1,57 @@
+{
+  "id": "ch-12",
+  "slug": "ch-12",
+  "partId": "part-2",
+  "label": "টপিক ১২",
+  "title": "Test Case Priority (Risk-Based)",
+  "pageStart": 8,
+  "pageEnd": 8,
+  "codeCount": 0,
+  "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+  "prevSlug": "ch-11",
+  "nextSlug": "ch-13",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "You cannot test everything when time is short. Test first what can hurt the user or the business most: money, login, data loss. Cosmetic issues come last."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "সময় কম থাকলে টাকা, লগইন আর ডেটা হারানোর মতো বড় ঝুঁকির কেস আগে টেস্ট করতে হয়। কোন অংশ টেস্ট হয়নি, সেটা লিডকে পরিষ্কার জানানোও টেস্টারের দায়িত্ব।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Release is tomorrow. You have 200 test cases and time for only 50. How will you choose?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will choose by risk. First: login, payment, balance and other money cases. Second: changed and dependent modules. Third: frequently used features. Last: cosmetic and rare cases. I will clearly report to my lead which areas were not covered, so the release decision is informed.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Priority is not about finishing cases, it is about reducing risk. Reporting uncovered areas honestly is part of a mid-level tester's job."
+      ]
+    }
+  ]
+}

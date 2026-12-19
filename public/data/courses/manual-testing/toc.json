@@ -1,0 +1,298 @@
+{
+  "bookTitle": "Manual Testing (SQA Interview Prep)",
+  "subtitle": "২২টি বাস্তব SQA সিনারিও প্রশ্ন, ইংরেজি ইন্টারভিউ উত্তর ও সহজ বাংলা ব্যাখ্যা",
+  "author": "SQA Interview Preparation Guide",
+  "totalChapters": 25,
+  "parts": [
+    {
+      "id": "part-1",
+      "number": "১",
+      "title": "টেস্টিং লেভেল ও ফ্লো",
+      "summary": "সম্পূর্ণ টেস্টিং ফ্লো, Smoke, Sanity vs Retesting, Functional, Integration, System/E2E, Regression এবং UAT",
+      "chapters": [
+        {
+          "id": "intro",
+          "slug": "intro",
+          "partId": "part-1",
+          "label": "ভূমিকা",
+          "title": "Full Testing Flow (Smoke → Regression → Retest)",
+          "pageStart": 1,
+          "pageEnd": 2,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-01",
+          "slug": "ch-01",
+          "partId": "part-1",
+          "label": "টপিক ১",
+          "title": "Smoke Testing",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-02",
+          "slug": "ch-02",
+          "partId": "part-1",
+          "label": "টপিক ২",
+          "title": "Sanity vs Retesting",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-03",
+          "slug": "ch-03",
+          "partId": "part-1",
+          "label": "টপিক ৩",
+          "title": "Functional Testing",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-04",
+          "slug": "ch-04",
+          "partId": "part-1",
+          "label": "টপিক ৪",
+          "title": "Integration Testing",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-05",
+          "slug": "ch-05",
+          "partId": "part-1",
+          "label": "টপিক ৫",
+          "title": "System and End-to-End Testing",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-06",
+          "slug": "ch-06",
+          "partId": "part-1",
+          "label": "টপিক ৬",
+          "title": "Regression Testing",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-07",
+          "slug": "ch-07",
+          "partId": "part-1",
+          "label": "টপিক ৭",
+          "title": "User Acceptance Testing",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": "২",
+      "title": "টেস্ট ডিজাইন ও টেকনিক",
+      "summary": "Requirements ও Acceptance Criteria, ভালো টেস্ট কেস লেখা, Boundary ও Equivalence, Positive/Negative এবং Risk-Based Priority",
+      "chapters": [
+        {
+          "id": "ch-08",
+          "slug": "ch-08",
+          "partId": "part-2",
+          "label": "টপিক ৮",
+          "title": "Requirements and Acceptance Criteria",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-09",
+          "slug": "ch-09",
+          "partId": "part-2",
+          "label": "টপিক ৯",
+          "title": "Writing a Good Test Case",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-10",
+          "slug": "ch-10",
+          "partId": "part-2",
+          "label": "টপিক ১০",
+          "title": "Boundary and Equivalence Testing",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-11",
+          "slug": "ch-11",
+          "partId": "part-2",
+          "label": "টপিক ১১",
+          "title": "Positive and Negative Testing",
+          "pageStart": 8,
+          "pageEnd": 8,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-12",
+          "slug": "ch-12",
+          "partId": "part-2",
+          "label": "টপিক ১২",
+          "title": "Test Case Priority (Risk-Based)",
+          "pageStart": 8,
+          "pageEnd": 8,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": "৩",
+      "title": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+      "summary": "Defect Life Cycle, Severity vs Priority এবং Bug Report ও “Cannot Reproduce” সমাধান",
+      "chapters": [
+        {
+          "id": "ch-13",
+          "slug": "ch-13",
+          "partId": "part-3",
+          "label": "টপিক ১৩",
+          "title": "Defect Life Cycle",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-14",
+          "slug": "ch-14",
+          "partId": "part-3",
+          "label": "টপিক ১৪",
+          "title": "Severity vs Priority",
+          "pageStart": 9,
+          "pageEnd": 9,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-15",
+          "slug": "ch-15",
+          "partId": "part-3",
+          "label": "টপিক ১৫",
+          "title": "Bug Report and \"Cannot Reproduce\"",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": "৪",
+      "title": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+      "summary": "Exploratory, Compatibility, Usability, Performance Basics এবং Security ও Access Control টেস্টিং",
+      "chapters": [
+        {
+          "id": "ch-16",
+          "slug": "ch-16",
+          "partId": "part-4",
+          "label": "টপিক ১৬",
+          "title": "Exploratory Testing",
+          "pageStart": 10,
+          "pageEnd": 10,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-17",
+          "slug": "ch-17",
+          "partId": "part-4",
+          "label": "টপিক ১৭",
+          "title": "Compatibility Testing",
+          "pageStart": 11,
+          "pageEnd": 11,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-18",
+          "slug": "ch-18",
+          "partId": "part-4",
+          "label": "টপিক ১৮",
+          "title": "Usability Testing",
+          "pageStart": 11,
+          "pageEnd": 11,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-19",
+          "slug": "ch-19",
+          "partId": "part-4",
+          "label": "টপিক ১৯",
+          "title": "Performance Testing Basics",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-20",
+          "slug": "ch-20",
+          "partId": "part-4",
+          "label": "টপিক ২০",
+          "title": "Security and Access Control",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "codeCount": 0
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "number": "৫",
+      "title": "Agile, রিলিজ, চিট শিট ও প্র্যাকটিস",
+      "summary": "Agile/Scrum-এ টেস্টারের ভূমিকা, Entry/Exit Criteria ও রিলিজ সিদ্ধান্ত, চিট শিট এবং ১০টি প্র্যাকটিস প্রশ্ন",
+      "chapters": [
+        {
+          "id": "ch-21",
+          "slug": "ch-21",
+          "partId": "part-5",
+          "label": "টপিক ২১",
+          "title": "Tester in Agile / Scrum",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "codeCount": 0
+        },
+        {
+          "id": "ch-22",
+          "slug": "ch-22",
+          "partId": "part-5",
+          "label": "টপিক ২২",
+          "title": "Entry, Exit and Release Decision",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "codeCount": 0
+        },
+        {
+          "id": "cheat-sheet",
+          "slug": "cheat-sheet",
+          "partId": "part-5",
+          "label": "চিট শিট",
+          "title": "Cheat Sheet (Quick Interview Reference)",
+          "pageStart": 14,
+          "pageEnd": 14,
+          "codeCount": 0
+        },
+        {
+          "id": "practice-questions",
+          "slug": "practice-questions",
+          "partId": "part-5",
+          "label": "প্র্যাকটিস",
+          "title": "Practice Questions (Self-Test)",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "codeCount": 0
+        }
+      ]
+    }
+  ]
+}

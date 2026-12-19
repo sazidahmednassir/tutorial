@@ -1,0 +1,57 @@
+{
+  "id": "ch-06",
+  "slug": "ch-06",
+  "partId": "part-1",
+  "label": "টপিক ৬",
+  "title": "Regression Testing",
+  "pageStart": 5,
+  "pageEnd": 5,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-05",
+  "nextSlug": "ch-07",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "After a change or bug fix, re-run old test cases to confirm old features still work. New code can break old behaviour without anyone noticing."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ছোট্ট একটা পরিবর্তনের পরও পুরনো ফিচার ভেঙে যেতে পারে। তাই বদলানো জায়গা আর তার সাথে যুক্ত মডিউলের পুরনো টেস্ট কেস আবার চালাতে হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A developer fixed a small text issue on the payment page. The next day, the \"Send Money\" button stops working for some users. How could regression testing catch this?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"After any change, even a small one, I run regression on the changed area and its dependent modules. I do not run the full suite every time if time is short - I select cases by risk and impact, and I report clearly what was not covered.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "\"Small change\" is where regression bugs hide. Smart regression means choosing the right cases, not blindly running everything or nothing."
+      ]
+    }
+  ]
+}

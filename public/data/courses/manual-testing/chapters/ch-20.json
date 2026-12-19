@@ -1,0 +1,57 @@
+{
+  "id": "ch-20",
+  "slug": "ch-20",
+  "partId": "part-4",
+  "label": "টপিক ২০",
+  "title": "Security and Access Control",
+  "pageStart": 12,
+  "pageEnd": 12,
+  "codeCount": 0,
+  "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+  "prevSlug": "ch-19",
+  "nextSlug": "ch-21",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every user should see and do only what their role allows. A normal user must not open admin pages, and one user must not see another user's data - even by changing the URL or ID."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "যার যে পেজে অধিকার নেই, সে যেন লিংক কপি করেও সেখানে ঢুকতে না পারে। শুধু মেনু লুকিয়ে রাখা নিরাপত্তা নয়; সার্ভারেই প্রতিবার অনুমতি চেক করতে হয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A normal user copies an admin page link and it opens. Also, by changing the account ID in the URL, he sees another user's balance. How serious is this?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"This is a critical security bug. The system must check permission on the server for every request, not only hide the menu in the UI. The user should be redirected to his own allowed page or shown access denied. I will escalate it immediately with proof.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Hiding a button is not security. Real protection is server-side permission checking on every page and every record."
+      ]
+    }
+  ]
+}

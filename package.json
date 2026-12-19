@@ -13,6 +13,7 @@
     "build:networking-course": "node scripts/build-networking-course.mjs",
     "build:docker-course": "node scripts/build-docker-course.mjs",
     "build:mobile-course": "node scripts/extract-mobile-automation.mjs",
+    "build:manual-testing-course": "node scripts/extract-manual-testing.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "build:sql-course": "node scripts/build-sql-course.mjs"

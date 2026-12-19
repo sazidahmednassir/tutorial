@@ -1,0 +1,57 @@
+{
+  "id": "ch-05",
+  "slug": "ch-05",
+  "partId": "part-1",
+  "label": "টপিক ৫",
+  "title": "System and End-to-End Testing",
+  "pageStart": 5,
+  "pageEnd": 5,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-04",
+  "nextSlug": "ch-06",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Test the complete system like a real user, from start to finish, in an environment close to production. Example: login, check balance, send money, receiver gets SMS, history shows the transaction."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "পুরো যাত্রাটা আসল ইউজারের মতো শুরু থেকে শেষ পর্যন্ত দেখা — লগইন, পেমেন্ট, SMS, হিস্ট্রি সব একসাথে। একটা ধাপ বাদ গেলেই ইউজারের পুরো অভিজ্ঞতাটা ভেঙে যায়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "All modules pass. But in the full journey, after sending money the receiver does not get the confirmation SMS. Is the system ready for release?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"No. The user journey is not complete. Money moved, but the user has no confirmation, so the user may send money again. I will log this as a high-severity end-to-end bug and check where the notification flow stopped.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Users do not use modules, they use journeys. End-to-end testing protects the full journey, including SMS, email, history and balance together."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ch-16",
+  "slug": "ch-16",
+  "partId": "part-4",
+  "label": "টপিক ১৬",
+  "title": "Exploratory Testing",
+  "pageStart": 10,
+  "pageEnd": 10,
+  "codeCount": 0,
+  "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+  "prevSlug": "ch-15",
+  "nextSlug": "ch-17",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Testing without a fixed script. You learn the app, design tests and execute them at the same time, following your curiosity and experience. It finds bugs that written cases miss."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "স্ক্রিপ্ট ছাড়া নিজের বুদ্ধি আর অভিজ্ঞতা দিয়ে অ্যাপ ঘেঁটে টেস্ট করা। পেমেন্টের মাঝে কল আসা, নেট বন্ধ হয়ে যাওয়া, ডাবল ট্যাপ — আসল ইউজারের এমন আচরণেই লুকানো বাগ ধরা পড়ে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "All written test cases pass, but users still report bugs after release. What is missing in your process?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"Scripted testing checks what we already know. I will add time-boxed exploratory sessions with a charter - for example, 60 minutes exploring payment with interruptions: incoming call during payment, network off, app killed and reopened, double tap on Pay. I will note every finding.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Users do not follow test cases. Exploratory testing thinks like a real, impatient user and finds journey bugs early."
+      ]
+    }
+  ]
+}

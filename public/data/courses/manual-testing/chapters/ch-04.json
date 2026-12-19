@@ -1,0 +1,57 @@
+{
+  "id": "ch-04",
+  "slug": "ch-04",
+  "partId": "part-1",
+  "label": "টপিক ৪",
+  "title": "Integration Testing",
+  "pageStart": 4,
+  "pageEnd": 4,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": "ch-03",
+  "nextSlug": "ch-05",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check that two or more modules work together and data flows correctly between them. Each module may pass alone, but fail when connected."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "আলাদাভাবে দুটো মডিউল ঠিক থাকলেও, একসাথে জোড়া লাগালে ডেটা ঠিকমতো যাচ্ছে কি না দেখতে হয়। পেমেন্টের পর ব্যালেন্স আপডেট না হলে সেটা এই জোড়া লাগার জায়গার বাগ।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Payment module and balance module both pass their own tests. After payment, the balance page still shows the old balance. Which testing found this bug, and why?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"This is an integration bug. Payment succeeded in one module, but the updated balance did not reach the balance module. I will check the data flow between the modules, the API response, and the database record to find where the update stopped.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Functional testing checks one feature. Integration testing checks the connection. Most real bugs live in the connection, not inside a single module."
+      ]
+    }
+  ]
+}

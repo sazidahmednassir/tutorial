@@ -1,0 +1,57 @@
+{
+  "id": "ch-10",
+  "slug": "ch-10",
+  "partId": "part-2",
+  "label": "টপিক ১০",
+  "title": "Boundary and Equivalence Testing",
+  "pageStart": 7,
+  "pageEnd": 7,
+  "codeCount": 0,
+  "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+  "prevSlug": "ch-09",
+  "nextSlug": "ch-11",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Equivalence: divide inputs into groups; test one value from each group. Boundary: test the edge values, because bugs live at edges. Example rule: amount must be 10 to 25,000."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "সব সংখ্যা টেস্ট করা যায় না, তাই সীমানার মানগুলো টেস্ট করতে হয় — 9, 10, 11 আর 24,999, 25,000, 25,001। বাগ সাধারণত এই কিনারাতেই লুকিয়ে থাকে।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Send-money amount must be between 10 and 25,000. You cannot test every number. Which values will you test?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will test 9, 10, 11, 24,999, 25,000 and 25,001. Also one normal value like 500, zero, negative value and empty field. The edge values check the boundary, the normal value checks the valid group.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Testing 100, 200, 300 gives the same result three times. Testing the edges finds the real bugs with fewer cases."
+      ]
+    }
+  ]
+}

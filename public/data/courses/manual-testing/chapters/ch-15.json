@@ -1,0 +1,57 @@
+{
+  "id": "ch-15",
+  "slug": "ch-15",
+  "partId": "part-3",
+  "label": "টপিক ১৫",
+  "title": "Bug Report and \"Cannot Reproduce\"",
+  "pageStart": 10,
+  "pageEnd": 10,
+  "codeCount": 0,
+  "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+  "prevSlug": "ch-14",
+  "nextSlug": "ch-16",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "A good bug report has: clear title, environment and build, exact steps, test data, expected result, actual result, screenshot/video, severity and priority. If a developer cannot reproduce it, usually proof is missing - not that the bug is false."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "ডেভেলপার বাগটা ধরতে না পারলে ঝগড়া নয়, প্রমাণ দিতে হয় — ভিডিও, সঠিক স্টেপ, টেস্ট ডেটা, লগ আর বাগটা কতবার হয়। প্রমাণ থাকলে ফিক্স করা সহজ হয়ে যায়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A transaction bug happens only sometimes. The developer marks it \"Cannot Reproduce\". How will you respond?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will not argue. I will reproduce it again, note how often it happens, find the pattern - amount, time, network, double tap - and add video, API response and logs with time and transaction ID. Then I will sit with the developer and reproduce it together.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "Evidence ends arguments. Frequency (\"2 times in 10 tries\") and pattern turn an intermittent bug into a fixable bug."
+      ]
+    }
+  ]
+}

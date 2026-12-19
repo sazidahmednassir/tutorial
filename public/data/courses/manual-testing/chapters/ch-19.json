@@ -1,0 +1,57 @@
+{
+  "id": "ch-19",
+  "slug": "ch-19",
+  "partId": "part-4",
+  "label": "টপিক ১৯",
+  "title": "Performance Testing Basics",
+  "pageStart": 12,
+  "pageEnd": 12,
+  "codeCount": 0,
+  "partTitle": "স্পেশালাইজড ও নন-ফাংশনাল টেস্টিং",
+  "prevSlug": "ch-18",
+  "nextSlug": "ch-20",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Load testing: expected number of users, check response time. Stress testing: beyond the limit, find where it breaks. Spike: sudden rush, like salary day or Eid. Manual testers should know the concepts and observe slow behaviour."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "দশজন ইউজারে ঠিক চললেও বেতনের দিনে হাজার হাজার ইউজার একসাথে এলে অ্যাপ ধীর হয়ে যেতে পারে। তাই আগে থেকে লোড ও স্পাইক টেস্ট করা দরকার।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Payment is fast in testing, but on salary day the app becomes very slow and some payments time out. What went wrong?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"Functional testing passed, but performance under load was not tested. Many users came at the same time. We need load and spike testing before such peak days, and clear timeout handling so a slow payment never deducts money twice.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "A feature that works for 10 users but fails for 10,000 is not ready. Peak-day behaviour is a business risk, not a technical detail."
+      ]
+    }
+  ]
+}

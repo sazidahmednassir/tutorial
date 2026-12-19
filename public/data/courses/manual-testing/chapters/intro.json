@@ -1,0 +1,98 @@
+{
+  "id": "intro",
+  "slug": "intro",
+  "partId": "part-1",
+  "label": "ভূমিকা",
+  "title": "Full Testing Flow (Smoke → Regression → Retest)",
+  "pageStart": 1,
+  "pageEnd": 2,
+  "codeCount": 0,
+  "partTitle": "টেস্টিং লেভেল ও ফ্লো",
+  "prevSlug": null,
+  "nextSlug": "ch-01",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-how-to-use",
+      "level": 2,
+      "text": "গাইডটি যেভাবে ব্যবহার করবেন (How to Use This Guide)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every topic in simple English: what it means, a real scenario question, the answer to say in the interview, and why that answer is correct."
+    },
+    {
+      "type": "paragraph",
+      "text": "How to use this book: Read the concept first. Then cover the green answer and try the yellow scenario yourself, out loud. Then read the green answer and the blue explanation. In the interview, do not give only a definition - give the definition, then one example. Examples in this book use payment and banking work, because money bugs are never small bugs."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় গাইডলাইন (How to Study in Bengali)",
+      "content": [
+        "প্রতিটি টপিকের শেষে বেগুনি বাক্সে সহজ বাংলায় ব্যাখ্যা দেওয়া আছে। আগে বাংলাটা পড়ে ধারণা পরিষ্কার করুন, তারপর সবুজ ইংরেজি উত্তরটা মুখে বলার অভ্যাস করুন — ইন্টারভিউতে উত্তরটা ইংরেজিতেই বলতে হবে।"
+      ]
+    },
+    {
+      "type": "heading",
+      "id": "sec-2-full-testing-flow",
+      "level": 2,
+      "text": "সম্পূর্ণ টেস্টিং ফ্লো (Full Testing Flow)"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a developer gives a new build, testing happens in this order. This is the flow your senior described, and it is the correct industry order:"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Step",
+        "What you check",
+        "Simple meaning"
+      ],
+      "rows": [
+        [
+          "1. Smoke",
+          "Login, home page, main menu open or not",
+          "Is the build alive?"
+        ],
+        [
+          "2. Functional",
+          "Each feature works as per requirement",
+          "Does each feature do its job?"
+        ],
+        [
+          "3. Integration",
+          "Two modules work together, data flows correctly",
+          "Do the parts talk to each other?"
+        ],
+        [
+          "4. Regression",
+          "Old features still work after new changes",
+          "Did we break anything old?"
+        ],
+        [
+          "5. Retest + Sanity",
+          "After a bug fix: exact bug, then that feature area",
+          "Is the fix correct and safe?"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় মনে রাখুন (Smoke vs Sanity)",
+      "content": [
+        "Smoke হলো বিল্ডের শুরুতে — বিল্ডটা চলছে কি না। Sanity হলো বাগ ফিক্সের পরে — ওই জায়গাটা ঠিক আছে কি না। দেখতে একরকম হলেও সময় আর উদ্দেশ্য আলাদা।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 Remember (Smoke vs Sanity)",
+      "content": [
+        "Smoke is at the start of a build. Sanity is after a small change or bug fix. They look similar, but the time and purpose are different. Topic 2 explains this fully."
+      ]
+    }
+  ]
+}

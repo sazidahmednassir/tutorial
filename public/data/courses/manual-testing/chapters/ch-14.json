@@ -1,0 +1,57 @@
+{
+  "id": "ch-14",
+  "slug": "ch-14",
+  "partId": "part-3",
+  "label": "টপিক ১৪",
+  "title": "Severity vs Priority",
+  "pageStart": 9,
+  "pageEnd": 9,
+  "codeCount": 0,
+  "partTitle": "বাগ ম্যানেজমেন্ট ও ডিফেক্ট",
+  "prevSlug": "ch-13",
+  "nextSlug": "ch-15",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Severity = how bad the impact is (tester decides). Priority = how soon it must be fixed (business decides with the team). They are not always equal."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "Severity মানে ক্ষতিটা কত বড়, আর Priority মানে কত তাড়াতাড়ি ফিক্স করতে হবে। টাকার ভুল যত ছোটই হোক, তার severity সবসময় বেশি।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "Two bugs: (1) Company logo spelling is wrong on the home page before a big client demo. (2) A rounding bug makes 1 taka wrong in rare transactions. Compare them."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"Logo spelling: low severity, but high priority before the demo, because the client will see it. Rounding bug: high severity and high priority always, because money is wrong silently. Even rare money bugs can grow into a big loss and loss of trust.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "This example proves you understand both words. In fintech, silent money error is never low severity, even if it is rare."
+      ]
+    }
+  ]
+}

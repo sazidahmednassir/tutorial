@@ -1,0 +1,57 @@
+{
+  "id": "ch-08",
+  "slug": "ch-08",
+  "partId": "part-2",
+  "label": "টপিক ৮",
+  "title": "Requirements and Acceptance Criteria",
+  "pageStart": 6,
+  "pageEnd": 6,
+  "codeCount": 0,
+  "partTitle": "টেস্ট ডিজাইন ও টেকনিক",
+  "prevSlug": "ch-07",
+  "nextSlug": "ch-09",
+  "blocks": [
+    {
+      "type": "heading",
+      "id": "sec-1-concept",
+      "level": 2,
+      "text": "মূল ধারণা (Concept)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before testing, understand what to test. Acceptance criteria are the conditions that must be true for a story to be accepted. If a criteria is unclear, ask - never assume."
+    },
+    {
+      "type": "callout",
+      "variant": "puzzle",
+      "title": "🟣 বাংলায় সহজ ব্যাখ্যা (Easy Bengali Explanation)",
+      "content": [
+        "বুঝতে না পারলে অনুমান করা যাবে না। BA ও ডেভেলপারকে জিজ্ঞেস করে নিশ্চিত হয়ে তারপর টেস্ট কেস লিখতে হবে। কোডিংয়ের আগে একটা প্রশ্ন, পরে দশটা বাগ বাঁচিয়ে দেয়।"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "trap",
+      "title": "🟡 SCENARIO (ইন্টারভিউ প্রশ্ন)",
+      "content": [
+        "A story says \"User can reset password easily\" with no details, two days before sprint freeze. What will you do?"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "🟢 SAY THIS (ইন্টারভিউতে যা বলবেন)",
+      "content": [
+        "\"I will not assume. I will ask the BA and developer: OTP or email link? OTP valid for how many minutes? How many wrong tries are allowed? Old password can be reused or not? Then I will write test cases from the confirmed answers and prioritise the risky cases first.\""
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "framework",
+      "title": "🔵 WHY (কেন এই উত্তরটি সঠিক)",
+      "content": [
+        "One question before coding saves ten bugs after coding. Interviewers want a tester who prevents defects, not only finds them."
+      ]
+    }
+  ]
+}
