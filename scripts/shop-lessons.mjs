@@ -1,3 +1,5 @@
+import { teachReferences, teachVariables } from './variable-lessons.mjs';
+
 // Apply the Bengali web edition after PDF normalization. Keep the original slugs,
 // heading IDs and credits so links and existing topic checklists survive a rebuild.
 const jsParts = [
@@ -150,10 +152,11 @@ function editJs(slug, blocks) {
       edit('TypeError জিনিসটা', 'TypeError — মানটি আছে, কিন্তু তার ওপর যে কাজ করতে চাও তা করা যায় না।');
       break;
     case 'ch-04':
-      edit('একটা ভালো মানসিক', 'দোকানে খাতার গায়ে দামের লেবেল দেখেছ? let dam = 50 লিখলে dam হলো নাম আর 50 হলো তার মান। পরে dam = 60 লিখলে একই নামে নতুন দাম পাবে।');
+      teachVariables(blocks, edit);
       edit('let jadu =', 'let item = "খাতা";\nitem = item + " আর কলম";\nconst shesh = item;\nitem = "পেন্সিল";\nconsole.log(shesh);');
       break;
     case 'ch-05':
+      teachReferences(blocks, edit);
       edit('symbol এমন', 'Symbol() ডাকলে প্রতিবার আলাদা একটি মান পাও। একই বর্ণনা দিলেও দুটি কলের ফল আলাদা। অধ্যায় ৩৫-এ এর ব্যবহার দেখবে।');
       break;
     case 'ch-06':
@@ -187,6 +190,20 @@ function editJs(slug, blocks) {
       break;
     case 'ch-15':
       edit('JavaScript এর শহরে function', 'JavaScript-এ ফাংশনও একটি মান। তাই সংখ্যা বা লেখার মতো এটিকেও নাম দিয়ে রাখতে পারো, অন্য ফাংশনে পাঠাতে পারো, আবার ফল হিসেবে ফেরতও পেতে পারো।');
+      break;
+    case 'ch-16':
+      for (const block of blocks) {
+        if (block.items) block.items = block.items.map(item => item.startsWith('সব পণ্যের নাম এক loop')
+          ? 'একটি লুপ দিয়ে সব পণ্যের নাম কীভাবে দেখাবে?' : item);
+      }
+      edit('যা দরকার, তা হলো একটা বাক্স', 'সব পণ্যের নাম একটি তালিকায় রাখলে কাজটা সহজ হয়। দোকানের তাকে যেমন পণ্যগুলো পরপর সাজানো থাকে, তালিকাতেও প্রতিটি পণ্যের একটি নির্দিষ্ট অবস্থান থাকে।');
+      edit('তবে বাস্তবে একটা array', 'একসঙ্গে দাম যোগ করতে চাইলে তালিকায় শুধু সংখ্যাগুলো রাখো। আর পণ্যের নাম দেখাতে চাইলে নামের জন্য আলাদা তালিকা রাখতে পারো।');
+      edit('const দিয়ে বানানো array', 'টি-শার্টের দাম বদলানোর মতো এখানেও একই তালিকার একটি পণ্য বদলেছে। `cart[1]` বদলানো যায়। কিন্তু `cart` দিয়ে নতুন তালিকা বোঝাতে গেলে কী হয় দেখো।');
+      edit('cart = ["ঘড়ি"]', 'const cart = ["শার্ট", "জিন্স", "টুপি"];\ncart = ["ঘড়ি"]; // TypeError');
+      edit('১৬.৭ আবার', '১৬.৭ একই তালিকা নাকি আলাদা কপি?');
+      edit('bondhurCart = amarCart শুধু', '`amarCart` আর `bondhurCart` একই তালিকাকে বোঝায়। তাই টুপি যোগ করলে দুই নামেই তা দেখা যায়।');
+      edit('[...amarCart] মানে', '`[...amarCart]` দিয়ে আগের পণ্যগুলো নিয়ে আলাদা তালিকা বানিয়েছি। একে বলে spread। এবার বন্ধুর তালিকায় টুপি যোগ করলে আমার তালিকা আগের মতোই থাকবে। `amarCart.slice()` দিয়েও একই কাজ করা যায়।');
+      edit('দুটো আলাদা তাক', 'এগুলো দুটি আলাদা অ্যারে। ভেতরের মান মেলে কি না দেখতে প্রতিটি উপাদান মেলাতে হবে।');
       break;
     case 'ch-19':
       edit('সাধারণ array আর object', 'একজন ক্রেতা তিনবার অর্ডার করলেও তাঁর নাম একবার গুনতে পারো Set দিয়ে। কার মোট কত টাকা খরচ হলো তা রাখতে পারো Map দিয়ে। শেষে JSON দিয়ে তথ্য আদানপ্রদান দেখব।');

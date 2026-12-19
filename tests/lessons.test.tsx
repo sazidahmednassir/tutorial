@@ -9,6 +9,26 @@ import { examples } from '../src/lessons';
 import { getAllChapters, VALID_COURSE_IDS, type ChapterData, type SearchEntry, type TocData } from '../src/types/content';
 
 describe('Bengali lesson examples', () => {
+  it('uses the same product example for const and references, keeping the original topic link', () => {
+    const chapters = ['04', '05', '16'].map(number => {
+      const chapter: ChapterData = JSON.parse(fs.readFileSync(
+        `public/data/courses/js/chapters/ch-${number}.json`, 'utf8'
+      ));
+      const copy = JSON.stringify(chapter.blocks, (key, value) => key === 'id' ? undefined : value);
+      expect(copy).not.toMatch(/ট্রাংক|ট্রাঙ্ক|বাক্স|চিরকুট|তালাবদ্ধ/);
+      return chapter;
+    });
+    expect(chapters[0].blocks).toContainEqual(expect.objectContaining({
+      type: 'heading', id: 'sec-5-তালা-লেবেলে-ভেতরের-জিনিসে-না', text: 'একই পণ্যের দাম বদলালে কী হয়?',
+    }));
+    expect(chapters[0].blocks).toContainEqual(expect.objectContaining({
+      type: 'code', code: expect.stringContaining('product.dam = 490;'),
+    }));
+    expect(chapters[1].blocks).toContainEqual(expect.objectContaining({
+      type: 'code', code: expect.stringContaining('const sameProduct = product;'),
+    }));
+  });
+
   it('keeps the shop lessons, previews, course maps and search results consistent after extraction', () => {
     const index: SearchEntry[] = JSON.parse(fs.readFileSync('public/data/search-index.json', 'utf8'));
     for (const id of ['js', 'git-github', 'git-cheat-sheet'] as const) {
